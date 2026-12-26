@@ -19,8 +19,11 @@ textarea{min-height:120px}.row{display:flex;gap:8px;flex-wrap:wrap}.row button{f
 <div class="grid" style="margin-top:10px"><button id="mImage" class="mode"><b>图片反推</b><br><small>一张图出提示词</small></button><button id="mVideo" class="mode"><b>视频反推</b><br><small>抽帧+逐秒时间轴</small></button></div>
 <div class="card"><div class="upload" onclick="document.getElementById('file').click()"><div style="font-size:34px">🖼️</div><b id="upTitle">点这里上传图片</b><div class="muted">JPG / PNG 都行</div><input id="file" type="file" accept="image/*" class="hide"><div id="prev"></div></div>
 <label class="muted">补充要求（可不填）</label><input id="extra" placeholder="比如：重点写清服装材质 / 保留动作换成海边场景">
-<button id="revBtn" class="on" style="width:100%;padding:15px" onclick="copyReverse()">先上传图片</button>
-<p class="muted">公开版：上传预览后复制反推指令，附原文件发聊天识别；模板与自定义保存在本机浏览器，不会改到别人的。</p></div>
+<button id="revBtn" class="on" style="width:100%;padding:15px" onclick="startReverse()">先上传图片</button>
+<button style="width:100%;padding:12px;margin-top:8px" onclick="copyReverse()">识别不了？复制指令发聊天（附上原文件）</button>
+<p class="muted" id="revMsg">点「开始识别」直接出结果。首次识别会弹出免费账号登录（不绑卡，登录一次以后不用再登）；图片/视频帧会发送到免费识别服务。模板与自定义保存在本机浏览器，不会改到别人的。</p>
+<div id="revResultWrap" class="hide"><b>识别结果</b><textarea id="revResult" style="min-height:220px"></textarea>
+<div class="row"><button class="on" onclick="copyText(document.getElementById('revResult').value)">复制结果</button><button onclick="startReverse()">重新识别</button></div></div></div>
 <div class="card" id="tplCard"><b>抖音AI图片专区</b><p class="muted">正常版 / 酒窝版 · 各自可加自定义反推词，一段话出结果。</p>
 <div class="grid"><button id="vNormal" class="on">正常版<br><small>闭嘴浅笑 · 梨型37D</small></button><button id="vDimple">酒窝版<br><small>锁酒窝大小形状深浅位置 · 露齿浅笑</small></button></div>
 <div class="row onerow" style="margin-top:10px"><button id="tplToggle" class="on" onclick="toggleTplPanel()">固定模板 ▸</button><button onclick="addCustom()">＋添加自定义反推词</button></div>
@@ -63,7 +66,7 @@ dimple:`以原始 AI 形象作为唯一人物主体，严格锁定原本的脸�
 let ver='normal';
 function curTpl(){return localStorage.getItem('tpl_'+ver)||TPL[ver]} function curFan(){return localStorage.getItem('fan_'+ver)||FAN[ver]}
 function loadBoxes(){$('tplBox').value=curTpl();$('fanBox').value=curFan();renderCustom()}
-function setVer(v){ver=v;$('vNormal').classList.toggle('on',v==='normal');$('vDimple').classList.toggle('on',v==='dimple');loadBoxes()}
+function setVer(v){ver=v;updateRevLabel();$('vNormal').classList.toggle('on',v==='normal');$('vDimple').classList.toggle('on',v==='dimple');loadBoxes()}
 $('vNormal').onclick=()=>setVer('normal');$('vDimple').onclick=()=>setVer('dimple');
 function toggleBox(id){$(id).classList.toggle('hide')}
 function toggleTplPanel(){let p=$('tplPanel');p.classList.toggle('hide');$('tplToggle').textContent=p.classList.contains('hide')?'固定模板 ▸':'固定模板 ▾'}
@@ -73,8 +76,34 @@ function customs(){return JSON.parse(localStorage.getItem('custom_'+ver)||'[]')}
 function renderCustom(){let s=$('customSel');s.innerHTML='<option value="">固定模板</option>'+customs().map((c,i)=>`<option value="${i}">${c.name}</option>`).join('')}
 function addCustom(){let name=prompt('自定义反推词名称');if(!name)return;let a=customs();a.push({name,text:curTpl()});localStorage.setItem('custom_'+ver,JSON.stringify(a));renderCustom();toast('已添加，选中后在反推词框编辑保存')}
 function useCustom(){let i=$('customSel').value;if(i!==''){$('tplBox').value=customs()[i].text;$('tplBox').classList.remove('hide')}}
-let mode='douyin';function setMode(m){mode=m;['Douyin','Image','Video'].forEach(x=>$('m'+x).classList.toggle('on',x.toLowerCase()===m));$('tplCard').classList.toggle('hide',m!=='douyin');$('file').accept=m==='video'?'video/*':'image/*';$('upTitle').textContent=m==='video'?'点这里上传视频':'点这里上传图片';$('revBtn').textContent='先上传'+(m==='video'?'视频':'图片')}$('mDouyin').onclick=()=>setMode('douyin');$('mImage').onclick=()=>setMode('image');$('mVideo').onclick=()=>setMode('video');
-$('file').onchange=e=>{let f=e.target.files[0];if(!f)return;$('revBtn').textContent='复制反推指令（附原文件发聊天）';$('prev').innerHTML=f.type.startsWith('video')?`<video class="prev" controls src="${URL.createObjectURL(f)}"></video>`:`<img class="prev" src="${URL.createObjectURL(f)}">`};
+let mode='douyin',selFile=null;
+function updateRevLabel(){let b=$('revBtn');if(!b)return;if(!selFile){b.textContent='先上传'+(mode==='video'?'视频':'图片');return}
+b.textContent=mode==='douyin'?('开始识别，生成'+(ver==='dimple'?'酒窝版':'正常版')+'固定模板提示词'):(mode==='video'?'开始识别，生成视频提示词':'开始识别，生成图片提示词')}
+function setMode(m){mode=m;selFile=null;$('file').value='';$('prev').innerHTML='';$('revResultWrap').classList.add('hide');['Douyin','Image','Video'].forEach(x=>$('m'+x).classList.toggle('on',x.toLowerCase()===m));$('tplCard').classList.toggle('hide',m!=='douyin');$('file').accept=m==='video'?'video/*':'image/*';$('upTitle').textContent=m==='video'?'点这里上传视频':'点这里上传图片';updateRevLabel()}$('mDouyin').onclick=()=>setMode('douyin');$('mImage').onclick=()=>setMode('image');$('mVideo').onclick=()=>setMode('video');
+$('file').onchange=e=>{let f=e.target.files[0];if(!f)return;selFile=f;updateRevLabel();$('prev').innerHTML=f.type.startsWith('video')?`<video class="prev" controls src="${URL.createObjectURL(f)}"></video>`:`<img class="prev" src="${URL.createObjectURL(f)}">`};
+// 免费识别：Puter.js，无密钥不绑卡，访客首次免费登录后用其免费额度
+let puterLoading=null;
+function loadPuter(){if(window.puter&&puter.ai)return Promise.resolve();if(puterLoading)return puterLoading;
+puterLoading=new Promise((res,rej)=>{let sc=document.createElement('script');sc.src='https://js.puter.com/v2/';sc.onload=()=>res();sc.onerror=()=>{puterLoading=null;rej(new Error('识别服务加载失败，检查网络后重试'))};document.head.appendChild(sc)});return puterLoading}
+function fileToDataUrl(f,maxW){return new Promise((res,rej)=>{let img=new Image();img.onload=()=>{let sc=Math.min(1,maxW/img.naturalWidth);let c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*sc);c.height=Math.round(img.naturalHeight*sc);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(img.src);res(c.toDataURL('image/jpeg',0.85))};img.onerror=()=>rej(new Error('图片读不出来，换一张试试'));img.src=URL.createObjectURL(f)})}
+function extractFrames(f,n){return new Promise((res,rej)=>{let v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';v.src=URL.createObjectURL(f);
+v.onloadedmetadata=async()=>{try{let dur=v.duration||0,frames=[],times=[];for(let i=0;i<n;i++){let t=dur*(i+0.5)/n;times.push(t.toFixed(1)+'秒');await new Promise(r=>{v.onseeked=r;v.currentTime=t});let sc=Math.min(1,768/v.videoWidth);let c=document.createElement('canvas');c.width=Math.round(v.videoWidth*sc);c.height=Math.round(v.videoHeight*sc);c.getContext('2d').drawImage(v,0,0,c.width,c.height);frames.push(c.toDataURL('image/jpeg',0.8))}URL.revokeObjectURL(v.src);res({frames,times,dur})}catch(e){rej(e)}};v.onerror=()=>rej(new Error('视频读不出来，换一个试试'))})}
+function revPrompt(times){let extra=$('extra').value.trim()?('\n补充要求：'+$('extra').value.trim()):'';
+if(mode==='douyin')return '请识别这张图片的全部可见细节，按下面反推词和结果范文，反推出一整段提示词。只输出这一整段，不要标题、不要解释、不要分段。整体关键词和句式照范文不要改变，只把识别到的姿势、动作、表情、发型、服装、配饰、背景、光线、构图细节换进去；范文里没有的细节不要编。'+extra+'\n\n【反推词】\n'+($('tplBox').value||curTpl())+'\n\n【结果范文】\n'+curFan();
+if(mode==='video')return '下面是同一个视频按时间抽出的'+(times?times.length:6)+'帧，依次对应 '+(times?times.join('、'):'')+'。请识别人物外貌服装、场景、光线、构图、运镜、动作表情变化，输出：1）细节拆解 2）逐秒时间轴 3）中文视频提示词一整段 4）英文提示词 5）负面提示词。只写帧里能看到的，不要编。'+extra;
+return '请识别这张图片的全部可见细节：人物外貌服装、姿势表情、场景、光线、构图、角度、色彩、质感。输出：1）精简版一整段中文提示词（以原始AI形象为唯一人物主体，严格锁定脸型、面部轮廓、五官形态与比例、肤色、神态，精准还原姿势、发型、服装、背景、光线、布局）2）细节拆解 3）英文提示词 4）负面提示词。只写图里能看到的，不要编。'+extra}
+function respText(r){let c=r&&r.message?r.message.content:r;if(Array.isArray(c))return c.map(x=>x.text||'').join('');return String(c||'')}
+async function startReverse(){if(!selFile){toast('先上传'+(mode==='video'?'视频':'图片'));document.getElementById('file').click();return}
+let b=$('revBtn'),msg=$('revMsg');b.disabled=true;b.textContent='识别中…首次会弹出免费登录';
+try{await loadPuter();let media,times=null;
+if(mode==='video'){msg.textContent='正在抽帧…';let r=await extractFrames(selFile,6);media=r.frames;times=r.times}else{media=await fileToDataUrl(selFile,1280)}
+msg.textContent='识别中，一般几秒到几十秒，别关页面…';
+let prompt=revPrompt(times),models=['google/gemini-3.8-flash','openai/gpt-5.4-nano'],lastErr=null,out='';
+for(let m of models){try{let r=await Promise.race([puter.ai.chat(prompt,media,{model:m}),new Promise((_,rej)=>setTimeout(()=>rej(new Error('识别超时')),150000))]);out=respText(r).trim();if(out)break;lastErr=new Error('没识别出结果')}catch(e){lastErr=e;let t=String(e&&e.message||e);if(/cancel|auth|login|sign/i.test(t))break}}
+if(!out)throw lastErr||new Error('没识别出结果');
+$('revResult').value=out;$('revResultWrap').classList.remove('hide');msg.textContent='识别完成，结果在下面，点复制结果就能用。';$('revResultWrap').scrollIntoView({behavior:'smooth'})}
+catch(e){msg.textContent='识别失败：'+(e&&e.message?e.message:e)+'。可以再点一次，或用下面复制指令发聊天。'}
+b.disabled=false;updateRevLabel()}
 function copyReverse(){let head=mode==='douyin'?'请按下面反推词识别我附上的图片所有细节，反推结果样式照结果范文一整段，整体关键词不要改变，只换识别到的姿势、发型、服装、背景、光线细节。':(mode==='video'?'请识别我附上的视频所有细节：抽帧、人物外貌服装、场景、光线、构图、运镜、动作表情、逐秒时间轴，反推出细节拆解+中文提示词+英文提示词+负面提示词。':'请识别我附上的图片所有细节：人物外貌服装、场景、光线、构图、角度、色彩、质感，反推出精简版一整段提示词+细节拆解+英文提示词+负面提示词。');copyText(head+`我附上的图片/视频所有细节，反推结果样式照结果范文一整段，整体关键词不要改变，只换识别到的姿势、发型、服装、背景、光线细节。${$('extra').value?'补充要求：'+$('extra').value+'。':''}\n\n【反推词】\n${$('tplBox').value||curTpl()}\n\n【结果范文】\n${curFan()}`)}
 let quotes=JSON.parse(localStorage.getItem('quotes')||'null')||QUOTES0.slice();
 function randQuote(){let q=quotes[Math.floor(Math.random()*quotes.length)];$('qText').textContent=q;$('qMeta').textContent='共 '+quotes.length+' 条文案'}
