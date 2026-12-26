@@ -35,7 +35,7 @@ textarea{min-height:90px}.row{display:flex;gap:6px;flex-wrap:wrap}.row button{fl
 
 <section id="rev">
 <button id="mDouyin" class="mode on" style="width:100%"><b>抖音AI图片专区</b><br><small>正常版 / 酒窝版 · 各自可加自定义反推词，一段话出结果</small></button>
-<div class="grid" style="margin-top:7px"><button id="mImage" class="mode"><b>图片反推</b><br><small>一张图出提示词</small></button><button id="mVideo" class="mode"><b>视频反推</b><br><small>抽帧+逐秒时间轴</small></button></div>
+<div class="grid" style="margin-top:7px"><button id="mImage" class="mode"><b>图片反推</b><br><small>一张图出提示词</small></button><button id="mVideo" class="mode"><b>视频反推</b><br><small>可双上传：图片人物+视频动作</small></button></div>
 <div class="card" id="tplCard">
 <div class="grid"><button id="vNormal" class="on">正常版<br><small>闭嘴浅笑 · 梨型37D</small></button><button id="vDimple">酒窝版<br><small>锁酒窝大小形状深浅位置 · 露齿浅笑</small></button></div>
 <div class="row onerow" style="margin-top:10px"><button id="tplToggle" class="on" onclick="toggleTplPanel()">固定模板 ▸</button><button onclick="addCustom()">＋添加自定义反推词</button></div>
@@ -47,7 +47,8 @@ textarea{min-height:90px}.row{display:flex;gap:6px;flex-wrap:wrap}.row button{fl
 <div class="row onerow"><button onclick="toggleBox('fanBox')">打开结果范文</button><button onclick="toggleBox('fanBox')">编辑</button><button class="on" onclick="copyText(curFan())">复制范文</button></div>
 <textarea id="fanBox" class="hide"></textarea><div class="row onerow" style="margin-top:8px"><button onclick="saveFan()">保存范文修改</button><button onclick="resetFan()">恢复范文默认</button></div>
 <select id="customSel" onchange="useCustom()"><option value="">固定模板</option></select></div></div>
-<div class="card"><div class="upload" onclick="document.getElementById('file').click()"><div style="font-size:16px;line-height:1.1">🖼️</div><b id="upTitle">点这里上传图片</b><div class="muted">JPG / PNG 都行</div><input id="file" type="file" accept="image/*" class="hide"><div id="prev"></div></div>
+<div class="card"><div class="upload" onclick="document.getElementById('file').click()"><div style="font-size:16px;line-height:1.1">🖼️</div><b id="upTitle">点这里上传图片</b><div class="muted" id="upHint">JPG / PNG 都行</div><input id="file" type="file" accept="image/*" class="hide"><div id="prev"></div></div>
+<div id="refWrap" class="hide" style="margin-top:8px"><div class="upload" onclick="document.getElementById('refFile').click()"><div style="font-size:16px;line-height:1.1">👤</div><b>再上传人物参考图（双上传）</b><div class="muted">人物、衣服、背景用这张图；视频只反推肢体动作</div><input id="refFile" type="file" accept="image/*" class="hide"><div id="prevRef"></div></div><button id="refClear" class="hide" style="width:100%;margin-top:6px" onclick="clearRef()">去掉人物参考图，只反推视频</button></div>
 <label class="muted">补充要求（可不填）</label><input id="extra" placeholder="比如：重点写清服装材质 / 保留动作换成海边场景">
 <button id="revBtn" class="on" style="width:100%;padding:10px" onclick="startReverse()">先上传图片</button>
 <button style="width:100%;padding:8px;margin-top:6px" onclick="copyReverse()">识别不了？复制指令发聊天（附上原文件）</button>
@@ -83,7 +84,7 @@ function updateTitle(){let t='';if(curTab==='rev'){t=mode==='video'?'🎬 视频
 function toast(s){let t=$('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',1800)}
 async function copyText(s,msg){try{await navigator.clipboard.writeText(s)}catch(e){let a=document.createElement('textarea');a.value=s;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}toast(msg||'已复制，粘贴就能用')}
 function copyCollected(){let v=$('revResult').value.trim();if(!v){toast('还没有识别结果，先上传识别');return}copyText(v,'已复制采集的提示词，粘贴就能用')}
-function copySection(name){let v=$('revResult').value;if(!v.trim()){toast('还没有识别结果，先上传识别');return}let heads=['细节拆解','逐秒时间轴','中文视频提示词','中文提示词','精简版','英文提示词','负面提示词'];let i=v.indexOf(name);if(i<0){copyText(v,'没找到「'+name+'」分段，已复制全部结果');return}let end=v.length;heads.forEach(h=>{if(h===name)return;let j=v.indexOf(h,i+name.length);if(j>i&&j<end)end=j});let part=v.slice(i,end).trim();copyText(part||v,'已复制'+name+'，粘贴就能用')}
+function copySection(name){let v=$('revResult').value;if(!v.trim()){toast('还没有识别结果，先上传识别');return}let heads=['细节拆解','图片人物与背景','视频动作拆解','逐秒时间轴','合成中文视频提示词','中文视频提示词','中文提示词','精简版','英文提示词','负面提示词'];let i=v.indexOf(name);if(i<0){copyText(v,'没找到「'+name+'」分段，已复制全部结果');return}let end=v.length;heads.forEach(h=>{if(h===name)return;let j=v.indexOf(h,i+name.length);if(j>i&&j<end)end=j});let part=v.slice(i,end).trim();copyText(part||v,'已复制'+name+'，粘贴就能用')}
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');curTab=b.dataset.t;['rev','quote','skill','lib'].forEach(x=>$(x).classList.toggle('hide',x!==b.dataset.t));updateTitle()});
 const TPL={normal:`（正常版）1:1图片视觉反推提示词\n一、自动识别并完整提取参考图片中的所有可见信息，包括人物姿势、动作、肢体角度、表情、眼神、发型、服装、配饰、身材比例、背景环境、物体细节、构图比例、拍摄角度、光影、色彩、景深及画质质感等全部视觉细节，进行精准的1:1视觉反推与还原。\n二、以原始AI形象为唯一人物主体，以参考图片为唯一视觉依据。严格锁定原始人物的脸型、面部轮廓、五官形态、比例、位置、肤色、神态及独特辨识特征，保持人物身份一致性，不改变原本长相，不套用参考人物的面部特征。\n三、身材与体型设定：梨型身材，37D视觉胸围设定，胸部饱满自然，腰部线条自然收紧，臀部及大腿比例协调，整体身材曲线流畅柔和，符合真实人体结构及自然重力效果，避免夸张变形，服装自然贴合身体，保持原有服装款式及遮盖效果。\n四、将参考图中的所有视觉元素自然迁移至原始AI主体，自动识别并还原所有可见细节，确保人物姿态、画面布局、光影色彩及摄影质感高度一致。\n五、整体自然协调、真实写实、细节清晰，皮肤质感真实，身体结构自然，最大程度实现1:1视觉还原与原始人物身份一致性。`,
 dimple:`（酒窝版）1:1图片视觉反推提示词\n一、自动识别并完整提取参考图片中的所有可见信息，包括人物姿势、动作、肢体角度、表情、眼神、发型、服装、配饰、身材比例、背景环境、物体细节、构图比例、拍摄角度、光影、色彩、景深及画质质感等全部视觉细节，进行精准的1:1视觉反推与还原。\n二、以原始AI形象为唯一人物主体，以参考图片为唯一视觉依据。严格锁定原始人物的脸型、面部轮廓、五官形态、酒窝大小形状深浅、比例、位置、肤色、神态及独特辨识特征，保持人物身份一致性，不改变原本长相，不套用参考人物的面部特征。\n三、身材与体型设定：梨型身材，37D视觉胸围设定，胸部饱满自然，腰部线条自然收紧，臀部及大腿比例协调，整体身材曲线流畅柔和，符合真实人体结构及自然重力效果，避免夸张变形，服装自然贴合身体，保持原有服装款式及遮盖效果。\n四、将参考图中的所有视觉元素自然迁移至原始AI主体，自动识别并还原所有可见细节，确保人物姿态、画面布局、光影色彩及摄影质感高度一致。\n五、整体自然协调、真实写实、细节清晰，皮肤质感真实，身体结构自然，酒窝自然立体，最大程度实现1:1视觉还原与原始人物身份一致性。`};
@@ -102,11 +103,13 @@ function customs(){return JSON.parse(localStorage.getItem('custom_'+ver)||'[]')}
 function renderCustom(){let s=$('customSel');s.innerHTML='<option value="">固定模板</option>'+customs().map((c,i)=>`<option value="${i}">${c.name}</option>`).join('')}
 function addCustom(){let name=prompt('自定义反推词名称');if(!name)return;let a=customs();a.push({name,text:curTpl()});localStorage.setItem('custom_'+ver,JSON.stringify(a));renderCustom();toast('已添加，选中后在反推词框编辑保存')}
 function useCustom(){let i=$('customSel').value;if(i!==''){$('tplBox').value=customs()[i].text;$('tplBox').classList.remove('hide')}}
-let mode='douyin',selFile=null;
+let mode='douyin',selFile=null,selRef=null;
 function updateRevLabel(){let b=$('revBtn');if(!b)return;if(!selFile){b.textContent='先上传'+(mode==='video'?'视频':'图片');return}
-b.textContent=mode==='douyin'?('开始识别，生成'+(ver==='dimple'?'酒窝版':'正常版')+'固定模板提示词'):(mode==='video'?'开始识别，生成视频提示词':'开始识别，生成图片提示词')}
-function setMode(m){mode=m;selFile=null;$('file').value='';$('prev').innerHTML='';$('revResultWrap').classList.add('hide');['Douyin','Image','Video'].forEach(x=>$('m'+x).classList.toggle('on',x.toLowerCase()===m));$('tplCard').classList.toggle('hide',m!=='douyin');$('file').accept=m==='video'?'video/*':'image/*';$('upTitle').textContent=m==='video'?'点这里上传视频':'点这里上传图片';updateRevLabel();updateTitle()}$('mDouyin').onclick=()=>setMode('douyin');$('mImage').onclick=()=>setMode('image');$('mVideo').onclick=()=>setMode('video');
+b.textContent=mode==='douyin'?('开始识别，生成'+(ver==='dimple'?'酒窝版':'正常版')+'固定模板提示词'):(mode==='video'?(selRef?'开始双上传识别：图片人物+视频动作':'开始识别，生成视频提示词（可再传人物参考图）'):'开始识别，生成图片提示词')}
+function setMode(m){mode=m;selFile=null;$('file').value='';$('prev').innerHTML='';$('revResultWrap').classList.add('hide');['Douyin','Image','Video'].forEach(x=>$('m'+x).classList.toggle('on',x.toLowerCase()===m));$('tplCard').classList.toggle('hide',m!=='douyin');$('refWrap').classList.toggle('hide',m!=='video');$('file').accept=m==='video'?'video/*':'image/*';$('upTitle').textContent=m==='video'?'① 点这里上传视频（只取动作）':'点这里上传图片';$('upHint').textContent=m==='video'?'MP4 最稳，自动抽帧识别肢体动作':'JPG / PNG 都行';updateRevLabel();updateTitle()}$('mDouyin').onclick=()=>setMode('douyin');$('mImage').onclick=()=>setMode('image');$('mVideo').onclick=()=>setMode('video');
 $('file').onchange=e=>{let f=e.target.files[0];if(!f)return;selFile=f;updateRevLabel();$('prev').innerHTML=f.type.startsWith('video')?`<video class="prev" controls src="${URL.createObjectURL(f)}"></video>`:`<img class="prev" src="${URL.createObjectURL(f)}">`};
+$('refFile').onchange=e=>{let f=e.target.files[0];if(!f)return;selRef=f;updateRevLabel();$('prevRef').innerHTML=`<img class="prev" src="${URL.createObjectURL(f)}">`;$('refClear').classList.remove('hide');toast('已加人物参考图，人物衣服背景用这张')};
+function clearRef(){selRef=null;$('refFile').value='';$('prevRef').innerHTML='';$('refClear').classList.add('hide');updateRevLabel()}
 // 免费识别：全部免登录免绑卡。FreeAI/OVH/Kilo/Grex/BlockRun/LLM7/Pollinations 多接口竞速，谁先出结果用谁；额度按访客自己IP算
 const OVH='https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions',KILO='https://ai-gateway.kilo.ai/api/v1/chat/completions',GREX='https://www.grexlabs.in/api/v1/chat/completions',FREEAI='https://api.free.ai/v1/chat/completions';
 const PROVIDERS=[
@@ -184,23 +187,28 @@ launch();launch();
 function fileToDataUrl(f,maxW){return new Promise((res,rej)=>{let img=new Image();img.onload=()=>{let sc=Math.min(1,maxW/img.naturalWidth);let c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*sc);c.height=Math.round(img.naturalHeight*sc);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(img.src);res(c.toDataURL('image/jpeg',0.78))};img.onerror=()=>rej(new Error('图片读不出来，换一张试试'));img.src=URL.createObjectURL(f)})}
 function extractFrames(f,n){return new Promise((res,rej)=>{let v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';v.src=URL.createObjectURL(f);
 v.onloadedmetadata=async()=>{try{let dur=v.duration||0,frames=[],times=[];for(let i=0;i<n;i++){let t=dur*(i+0.5)/n;times.push(t.toFixed(1)+'秒');await new Promise(r=>{v.onseeked=r;v.currentTime=t});let sc=Math.min(1,512/v.videoWidth);let c=document.createElement('canvas');c.width=Math.round(v.videoWidth*sc);c.height=Math.round(v.videoHeight*sc);c.getContext('2d').drawImage(v,0,0,c.width,c.height);frames.push(c.toDataURL('image/jpeg',0.7))}URL.revokeObjectURL(v.src);res({frames,times,dur})}catch(e){rej(e)}};v.onerror=()=>rej(new Error('视频读不出来，换一个试试'))})}
-function revPrompt(times){let extra=$('extra').value.trim()?('\n补充要求：'+$('extra').value.trim()):'';
+function revPrompt(times,hasRef){let extra=$('extra').value.trim()?('\n补充要求：'+$('extra').value.trim()):'';
 if(mode==='douyin')return '请识别这张图片的全部可见细节，按下面反推词和结果范文，反推出一整段提示词。只输出这一整段，不要标题、不要解释、不要分段。整体关键词和句式照范文不要改变，只把识别到的姿势、动作、表情、发型、服装、配饰、背景、光线、构图细节换进去；范文里没有的细节不要编。'+extra+'\n\n【反推词】\n'+($('tplBox').value||curTpl())+'\n\n【结果范文】\n'+curFan();
+if(mode==='video'&&hasRef)return '这是双上传同步反推，图片顺序千万别搞混：第1张是【人物参考图】，后面'+(times?times.length:6)+'张是同一个视频按时间抽出的帧，依次对应 '+(times?times.join('、'):'')+'。分工必须严格遵守：人物长相、脸型五官、发型、身材、衣服、配饰、背景场景、道具、光线、画幅构图，全部只以第1张人物参考图为准；视频只反推人物肢体动作，包括手势、姿势、身体律动、动作顺序、节奏和逐秒时间轴。绝对不要采用视频里人物的长相、发型、衣服、配饰、背景和道具，不要把参考图人物换成视频人物。生成效果就是：参考图里的这个人，穿参考图的衣服，在参考图的背景里，照视频的动作动起来；动作幅度自然适配参考图的画幅和场景，不新增场景、不换衣服。输出：1）细节拆解（分【图片人物与背景】和【视频动作拆解】两小节）2）逐秒时间轴 3）合成中文视频提示词一整段（把图片人物衣服背景和视频动作合成一段能直接生成视频的话）4）英文提示词 5）负面提示词。只写能看到的，不要编。'+extra;
 if(mode==='video')return '下面是同一个视频按时间抽出的'+(times?times.length:6)+'帧，依次对应 '+(times?times.join('、'):'')+'。请识别人物外貌服装、场景、光线、构图、运镜、动作表情变化，输出：1）细节拆解 2）逐秒时间轴 3）中文视频提示词一整段 4）英文提示词 5）负面提示词。只写帧里能看到的，不要编。'+extra;
 return '请识别这张图片的全部可见细节：人物外貌服装、姿势表情、场景、光线、构图、角度、色彩、质感。输出：1）精简版一整段中文提示词（以原始AI形象为唯一人物主体，严格锁定脸型、面部轮廓、五官形态与比例、肤色、神态，精准还原姿势、发型、服装、背景、光线、布局）2）细节拆解 3）英文提示词 4）负面提示词。只写图里能看到的，不要编。'+extra}
 function respText(r){let c=r&&r.message?r.message.content:r;if(Array.isArray(c))return c.map(x=>x.text||'').join('');return String(c||'')}
 async function startReverse(){if(!selFile){toast('先上传'+(mode==='video'?'视频':'图片'));document.getElementById('file').click();return}
 let b=$('revBtn'),msg=$('revMsg');b.disabled=true;b.textContent='识别中…';
-try{let media,times=null;
-if(mode==='video'){msg.textContent='正在抽帧…';let r=await extractFrames(selFile,6);media=r.frames;times=r.times}else{media=await fileToDataUrl(selFile,768)}
-let res=await chatVision(revPrompt(times),media,(name,n,total)=>{msg.textContent='识别中…正在试第'+n+'个免费接口（'+name+'），共'+total+'个轮换竞速，别关页面、别连点。'});
+try{let media,times=null,hasRef=mode==='video'&&!!selRef;
+if(mode==='video'){msg.textContent=hasRef?'正在抽帧并读取人物参考图…':'正在抽帧…';let r=await extractFrames(selFile,6);times=r.times;media=hasRef?[await fileToDataUrl(selRef,768)].concat(r.frames):r.frames}else{media=await fileToDataUrl(selFile,768)}
+let res=await chatVision(revPrompt(times,hasRef),media,(name,n,total)=>{msg.textContent='识别中…正在试第'+n+'个免费接口（'+name+'），共'+total+'个轮换竞速，别关页面、别连点。'});
 localStorage.setItem('rev_count_'+revDay(),revCount()+1);
 $('revResult').value=res.out;$('revResultWrap').classList.remove('hide');
 msg.innerHTML='识别完成（'+res.name+'），结果在下面，点「复制采集的提示词」就能用。<span id="revQuota"></span>';showQuota();
 $('revResultWrap').scrollIntoView({behavior:'smooth'})}
 catch(e){msg.innerHTML='识别失败：'+(e&&e.message?e.message:e)+'<span id="revQuota"></span>';showQuota()}
 b.disabled=false;updateRevLabel()}
-function copyReverse(){let head=mode==='douyin'?'请按下面反推词识别我附上的图片所有细节，反推结果样式照结果范文一整段，整体关键词不要改变，只换识别到的姿势、发型、服装、背景、光线细节。':(mode==='video'?'请识别我附上的视频所有细节：抽帧、人物外貌服装、场景、光线、构图、运镜、动作表情、逐秒时间轴，反推出细节拆解+中文提示词+英文提示词+负面提示词。':'请识别我附上的图片所有细节：人物外貌服装、场景、光线、构图、角度、色彩、质感，反推出精简版一整段提示词+细节拆解+英文提示词+负面提示词。');copyText(head+`我附上的图片/视频所有细节，反推结果样式照结果范文一整段，整体关键词不要改变，只换识别到的姿势、发型、服装、背景、光线细节。${$('extra').value?'补充要求：'+$('extra').value+'。':''}\n\n【反推词】\n${$('tplBox').value||curTpl()}\n\n【结果范文】\n${curFan()}`)}
+function copyReverse(){let extra=$('extra').value?'补充要求：'+$('extra').value+'。':'';
+if(mode==='video'&&selRef){copyText('双上传同步反推：我附上一个视频和一张人物参考图。人物长相、发型、衣服、配饰、背景场景、光线、画幅构图全部以人物参考图为准；视频只反推肢体动作、手势、姿势、身体律动、动作顺序和逐秒时间轴。不要用视频里人物的长相、衣服和背景。效果是参考图里的人穿参考图的衣服、在参考图的背景里照视频动作动起来。输出细节拆解（图片人物与背景+视频动作拆解）、逐秒时间轴、合成中文视频提示词一整段、英文提示词、负面提示词。'+extra);return}
+if(mode==='video'){copyText('请识别我附上的视频所有细节：抽帧、人物外貌服装、场景、光线、构图、运镜、动作表情、逐秒时间轴，反推出细节拆解+中文提示词+英文提示词+负面提示词。'+extra);return}
+if(mode==='image'){copyText('请识别我附上的图片所有细节：人物外貌服装、场景、光线、构图、角度、色彩、质感，反推出精简版一整段提示词+细节拆解+英文提示词+负面提示词。'+extra);return}
+copyText('请按下面反推词识别我附上的图片所有细节，反推结果样式照结果范文一整段，整体关键词不要改变，只换识别到的姿势、发型、服装、背景、光线细节。'+extra+'\n\n【反推词】\n'+($('tplBox').value||curTpl())+'\n\n【结果范文】\n'+curFan())}
 let quotes=JSON.parse(localStorage.getItem('quotes')||'null')||QUOTES0.slice();
 function randQuote(){let q=quotes[Math.floor(Math.random()*quotes.length)];$('qText').textContent=q;$('qMeta').textContent='共 '+quotes.length+' 条文案'}
 function renderQuotes(){let k=$('qSearch').value;$('qList').innerHTML=quotes.filter(q=>q.includes(k)).map(q=>`<div class="card"><div>${q}</div><button onclick="copyText(this.parentNode.firstChild.textContent)">复制</button></div>`).join('')}
