@@ -52,8 +52,9 @@ textarea{min-height:90px}.row{display:flex;gap:6px;flex-wrap:wrap}.row button{fl
 <button id="revBtn" class="on" style="width:100%;padding:10px" onclick="startReverse()">先上传图片</button>
 <button style="width:100%;padding:8px;margin-top:6px" onclick="copyReverse()">识别不了？复制指令发聊天（附上原文件）</button>
 <p class="muted" id="revMsg">点「开始识别」直接出结果，不用登录、不用绑卡，已接入22个免登录免费接口自动竞速轮换。免费额度按打开页面的人自己的网络算，忙时自动换下一个；图片/视频帧会发送到免费识别服务。模板与自定义保存在本机浏览器，不会改到别人的。<span id="revQuota"></span></p>
-<div id="revResultWrap" class="hide"><b>识别结果</b><textarea id="revResult" style="min-height:220px"></textarea>
-<div class="row"><button class="on" onclick="copyText(document.getElementById('revResult').value)">复制结果</button><button onclick="startReverse()">重新识别</button></div></div></div>
+<div id="revResultWrap" class="hide"><div class="row" style="align-items:center"><b>识别结果 · 细节拆解</b><button class="on" onclick="copySection('细节拆解')">复制全部拆解</button></div><textarea id="revResult" style="min-height:220px"></textarea>
+<div class="row"><button class="on" onclick="copyCollected()">复制采集的提示词</button><button onclick="copySection('细节拆解')">复制细节拆解</button></div>
+<div class="row" style="margin-top:6px"><button onclick="copySection('逐秒时间轴')">复制逐秒时间轴</button><button onclick="startReverse()">重新识别</button></div></div></div>
 </section>
 
 <section id="quote" class="hide"><div class="card"><div class="quote" id="qText"></div><p class="muted" id="qMeta"></p>
@@ -80,7 +81,9 @@ const $=id=>document.getElementById(id);
 let curTab='rev',srcLabel='',skillLabel='';
 function updateTitle(){let t='';if(curTab==='rev'){t=mode==='video'?'🎬 视频反推':(mode==='image'?'🎬 图片反推':'🎬 抖音AI图片专区·'+(ver==='dimple'?'酒窝版':'正常版'))}else if(curTab==='quote'){t='📝 语录文案'}else if(curTab==='skill'){t='🛠️ 技能入口'+(skillLabel?'·'+skillLabel:'')}else{t='📚 提示词库'+(srcLabel&&srcLabel!=='全部'?'·'+srcLabel:'')}$('pageTitle').textContent=t;document.title=t.replace(/^\S+\s/,'')}
 function toast(s){let t=$('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',1800)}
-async function copyText(s){try{await navigator.clipboard.writeText(s)}catch(e){let a=document.createElement('textarea');a.value=s;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}toast('已复制')}
+async function copyText(s,msg){try{await navigator.clipboard.writeText(s)}catch(e){let a=document.createElement('textarea');a.value=s;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}toast(msg||'已复制，粘贴就能用')}
+function copyCollected(){let v=$('revResult').value.trim();if(!v){toast('还没有识别结果，先上传识别');return}copyText(v,'已复制采集的提示词，粘贴就能用')}
+function copySection(name){let v=$('revResult').value;if(!v.trim()){toast('还没有识别结果，先上传识别');return}let heads=['细节拆解','逐秒时间轴','中文视频提示词','中文提示词','精简版','英文提示词','负面提示词'];let i=v.indexOf(name);if(i<0){copyText(v,'没找到「'+name+'」分段，已复制全部结果');return}let end=v.length;heads.forEach(h=>{if(h===name)return;let j=v.indexOf(h,i+name.length);if(j>i&&j<end)end=j});let part=v.slice(i,end).trim();copyText(part||v,'已复制'+name+'，粘贴就能用')}
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');curTab=b.dataset.t;['rev','quote','skill','lib'].forEach(x=>$(x).classList.toggle('hide',x!==b.dataset.t));updateTitle()});
 const TPL={normal:`（正常版）1:1图片视觉反推提示词\n一、自动识别并完整提取参考图片中的所有可见信息，包括人物姿势、动作、肢体角度、表情、眼神、发型、服装、配饰、身材比例、背景环境、物体细节、构图比例、拍摄角度、光影、色彩、景深及画质质感等全部视觉细节，进行精准的1:1视觉反推与还原。\n二、以原始AI形象为唯一人物主体，以参考图片为唯一视觉依据。严格锁定原始人物的脸型、面部轮廓、五官形态、比例、位置、肤色、神态及独特辨识特征，保持人物身份一致性，不改变原本长相，不套用参考人物的面部特征。\n三、身材与体型设定：梨型身材，37D视觉胸围设定，胸部饱满自然，腰部线条自然收紧，臀部及大腿比例协调，整体身材曲线流畅柔和，符合真实人体结构及自然重力效果，避免夸张变形，服装自然贴合身体，保持原有服装款式及遮盖效果。\n四、将参考图中的所有视觉元素自然迁移至原始AI主体，自动识别并还原所有可见细节，确保人物姿态、画面布局、光影色彩及摄影质感高度一致。\n五、整体自然协调、真实写实、细节清晰，皮肤质感真实，身体结构自然，最大程度实现1:1视觉还原与原始人物身份一致性。`,
 dimple:`（酒窝版）1:1图片视觉反推提示词\n一、自动识别并完整提取参考图片中的所有可见信息，包括人物姿势、动作、肢体角度、表情、眼神、发型、服装、配饰、身材比例、背景环境、物体细节、构图比例、拍摄角度、光影、色彩、景深及画质质感等全部视觉细节，进行精准的1:1视觉反推与还原。\n二、以原始AI形象为唯一人物主体，以参考图片为唯一视觉依据。严格锁定原始人物的脸型、面部轮廓、五官形态、酒窝大小形状深浅、比例、位置、肤色、神态及独特辨识特征，保持人物身份一致性，不改变原本长相，不套用参考人物的面部特征。\n三、身材与体型设定：梨型身材，37D视觉胸围设定，胸部饱满自然，腰部线条自然收紧，臀部及大腿比例协调，整体身材曲线流畅柔和，符合真实人体结构及自然重力效果，避免夸张变形，服装自然贴合身体，保持原有服装款式及遮盖效果。\n四、将参考图中的所有视觉元素自然迁移至原始AI主体，自动识别并还原所有可见细节，确保人物姿态、画面布局、光影色彩及摄影质感高度一致。\n五、整体自然协调、真实写实、细节清晰，皮肤质感真实，身体结构自然，酒窝自然立体，最大程度实现1:1视觉还原与原始人物身份一致性。`};
@@ -193,7 +196,7 @@ if(mode==='video'){msg.textContent='正在抽帧…';let r=await extractFrames(s
 let res=await chatVision(revPrompt(times),media,(name,n,total)=>{msg.textContent='识别中…正在试第'+n+'个免费接口（'+name+'），共'+total+'个轮换竞速，别关页面、别连点。'});
 localStorage.setItem('rev_count_'+revDay(),revCount()+1);
 $('revResult').value=res.out;$('revResultWrap').classList.remove('hide');
-msg.innerHTML='识别完成（'+res.name+'），结果在下面，点复制结果就能用。<span id="revQuota"></span>';showQuota();
+msg.innerHTML='识别完成（'+res.name+'），结果在下面，点「复制采集的提示词」就能用。<span id="revQuota"></span>';showQuota();
 $('revResultWrap').scrollIntoView({behavior:'smooth'})}
 catch(e){msg.innerHTML='识别失败：'+(e&&e.message?e.message:e)+'<span id="revQuota"></span>';showQuota()}
 b.disabled=false;updateRevLabel()}
