@@ -7,7 +7,7 @@ button{border:1px solid #d9b96a;background:#fffdf4;color:#4a3319;border-radius:1
 button.on{background:#9a6414;color:#fff;border-color:#9a6414}.card{background:#fffdf4;border:1px solid #e3c87e;border-radius:18px;padding:16px;margin:12px 0}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:560px){.tabs button{font-size:14px;padding:10px 2px}} .mode{text-align:left;padding:16px}.mode b{font-size:18px}.intro{line-height:1.8;color:#6b4d1f;margin:14px 2px}.share{float:right;border-radius:99px;padding:8px 16px}
 input,textarea,select{width:100%;padding:11px;border:1px solid #d9b96a;border-radius:12px;background:#fff;font-size:15px;margin:6px 0}
-textarea{min-height:120px}.row{display:flex;gap:8px;flex-wrap:wrap}.row button{flex:1}.muted{color:#8a6d3b;font-size:13px;line-height:1.6}
+textarea{min-height:120px}.row{display:flex;gap:8px;flex-wrap:wrap}.row button{flex:1}.onerow{flex-wrap:nowrap}.onerow button{font-size:14px;padding:11px 4px;white-space:nowrap;min-width:0}.muted{color:#8a6d3b;font-size:13px;line-height:1.6}
 .badge{display:inline-block;padding:2px 8px;border-radius:99px;background:#f3dfae;font-size:12px;margin-right:6px}
 .hide{display:none}.quote{font-size:18px;line-height:1.8;font-weight:600}.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#4a3319;color:#fff;padding:10px 18px;border-radius:99px;display:none;z-index:9}
 .upload{border:2px dashed #d9b96a;border-radius:16px;padding:26px;text-align:center;background:#fffdf4}img.prev{max-width:100%;border-radius:14px;margin-top:10px}
@@ -24,11 +24,15 @@ textarea{min-height:120px}.row{display:flex;gap:8px;flex-wrap:wrap}.row button{f
 <p class="muted">公开版：上传预览后复制反推指令，附原文件发聊天识别；模板与自定义保存在本机浏览器，不会改到别人的。</p></div>
 <div class="card" id="tplCard"><b>抖音AI图片专区</b><p class="muted">正常版 / 酒窝版 · 各自可加自定义反推词，一段话出结果。</p>
 <div class="grid"><button id="vNormal" class="on">正常版<br><small>闭嘴浅笑 · 梨型37D</small></button><button id="vDimple">酒窝版<br><small>锁酒窝大小形状深浅位置 · 露齿浅笑</small></button></div>
-<div class="row" style="margin-top:10px"><button onclick="toggleBox('tplBox')">打开反推词</button><button onclick="copyText(curTpl())">复制模板</button><button onclick="addCustom()">＋添加自定义反推词</button></div>
-<textarea id="tplBox" class="hide"></textarea><div class="row"><button onclick="saveTpl()">保存修改</button><button onclick="resetTpl()">恢复默认</button></div>
-<div class="row" style="margin-top:10px"><button onclick="toggleBox('fanBox')">打开结果范文</button><button onclick="copyText(curFan())">复制范文</button></div>
-<textarea id="fanBox" class="hide"></textarea><div class="row"><button onclick="saveFan()">保存范文修改</button><button onclick="resetFan()">恢复范文默认</button></div>
-<select id="customSel" onchange="useCustom()"><option value="">固定模板</option></select></div>
+<div class="row onerow" style="margin-top:10px"><button id="tplToggle" class="on" onclick="toggleTplPanel()">固定模板 ▸</button><button onclick="addCustom()">＋添加自定义反推词</button></div>
+<div id="tplPanel" class="hide">
+<p class="muted" style="margin:12px 0 4px"><b>固定模板</b></p>
+<div class="row onerow"><button onclick="toggleBox('tplBox')">打开反推词</button><button onclick="toggleBox('tplBox')">编辑</button><button class="on" onclick="copyText(curTpl())">复制模板</button></div>
+<textarea id="tplBox" class="hide"></textarea><div class="row onerow" style="margin-top:8px"><button onclick="saveTpl()">保存修改</button><button onclick="resetTpl()">恢复默认</button></div>
+<p class="muted" style="margin:14px 0 4px"><b>结果固定提示词</b></p>
+<div class="row onerow"><button onclick="toggleBox('fanBox')">打开结果范文</button><button onclick="toggleBox('fanBox')">编辑</button><button class="on" onclick="copyText(curFan())">复制范文</button></div>
+<textarea id="fanBox" class="hide"></textarea><div class="row onerow" style="margin-top:8px"><button onclick="saveFan()">保存范文修改</button><button onclick="resetFan()">恢复范文默认</button></div>
+<select id="customSel" onchange="useCustom()"><option value="">固定模板</option></select></div></div>
 </section>
 
 <section id="quote" class="hide"><div class="card"><div class="quote" id="qText"></div><p class="muted" id="qMeta"></p>
@@ -63,6 +67,7 @@ function loadBoxes(){$('tplBox').value=curTpl();$('fanBox').value=curFan();rende
 function setVer(v){ver=v;$('vNormal').classList.toggle('on',v==='normal');$('vDimple').classList.toggle('on',v==='dimple');loadBoxes()}
 $('vNormal').onclick=()=>setVer('normal');$('vDimple').onclick=()=>setVer('dimple');
 function toggleBox(id){$(id).classList.toggle('hide')}
+function toggleTplPanel(){let p=$('tplPanel');p.classList.toggle('hide');$('tplToggle').textContent=p.classList.contains('hide')?'固定模板 ▸':'固定模板 ▾'}
 function saveTpl(){localStorage.setItem('tpl_'+ver,$('tplBox').value);toast('已保存')} function resetTpl(){localStorage.removeItem('tpl_'+ver);loadBoxes();toast('已恢复默认')}
 function saveFan(){localStorage.setItem('fan_'+ver,$('fanBox').value);toast('已保存')} function resetFan(){localStorage.removeItem('fan_'+ver);loadBoxes();toast('已恢复默认')}
 function customs(){return JSON.parse(localStorage.getItem('custom_'+ver)||'[]')}
