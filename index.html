@@ -21,7 +21,7 @@ textarea{min-height:120px}.row{display:flex;gap:8px;flex-wrap:wrap}.row button{f
 <label class="muted">补充要求（可不填）</label><input id="extra" placeholder="比如：重点写清服装材质 / 保留动作换成海边场景">
 <button id="revBtn" class="on" style="width:100%;padding:15px" onclick="startReverse()">先上传图片</button>
 <button style="width:100%;padding:12px;margin-top:8px" onclick="copyReverse()">识别不了？复制指令发聊天（附上原文件）</button>
-<p class="muted" id="revMsg">点「开始识别」直接出结果，不用登录、不用绑卡。免费额度按打开页面的人自己的网络算：主接口每分钟约2次，忙时自动换备用接口；图片/视频帧会发送到免费识别服务。模板与自定义保存在本机浏览器，不会改到别人的。<span id="revQuota"></span></p>
+<p class="muted" id="revMsg">点「开始识别」直接出结果，不用登录、不用绑卡，主接口国内可直接访问。免费额度按打开页面的人自己的网络算：每个模型每分钟约2次，忙时自动换备用模型/接口；图片/视频帧会发送到免费识别服务。模板与自定义保存在本机浏览器，不会改到别人的。<span id="revQuota"></span></p>
 <div id="revResultWrap" class="hide"><b>识别结果</b><textarea id="revResult" style="min-height:220px"></textarea>
 <div class="row"><button class="on" onclick="copyText(document.getElementById('revResult').value)">复制结果</button><button onclick="startReverse()">重新识别</button></div></div></div>
 <div class="card" id="tplCard"><b>抖音AI图片专区</b><p class="muted">正常版 / 酒窝版 · 各自可加自定义反推词，一段话出结果。</p>
@@ -86,6 +86,9 @@ const PROVIDERS=[
 {name:'OVH Qwen2.5-VL-72B',url:'https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions',model:'Qwen2.5-VL-72B-Instruct'},
 {name:'OVH Qwen3-VL',url:'https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions',model:'qwen3-vl-30b-a3b'},
 {name:'OVH Qwen3.5-9B',url:'https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions',model:'Qwen3.5-9B'},
+{name:'OVH Gemma4',url:'https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions',model:'gemma-4-26b-a4b'},
+{name:'OVH Mistral-Small',url:'https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions',model:'Mistral-Small-3.2-24B-Instruct-2506'},
+{name:'OVH Qwen3.5-397B',url:'https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions',model:'Qwen3.5-397B-A17B'},
 {name:'LLM7 Gemma',url:'https://api.llm7.io/v1/chat/completions',model:'gemma4:31b',auth:'Bearer unused'},
 {name:'Pollinations',url:'https://text.pollinations.ai/openai',model:'openai'}];
 function revDay(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}
@@ -94,10 +97,10 @@ function showQuota(){let e=$('revQuota');if(e)e.textContent=' 本机今日已识
 async function chatVision(prompt,media){
 let imgs=Array.isArray(media)?media:[media];
 let content=[{type:'text',text:prompt}].concat(imgs.map(u=>({type:'image_url',image_url:{url:u}})));
-let maxTokens=mode==='douyin'?1200:(mode==='video'?2200:1800),errs=[];
-for(let pr of PROVIDERS){
+let maxTokens=mode==='douyin'?1200:(mode==='video'?2200:1800),errs=[],deadHosts=new Set();
+for(let pr of PROVIDERS){let host=new URL(pr.url).host;if(deadHosts.has(host))continue;
 try{
-let ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),150000);
+let ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),90000);
 let headers={'Content-Type':'application/json'};if(pr.auth)headers.Authorization=pr.auth;
 let r=await fetch(pr.url,{method:'POST',headers,signal:ctl.signal,body:JSON.stringify({model:pr.model,messages:[{role:'user',content}],max_tokens:maxTokens,temperature:0.3})});
 clearTimeout(timer);
@@ -109,7 +112,7 @@ let out=(Array.isArray(c)?c.map(x=>x.text||'').join(''):String(c||'')).trim();
 out=out.replace(/<think>[\s\S]*?<\/think>/g,'').trim();
 if(out)return{out,name:pr.name};
 errs.push(pr.name+'没出结果');
-}catch(e){errs.push(pr.name+(e&&e.name==='AbortError'?'超时':'连接失败'))}
+}catch(e){deadHosts.add(host);errs.push(pr.name+(e&&e.name==='AbortError'?'超时':'连接失败'))}
 }
 throw new Error(errs.join('；')+'。等1分钟再点一次，或用下面复制指令发聊天')}
 function fileToDataUrl(f,maxW){return new Promise((res,rej)=>{let img=new Image();img.onload=()=>{let sc=Math.min(1,maxW/img.naturalWidth);let c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*sc);c.height=Math.round(img.naturalHeight*sc);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(img.src);res(c.toDataURL('image/jpeg',0.85))};img.onerror=()=>rej(new Error('图片读不出来，换一张试试'));img.src=URL.createObjectURL(f)})}
