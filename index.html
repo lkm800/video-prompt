@@ -1,23 +1,23 @@
 <!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>抖音AI图片专区·正常版</title><style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#fdf2cf;color:#4a3319}
-.wrap{max-width:900px;margin:0 auto;padding:14px}h1{clear:both;text-align:center;font-size:22px;margin:10px;white-space:nowrap}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;position:sticky;top:0;background:#fdf2cf;padding:8px 0;z-index:5}
-button{border:1px solid #d9b96a;background:#fffdf4;color:#4a3319;border-radius:14px;padding:11px 8px;font-size:15px;cursor:pointer}
-button.on{background:#9a6414;color:#fff;border-color:#9a6414}.card{background:#fffdf4;border:1px solid #e3c87e;border-radius:18px;padding:16px;margin:12px 0}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:560px){.tabs button{font-size:14px;padding:10px 2px}} .mode{text-align:left;padding:9px 12px}.mode b{font-size:15px}.mode small{font-size:12px}.intro{line-height:1.8;color:#6b4d1f;margin:14px 2px}.share{float:right;border-radius:99px;padding:8px 16px}
-input,textarea,select{width:100%;padding:11px;border:1px solid #d9b96a;border-radius:12px;background:#fff;font-size:15px;margin:6px 0}
-textarea{min-height:120px}.row{display:flex;gap:8px;flex-wrap:wrap}.row button{flex:1}.onerow{flex-wrap:nowrap}.onerow button{font-size:14px;padding:11px 4px;white-space:nowrap;min-width:0}.muted{color:#8a6d3b;font-size:13px;line-height:1.6}
+.wrap{max-width:900px;margin:0 auto;padding:10px}h1{clear:both;text-align:center;font-size:18px;margin:6px;white-space:nowrap}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;position:sticky;top:0;background:#fdf2cf;padding:6px 0;z-index:5}
+button{border:1px solid #d9b96a;background:#fffdf4;color:#4a3319;border-radius:11px;padding:8px 6px;font-size:14px;cursor:pointer}
+button.on{background:#9a6414;color:#fff;border-color:#9a6414}.card{background:#fffdf4;border:1px solid #e3c87e;border-radius:14px;padding:10px;margin:8px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}@media(max-width:560px){.tabs button{font-size:13px;padding:7px 2px}} .mode{text-align:left;padding:7px 9px}.mode b{font-size:14px}.mode small{font-size:11px}.intro{line-height:1.6;color:#6b4d1f;margin:8px 2px}.share{float:right;border-radius:99px;padding:6px 12px;font-size:13px}
+input,textarea,select{width:100%;padding:8px;border:1px solid #d9b96a;border-radius:10px;background:#fff;font-size:14px;margin:5px 0}
+textarea{min-height:90px}.row{display:flex;gap:6px;flex-wrap:wrap}.row button{flex:1}.onerow{flex-wrap:nowrap}.onerow button{font-size:13px;padding:7px 2px;white-space:nowrap;min-width:0}.muted{color:#8a6d3b;font-size:12px;line-height:1.5}
 .badge{display:inline-block;padding:2px 8px;border-radius:99px;background:#f3dfae;font-size:12px;margin-right:6px}
-.hide{display:none}#tplCard{padding:10px 12px;margin:10px 0}#tplCard .grid{gap:8px}#tplCard button{padding:7px 6px;font-size:14px;border-radius:11px}#tplCard small{font-size:11px}#tplCard .muted{margin:2px 0 8px}.quote{font-size:18px;line-height:1.8;font-weight:600}.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#4a3319;color:#fff;padding:10px 18px;border-radius:99px;display:none;z-index:9}
-.upload{border:2px dashed #d9b96a;border-radius:16px;padding:14px;text-align:center;background:#fffdf4}img.prev{max-width:100%;border-radius:14px;margin-top:10px}
+.hide{display:none}#tplCard{padding:8px 9px;margin:8px 0}#tplCard .grid{gap:6px}#tplCard button{padding:5px 4px;font-size:13px;border-radius:9px}#tplCard small{font-size:10px}#tplCard .muted{margin:2px 0 6px}.quote{font-size:16px;line-height:1.7;font-weight:600}.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#4a3319;color:#fff;padding:10px 18px;border-radius:99px;display:none;z-index:9}
+.upload{border:2px dashed #d9b96a;border-radius:12px;padding:9px;text-align:center;background:#fffdf4}img.prev{max-width:100%;border-radius:10px;margin-top:8px}
 </style></head><body><div class="wrap"><button class="share" onclick="copyText('https://lkm800.github.io/video-prompt/');toast('已复制分享网址，粘贴发给别人即可')">分享网址</button><h1 id="pageTitle">🎬 抖音AI图片专区·正常版</h1>
 <div class="tabs"><button data-t="rev" class="on">反推提示词</button><button data-t="quote">语录文案</button><button data-t="skill">技能入口</button><button data-t="lib">提示词库</button></div>
 
 <section id="rev">
 <button id="mDouyin" class="mode on" style="width:100%"><b>抖音AI图片专区</b><br><small>正常版 / 酒窝版 · 各自可加自定义反推词，一段话出结果</small></button>
-<div class="grid" style="margin-top:10px"><button id="mImage" class="mode"><b>图片反推</b><br><small>一张图出提示词</small></button><button id="mVideo" class="mode"><b>视频反推</b><br><small>抽帧+逐秒时间轴</small></button></div>
-<div class="card" id="tplCard"><b>抖音AI图片专区</b><p class="muted">正常版 / 酒窝版 · 各自可加自定义反推词，一段话出结果。</p>
+<div class="grid" style="margin-top:7px"><button id="mImage" class="mode"><b>图片反推</b><br><small>一张图出提示词</small></button><button id="mVideo" class="mode"><b>视频反推</b><br><small>抽帧+逐秒时间轴</small></button></div>
+<div class="card" id="tplCard">
 <div class="grid"><button id="vNormal" class="on">正常版<br><small>闭嘴浅笑 · 梨型37D</small></button><button id="vDimple">酒窝版<br><small>锁酒窝大小形状深浅位置 · 露齿浅笑</small></button></div>
 <div class="row onerow" style="margin-top:10px"><button id="tplToggle" class="on" onclick="toggleTplPanel()">固定模板 ▸</button><button onclick="addCustom()">＋添加自定义反推词</button></div>
 <div id="tplPanel" class="hide">
@@ -28,19 +28,19 @@ textarea{min-height:120px}.row{display:flex;gap:8px;flex-wrap:wrap}.row button{f
 <div class="row onerow"><button onclick="toggleBox('fanBox')">打开结果范文</button><button onclick="toggleBox('fanBox')">编辑</button><button class="on" onclick="copyText(curFan())">复制范文</button></div>
 <textarea id="fanBox" class="hide"></textarea><div class="row onerow" style="margin-top:8px"><button onclick="saveFan()">保存范文修改</button><button onclick="resetFan()">恢复范文默认</button></div>
 <select id="customSel" onchange="useCustom()"><option value="">固定模板</option></select></div></div>
+<div class="card"><div class="upload" onclick="document.getElementById('file').click()"><div style="font-size:16px;line-height:1.1">🖼️</div><b id="upTitle">点这里上传图片</b><div class="muted">JPG / PNG 都行</div><input id="file" type="file" accept="image/*" class="hide"><div id="prev"></div></div>
+<label class="muted">补充要求（可不填）</label><input id="extra" placeholder="比如：重点写清服装材质 / 保留动作换成海边场景">
+<button id="revBtn" class="on" style="width:100%;padding:10px" onclick="startReverse()">先上传图片</button>
+<button style="width:100%;padding:8px;margin-top:6px" onclick="copyReverse()">识别不了？复制指令发聊天（附上原文件）</button>
+<p class="muted" id="revMsg">点「开始识别」直接出结果，不用登录、不用绑卡，主接口国内可直接访问。免费额度按打开页面的人自己的网络算：每个模型每分钟约2次，忙时自动换备用模型/接口；图片/视频帧会发送到免费识别服务。模板与自定义保存在本机浏览器，不会改到别人的。<span id="revQuota"></span></p>
+<div id="revResultWrap" class="hide"><b>识别结果</b><textarea id="revResult" style="min-height:220px"></textarea>
+<div class="row"><button class="on" onclick="copyText(document.getElementById('revResult').value)">复制结果</button><button onclick="startReverse()">重新识别</button></div></div></div>
 </section>
 
 <section id="quote" class="hide"><div class="card"><div class="quote" id="qText"></div><p class="muted" id="qMeta"></p>
 <div class="row"><button class="on" onclick="randQuote()">随机语录</button><button onclick="copyText(document.getElementById('qText').textContent)">复制</button></div></div>
 <div class="card"><input id="qSearch" placeholder="关键词搜索语录" oninput="renderQuotes()"><div id="qList"></div>
 <textarea id="qNew" placeholder="添加我的文案（保存在本机）"></textarea><button onclick="addQuote()">添加文案</button></div>
-<div class="card"><div class="upload" onclick="document.getElementById('file').click()"><div style="font-size:20px;line-height:1.2">🖼️</div><b id="upTitle">点这里上传图片</b><div class="muted">JPG / PNG 都行</div><input id="file" type="file" accept="image/*" class="hide"><div id="prev"></div></div>
-<label class="muted">补充要求（可不填）</label><input id="extra" placeholder="比如：重点写清服装材质 / 保留动作换成海边场景">
-<button id="revBtn" class="on" style="width:100%;padding:15px" onclick="startReverse()">先上传图片</button>
-<button style="width:100%;padding:12px;margin-top:8px" onclick="copyReverse()">识别不了？复制指令发聊天（附上原文件）</button>
-<p class="muted" id="revMsg">点「开始识别」直接出结果，不用登录、不用绑卡，主接口国内可直接访问。免费额度按打开页面的人自己的网络算：每个模型每分钟约2次，忙时自动换备用模型/接口；图片/视频帧会发送到免费识别服务。模板与自定义保存在本机浏览器，不会改到别人的。<span id="revQuota"></span></p>
-<div id="revResultWrap" class="hide"><b>识别结果</b><textarea id="revResult" style="min-height:220px"></textarea>
-<div class="row"><button class="on" onclick="copyText(document.getElementById('revResult').value)">复制结果</button><button onclick="startReverse()">重新识别</button></div></div></div>
 </section>
 
 <section id="skill" class="hide"><div class="card"><b>技能入口</b><p class="muted">填好复制指令发聊天调用。更新按钮复制更新指令。</p>
