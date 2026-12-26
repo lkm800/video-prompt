@@ -21,7 +21,7 @@ textarea{min-height:120px}.row{display:flex;gap:8px;flex-wrap:wrap}.row button{f
 <label class="muted">补充要求（可不填）</label><input id="extra" placeholder="比如：重点写清服装材质 / 保留动作换成海边场景">
 <button id="revBtn" class="on" style="width:100%;padding:15px" onclick="startReverse()">先上传图片</button>
 <button style="width:100%;padding:12px;margin-top:8px" onclick="copyReverse()">识别不了？复制指令发聊天（附上原文件）</button>
-<p class="muted" id="revMsg">点「开始识别」直接出结果。首次识别会弹出免费账号登录（不绑卡，登录一次以后不用再登）；图片/视频帧会发送到免费识别服务。模板与自定义保存在本机浏览器，不会改到别人的。</p>
+<p class="muted" id="revMsg">点「开始识别」直接出结果，不用登录、不用绑卡。免费额度按打开页面的人自己的网络算：主接口每分钟约2次，忙时自动换备用接口；图片/视频帧会发送到免费识别服务。模板与自定义保存在本机浏览器，不会改到别人的。<span id="revQuota"></span></p>
 <div id="revResultWrap" class="hide"><b>识别结果</b><textarea id="revResult" style="min-height:220px"></textarea>
 <div class="row"><button class="on" onclick="copyText(document.getElementById('revResult').value)">复制结果</button><button onclick="startReverse()">重新识别</button></div></div></div>
 <div class="card" id="tplCard"><b>抖音AI图片专区</b><p class="muted">正常版 / 酒窝版 · 各自可加自定义反推词，一段话出结果。</p>
@@ -81,28 +81,56 @@ function updateRevLabel(){let b=$('revBtn');if(!b)return;if(!selFile){b.textCont
 b.textContent=mode==='douyin'?('开始识别，生成'+(ver==='dimple'?'酒窝版':'正常版')+'固定模板提示词'):(mode==='video'?'开始识别，生成视频提示词':'开始识别，生成图片提示词')}
 function setMode(m){mode=m;selFile=null;$('file').value='';$('prev').innerHTML='';$('revResultWrap').classList.add('hide');['Douyin','Image','Video'].forEach(x=>$('m'+x).classList.toggle('on',x.toLowerCase()===m));$('tplCard').classList.toggle('hide',m!=='douyin');$('file').accept=m==='video'?'video/*':'image/*';$('upTitle').textContent=m==='video'?'点这里上传视频':'点这里上传图片';updateRevLabel()}$('mDouyin').onclick=()=>setMode('douyin');$('mImage').onclick=()=>setMode('image');$('mVideo').onclick=()=>setMode('video');
 $('file').onchange=e=>{let f=e.target.files[0];if(!f)return;selFile=f;updateRevLabel();$('prev').innerHTML=f.type.startsWith('video')?`<video class="prev" controls src="${URL.createObjectURL(f)}"></video>`:`<img class="prev" src="${URL.createObjectURL(f)}">`};
-// 免费识别：Puter.js，无密钥不绑卡，访客首次免费登录后用其免费额度
-let puterLoading=null;
-function loadPuter(){if(window.puter&&puter.ai)return Promise.resolve();if(puterLoading)return puterLoading;
-puterLoading=new Promise((res,rej)=>{let sc=document.createElement('script');sc.src='https://js.puter.com/v2/';sc.onload=()=>res();sc.onerror=()=>{puterLoading=null;rej(new Error('识别服务加载失败，检查网络后重试'))};document.head.appendChild(sc)});return puterLoading}
+// 免费识别：OVHcloud匿名视觉模型为主（免注册免密钥免绑卡，每IP每模型约2次/分钟），LLM7/Pollinations匿名兜底；额度按访客自己IP算
+const PROVIDERS=[
+{name:'OVH Qwen2.5-VL-72B',url:'https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions',model:'Qwen2.5-VL-72B-Instruct'},
+{name:'OVH Qwen3-VL',url:'https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions',model:'qwen3-vl-30b-a3b'},
+{name:'OVH Qwen3.5-9B',url:'https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions',model:'Qwen3.5-9B'},
+{name:'LLM7 Gemma',url:'https://api.llm7.io/v1/chat/completions',model:'gemma4:31b',auth:'Bearer unused'},
+{name:'Pollinations',url:'https://text.pollinations.ai/openai',model:'openai'}];
+function revDay(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}
+function revCount(){return +(localStorage.getItem('rev_count_'+revDay())||0)}
+function showQuota(){let e=$('revQuota');if(e)e.textContent=' 本机今日已识别 '+revCount()+' 次。'}
+async function chatVision(prompt,media){
+let imgs=Array.isArray(media)?media:[media];
+let content=[{type:'text',text:prompt}].concat(imgs.map(u=>({type:'image_url',image_url:{url:u}})));
+let maxTokens=mode==='douyin'?1200:(mode==='video'?2200:1800),errs=[];
+for(let pr of PROVIDERS){
+try{
+let ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),150000);
+let headers={'Content-Type':'application/json'};if(pr.auth)headers.Authorization=pr.auth;
+let r=await fetch(pr.url,{method:'POST',headers,signal:ctl.signal,body:JSON.stringify({model:pr.model,messages:[{role:'user',content}],max_tokens:maxTokens,temperature:0.3})});
+clearTimeout(timer);
+if(r.status===429||r.status===402){errs.push(pr.name+'免费额度忙');continue}
+let d=await r.json().catch(()=>null);
+if(!r.ok)throw new Error((d&&d.error&&(d.error.message||d.error.code))||('HTTP '+r.status));
+let c=d&&d.choices&&d.choices[0]&&d.choices[0].message?d.choices[0].message.content:'';
+let out=(Array.isArray(c)?c.map(x=>x.text||'').join(''):String(c||'')).trim();
+out=out.replace(/<think>[\s\S]*?<\/think>/g,'').trim();
+if(out)return{out,name:pr.name};
+errs.push(pr.name+'没出结果');
+}catch(e){errs.push(pr.name+(e&&e.name==='AbortError'?'超时':'连接失败'))}
+}
+throw new Error(errs.join('；')+'。等1分钟再点一次，或用下面复制指令发聊天')}
 function fileToDataUrl(f,maxW){return new Promise((res,rej)=>{let img=new Image();img.onload=()=>{let sc=Math.min(1,maxW/img.naturalWidth);let c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*sc);c.height=Math.round(img.naturalHeight*sc);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(img.src);res(c.toDataURL('image/jpeg',0.85))};img.onerror=()=>rej(new Error('图片读不出来，换一张试试'));img.src=URL.createObjectURL(f)})}
 function extractFrames(f,n){return new Promise((res,rej)=>{let v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';v.src=URL.createObjectURL(f);
-v.onloadedmetadata=async()=>{try{let dur=v.duration||0,frames=[],times=[];for(let i=0;i<n;i++){let t=dur*(i+0.5)/n;times.push(t.toFixed(1)+'秒');await new Promise(r=>{v.onseeked=r;v.currentTime=t});let sc=Math.min(1,768/v.videoWidth);let c=document.createElement('canvas');c.width=Math.round(v.videoWidth*sc);c.height=Math.round(v.videoHeight*sc);c.getContext('2d').drawImage(v,0,0,c.width,c.height);frames.push(c.toDataURL('image/jpeg',0.8))}URL.revokeObjectURL(v.src);res({frames,times,dur})}catch(e){rej(e)}};v.onerror=()=>rej(new Error('视频读不出来，换一个试试'))})}
+v.onloadedmetadata=async()=>{try{let dur=v.duration||0,frames=[],times=[];for(let i=0;i<n;i++){let t=dur*(i+0.5)/n;times.push(t.toFixed(1)+'秒');await new Promise(r=>{v.onseeked=r;v.currentTime=t});let sc=Math.min(1,640/v.videoWidth);let c=document.createElement('canvas');c.width=Math.round(v.videoWidth*sc);c.height=Math.round(v.videoHeight*sc);c.getContext('2d').drawImage(v,0,0,c.width,c.height);frames.push(c.toDataURL('image/jpeg',0.75))}URL.revokeObjectURL(v.src);res({frames,times,dur})}catch(e){rej(e)}};v.onerror=()=>rej(new Error('视频读不出来，换一个试试'))})}
 function revPrompt(times){let extra=$('extra').value.trim()?('\n补充要求：'+$('extra').value.trim()):'';
 if(mode==='douyin')return '请识别这张图片的全部可见细节，按下面反推词和结果范文，反推出一整段提示词。只输出这一整段，不要标题、不要解释、不要分段。整体关键词和句式照范文不要改变，只把识别到的姿势、动作、表情、发型、服装、配饰、背景、光线、构图细节换进去；范文里没有的细节不要编。'+extra+'\n\n【反推词】\n'+($('tplBox').value||curTpl())+'\n\n【结果范文】\n'+curFan();
 if(mode==='video')return '下面是同一个视频按时间抽出的'+(times?times.length:6)+'帧，依次对应 '+(times?times.join('、'):'')+'。请识别人物外貌服装、场景、光线、构图、运镜、动作表情变化，输出：1）细节拆解 2）逐秒时间轴 3）中文视频提示词一整段 4）英文提示词 5）负面提示词。只写帧里能看到的，不要编。'+extra;
 return '请识别这张图片的全部可见细节：人物外貌服装、姿势表情、场景、光线、构图、角度、色彩、质感。输出：1）精简版一整段中文提示词（以原始AI形象为唯一人物主体，严格锁定脸型、面部轮廓、五官形态与比例、肤色、神态，精准还原姿势、发型、服装、背景、光线、布局）2）细节拆解 3）英文提示词 4）负面提示词。只写图里能看到的，不要编。'+extra}
 function respText(r){let c=r&&r.message?r.message.content:r;if(Array.isArray(c))return c.map(x=>x.text||'').join('');return String(c||'')}
 async function startReverse(){if(!selFile){toast('先上传'+(mode==='video'?'视频':'图片'));document.getElementById('file').click();return}
-let b=$('revBtn'),msg=$('revMsg');b.disabled=true;b.textContent='识别中…首次会弹出免费登录';
-try{await loadPuter();let media,times=null;
-if(mode==='video'){msg.textContent='正在抽帧…';let r=await extractFrames(selFile,6);media=r.frames;times=r.times}else{media=await fileToDataUrl(selFile,1280)}
-msg.textContent='识别中，一般几秒到几十秒，别关页面…';
-let prompt=revPrompt(times),models=['google/gemini-3.8-flash','openai/gpt-5.4-nano'],lastErr=null,out='';
-for(let m of models){try{let r=await Promise.race([puter.ai.chat(prompt,media,{model:m}),new Promise((_,rej)=>setTimeout(()=>rej(new Error('识别超时')),150000))]);out=respText(r).trim();if(out)break;lastErr=new Error('没识别出结果')}catch(e){lastErr=e;let t=String(e&&e.message||e);if(/cancel|auth|login|sign/i.test(t))break}}
-if(!out)throw lastErr||new Error('没识别出结果');
-$('revResult').value=out;$('revResultWrap').classList.remove('hide');msg.textContent='识别完成，结果在下面，点复制结果就能用。';$('revResultWrap').scrollIntoView({behavior:'smooth'})}
-catch(e){msg.textContent='识别失败：'+(e&&e.message?e.message:e)+'。可以再点一次，或用下面复制指令发聊天。'}
+let b=$('revBtn'),msg=$('revMsg');b.disabled=true;b.textContent='识别中…';
+try{let media,times=null;
+if(mode==='video'){msg.textContent='正在抽帧…';let r=await extractFrames(selFile,6);media=r.frames;times=r.times}else{media=await fileToDataUrl(selFile,1024)}
+msg.textContent='识别中，一般几秒到几十秒，别关页面…主接口忙会自动换备用。';
+let res=await chatVision(revPrompt(times),media);
+localStorage.setItem('rev_count_'+revDay(),revCount()+1);
+$('revResult').value=res.out;$('revResultWrap').classList.remove('hide');
+msg.innerHTML='识别完成（'+res.name+'），结果在下面，点复制结果就能用。<span id="revQuota"></span>';showQuota();
+$('revResultWrap').scrollIntoView({behavior:'smooth'})}
+catch(e){msg.innerHTML='识别失败：'+(e&&e.message?e.message:e)+'<span id="revQuota"></span>';showQuota()}
 b.disabled=false;updateRevLabel()}
 function copyReverse(){let head=mode==='douyin'?'请按下面反推词识别我附上的图片所有细节，反推结果样式照结果范文一整段，整体关键词不要改变，只换识别到的姿势、发型、服装、背景、光线细节。':(mode==='video'?'请识别我附上的视频所有细节：抽帧、人物外貌服装、场景、光线、构图、运镜、动作表情、逐秒时间轴，反推出细节拆解+中文提示词+英文提示词+负面提示词。':'请识别我附上的图片所有细节：人物外貌服装、场景、光线、构图、角度、色彩、质感，反推出精简版一整段提示词+细节拆解+英文提示词+负面提示词。');copyText(head+`我附上的图片/视频所有细节，反推结果样式照结果范文一整段，整体关键词不要改变，只换识别到的姿势、发型、服装、背景、光线细节。${$('extra').value?'补充要求：'+$('extra').value+'。':''}\n\n【反推词】\n${$('tplBox').value||curTpl()}\n\n【结果范文】\n${curFan()}`)}
 let quotes=JSON.parse(localStorage.getItem('quotes')||'null')||QUOTES0.slice();
@@ -118,7 +146,7 @@ $('libCount').textContent='提示词库 '+list.length+' / '+PROMPTS.length+' 条
 $('pList').innerHTML=list.slice(0,80).map(p=>{let i=PROMPTS.indexOf(p);return `<div class="card"><span class="badge">${p.src}</span><span class="badge">${esc(p.cat)}</span><span class="badge">${p.kind==='image'?'图片':'视频'}</span><b>${esc(p.title)}</b><p class="muted">${esc((p.text||'').slice(0,160))}…</p><div class="row"><button onclick="copyText(PROMPTS[${i}].text)">复制提示词</button>${p.textEn?`<button onclick="copyText(PROMPTS[${i}].textEn)">复制英文版</button>`:''}</div></div>`}).join('')+(list.length>80?'<p class="muted">只显示前80条，搜索缩小范围</p>':'')}
 function randPrompt(){let p=PROMPTS[Math.floor(Math.random()*PROMPTS.length)];$('pSearch').value=p.title;renderPrompts()}
 async function updateLib(){$('updMsg').textContent='更新中…';try{let r=await fetch('https://raw.githubusercontent.com/apimodels/muse-video-prompts/main/data/prompts.json');let d=await r.json();$('updMsg').textContent='仓库最新 '+d.length+' 条（apimodels），本地 '+PROMPTS.length+' 条，更新时间 '+new Date().toLocaleString()}catch(e){$('updMsg').textContent='更新失败，已保留当前 '+PROMPTS.length+' 条'}}
-loadBoxes();randQuote();renderQuotes();renderPrompts();
+loadBoxes();randQuote();renderQuotes();renderPrompts();showQuota();
 // 访问记录：只静默计数+逐条记IP，公开版不显示计数；同一浏览器会话当天只记一次
 (function(){
 var day=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
