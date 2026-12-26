@@ -90,30 +90,37 @@ $('pList').innerHTML=list.slice(0,80).map(p=>{let i=PROMPTS.indexOf(p);return `<
 function randPrompt(){let p=PROMPTS[Math.floor(Math.random()*PROMPTS.length)];$('pSearch').value=p.title;renderPrompts()}
 async function updateLib(){$('updMsg').textContent='更新中…';try{let r=await fetch('https://raw.githubusercontent.com/apimodels/muse-video-prompts/main/data/prompts.json');let d=await r.json();$('updMsg').textContent='仓库最新 '+d.length+' 条（apimodels），本地 '+PROMPTS.length+' 条，更新时间 '+new Date().toLocaleString()}catch(e){$('updMsg').textContent='更新失败，已保留当前 '+PROMPTS.length+' 条'}}
 loadBoxes();randQuote();renderQuotes();renderPrompts();
-// 访问记录：只静默计数+逐条记IP，公开版不显示计数；同一浏览器会话刷新不重复记
+// 访问记录：只静默计数+逐条记IP，公开版不显示计数；同一浏览器会话当天只记一次
 (function(){
-try{if(sessionStorage.getItem('vp_visit_logged'))return;sessionStorage.setItem('vp_visit_logged','1')}catch(e){}
 var day=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+try{var sk='chang-shi-pin-pin-jie:visit-counted:visits-'+day;if(sessionStorage.getItem(sk))return;sessionStorage.setItem(sk,'1')}catch(e){}
 fetch('https://abacus.jasoncameron.dev/hit/lkm800-video-prompt/visits').catch(function(){});
 fetch('https://abacus.jasoncameron.dev/hit/lkm800-video-prompt/visits-'+day).catch(function(){});
-function deviceInfo(){var ua=navigator.userAgent||'';
-var m=ua.match(/Android[^;]*;\s*([^;)]+?)(?:\s+Build|\))/);if(m)return '安卓 '+m[1].trim();
-m=ua.match(/iPhone OS ([\d_]+)/);if(m)return 'iPhone iOS '+m[1].replace(/_/g,'.');
-if(/iPad/.test(ua))return 'iPad';if(/Windows/.test(ua))return 'Windows电脑';if(/Macintosh/.test(ua))return 'Mac电脑';return navigator.platform||'未知设备'}
+function deviceInfo(){var ua=navigator.userAgent||'',parts=[],m;
+m=ua.match(/iPhone OS ([\d_]+)/);if(m)parts.push('iPhone','iOS '+m[1].replace(/_/g,'.'));
+else if(/iPad/.test(ua))parts.push('iPad');
+else{m=ua.match(/Android[^;]*;\s*([^;)]+?)(?:\s+Build|\))/);if(m)parts.push(m[1].trim(),'安卓');
+else if(/Windows/.test(ua))parts.push('Windows 电脑');else if(/Macintosh/.test(ua))parts.push('Mac 电脑')}
+if(/MicroMessenger/i.test(ua))parts.push('微信内打开');if(/aweme|douyin|Bytedance/i.test(ua))parts.push('抖音内打开');
+return parts.length?parts.join(' · ').slice(0,120):null}
 function withTimeout(p,ms){return Promise.race([p,new Promise(function(_,rej){setTimeout(rej,ms)})])}
-function geo1(){return withTimeout(fetch('https://ipwho.is/').then(function(r){return r.json()}).then(function(d){
-if(!d||!d.ip)throw 0;return{ip:d.ip,geo:[d.country,d.region,d.city].filter(Boolean).join('·'),postal:d.postal||'',isp:(d.connection&&(d.connection.isp||d.connection.org))||'',timezone:(d.timezone&&d.timezone.id)||''}}),6000)}
-function geo2(){return withTimeout(fetch('https://ipapi.co/json/').then(function(r){return r.json()}).then(function(d){
-if(!d||!d.ip)throw 0;return{ip:d.ip,geo:[d.country_name,d.region,d.city].filter(Boolean).join('·'),postal:d.postal||'',isp:d.org||'',timezone:d.timezone||''}}),6000)}
-function geo3(){return withTimeout(fetch('https://api.ipify.org?format=json').then(function(r){return r.json()}).then(function(d){
-if(!d||!d.ip)throw 0;return{ip:d.ip,geo:'',postal:'',isp:'',timezone:''}}),6000)}
-Promise.any([geo1(),geo2(),geo3()]).catch(function(){return{ip:'',geo:'',postal:'',isp:'',timezone:''}}).then(function(g){
-var ev={t:new Date().toISOString(),ip:g.ip||'未知',geo:g.geo||'',postal:g.postal||'',isp:g.isp||'',timezone:g.timezone||(Intl.DateTimeFormat().resolvedOptions().timeZone||''),device:deviceInfo(),type:'visit',source:'share'};
-var url='https://mantledb.sh/v2/yulu-ev-f2acce24b94e/visit/video-prompt';
-return fetch(url).then(function(r){return r.ok?r.json():null}).catch(function(){return null}).then(function(cur){
-var times=(cur&&Array.isArray(cur.times))?cur.times:[],events=(cur&&Array.isArray(cur.events))?cur.events:[];
-times.push(ev.t);events.push(ev);
-return fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({times:times.slice(-200),events:events.slice(-200)})});
+function geo1(){return withTimeout(fetch('https://ipwho.is/?lang=zh-CN').then(function(r){return r.json()}).then(function(d){
+if(!d||!d.ip)throw 0;var isp=(d.connection&&(d.connection.isp||d.connection.org))||'';
+var geo=[d.country,d.region,d.city,isp].filter(Boolean).filter(function(v,i,a){return a.indexOf(v)===i}).join(' · ');
+return{ip:d.ip,geo:geo||null}}),6000)}
+function geo2(){return withTimeout(fetch('https://api.ipify.org?format=json').then(function(r){return r.json()}).then(function(d){
+if(!d||!d.ip)throw 0;return{ip:d.ip,geo:null}}),6000)}
+geo1().catch(geo2).catch(function(){return{ip:null,geo:null}}).then(function(g){
+var rec={t:new Date().toISOString(),ip:g.ip||null,geo:g.geo||null,device:deviceInfo()};
+var url='https://mantledb.sh/v2/vp-visits-211686c5f9b3/log';
+return fetch(url).then(function(r){
+if(r.status===404)return{items:[]};
+if(!r.ok)throw new Error('read failed');
+return r.json();
+}).then(function(cur){
+var items=(cur&&Array.isArray(cur.items))?cur.items.filter(function(x){return x&&typeof x.t==='string'}):[];
+items.push(rec);
+return fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:items.slice(-500)})});
 });
 }).catch(function(){});
 })();
