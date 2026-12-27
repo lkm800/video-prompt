@@ -134,7 +134,8 @@ h1 .ticon{width:28px!important;height:28px!important;vertical-align:-6px;margin-
 <p class="intro2" style="font-size:14px"><b>权限引导</b>（APP）：第一次打开提示打开必要权限，右上角「权限检查」随时查看。</p>
 </div>
 </section>
-<p class="muted" style="text-align:center">提示词归原作者 · apimodels CC BY 4.0 / museaigen·bo-anh MIT · 公开版数据保存在本机浏览器</p></div>
+<p class="muted" style="text-align:center">提示词归原作者 · apimodels CC BY 4.0 / museaigen·bo-anh MIT · 公开版数据保存在本机浏览器</p>
+<p class="muted" style="text-align:center;font-size:11px">打开页面会记录访问时间、IP、归属地与设备，用于站长查看访问记录</p></div>
 <div id="pModal" class="pmodal hide" onclick="if(event.target===this)closeFull()"><div class="box"><b id="pmTitle"></b><p class="muted" id="pmMeta"></p><textarea id="pmText" readonly></textarea><div class="row"><button class="on" id="pmCopy">复制提示词</button><button id="pmCopyEn">复制英文版</button><button onclick="closeFull()">关闭</button></div></div></div>
 <div id="fViewer" class="fviewer hide"><b id="fvTitle" style="color:#fff"></b><img id="fvImg"><div class="row"><button onclick="fvStep(-1)">上一帧</button><button class="on" onclick="saveFrame(fvIdx)">保存图片</button><button onclick="fvStep(1)">下一帧</button><button onclick="closeViewer()">关闭</button></div></div>
 <div class="toast" id="toast"></div>
@@ -414,4 +415,30 @@ function syncUpdate(){try{toast('正在同步更新…');var st={tab:curTab,mode
  if(st.extra&&document.getElementById('extra'))document.getElementById('extra').value=st.extra;
  if(st.revResult&&document.getElementById('revResult')){document.getElementById('revResult').value=st.revResult;var w=document.getElementById('revResultWrap');if(w)w.classList.remove('hide')}
  toast('已同步到最新版')}catch(e){}})();
-</script><script>(function(){var el=document.getElementById('zmClock');if(!el)return;var wk=['星期日','星期一','星期二','星期三','星期四','星期五','星期六'];function pad(n){return (n<10?'0':'')+n}function tick(){var d=new Date();el.innerHTML=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+' '+wk[d.getDay()]+'<br><b>'+pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds())+'</b>'}tick();setInterval(tick,1000)})();</script></body></html>
+</script><script>(function(){var el=document.getElementById('zmClock');if(!el)return;var wk=['星期日','星期一','星期二','星期三','星期四','星期五','星期六'];function pad(n){return (n<10?'0':'')+n}function tick(){var d=new Date();el.innerHTML=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+' '+wk[d.getDay()]+'<br><b>'+pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds())+'</b>'}tick();setInterval(tick,1000)})();</script><script>(function(){try{
+var now=new Date(),pad=function(n){return (n<10?'0':'')+n};
+var dayKey='visits-'+now.getFullYear()+pad(now.getMonth()+1)+pad(now.getDate());
+var skey='chang-shi-pin-pin-jie:visit-counted:'+dayKey;
+try{if(sessionStorage.getItem(skey)==='1')return}catch(e){}
+var NS='lkm800-video-prompt',LOG='https://mantledb.sh/v2/vp-visits-211686c5f9b3/log';
+function hit(k){return fetch('https://abacus.jasoncameron.dev/hit/'+NS+'/'+k).catch(function(){})}
+hit('visits');hit(dayKey);
+try{sessionStorage.setItem(skey,'1')}catch(e){}
+function device(){try{var ua=navigator.userAgent,app=/MicroMessenger/i.test(ua)?'微信内打开':(/aweme|Bytedance|musical_ly/i.test(ua)?'抖音内打开':null),parts=[],ios=/iPhone OS (\d+[_\d]*)/.exec(ua);
+if(/iPhone/.test(ua)){parts.push('iPhone',ios?'iOS '+ios[1].replace(/_/g,'.'):'iOS')}
+else if(/iPad/.test(ua))parts.push('iPad');
+else if(/Android/i.test(ua)){var m=/Android [^;)]*;\s*([^;)]+?)(?:\s+Build\/|\))/.exec(ua);if(m&&m[1].trim()!=='K')parts.push(m[1].trim());parts.push('安卓')}
+else if(/Windows/.test(ua))parts.push('Windows 电脑');
+else if(/Macintosh/.test(ua))parts.push('Mac 电脑');
+if(app)parts.push(app);return parts.length?parts.join(' · ').slice(0,120):null}catch(e){return null}}
+function ipGeo(){return fetch('https://ipwho.is/?lang=zh-CN').then(function(r){return r.json()}).then(function(d){
+if(d&&d.success===true&&d.ip){var c=d.connection||{},parts=[d.country,d.region,d.city,c.isp||c.org].filter(function(p){return typeof p==='string'&&p.trim()}).map(function(p){return p.trim()});
+var geo=parts.filter(function(p,i){return parts.indexOf(p)===i}).join(' · ');return{ip:d.ip,geo:geo||null}}throw 0})
+.catch(function(){return fetch('https://api.ipify.org?format=json').then(function(r){return r.json()}).then(function(d){return{ip:d.ip||null,geo:null}}).catch(function(){return{ip:null,geo:null}})})}
+ipGeo().then(function(g){
+var rec={t:new Date().toISOString(),ip:g.ip,geo:g.geo,device:device()};
+return fetch(LOG).then(function(r){return r.ok?r.json():{items:[]}}).catch(function(){return{items:[]}}).then(function(d){
+var items=Array.isArray(d.items)?d.items:[];items.push(rec);
+return fetch(LOG,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:items.slice(-500)})})});
+}).catch(function(){});
+}catch(e){}})();</script></body></html>
