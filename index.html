@@ -45,7 +45,7 @@ textarea{min-height:90px}.row{display:flex;gap:6px;flex-wrap:wrap}.row button{fl
 .savebtn{flex:1;border-radius:99px!important;padding:14px!important;background:#fffdf8!important}
 .chiprow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.chip{border-radius:99px!important;padding:9px 16px!important}.chip.on{background:#c3a15f!important;color:#fff!important;border-color:#c3a15f!important}
 .imgprev{max-width:100%;border-radius:14px;display:block;margin:8px auto}
-</style></head><body><div class="wrap"><button class="share" onclick="copyText('https://lkm800.github.io/video-prompt/');toast('已复制分享网址，粘贴发给别人即可')">分享网址</button><h1 id="pageTitle"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.6" y="1.6" width="20.8" height="20.8" rx="6" fill="#FFFDF8" stroke="#B9975B" stroke-width="2"/><path d="M10 8.2v7.6L16.8 12z" fill="#B9975B"/></svg>抖音AI图片专区·正常版</h1>
+</style></head><body><div class="wrap"><button class="share" onclick="copyText('https://lkm800.github.io/video-prompt/');toast('已复制分享网址，粘贴发给别人即可')">分享网址</button><button class="share" id="syncBtn" style="margin-right:6px;background:#9a6414;color:#fff;border-color:#9a6414" onclick="syncUpdate()">同步更新内容</button><h1 id="pageTitle"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.6" y="1.6" width="20.8" height="20.8" rx="6" fill="#FFFDF8" stroke="#B9975B" stroke-width="2"/><path d="M10 8.2v7.6L16.8 12z" fill="#B9975B"/></svg>抖音AI图片专区·正常版</h1>
 <div class="tabs" id="mainTabs"></div>
 
 <section id="rev">
@@ -416,4 +416,16 @@ function restoreMask(url){var img=new Image();img.onload=function(){var mx=state
 $('paintRepair').onclick=function(){var st=state.paint;if(!st.img||!st.canvas){toast('先选图');return}var c=st.canvas,x=c.getContext('2d'),w=c.width,h=c.height;x.drawImage(st.img,0,0,w,h);var md=st.mask.getContext('2d').getImageData(0,0,w,h).data;var d=x.getImageData(0,0,w,h);var hole=new Uint8Array(w*h);for(var i=0;i<w*h;i++)hole[i]=md[i*4+3]>10?1:0;for(var pass=0;pass<400;pass++){var filled=0;var src=new Uint8ClampedArray(d.data);var nh=new Uint8Array(hole);for(var yy=0;yy<h;yy++)for(var xx=0;xx<w;xx++){var idx=yy*w+xx;if(!hole[idx])continue;var r=0,g=0,b=0,n=0;var nb=[[xx-1,yy],[xx+1,yy],[xx,yy-1],[xx,yy+1]];for(var q=0;q<4;q++){var nx=nb[q][0],ny=nb[q][1];if(nx<0||ny<0||nx>=w||ny>=h||hole[ny*w+nx])continue;var j=(ny*w+nx)*4;r+=src[j];g+=src[j+1];b+=src[j+2];n++}if(n){d.data[idx*4]=r/n;d.data[idx*4+1]=g/n;d.data[idx*4+2]=b/n;nh[idx]=0;filled++}}hole=nh;if(!filled)break}x.putImageData(d,0,0);state.paint.result=c.toDataURL('image/jpeg',0.92);$('msg-paint').textContent='修复好了，点保存结果；不满意可清除涂抹重来';toast('修复好了')};
 })();
 
+</script>
+<script>
+function syncUpdate(){try{toast('正在同步更新…');var st={tab:curTab,mode:(typeof mode!=='undefined'?mode:'douyin'),ver:(typeof ver!=='undefined'?ver:'normal'),extra:document.getElementById('extra')?document.getElementById('extra').value:'',revResult:document.getElementById('revResult')?document.getElementById('revResult').value:''};sessionStorage.setItem('zmSyncState',JSON.stringify(st))}catch(e){}
+ if(window.AndroidBridge&&AndroidBridge.syncUpdate){try{window.__zmSaveState&&window.__zmSaveState()}catch(e){}AndroidBridge.syncUpdate();return}
+ fetch(location.pathname+'?sync='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;toast('已拿到最新版，正在更新…');setTimeout(function(){location.replace(location.pathname+'?sync='+Date.now())},400)}).catch(function(){toast('同步失败，网络不通，先用当前版')})}
+(function(){try{var st=JSON.parse(sessionStorage.getItem('zmSyncState')||'');if(!st||!st.tab)return;sessionStorage.removeItem('zmSyncState');
+ var b=document.querySelector('.tabs button[data-t="'+st.tab+'"]');if(b)b.click();
+ if(st.mode){var m=document.getElementById('m'+st.mode.charAt(0).toUpperCase()+st.mode.slice(1));if(m)m.click()}
+ if(st.ver){var v=document.getElementById(st.ver==='dimple'?'vDimple':'vNormal');if(v)v.click()}
+ if(st.extra&&document.getElementById('extra'))document.getElementById('extra').value=st.extra;
+ if(st.revResult&&document.getElementById('revResult')){document.getElementById('revResult').value=st.revResult;var w=document.getElementById('revResultWrap');if(w)w.classList.remove('hide')}
+ toast('已同步到最新版')}catch(e){}})();
 </script></body></html>
