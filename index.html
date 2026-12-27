@@ -134,7 +134,7 @@ h1 .ticon{width:28px!important;height:28px!important;vertical-align:-6px;margin-
 <p class="intro2" style="font-size:14px"><b>权限引导</b>（APP）：第一次打开提示打开必要权限，右上角「权限检查」随时查看。</p>
 </div>
 </section>
-<p class="muted" style="text-align:center">提示词归原作者 · apimodels CC BY 4.0 / museaigen·bo-anh MIT · 公开版数据保存在本机浏览器<br>打开页面会记录访问时间、IP、归属地与设备，用于站长查看访问记录</p></div>
+<p class="muted" style="text-align:center">提示词归原作者 · apimodels CC BY 4.0 / museaigen·bo-anh MIT · 公开版数据保存在本机浏览器</p></div>
 <div id="pModal" class="pmodal hide" onclick="if(event.target===this)closeFull()"><div class="box"><b id="pmTitle"></b><p class="muted" id="pmMeta"></p><textarea id="pmText" readonly></textarea><div class="row"><button class="on" id="pmCopy">复制提示词</button><button id="pmCopyEn">复制英文版</button><button onclick="closeFull()">关闭</button></div></div></div>
 <div id="fViewer" class="fviewer hide"><b id="fvTitle" style="color:#fff"></b><img id="fvImg"><div class="row"><button onclick="fvStep(-1)">上一帧</button><button class="on" onclick="saveFrame(fvIdx)">保存图片</button><button onclick="fvStep(1)">下一帧</button><button onclick="closeViewer()">关闭</button></div></div>
 <div class="toast" id="toast"></div>
@@ -333,40 +333,6 @@ function closeFull(){$('pModal').classList.add('hide')}
 function randPrompt(){let p=PROMPTS[Math.floor(Math.random()*PROMPTS.length)];$('pSearch').value=p.title;renderPrompts()}
 async function updateLib(){$('updMsg').textContent='更新中…';try{let r=await fetch('https://raw.githubusercontent.com/apimodels/muse-video-prompts/main/data/prompts.json');let d=await r.json();$('updMsg').textContent='仓库最新 '+d.length+' 条（apimodels），本地 '+PROMPTS.length+' 条，更新时间 '+new Date().toLocaleString()}catch(e){$('updMsg').textContent='更新失败，已保留当前 '+PROMPTS.length+' 条'}}
 $('sk').onchange=e=>{skillLabel=e.target.value.replace(/（.*?）/,'').trim();updateTitle()};loadBoxes();randQuote();renderQuotes();renderPrompts();showQuota();updateTitle();
-// 访问记录：只静默计数+逐条记IP，公开版不显示计数；同一浏览器会话当天只记一次
-(function(){
-var day=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
-try{var sk='chang-shi-pin-pin-jie:visit-counted:visits-'+day;if(sessionStorage.getItem(sk))return;sessionStorage.setItem(sk,'1')}catch(e){}
-fetch('https://abacus.jasoncameron.dev/hit/lkm800-video-prompt/visits').catch(function(){});
-fetch('https://abacus.jasoncameron.dev/hit/lkm800-video-prompt/visits-'+day).catch(function(){});
-function deviceInfo(){var ua=navigator.userAgent||'',parts=[],m;
-m=ua.match(/iPhone OS ([\d_]+)/);if(m)parts.push('iPhone','iOS '+m[1].replace(/_/g,'.'));
-else if(/iPad/.test(ua))parts.push('iPad');
-else{m=ua.match(/Android[^;]*;\s*([^;)]+?)(?:\s+Build|\))/);if(m)parts.push(m[1].trim(),'安卓');
-else if(/Windows/.test(ua))parts.push('Windows 电脑');else if(/Macintosh/.test(ua))parts.push('Mac 电脑')}
-if(/MicroMessenger/i.test(ua))parts.push('微信内打开');if(/aweme|douyin|Bytedance/i.test(ua))parts.push('抖音内打开');
-return parts.length?parts.join(' · ').slice(0,120):null}
-function withTimeout(p,ms){return Promise.race([p,new Promise(function(_,rej){setTimeout(rej,ms)})])}
-function geo1(){return withTimeout(fetch('https://ipwho.is/?lang=zh-CN').then(function(r){return r.json()}).then(function(d){
-if(!d||!d.ip)throw 0;var isp=(d.connection&&(d.connection.isp||d.connection.org))||'';
-var geo=[d.country,d.region,d.city,isp].filter(Boolean).filter(function(v,i,a){return a.indexOf(v)===i}).join(' · ');
-return{ip:d.ip,geo:geo||null}}),6000)}
-function geo2(){return withTimeout(fetch('https://api.ipify.org?format=json').then(function(r){return r.json()}).then(function(d){
-if(!d||!d.ip)throw 0;return{ip:d.ip,geo:null}}),6000)}
-geo1().catch(geo2).catch(function(){return{ip:null,geo:null}}).then(function(g){
-var rec={t:new Date().toISOString(),ip:g.ip||null,geo:g.geo||null,device:deviceInfo()};
-var url='https://mantledb.sh/v2/vp-visits-211686c5f9b3/log';
-return fetch(url).then(function(r){
-if(r.status===404)return{items:[]};
-if(!r.ok)throw new Error('read failed');
-return r.json();
-}).then(function(cur){
-var items=(cur&&Array.isArray(cur.items))?cur.items.filter(function(x){return x&&typeof x.t==='string'}):[];
-items.push(rec);
-return fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:items.slice(-500)})});
-});
-}).catch(function(){});
-})();
 </script><script>
 // ===== 空间同款：五页签/图标/技能卡/图片处理四板块（网页轻量画布）=====
 (function(){
