@@ -1,6 +1,6 @@
 {
   "name": "抖音AI图片专区示范样本库",
-  "count": 19,
+  "count": 20,
   "note": "抖音专区反推结果记录为示范规格，单独同步仓库，不进提示词库。格式见 douyin-reverse-format.md",
   "format_file": "douyin-reverse-format.md",
   "samples": [
@@ -79,6 +79,10 @@
     {
       "n": 19,
       "scene": "床上盘腿粉色Hello Kitty睡衣戴眼镜"
+    },
+    {
+      "n": 20,
+      "scene": "俯卧床黄格睡衣单手托脸闭嘴笑"
     }
   ]
 }
