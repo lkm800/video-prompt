@@ -1279,4 +1279,109 @@ function saveCompress(){
 })();
 })();
 
+// ===== 提示词库自定义添加 + 反推同步（2026-12-28）=====
+(function(){
+var KEY='lib_custom_v1';
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]}}
+function save(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){toast('本机空间不足，先删几条我的添加或导出备份')}}
+function norm(p){return {id:p.id||('custom-'+Date.now()),src:'我的添加',cat:p.cat||'人物自拍',title:p.title||'未命名提示词',text:p.text||'',textEn:p.textEn||'',video:p.video||'',cover:p.cover||'',thumb:p.cover||'',kind:p.video?'video':(p.kind||'image'),author:p.author||'奶盖超萌',date:p.date||new Date().toISOString().slice(0,10),chars:(p.text||'').length,ref:!!p.ref,aspect:p.aspect||''}}
+var mine=load().map(norm);
+// 合并进库（最前面），去重
+mine.slice().reverse().forEach(function(p){if(!PROMPTS.some(function(x){return x.id===p.id}))PROMPTS.unshift(p)});
+// 从仓库拉别人/自己同步的自定义（custom-prompts.json），有就合并
+fetch('https://raw.githubusercontent.com/lkm800/video-prompt/main/custom-prompts.json?t='+Date.now()).then(function(r){return r.ok?r.json():[]}).then(function(arr){
+ if(!Array.isArray(arr)||!arr.length)return;var added=0;
+ arr.slice().reverse().forEach(function(p){p=norm(p);if(p.src==='我的添加')p.src='仓库同步';if(!PROMPTS.some(function(x){return x.id===p.id})){PROMPTS.unshift(p);added++}});
+ if(added&&typeof renderPrompts==='function')renderPrompts();
+}).catch(function(){});
+// ---- 自定义添加表单 ----
+var nav=document.getElementById('libNav');
+if(nav&&!document.getElementById('libAddBtn')){
+ var b=document.createElement('button');b.id='libAddBtn';b.textContent='＋ 自定义添加';
+ b.onclick=function(){var f=document.getElementById('libAddForm');f.classList.toggle('hide');f.scrollIntoView({behavior:'smooth'})};
+ nav.appendChild(b);
+ var form=document.createElement('div');form.id='libAddForm';form.className='card hide';
+ form.innerHTML='<b>自定义添加提示词</b><p class="muted">填好保存，先存本机立刻能在库里搜到；点「同步到仓库」确认后打开仓库页面提交，别人打开公版会自动拉到。图片/视频反推的结果也会问你要不要同步进来。</p>'
+ +'<input id="laTitle" placeholder="标题（必填）">'
+ +'<select id="laCat"><option>人物自拍</option><option>动作卡点</option><option>风格剧情</option><option>场景氛围</option><option>图片写真</option><option>文案脚本</option></select>'
+ +'<textarea id="laText" placeholder="中文提示词（必填）" style="min-height:110px"></textarea>'
+ +'<textarea id="laTextEn" placeholder="英文提示词（可不填）" style="min-height:70px"></textarea>'
+ +'<input id="laVideo" placeholder="视频链接（可不填，http开头）">'
+ +'<input id="laCover" placeholder="封面图片链接（可不填，http开头）">'
+ +'<div class="row"><button class="on" id="laSave">保存到提示词库</button><button id="laExport">导出我的添加</button></div>'
+ +'<div class="row" style="margin-top:6px"><button class="on" id="laSync">同步到仓库（需确认）</button><button id="laClear">清空我的添加</button></div>'
+ +'<p class="muted" id="laMsg"></p>';
+ var hero=document.getElementById('libHero');hero.parentNode.insertBefore(form,hero.nextSibling);
+ document.getElementById('laSave').onclick=function(){
+  var t=document.getElementById('laTitle').value.trim(),x=document.getElementById('laText').value.trim();
+  if(!t||!x){toast('标题和中文提示词都要填');return}
+  addCustomPrompt({title:t,cat:document.getElementById('laCat').value,text:x,textEn:document.getElementById('laTextEn').value.trim(),video:document.getElementById('laVideo').value.trim(),cover:document.getElementById('laCover').value.trim()});
+  document.getElementById('laMsg').textContent='已保存到提示词库（本机），搜索标题就能找到；要让别人也看到，点「同步到仓库」。';
+ };
+ document.getElementById('laExport').onclick=function(){
+  var a=load();if(!a.length){toast('还没有我的添加');return}
+  var blob=new Blob([JSON.stringify(a,null,2)],{type:'application/json'});var u=URL.createObjectURL(blob);
+  var l=document.createElement('a');l.href=u;l.download='custom-prompts.json';l.click();setTimeout(function(){URL.revokeObjectURL(u)},2000);
+  toast('已导出 custom-prompts.json');
+ };
+ document.getElementById('laSync').onclick=function(){
+  var a=load();if(!a.length){toast('还没有我的添加，先保存一条');return}
+  if(!confirm('同步到仓库 lkm800/video-prompt？\n会打开 GitHub 的 custom-prompts.json 编辑页（内容已复制），粘贴后点 Commit，别人打开公版就会自动拉到这 '+a.length+' 条。'))return;
+  var json=JSON.stringify(a,null,2);
+  if(typeof copyText==='function')copyText(json,'已复制自定义提示词JSON，粘贴到仓库文件里提交');
+  var url='https://github.com/lkm800/video-prompt/new/main?filename=custom-prompts.json';
+  if(json.length<6000)url+='&value='+encodeURIComponent(json);
+  window.open(url,'_blank');
+ };
+ document.getElementById('laClear').onclick=function(){
+  if(!confirm('清空本机「我的添加」？仓库里已同步的不受影响。'))return;
+  save([]);for(var i=PROMPTS.length-1;i>=0;i--)if(PROMPTS[i].src==='我的添加')PROMPTS.splice(i,1);
+  renderPrompts();toast('已清空我的添加');
+ };
+}
+window.addCustomPrompt=function(p){
+ var np=norm(p);var a=load();a.unshift(np);save(a);PROMPTS.unshift(np);
+ if(typeof renderPrompts==='function')renderPrompts();
+ toast('已添加到提示词库：'+np.title);return np;
+};
+// 我的添加卡片加删除按钮
+var _rp=window.renderPrompts;
+if(_rp){window.renderPrompts=function(){_rp();
+ document.querySelectorAll('#pList .pcard').forEach(function(c){
+  var b=c.querySelector('.copybtn');var m=b&&b.getAttribute('onclick')&&b.getAttribute('onclick').match(/PROMPTS\[(\d+)\]/);if(!m)return;
+  var p=PROMPTS[+m[1]];if(!p||p.src!=='我的添加'||c.querySelector('.delbtn'))return;
+  var d=document.createElement('button');d.className='delbtn';d.textContent='删除这条';
+  d.onclick=function(){if(!confirm('删除「'+p.title+'」？'))return;save(load().filter(function(x){return x.id!==p.id}));var i=PROMPTS.indexOf(p);if(i>=0)PROMPTS.splice(i,1);renderPrompts()};
+  c.querySelector('.pbody').appendChild(d);
+ });};}
+// ---- 反推结果同步（图片+视频，确认才加）----
+function thumbFrom(imgEl){
+ try{var c=document.createElement('canvas');var w=320,h=Math.round(320*(imgEl.naturalHeight||imgEl.height)/(imgEl.naturalWidth||imgEl.width||1))||320;
+ c.width=w;c.height=Math.min(h,480);c.getContext('2d').drawImage(imgEl,0,0,c.width,c.height);
+ return c.toDataURL('image/jpeg',0.72)}catch(e){return ''}
+}
+function currentCover(){
+ // 视频抽帧第一帧 / 上传图预览 / 主图
+ var sels=['#frameStrip img','#prev img','#prevRef img','.upload img'];
+ for(var i=0;i<sels.length;i++){var im=document.querySelector(sels[i]);if(im&&im.src)return thumbFrom(im)}
+ return '';
+}
+var lastHash='';
+setInterval(function(){
+ var ta=document.getElementById('revResult'),wrap=document.getElementById('revResultWrap');
+ if(!ta||!wrap||wrap.classList.contains('hide'))return;
+ var v=ta.value.trim();if(v.length<30)return;
+ var h=v.length+'_'+v.slice(0,60);if(h===lastHash)return;lastHash=h;
+ setTimeout(function(){
+  if(ta.value.trim()!==v)return;
+  if(!confirm('反推好了。同步到提示词库吗？\n确认后按库里一样的卡片格式自动生成（标题/分类/提示词/封面图），先存本机；要让别人看到，再去提示词库点「同步到仓库」。'))return;
+  var isVideo=(typeof mode!=='undefined'&&mode==='video');
+  var first=v.split('\n').map(function(s){return s.trim()}).filter(Boolean)[0]||'';
+  var title=(isVideo?'视频反推·':'图片反推·')+first.replace(/^[#【\d\.\s]+/,'').slice(0,18);
+  var en='';var ei=v.indexOf('英文提示词');if(ei>=0)en=v.slice(ei+5,ei+1205).trim();
+  addCustomPrompt({title:title,cat:isVideo?'动作卡点':'图片写真',text:v,textEn:en,cover:currentCover(),kind:isVideo?'video':'image',ref:true});
+ },600);
+},1500);
+})();
+
 </script></body></html>
