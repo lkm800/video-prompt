@@ -273,6 +273,7 @@ h1 .ticon{width:28px!important;height:28px!important;vertical-align:-6px;margin-
 <div class="libbar"><b id="libCount">全部提示词 显示 377/377 条</b><button type="button" onclick="updateLib()">更新</button><button type="button" onclick="randPrompt()">随机一条</button></div>
 <p id="updMsg">上次更新 2026-12-28·共377条·点更新拉四仓库（含lkm800）</p>
 <p id="cpSyncMsg">公开提示词同步中…</p>
+<p id="syncDelMsg" style="font-size:11px;color:#8a6d3b;margin:-4px 0 8px;line-height:1.5">删除同步：打开自动对账（空间删掉的这里自动删，不用确认）</p>
 <div class="libsearch"><input id="libHeroSearch" placeholder="搜索提示词，例如：雪山、自拍"><button id="libHeroGo" type="button" aria-label="搜索">→</button></div>
 <div class="hotrow"><span>热门搜索：</span><div class="hotwords" id="hotWords"></div></div>
 <div id="libCats"><div id="catChips"></div></div>
@@ -2002,7 +2003,11 @@ function saveCompress(){
 (function(){
 var TOMB_KEY='sync_deleted_v1';
 var CHANNELS=['https://mantledb.sh/v2/vp-visits-211686c5f9b3/sync-deleted',
-              'https://raw.githubusercontent.com/lkm800/video-prompt/main/deleted-ids.json'];
+              'https://mantledb.sh/v2/vp-deleted-768261837e22/ids',
+              'deleted-ids.json',
+              'https://lkm800.github.io/video-prompt/deleted-ids.json',
+              'https://raw.githubusercontent.com/lkm800/video-prompt/main/deleted-ids.json',
+              'https://cdn.jsdelivr.net/gh/lkm800/video-prompt@main/deleted-ids.json'];
 function fp(text,board){
  var s=(board||'')+'\n'+String(text||'').trim().replace(/\s+/g,' ');
  var h1=5381,h2=0;
@@ -2022,7 +2027,9 @@ function fpCandidates(text,board){
  return out;
 }
 function isDeleted(id,text,board,entryTime){
- if(id&&tomb.ids[id]){if(!(entryTime&&tomb.ids[id]&&entryTime>tomb.ids[id]))return true}
+ /* 稳定 id 命中即删,不看条目 time:旧条目被写回/合并刷新 time 后仍是同一条,不能因此复活;
+    只有指纹命中(同文新条目、新 id)才用 time 判断,删除后重新反推的同文新条目不误删。 */
+ if(id&&tomb.ids[id])return true;
  if(!text)return false;
  var cands=fpCandidates(text,board);
  for(var i=0;i<cands.length;i++){
@@ -2065,7 +2072,11 @@ function prune(){
 }
 function normMarkers(list){
  if(!list)return[];
- if(!Array.isArray(list))list=list.items||list.deleted||list.markers||[];
+ var upd=0;
+ if(!Array.isArray(list)){upd=+list.updatedAt||Date.parse(list.updatedAt||'')||0;
+  list=list.items||list.deleted||list.markers||list.ids||[]}
+ if(!Array.isArray(list))return[];
+ list=list.map(function(m){return typeof m==='string'?{id:m,t:upd}:m});
  if(!Array.isArray(list))return[];
  return list.map(function(m){
   if(typeof m==='string')return{id:m};
@@ -2078,7 +2089,7 @@ window.__syncDeletedApply=function(list,quiet){
  var markers=normMarkers(list),changed=false;
  markers.forEach(function(m){
   var t=m.t||Date.now();
-  if(m.id&&(!tomb.ids[m.id]||t>tomb.ids[m.id])){tomb.ids[m.id]=t;changed=true}
+  if(m.id&&(!tomb.ids[m.id]||((m.fp||m.fp0)&&t>tomb.ids[m.id]))){tomb.ids[m.id]=t;changed=true} /* ids整表updatedAt不覆盖逐条真实删除时间 */
   [m.fp,m.fp0].forEach(function(f){if(f&&(!tomb.fps[f]||t>tomb.fps[f])){tomb.fps[f]=t;changed=true}});
   if(m.text){fpCandidates(m.text,m.board||m.kind).forEach(function(f){if(!tomb.fps[f]||t>tomb.fps[f]){tomb.fps[f]=t;changed=true}})}
  });
@@ -2087,14 +2098,32 @@ window.__syncDeletedApply=function(list,quiet){
  if(removed&&!quiet&&typeof toast==='function')toast('已同步删除 '+removed+' 条（空间里已删除）');
  return removed;
 };
+var _fetching=null,_lastDelMsg='';
+function delStatus(txt){_lastDelMsg=txt;try{var el=document.getElementById('syncDelMsg');if(el)el.textContent=txt}catch(e){}}
+function delNow(){var d=new Date();function q(x){return(x<10?'0':'')+x}return q(d.getHours())+':'+q(d.getMinutes())+':'+q(d.getSeconds())}
 function fetchMarkers(){
- CHANNELS.forEach(function(url){
-  fetch(url+(url.indexOf('raw.githubusercontent')>=0?'?t='+Date.now():''),{cache:'no-store'})
-   .then(function(r){return r.ok?r.json():null})
-   .then(function(d){if(d)window.__syncDeletedApply(d)})
-   .catch(function(){});
+ if(_fetching)return _fetching;
+ var ok=0,total=CHANNELS.length,removedDuring=0,beforeLen=(window.PROMPTS&&PROMPTS.length)||0;
+ var jobs=CHANNELS.map(function(url){
+  var ctl=null,timer=null,opts={cache:'no-store'};
+  try{if(window.AbortController){ctl=new AbortController();opts.signal=ctl.signal}}catch(e){}
+  var req=fetch(url+(url.indexOf('mantledb')>=0?'':'?t='+Date.now()),opts)
+   .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
+   .then(function(d){ok++;if(d)removedDuring+=window.__syncDeletedApply(d,true)||0;return true});
+  var timeout=new Promise(function(_,rej){timer=setTimeout(function(){try{if(ctl)ctl.abort()}catch(e){}rej(new Error('timeout'))},8000)});
+  return Promise.race([req,timeout]).then(function(v){clearTimeout(timer);return v},function(){clearTimeout(timer);return false});
  });
+ _fetching=Promise.all(jobs).then(function(){
+  _fetching=null;
+  prune();var removed=Math.max(0,beforeLen-((window.PROMPTS&&PROMPTS.length)||0));
+  var n=Object.keys(tomb.ids).length;
+  if(ok)delStatus('删除同步：已对账 '+n+' 条删除标记'+(removed?'，本次同步删除 '+removed+' 条':'')+' · '+delNow()+'（空间删掉的自动删，不用确认）');
+  else delStatus('删除同步：标记拉取没成功（网络不通），本机已记 '+n+' 条标记照常生效，60秒后自动重试 · '+delNow());
+  return ok>0;
+ });
+ return _fetching;
 }
+window.__syncDeletePrune=prune;
 window.__syncDeleteRefresh=fetchMarkers;
 /* 旧示范样本补稳定 id */
 try{var _ex=JSON.parse(localStorage.getItem('douyin_examples_v1')||'[]'),_exc=false;
@@ -2105,6 +2134,7 @@ prune();
 fetchMarkers();
 setInterval(fetchMarkers,60000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)fetchMarkers()});
+window.addEventListener('online',function(){fetchMarkers()});
 })();
 
 // ===== 提示词库自定义添加 + 公开提示词（2026-12-28）=====
@@ -2382,7 +2412,7 @@ _rawMine.forEach(function(p){if(!p||!p.text)return;var isVid=p.kind==='image'?!!
 if(_migChanged)save(_rawMine);
 var mine=_rawMine.map(norm);mine.forEach(function(p){p.cat=p.kind==='video'?'公开提示词·视频':'公开提示词'});
 // 合并进库（最前面），去重
-mine.slice().reverse().forEach(function(p){if(!PROMPTS.some(function(x){return x.id===p.id}))PROMPTS.unshift(p)});updSyncCounts();
+mine.slice().reverse().forEach(function(p){if(window.__isSyncDeleted&&__isSyncDeleted(p.id,p.text,p.kind,p.time||0))return;if(!PROMPTS.some(function(x){return x.id===p.id}))PROMPTS.unshift(p)});updSyncCounts();
 // 公开提示词三方实时同步(2026-12-28用户定):空间/公版/APP共用云端存档mantledb custom-prompts键({items:[{id,title,text,textEn,kind,cover,refCover,aspect,date,time,author,ref}]});
 // 打开页面、每60秒、回到前台、进提示词库页签时同时拉云端键+仓库custom-prompts.json两个来源,合并进PROMPTS公开提示词分类,按id及>=98%相似去重(__demoSim),
 // 删除墓碑(__isSyncDeleted)不复活,作者统一@lkm800/video-prompt,计数动态更新(updSyncCounts/renderPrompts);任一来源失败保留现有不清空,另一来源照常合并。
@@ -2425,6 +2455,7 @@ function cpMergeIntoPrompts(arr){
    if(!dup.videoLocal&&dup.kind!==np.kind){dup.kind=np.kind;dup.cat=np.cat;changed=true}
   }
  });
+ if(window.__syncDeletePrune)__syncDeletePrune();
  if(changed){updSyncCounts();if(typeof renderPrompts==='function')try{renderPrompts()}catch(e){}updSyncCounts()}
  return added;
 }
@@ -2476,6 +2507,9 @@ window.__refreshPublicPrompts=function(){
     任一来源空数组/旧数据/失败/挂起超时都不挡其他来源,已有不清空;状态写在提示词库更新小字行,不弹窗 */
  cpSetStatus('公开提示词同步中…（现有 '+cpPublicCount()+' 条）');
  var settled=0,okCount=0,total=1+CP_REPO_URLS.length;
+ /* 先对删除标记再合并(最多等2.5秒,标记慢到也不挡显示,到后prune立即删),防仓库/云端旧条目先合并复活 */
+ var markerWait=(window.__syncDeleteRefresh?__syncDeleteRefresh():Promise.resolve(false));
+ var markerGate=Promise.race([markerWait,new Promise(function(r){setTimeout(r,2500)})]);
  function onOk(items){
   okCount++;settled++;
   try{if(items&&items.length)cpMergeIntoPrompts(items)}catch(e){}
@@ -2489,10 +2523,11 @@ window.__refreshPublicPrompts=function(){
    else cpSetStatus('公开提示词同步没成功（网络不通），现有 '+cpPublicCount()+' 条 · 共 '+PROMPTS.length+' 条，点「更新」重试或等60秒自动重试');
   }
  }
- var jobs=[cpFetchCloud().then(onOk,onFail)];
- CP_REPO_URLS.forEach(function(u){jobs.push(cpFetchRepoOne(u).then(onOk,onFail))});
+ var jobs=[markerGate.then(function(){return cpFetchCloud()}).then(onOk,onFail)];
+ CP_REPO_URLS.forEach(function(u){jobs.push(markerGate.then(function(){return cpFetchRepoOne(u)}).then(onOk,onFail))});
  _cpRefreshP=Promise.all(jobs).then(function(){
   _cpRefreshP=null;
+  if(window.__syncDeletePrune)__syncDeletePrune();
   updSyncCounts();
   if(cpPending())cpPushCloud(); /* 上次写回失败静默重试,不弹窗打扰 */
   return okCount>0;
@@ -2522,7 +2557,7 @@ function cpDedupeItems(items){
 function cpPushCloud(){
  if(_cpPushP){_cpPushQueued=true;return _cpPushP}
  if(!window.fetch){cpSetPending(true);return Promise.resolve(false)}
- _cpPushP=cpFetchCloud().then(function(cloudItems){
+ _cpPushP=(window.__syncDeleteRefresh?__syncDeleteRefresh():Promise.resolve(false)).then(function(){return cpFetchCloud()}).then(function(cloudItems){
   var markers=(cloudItems||[]).filter(function(p){return p&&p.deleted});
   var cloud=cpDedupeItems(cloudItems);
   var local=cpDedupeItems(load());
