@@ -148,12 +148,53 @@ h1 .ticon{width:28px!important;height:28px!important;vertical-align:-6px;margin-
 <div class="row"><button class="on" onclick="syncUpdate()">同步更新内容</button><button onclick="copyText('https://github.com/lkm800/video-prompt')">复制仓库链接</button><button onclick="copyText('https://lkm800.github.io/video-prompt/')">复制网址</button></div>
 <p class="muted">更新：这边同步了新内容，点「同步更新内容」就更新到最新，不用重新打包；软件里面的功能改动才需要重新打包覆盖安装。</p>
 </div>
+<style>.upd-day{border:1px solid #e3c87e;border-radius:12px;background:#fffdf8;margin:8px 0;overflow:hidden}.upd-day>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:11px 12px;font-size:15px;font-weight:700;color:#6b4d1f;background:#f7e8c3}.upd-day>summary::-webkit-details-marker{display:none}.upd-day>summary .upd-cnt{font-size:12px;font-weight:400;color:#8a5a10;background:#fffdf4;border:1px solid #d9b96a;border-radius:99px;padding:2px 9px}.upd-day>summary .upd-arrow{margin-left:auto;color:#9a6414;font-size:13px;transition:transform .15s}.upd-day[open]>summary .upd-arrow{transform:rotate(90deg)}.upd-day ul{margin:0;padding:8px 14px 10px 30px}.upd-day li{font-size:14px;line-height:1.65;color:#6b4d1f;margin:6px 0}</style>
+<div class="card" id="updHistory"><div class="secttl">更新历史</div>
+<p class="muted" style="margin:4px 2px 6px">按日期分组，最新在前；点日期可折叠/展开，默认只展开最新一天。</p>
+<details class="upd-day" open><summary>2026-12-28（今天）<span class="upd-cnt">8 条</span><span class="upd-arrow">▸</span></summary><ul>
+<li>关于页新增「更新历史」：全部更新按日期分组显示、最新在前，每组可折叠/展开，默认只展开最新一天，不再一统统堆在一起。</li>
+<li>提示词库新增自定义添加与「公开提示词」分类：自己/别人反推的提示词确认后可同步进库，视频单独分视频类；分类只显示两排、可展开/收起，筛选、我的收藏/下载与来源排版整理，全部提示词/更新/随机/上次更新移到搜索框上方紧凑排。</li>
+<li>图片处理扩到 17 个子板块：AI智能画质修复、扩图、AI改图、涂抹修复、裁剪、调整、美颜、滤镜、抠图换背景、拼图、加文字贴纸、边框、马赛克、证件照、老照片修复、压缩转格式、批量处理，各自独立选图、互不干扰。</li>
+<li>滤镜库扩充：收藏夹排第一，其后「相机滤镜」分类（风格模拟、非官方），APP 190+ 款，收藏可保存。</li>
+<li>涂抹修复扩成离线版/联网版两大类、每类六功能：AI智能橡皮擦、消除、路人消除、镜面污渍、文字消除、杂物消除；放大/缩小/复位、双指捏合缩放、撤回涂抹/撤回结果。</li>
+<li>「变清晰」改名「AI智能画质修复」：离线版/在线版两大类，画质设置、色彩增强、噪点消除、着色四开关，一键修复；在线接口加满轮换，失败只报错、不偷偷转离线。</li>
+<li>排版定版：六个主页签放最底下一排并排紧凑，图片处理子板块一排横滑；各板块离线版/联网版在顶部同一位置并排，显示框统一大小，处理进度用横条加详情说明，板块说明默认收起、点详情展开。</li>
+<li>在线免费接口与离线模型/接口自动加满、越多越好，自动轮换、一个失败自动跳下一个，离线版/在线版框内小字显示数量。</li>
+</ul></details>
+<details class="upd-day"><summary>2026-12-27<span class="upd-cnt">9 条</span><span class="upd-arrow">▸</span></summary><ul>
+<li>六页签等宽同款（选中香槟金/未选中奶白）：反推提示词、提示词库、语录文案、技能入口、图片处理、关于；顶部左上角实时时钟，六板块大标题与图标统一，所有上传框统一奶白底香槟金虚线圆角框。</li>
+<li>反推提示词：在线识别（联网·免费接口）与离线版识别（不联网·APP 本地生成）上下对照；已收录参考提示词样本 19 条，反推按样本固定结构生成。</li>
+<li>图片处理集成进工作台：变清晰、扩图、AI改图、涂抹修复四个独立子板块，独立选图、状态互不串显，保存到 Pictures/图片处理/。</li>
+<li>新增「同步更新内容」按钮（顶部与关于页）：这边同步了新内容，点一下就更新到最新、保留当前页签和已填内容，不用重新打包；原生功能改动才需要重新打包覆盖安装。</li>
+<li>APP 保活不掉后台：通知栏常驻保活，切到别的软件再切回回到原位置、不显启动图；完全退出冷启动才显 1 秒启动图。</li>
+<li>APP 权限引导：第一次打开提示打开必要权限，右上角「权限检查」随时查看；离线/弱网能进、不停启动页，顶部网络横幅提示掉线与连接成功。</li>
+<li>关于页上线：软件名旁 APP 同款图标、版本 1.0.0、作者奶盖超萌、抖音号 NT2025、酷安 Lineslet、公版网址与仓库链接（可点可复制）、全部功能介绍。</li>
+<li>访问记录：公版打开时计数总数+今日，逐条记录访问时间、IP、归属地与设备，关于页底部保留小字提示。</li>
+<li>推送合并：工作台公版与抖音语录分享版一次合并推送，不再分开单独推；语录文案同步到 24 条。</li>
+</ul></details>
+<details class="upd-day"><summary>2026-12-26<span class="upd-cnt">7 条</span><span class="upd-arrow">▸</span></summary><ul>
+<li>「自媒体工作台」建成：反推提示词、提示词库、语录文案、技能入口等板块合到一处，奶白香槟金界面。</li>
+<li>反推提示词：抖音AI图片专区（正常版/酒窝版固定模板）、图片反推、视频反推（视频版/视频图片版）；视频每秒抽一帧、动作变化处加帧，抽帧可点开、保存、顺序拼图编号；主图为唯一脸部来源、冲突优先保脸。</li>
+<li>提示词库 377 条整体搬入：视频 325 条+图片 52 条、20 个分类，搜索、分类筛选、随机、中英复制，更新按钮直连仓库。</li>
+<li>语录文案整合进来：随机语录、关键词搜索、复制、添加自己的文案。</li>
+<li>技能入口五技能：长视频拼接、火柴人故事、电影级视频、热舞导演、电影写真，填好复制指令发聊天就开工，每卡可手动更新。</li>
+<li>公开版上线（GitHub Pages，免费不绑卡）：在线识别走免登录免绑卡免费接口，别人打开即用。</li>
+<li>APP 打包上线：联网加载最新页，缓存/内置离线兜底不白屏，奶白香槟金 UI 与图标。</li>
+</ul></details>
+<details class="upd-day"><summary>2026-12-25<span class="upd-cnt">2 条</span><span class="upd-arrow">▸</span></summary><ul>
+<li>提示词库合并三个仓库扩至 377 条（视频 325+图片 52、20 分类），仓库页签、来源徽章、筛选搜索、随机、中英复制。</li>
+<li>电影写真技能接入：都市夜、复古、史诗、浪漫、总裁五套各 8 个场景。</li>
+</ul></details>
+<details class="upd-day"><summary>2026-12-24<span class="upd-cnt">1 条</span><span class="upd-arrow">▸</span></summary><ul>
+<li>「Muse Video prompts」提示词空间新建（后整体搬入自媒体工作台提示词库）。</li>
+</ul></details>
+</div>
 <div class="card"><div class="secttl">功能介绍</div>
 <p class="intro2" style="font-size:14px"><b>反推提示词</b>：抖音AI图片专区（正常版/酒窝版固定模板）、图片反推、视频反推（视频版/视频图片版，抽帧识别每个动作）；在线识别走免费接口不用登录绑卡，离线版不联网本地生成。已收录参考提示词：19 条（参考样本库：收录的好提示词样本，反推提示词按这些样本的格式生成）。</p>
 <p class="intro2" style="font-size:14px"><b>提示词库</b>：377 条 Muse 提示词，搜索、分类、随机、复制就能复刻。</p>
 <p class="intro2" style="font-size:14px"><b>语录文案</b>：随机语录、关键词搜索、复制、添加自己的文案。</p>
 <p class="intro2" style="font-size:14px"><b>技能入口</b>：长视频拼接、火柴人故事、电影级视频、热舞导演、电影写真五技能，填好复制指令发聊天就开工。</p>
-<p class="intro2" style="font-size:14px"><b>图片处理</b>：AI智能画质修复、扩图、AI改图、涂抹修复四个板块，各自独立选图互不干扰；APP 里是离线模型本地处理，网页版是轻量画布处理。</p>
+<p class="intro2" style="font-size:14px"><b>图片处理</b>：AI智能画质修复、扩图、AI改图、涂抹修复、裁剪、调整、美颜、滤镜、抠图换背景、拼图、加文字贴纸、边框、马赛克、证件照、老照片修复、压缩转格式、批量处理十七个板块，各自独立选图互不干扰；APP 里是离线模型本地处理，网页版是轻量画布处理。</p>
 <p class="intro2" style="font-size:14px"><b>同步更新内容</b>：顶部按钮，点一下同步到最新内容，保留当前页签和已填内容。</p>
 <p class="intro2" style="font-size:14px"><b>保活不掉后台</b>（APP）：通知栏常驻保活，切到别的软件再切回不掉、回到原位置。</p>
 <p class="intro2" style="font-size:14px"><b>权限引导</b>（APP）：第一次打开提示打开必要权限，右上角「权限检查」随时查看。</p>
