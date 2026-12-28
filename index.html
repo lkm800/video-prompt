@@ -340,9 +340,9 @@ window.zmApiToggle=function(k,el){var d=document.getElementById('zmApiDetail');v
 <style>.upd-day{border:1px solid #e3c87e;border-radius:12px;background:#fffdf8;margin:8px 0;overflow:hidden}.upd-head{width:100%;display:flex;align-items:center;gap:8px;padding:11px 12px;font-size:15px;font-weight:700;color:#6b4d1f;background:#f7e8c3;border:none;border-radius:0;text-align:left;min-height:44px}.upd-head .upd-cnt{font-size:12px;font-weight:400;color:#8a5a10;background:#fffdf4;border:1px solid #d9b96a;border-radius:99px;padding:2px 9px}.upd-head .upd-arrow{margin-left:auto;color:#9a6414;font-size:15px}.upd-day ul{margin:0;padding:8px 14px 10px 30px}.upd-day li{font-size:14px;line-height:1.65;color:#6b4d1f;margin:6px 0}</style>
 <div class="card" id="updHistory"><div class="secttl">最近更新</div>
 <p class="muted" style="margin:4px 2px 6px">按日期分组，最新在前；点日期可折叠/展开，默认只展开最新一天。</p>
-<div class="upd-day"><button type="button" class="upd-head" aria-expanded="true" aria-label="2026-12-28 更新，共 37 条，收起" onclick="updToggle(this)">2026-12-28<span class="upd-cnt">共 37 条</span><span class="upd-arrow" aria-hidden="true">▾</span></button>
+<div class="upd-day"><button type="button" class="upd-head" aria-expanded="true" aria-label="2026-12-28 更新，共 38 条，收起" onclick="updToggle(this)">2026-12-28<span class="upd-cnt">共 38 条</span><span class="upd-arrow" aria-hidden="true">▾</span></button>
 <ul>
-<li>原视频/原图同步添加多条线路：原单线路免费空间已满导致视频同步老是失败，现分片分散到多条媒体线路轮换写入，某条满、限流或网络失败自动换下一条，已传分片保留断点续传、不整包重来；下载多线路逐条找，仓库原文件另有三条下载线路。管理端点「同步更新内容」拉新版即可，不用打包。</li><li>原图/原视频原画质同步：给的图/视频是什么样就同步多清晰，原始文件不缩放不重编码，封面、图片、视频都清晰（列表封面小图只作快速预览，详情成图/封面/主图与全屏、原视频播放用原文件，换设备自动下载不用补传，失败自动重试明说状态；旧条目封面已压缩无法变清晰，明说不冒充原图）。</li><li>同步图片/视频封面预览清晰：列表封面小图自适应高清生成保证同步成功，视频抽帧封面预览更清晰；详情与全屏看原文件原画质。</li><li>示范提示词不用确认自动三方同步：空间/公版/APP 任意一处新增示范，自动同步到另外两处（打开、回前台、每60秒、生成前自动对账，失败自动重试），计数与生成调用的示范原文立即更新，不用点确认、不用刷新打包。</li><li>公开提示词空间/公版/APP三方实时同步：空间新增的公开提示词，公版/APP打开、回到前台、进提示词库页签自动同步显示；公版/APP反推或手动新增的公开提示词也自动同步回空间，不用点确认。同步改云端+仓库多来源并行、哪个先到先显示，单个来源网络挂起/旧缓存空数据不再挡住其他来源，提示词库更新小字行显示同步状态与条数。</li>
+<li>同步上传失败8秒换下一个接口：原图/原视频、公开提示词、示范、语录同步时单个接口最多等8秒，失败或超时自动切下一个接口继续同步、8秒后自动重试续传，不用确认；管理端/公版/空间/软件APP都一样，直接推送不用打包，点「同步更新内容」拉新版。</li><li>原视频/原图同步添加多条线路：原单线路免费空间已满导致视频同步老是失败，现分片分散到多条媒体线路轮换写入，某条满、限流或网络失败自动换下一条，已传分片保留断点续传、不整包重来；下载多线路逐条找，仓库原文件另有三条下载线路。管理端点「同步更新内容」拉新版即可，不用打包。</li><li>原图/原视频原画质同步：给的图/视频是什么样就同步多清晰，原始文件不缩放不重编码，封面、图片、视频都清晰（列表封面小图只作快速预览，详情成图/封面/主图与全屏、原视频播放用原文件，换设备自动下载不用补传，失败自动重试明说状态；旧条目封面已压缩无法变清晰，明说不冒充原图）。</li><li>同步图片/视频封面预览清晰：列表封面小图自适应高清生成保证同步成功，视频抽帧封面预览更清晰；详情与全屏看原文件原画质。</li><li>示范提示词不用确认自动三方同步：空间/公版/APP 任意一处新增示范，自动同步到另外两处（打开、回前台、每60秒、生成前自动对账，失败自动重试），计数与生成调用的示范原文立即更新，不用点确认、不用刷新打包。</li><li>公开提示词空间/公版/APP三方实时同步：空间新增的公开提示词，公版/APP打开、回到前台、进提示词库页签自动同步显示；公版/APP反推或手动新增的公开提示词也自动同步回空间，不用点确认。同步改云端+仓库多来源并行、哪个先到先显示，单个来源网络挂起/旧缓存空数据不再挡住其他来源，提示词库更新小字行显示同步状态与条数。</li>
 <li>关于页接口统计补离线数据，与空间版一样显示：顶部在线接口总共69个、离线总共59个模型/方法，五大板块每格同时显示在线与离线，点开详情也含离线，图片处理十七板块逐项显示在线与离线。</li>
 <li>语录文案所有按钮排全部一整排完整显示：今日上新/语录库/复制记录分段、随机语录/复制、同步语录/复制分享网址、每条语录的复制行（时间/复制次数/复制）、添加文案，同一行不换行、不重叠、不溢出，文字在各自框内居中；背景与最下面一排主导航不改。</li>
 <li>语录文案改第三种紧凑列表版（只改软件/公版）：今日上新/语录库/复制记录分段在上，搜索框在分段按钮下面，今日一句大卡带淡猫咪水印可保存图片，随机/复制一排，下方列表带复制次数；最下面一排主导航按钮不改。语录正文居中显示（今日一句大卡与列表正文居中，按钮与复制次数小字行不变）；编辑/删除等按钮文字在各自框内居中连排显示。</li>
@@ -454,6 +454,19 @@ refreshDemoCount();setInterval(refreshDemoCount,1500);
 var DEMO_CLOUD='https://mantledb.sh/v2/vp-visits-211686c5f9b3/douyin-examples';
 var _demoPushP=null,_demoPushQueued=false,_demoRefreshP=null;
 function demoCloudUrl(i){return DEMO_CLOUD+(i>1?'-'+i:'')}
+/* 同步8秒换接口(2026-12-28用户定):同步上传/拉取单个接口最多等8秒,失败或超时立即切下一个接口继续同步,不在同一个接口死等重试;管理端/公版/空间/软件APP都一样 */
+function syncFetch8(url,opts){
+ opts=opts||{};var ctl=null,timer=null,o={};
+ Object.keys(opts).forEach(function(k){o[k]=opts[k]});
+ try{if(window.AbortController){ctl=new AbortController();o.signal=ctl.signal}}catch(e){}
+ var req=fetch(url,o);
+ var timeout=new Promise(function(_,rej){timer=setTimeout(function(){
+  try{if(ctl)ctl.abort()}catch(e){}
+  var err=new Error('同步超时');err.timeout=true;rej(err)},8000)});
+ return Promise.race([req,timeout]).then(function(v){clearTimeout(timer);return v},
+  function(e){clearTimeout(timer);throw e});
+}
+window.__syncFetch8=syncFetch8;
 function demoFetchJson(url,ms){
  if(!window.fetch)return Promise.reject(new Error('no fetch'));
  var ctl=null,timer=null,opts={cache:'no-store'};
@@ -533,7 +546,7 @@ window.__pushDemoCloud=function(){
   });
   var jobs=chunks.map(function(chunk,idx){
    var body=idx===0?{shards:chunks.length,items:chunk}:{items:chunk};
-   return fetch(demoCloudUrl(idx+1),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+   return syncFetch8(demoCloudUrl(idx+1),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
     .then(function(r){return r.ok},function(){return false}); /* 写后断连也可能已写入,靠下面读回核实判定,不误报失败 */
   });
   return Promise.all(jobs).then(function(){return demoFetchCloud()}).then(function(back){
@@ -543,8 +556,8 @@ window.__pushDemoCloud=function(){
    demoSetStatus('示范已自动同步 '+demoCount()+' 条 · '+demoNow()+'（不用确认）');
    return true;
   });
- }).then(function(ok){demoSetPending(false);return ok})
- .catch(function(){demoSetPending(true);demoSetStatus('示范自动同步没成功，现有 '+demoCount()+' 条，联网后自动重试（不用确认）');return false})
+ }).then(function(ok){demoSetPending(false);window.__demoRetry8=0;return ok})
+ .catch(function(){demoSetPending(true);demoSetStatus('示范自动同步没成功，现有 '+demoCount()+' 条，8秒后自动重试（不用确认）');window.__demoRetry8=(window.__demoRetry8||0)+1;if(window.__demoRetry8<=5)setTimeout(function(){try{window.__pushDemoCloud()}catch(e){}},8000);return false})
  .then(function(ok){
   _demoPushP=null;
   if(_demoPushQueued){_demoPushQueued=false;return window.__pushDemoCloud()}
@@ -866,7 +879,7 @@ function addQuote(){var v=$('qNew').value.trim();if(!v)return;if(quotes.indexOf(
 function saveQuoteImage(){var text=$('qText').textContent.trim();if(!text){toast('先随机一条语录再保存图片');return}var c=document.createElement('canvas');c.width=900;c.height=1200;var x=c.getContext('2d');x.fillStyle='#fdf6de';x.fillRect(0,0,900,1200);x.strokeStyle='#d9ba7d';x.lineWidth=3;x.strokeRect(36,36,828,1128);x.fillStyle='#8a5a10';x.font='700 34px sans-serif';x.fillText('✦ 今日一句',80,130);x.strokeStyle='#d9ba7d';x.setLineDash([2,8]);x.beginPath();x.moveTo(330,118);x.lineTo(820,118);x.stroke();x.setLineDash([]);x.fillStyle='#5a3d10';x.font='700 52px sans-serif';var lines=[],line='';for(var i=0;i<text.length;i++){var t=line+text[i];if(x.measureText(t).width>720&&line){lines.push(line);line=text[i]}else line=t}if(line)lines.push(line);var y=300;lines.forEach(function(l){x.fillText(l,80,y);y+=82});x.font='400 30px sans-serif';x.fillStyle='#8a6d3b';var d=new Date(),ds=d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日';x.fillText(ds,80,1090);x.textAlign='right';x.fillText('奶盖超萌',820,1090);x.textAlign='left';var a=document.createElement('a');a.download='语录-'+qTodayStr()+'.png';a.href=c.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove();toast('图片已生成，没自动保存就长按页面截图保存')}
 /* 语录同步仓库(2026-12-28用户定):公版/APP打开自动拉仓库 yulu-quotes.json 最新语录,
    自己添加的保留,主库删掉的同步删掉;拉不到用内置24条兜底不清空。分享版地址同仓库 yulu.html */
-function syncQuotes(manual){var urls=['yulu-quotes.json?t='+Date.now(),'https://lkm800.github.io/video-prompt/yulu-quotes.json?t='+Date.now(),'https://cdn.jsdelivr.net/gh/lkm800/video-prompt@main/yulu-quotes.json','https://mantledb.sh/v2/yulu-8c0f6d7c228f/quotes'];(function tryNext(i){if(i>=urls.length){if(manual)toast('同步失败，网络恢复后再点同步语录');return}fetch(urls[i],{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){var list=(d.quotes||[]).map(function(q){return typeof q==='string'?q:q.text}).filter(Boolean);if(!list.length)throw 0;var prev;try{prev=JSON.parse(localStorage.getItem('quotesSynced')||'null')||QUOTES0}catch(e){prev=QUOTES0}var own=quotes.filter(function(q){return prev.indexOf(q)<0&&list.indexOf(q)<0});quotes=own.concat(list);try{localStorage.setItem('quotes',JSON.stringify(quotes));localStorage.setItem('quotesSynced',JSON.stringify(list))}catch(e){}renderQuotes();if(typeof curTab!=='undefined'&&curTab==='quote')updateTitle();if(manual)toast('语录已同步，共 '+quotes.length+' 条')}).catch(function(){tryNext(i+1)})})(0)}
+function syncQuotes(manual){var urls=['yulu-quotes.json?t='+Date.now(),'https://lkm800.github.io/video-prompt/yulu-quotes.json?t='+Date.now(),'https://cdn.jsdelivr.net/gh/lkm800/video-prompt@main/yulu-quotes.json','https://mantledb.sh/v2/yulu-8c0f6d7c228f/quotes'];(function tryNext(i){if(i>=urls.length){if(manual)toast('同步失败，网络恢复后再点同步语录');return}syncFetch8(urls[i],{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){var list=(d.quotes||[]).map(function(q){return typeof q==='string'?q:q.text}).filter(Boolean);if(!list.length)throw 0;var prev;try{prev=JSON.parse(localStorage.getItem('quotesSynced')||'null')||QUOTES0}catch(e){prev=QUOTES0}var own=quotes.filter(function(q){return prev.indexOf(q)<0&&list.indexOf(q)<0});quotes=own.concat(list);try{localStorage.setItem('quotes',JSON.stringify(quotes));localStorage.setItem('quotesSynced',JSON.stringify(list))}catch(e){}renderQuotes();if(typeof curTab!=='undefined'&&curTab==='quote')updateTitle();if(manual)toast('语录已同步，共 '+quotes.length+' 条')}).catch(function(){tryNext(i+1)})})(0)}
 syncQuotes(false);
 function copySkill(){copyText(`用${$('sk').value}做个视频，主题是${$('skTheme').value} ${$('skParam').value}。先排分镜给我确认，再分段生成、抽帧检查，最后拼接成片。`)}
 let src='';
@@ -2256,19 +2269,13 @@ function mediaFetchOnce(url,opts,timeoutMs){
   return r});
  var timeout=new Promise(function(_,rej){timer=setTimeout(function(){
   try{if(ctl)ctl.abort()}catch(e){}
-  var err=new Error('线路超时');err.timeout=true;rej(err)},timeoutMs||25000)});
+  var err=new Error('同步超时');err.timeout=true;rej(err)},timeoutMs||8000)});
  return Promise.race([req,timeout]).then(function(v){clearTimeout(timer);return v},
   function(e){clearTimeout(timer);throw e});
 }
 function mediaFetchRetry(url,opts,tries){
- var attempt=0;
- function go(){attempt++;
-  return mediaFetchOnce(url,opts,25000)
-   .catch(function(e){
-    if(e&&(e.status===403||e.status===404||e.status===429))throw e; /* 满/限流/不存在:立即换线,不在同一条死等 */
-    if(attempt>=(tries||3))throw e;
-    return mediaSleep(600*Math.pow(2,attempt-1)+Math.random()*400).then(go)})}
- return go();
+ /* 8秒换接口(2026-12-28用户定):单个接口最多等8秒,上传失败/超时/满/限流立即抛给调用方切下一个接口继续同步,不在同一接口重试死等(原25秒超时+同接口重试2次才换,失败要等50秒+) */
+ return mediaFetchOnce(url,opts,8000);
 }
 function mediaDoneLoad(key,desc){
  try{var all=JSON.parse(localStorage.getItem('lib_media_done_v1')||'{}'),rec=all[key];
@@ -2465,7 +2472,7 @@ function processMediaQueue(){
     }).catch(function(e){
      anyFail=true;
      var doneN=mediaDoneLoad(desc.key,desc).length;
-     mediaStatus(MEDIA_LABEL[item.role]+'同步还没完成（'+((e&&e.message)||'网络')+'），已传 '+doneN+'/'+desc.chunks+' 分片保留不重来，自动重试中（打开/回前台/每60秒/联网恢复重试）');
+     mediaStatus(MEDIA_LABEL[item.role]+'同步还没完成（'+((e&&e.message)||'网络')+'），已传 '+doneN+'/'+desc.chunks+' 分片保留不重来，8秒后自动换下一个继续同步（不用确认）');
     });
    });
   });
@@ -2473,6 +2480,11 @@ function processMediaQueue(){
  return chain.then(function(){
   _mediaProcessing=false;
   if(_mediaQueued){_mediaQueued=false;return processMediaQueue()}
+  /* 上传失败8秒后自动再同步(换接口续传,已传分片保留);连续失败最多5轮8秒重试,之后靠打开/回前台/每60秒/联网恢复,防离线时一直空转耗电耗流量 */
+  if(anyFail&&mediaQueue().length){
+   window.__mediaRetry8=(window.__mediaRetry8||0)+1;
+   if(window.__mediaRetry8<=5)setTimeout(function(){if(mediaQueue().length)processMediaQueue()},8000);
+  }else window.__mediaRetry8=0;
   return !anyFail;
  });
 }
@@ -2683,7 +2695,7 @@ function cpPushCloud(){
   var jobs=chunks.map(function(chunk,idx){
    var shardNames=[];for(var si=2;si<=chunks.length;si++)shardNames.push('custom-prompts-'+si);
    var body=idx===0?{shards:shardNames,total:merged.length,updatedAt:Date.now(),items:chunk}:{items:chunk};
-   return fetch(cpCloudUrl(idx+1),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+   return syncFetch8(cpCloudUrl(idx+1),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
     .then(function(r){return r.ok},function(){return false});
   });
   return Promise.all(jobs).then(function(){return cpFetchCloud()}).then(function(back){
@@ -2692,8 +2704,8 @@ function cpPushCloud(){
    if(backItems.length<want.length)throw new Error('readback '+backItems.length+'<'+want.length);
    return true;
   });
- }).then(function(ok){cpSetPending(false);return ok})
- .catch(function(){cpSetPending(true);return false})
+ }).then(function(ok){cpSetPending(false);window.__cpRetry8=0;return ok})
+ .catch(function(){cpSetPending(true);window.__cpRetry8=(window.__cpRetry8||0)+1;if(window.__cpRetry8<=5)setTimeout(function(){try{cpPushCloud()}catch(e){}},8000);return false})
  .then(function(ok){
   _cpPushP=null;
   if(_cpPushQueued){_cpPushQueued=false;return cpPushCloud()}
@@ -3557,11 +3569,11 @@ function submitFeedback(){
  if(!text){msg.textContent='先写点内容再提交。';ta.focus();return}
  if(btn.disabled)return;
  btn.disabled=true;btn.textContent='提交中…';msg.textContent='正在提交…';
- fetch(FB_URL,{cache:'no-store'}).then(function(r){return r.ok?r.json():{items:[]}}).catch(function(){return{items:[]}})
+ (window.__syncFetch8?__syncFetch8:fetch)(FB_URL,{cache:'no-store'}).then(function(r){return r.ok?r.json():{items:[]}}).catch(function(){return{items:[]}})
  .then(function(old){
   var items=(old&&Array.isArray(old.items))?old.items:[];
   items.push({t:new Date().toISOString(),text:text.slice(0,1000)});
-  return fetch(FB_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:items.slice(-500)})});
+  return (window.__syncFetch8?__syncFetch8:fetch)(FB_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:items.slice(-500)})});
  }).then(function(r){
   if(!r||!r.ok)throw new Error('服务器返回 '+(r?r.status:'无响应'));
   ta.value='';msg.textContent='提交成功，站长会在空间里查看，谢谢你的建议。';
