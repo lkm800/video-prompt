@@ -47,7 +47,7 @@ h1 .ticon{width:28px!important;height:28px!important;vertical-align:-6px;margin-
 .imgprev{max-width:100%;border-radius:14px;display:block;margin:8px auto}
 .tabs{position:fixed!important;top:auto!important;bottom:0;left:0;right:0;height:54px;z-index:999;background:#FFFDF8;border-top:1px solid #E3D2AC;display:grid;grid-template-columns:repeat(6,1fr);gap:2px;padding:3px 4px;margin:0!important}.tabs button{font-size:10px!important;padding:2px 0!important;white-space:nowrap;overflow:hidden}body{padding-bottom:64px}
 </style><style>
-.libnav{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.libnav button{border-radius:14px;padding:10px 14px;font-size:15px}
+#libHero{display:flex;flex-direction:column}.libhero{order:1}#libCats{order:2}.libnav{order:3}.libstats{order:4}#libSrcInfo{order:5}.libnav{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.libnav button{border-radius:14px;padding:10px 14px;font-size:15px}
 .libnav button.on{background:linear-gradient(135deg,#d9b878,#b9975b);color:#fff;border-color:#b9975b}
 .libhero{background:linear-gradient(135deg,#fff8ea,#f3e3c2);border:1px solid #e3cf9f;border-radius:22px;padding:26px 18px;text-align:center;margin:12px 0}
 .libhero h2{margin:0 0 8px;font-size:28px;color:#6b4d1f}.libhero p{color:#8a6d3b;margin:0 0 16px}
@@ -116,7 +116,7 @@ h1 .ticon{width:28px!important;height:28px!important;vertical-align:-6px;margin-
 <div class="libhero"><h2>探索 AI 视频创作的无限可能</h2><p>发现、搜索和复用高质量 AI 视频提示词 · 共 377 条真实全文</p>
 <div class="libsearch"><input id="libHeroSearch" placeholder="搜索提示词，例如：雪山、情侣、自拍"><button id="libHeroGo">→</button></div>
 <div style="margin-top:14px;color:#6b4d1f">热门搜索：</div><div class="hotwords" id="hotWords"></div></div>
-<div id="libCats" class="hide"><div class="secttl">分类浏览</div><div class="libnav" id="catChips"></div></div>
+<div id="libCats"><div class="secttl">分类浏览</div><div class="libnav" id="catChips"></div></div>
 <div id="libSrcInfo" class="hide card"><b>下载与来源</b><p class="muted">apimodels/muse-video-prompts 205条（CC BY 4.0）· museaigen/awesome-muse-prompts 132条（MIT）· hungphamwp/bo-anh-dien-anh-ai 40条（MIT）。逐条保留作者与来源链接，点卡片「原帖」查看。</p></div>
 </div>
 <p class="intro2"><b>377 条</b> Muse 提示词，挑一条复制就能复刻。三个 GitHub 仓库合并：<b>apimodels/muse-video-prompts</b> 205 条视频提示词（CC BY 4.0 策展，归原作者）+ <b>museaigen/awesome-muse-prompts</b> 132 条（视频 120 + 图片 12，中英双语，MIT）+ <b>hungphamwp/bo-anh-dien-anh-ai</b> 40 条电影写真图片（都市夜 / 复古 / 史诗 / 浪漫 / 总裁 5 套 × 8 场景，需正脸参考图，MIT）。逐条保留作者与来源链接，可按来源筛选。</p>
@@ -716,16 +716,18 @@ window.toggleFav=function(i,btn){var k=favs.indexOf(i);if(k>=0)favs.splice(k,1);
 var _rp=window.renderPrompts;
 window.renderPrompts=function(){_rp(); if(favOnly){var cards=document.querySelectorAll('#pList .pcard');cards.forEach(function(c){var b=c.querySelector('.copybtn');var m=b&&b.getAttribute('onclick').match(/PROMPTS\[(\d+)\]/);if(!m||!favs.includes(+m[1]))c.style.display='none'})}
  document.querySelectorAll('#pList .pcard').forEach(function(c){if(c.querySelector('.favbtn'))return;var b=c.querySelector('.copybtn');var m=b&&b.getAttribute('onclick').match(/PROMPTS\[(\d+)\]/);if(!m)return;var i=+m[1];var fb=document.createElement('button');fb.className='favbtn';fb.textContent=favs.includes(i)?'♥ 已收藏':'♡ 收藏';fb.onclick=function(){toggleFav(i,fb)};c.querySelector('.pbody').prepend(fb)}); saveFavs()};
-function search(q){favOnly=false;var s=document.getElementById('pSearch');s.value=q;var h=document.getElementById('libHeroSearch');if(h)h.value=q;renderPrompts();document.getElementById('pList').scrollIntoView({behavior:'smooth'})}
+function search(q){favOnly=false;window.__catList=null;var s=document.getElementById('pSearch');s.value=q;var h=document.getElementById('libHeroSearch');if(h)h.value=q;renderPrompts();document.getElementById('pList').scrollIntoView({behavior:'smooth'})}
 ['雪山','海边','男友 POV','自拍','电影感','雨夜','猫'].forEach(function(w){var b=document.createElement('button');b.textContent=w;b.onclick=function(){search(w)};document.getElementById('hotWords').appendChild(b)});
 document.getElementById('libHeroGo').onclick=function(){search(document.getElementById('libHeroSearch').value)};
 document.getElementById('libHeroSearch').addEventListener('keydown',function(e){if(e.key==='Enter')search(this.value)});
-var cats={}; (window.PROMPTS||[]).forEach(function(p){cats[p.cat]=(cats[p.cat]||0)+1});
-Object.keys(cats).sort().forEach(function(c){var b=document.createElement('button');b.textContent=c+' '+cats[c];b.onclick=function(){search(c)};document.getElementById('catChips').appendChild(b)});
-var st=document.getElementById('statCats'); if(st&&Object.keys(cats).length)st.textContent=Object.keys(cats).length;
+var GROUPS=[['男友 POV',['男友 POV','男友POV']],['自拍 Vlog',['自拍Vlog','自拍 / Vlog']],['多镜头卡点',['多镜头卡点（参考图模板）']],['人像写真',['人像','时尚人像','时尚街拍','电影写真·都市夜','电影写真·复古','电影写真·史诗','电影写真·浪漫','电影写真·总裁']],['古风奇幻',['古风 / 历史','奇幻 / 动画 CG','古典油画','东方美学']],['舞蹈转场',['舞蹈','转场 / 变装']],['电影剧情',['电影感','怀旧','一句话 / 对话式','长视频 / 多段脚本','电影感 / 剧情','情绪特写']],['风光场景',['纪实 / 风光','冬日雪景','海边','夜景']],['创意其他',['创意风格','ASMR','电商海报','手势互动']]];
+window.__catList=null;
+var _rp2=window.renderPrompts; window.renderPrompts=function(){_rp2(); if(window.__catList){document.querySelectorAll('#pList .pcard').forEach(function(c){var b=c.querySelector('.copybtn');var m=b&&b.getAttribute('onclick').match(/PROMPTS\[(\d+)\]/);if(!m||!window.__catList.includes(PROMPTS[+m[1]].cat))c.style.display='none'});var vis=[...document.querySelectorAll('#pList .pcard')].filter(function(c){return c.style.display!=='none'}).length;var lc=document.getElementById('libCount');if(lc)lc.textContent='提示词库 '+vis+' / '+PROMPTS.length+' 条（粗分类）'}};
+GROUPS.forEach(function(g){var n=(window.PROMPTS||[]).filter(function(p){return g[1].includes(p.cat)}).length;var b=document.createElement('button');b.textContent=g[0]+' '+n;b.onclick=function(){favOnly=false;window.__catList=g[1];document.getElementById('pSearch').value='';renderPrompts();document.getElementById('pList').scrollIntoView({behavior:'smooth'})};document.getElementById('catChips').appendChild(b)});
+var st=document.getElementById('statCats'); if(st)st.textContent=GROUPS.length;
 document.querySelectorAll('#libNav button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#libNav button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
  if(b.dataset.q)search(b.dataset.q);
- else if(b.dataset.act==='home'||b.dataset.act==='all'){favOnly=false;document.getElementById('pSearch').value='';renderPrompts();window.scrollTo({top:0,behavior:'smooth'})}
+ else if(b.dataset.act==='home'||b.dataset.act==='all'){favOnly=false;window.__catList=null;document.getElementById('pSearch').value='';renderPrompts();window.scrollTo({top:0,behavior:'smooth'})}
  else if(b.dataset.act==='cats')document.getElementById('libCats').classList.toggle('hide');
  else if(b.dataset.act==='src')document.getElementById('libSrcInfo').classList.toggle('hide');
  else if(b.dataset.act==='fav'){favOnly=true;renderPrompts();document.getElementById('pList').scrollIntoView({behavior:'smooth'})}
