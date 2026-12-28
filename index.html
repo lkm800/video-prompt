@@ -116,7 +116,7 @@ h1 .ticon{width:28px!important;height:28px!important;vertical-align:-6px;margin-
 <div class="libhero"><h2>探索 AI 视频创作的无限可能</h2><p>发现、搜索和复用高质量 AI 视频提示词 · 共 377 条真实全文</p>
 <div class="libsearch"><input id="libHeroSearch" placeholder="搜索提示词，例如：雪山、情侣、自拍"><button id="libHeroGo">→</button></div>
 <div style="margin-top:14px;color:#6b4d1f">热门搜索：</div><div class="hotwords" id="hotWords"></div></div>
-<div id="libCats"><div class="secttl">分类浏览</div><div class="libnav" id="catChips"></div></div>
+<div id="libCats"><div class="libnav" id="catChips"></div></div>
 <div id="libSrcInfo" class="hide card"><b>下载与来源</b><p class="muted">apimodels/muse-video-prompts 205条（CC BY 4.0）· museaigen/awesome-muse-prompts 132条（MIT）· hungphamwp/bo-anh-dien-anh-ai 40条（MIT）。逐条保留作者与来源链接，点卡片「原帖」查看。</p></div>
 </div>
 <p class="intro2"><b>377 条</b> Muse 提示词，挑一条复制就能复刻。三个 GitHub 仓库合并：<b>apimodels/muse-video-prompts</b> 205 条视频提示词（CC BY 4.0 策展，归原作者）+ <b>museaigen/awesome-muse-prompts</b> 132 条（视频 120 + 图片 12，中英双语，MIT）+ <b>hungphamwp/bo-anh-dien-anh-ai</b> 40 条电影写真图片（都市夜 / 复古 / 史诗 / 浪漫 / 总裁 5 套 × 8 场景，需正脸参考图，MIT）。逐条保留作者与来源链接，可按来源筛选。</p>
@@ -745,6 +745,8 @@ var lc2=document.getElementById('libCount');if(lc2){lc2.textContent='全部提�
 document.querySelectorAll('#lib .card .row button').forEach(function(b){if(/随机|更新/.test(b.textContent)){b.style.cssText='padding:6px 12px;font-size:13px;border-radius:99px';bar.appendChild(b)}});
 var um=document.getElementById('updMsg');if(um){um.style.cssText='font-size:12px;margin:0;width:100%';bar.appendChild(um)}
 var hero=document.querySelector('.libhero');var ls=document.querySelector('.libsearch');if(hero&&ls)hero.insertBefore(bar,ls);
+// 分类框统一小尺寸整齐网格（2026-12-28）
+var gst=document.createElement('style');gst.textContent='#catChips{display:grid!important;grid-template-columns:repeat(3,1fr);gap:6px}#catChips button{height:36px;padding:0 4px!important;font-size:12px!important;border-radius:99px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}';document.head.appendChild(gst);
 saveFavs(); renderPrompts();
 })();
 </script><script>
