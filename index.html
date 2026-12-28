@@ -1356,51 +1356,7 @@ fetch('https://raw.githubusercontent.com/lkm800/video-prompt/main/custom-prompts
  arr.slice().reverse().forEach(function(p){p=norm(p);if(p.src==='我的添加')p.src='仓库同步';if(!PROMPTS.some(function(x){return x.id===p.id})){PROMPTS.unshift(p);added++}});
  if(added&&typeof renderPrompts==='function')renderPrompts();
 }).catch(function(){});
-// ---- 自定义添加表单 ----
-var nav=document.getElementById('libNav');
-if(nav&&!document.getElementById('libAddBtn')){
- var b=document.createElement('button');b.id='libAddBtn';b.textContent='＋ 自定义添加';
- b.onclick=function(){var f=document.getElementById('libAddForm');f.classList.toggle('hide');f.scrollIntoView({behavior:'smooth'})};
- nav.appendChild(b);
- var form=document.createElement('div');form.id='libAddForm';form.className='card hide';
- form.innerHTML='<b>自定义添加提示词</b><p class="muted">填好保存，先存本机立刻能在库里搜到；点「同步到仓库」确认后打开仓库页面提交，别人打开公版会自动拉到。图片/视频反推的结果也会问你要不要同步进来。</p>'
- +'<input id="laTitle" placeholder="标题（必填）">'
- +'<select id="laCat"><option>人物自拍</option><option>动作卡点</option><option>风格剧情</option><option>场景氛围</option><option>图片写真</option><option>文案脚本</option></select>'
- +'<textarea id="laText" placeholder="中文提示词（必填）" style="min-height:110px"></textarea>'
- +'<textarea id="laTextEn" placeholder="英文提示词（可不填）" style="min-height:70px"></textarea>'
- +'<input id="laVideo" placeholder="视频链接（可不填，http开头）">'
- +'<input id="laCover" placeholder="封面图片链接（可不填，http开头）">'
- +'<div class="row"><button class="on" id="laSave">保存到提示词库</button><button id="laExport">导出我的添加</button></div>'
- +'<div class="row" style="margin-top:6px"><button class="on" id="laSync">同步到仓库（自动带上）</button><button id="laClear">清空我的添加</button></div>'
- +'<p class="muted" id="laMsg"></p>';
- var hero=document.getElementById('libHero');hero.parentNode.insertBefore(form,hero.nextSibling);
- document.getElementById('laSave').onclick=function(){
-  var t=document.getElementById('laTitle').value.trim(),x=document.getElementById('laText').value.trim();
-  if(!t||!x){toast('标题和中文提示词都要填');return}
-  addCustomPrompt({title:t,cat:document.getElementById('laCat').value,text:x,textEn:document.getElementById('laTextEn').value.trim(),video:document.getElementById('laVideo').value.trim(),cover:document.getElementById('laCover').value.trim()});
-  document.getElementById('laMsg').textContent='已保存到提示词库（本机），搜索标题就能找到；要让别人也看到，点「同步到仓库」。';
- };
- document.getElementById('laExport').onclick=function(){
-  var a=load();if(!a.length){toast('还没有我的添加');return}
-  var blob=new Blob([JSON.stringify(a,null,2)],{type:'application/json'});var u=URL.createObjectURL(blob);
-  var l=document.createElement('a');l.href=u;l.download='custom-prompts.json';l.click();setTimeout(function(){URL.revokeObjectURL(u)},2000);
-  toast('已导出 custom-prompts.json');
- };
- document.getElementById('laSync').onclick=function(){
-  var a=load();if(!a.length){toast('还没有我的添加，先保存一条');return}
-  if(!confirm('同步到仓库 lkm800/video-prompt？\n会打开 GitHub 的 custom-prompts.json 编辑页（内容已复制），粘贴后点 Commit，别人打开公版就会自动拉到这 '+a.length+' 条。'))return;
-  var json=JSON.stringify(a,null,2);
-  if(typeof copyText==='function')copyText(json,'已复制自定义提示词JSON，粘贴到仓库文件里提交');
-  var url='https://github.com/lkm800/video-prompt/new/main?filename=custom-prompts.json';
-  if(json.length<6000)url+='&value='+encodeURIComponent(json);
-  window.open(url,'_blank');
- };
- document.getElementById('laClear').onclick=function(){
-  if(!confirm('清空本机「我的添加」？仓库里已同步的不受影响。'))return;
-  save([]);for(var i=PROMPTS.length-1;i>=0;i--)if(PROMPTS[i].src==='我的添加')PROMPTS.splice(i,1);
-  renderPrompts();toast('已清空我的添加');
- };
-}
+// 自定义添加那排已删（已联动不用显示），反推自动同步保留
 window.addCustomPrompt=function(p){
  var np=norm(p);var a=load();a.unshift(np);save(a);PROMPTS.unshift(np);
  if(typeof renderPrompts==='function')renderPrompts();
