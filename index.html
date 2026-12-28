@@ -151,8 +151,9 @@ h1 .ticon{width:28px!important;height:28px!important;vertical-align:-6px;margin-
 <style>.upd-day{border:1px solid #e3c87e;border-radius:12px;background:#fffdf8;margin:8px 0;overflow:hidden}.upd-head{width:100%;display:flex;align-items:center;gap:8px;padding:11px 12px;font-size:15px;font-weight:700;color:#6b4d1f;background:#f7e8c3;border:none;border-radius:0;text-align:left;min-height:44px}.upd-head .upd-cnt{font-size:12px;font-weight:400;color:#8a5a10;background:#fffdf4;border:1px solid #d9b96a;border-radius:99px;padding:2px 9px}.upd-head .upd-arrow{margin-left:auto;color:#9a6414;font-size:15px}.upd-day ul{margin:0;padding:8px 14px 10px 30px}.upd-day li{font-size:14px;line-height:1.65;color:#6b4d1f;margin:6px 0}</style>
 <div class="card" id="updHistory"><div class="secttl">最近更新</div>
 <p class="muted" style="margin:4px 2px 6px">按日期分组，最新在前；点日期可折叠/展开，默认只展开最新一天。</p>
-<div class="upd-day"><button type="button" class="upd-head" aria-expanded="true" aria-label="2026-12-28 更新，共 7 条，收起" onclick="updToggle(this)">2026-12-28<span class="upd-cnt">共 7 条</span><span class="upd-arrow" aria-hidden="true">▾</span></button>
+<div class="upd-day"><button type="button" class="upd-head" aria-expanded="true" aria-label="2026-12-28 更新，共 8 条，收起" onclick="updToggle(this)">2026-12-28<span class="upd-cnt">共 8 条</span><span class="upd-arrow" aria-hidden="true">▾</span></button>
 <ul>
+<li>修复提示词库/语录文案显示 0 条：数据本地兜底+备用源重试，377 条提示词与 24 条语录恢复。</li>
 <li>关于「最近更新」改按日期分组：每天一组带条数，默认只展开最新一天，点日期展开/收起；条目精简为一句话大概介绍，太细重复的合并删除。</li>
 <li>图片处理扩到十七个板块：新增裁剪、调整、美颜、滤镜、抠图换背景、拼图、加文字贴纸、边框、马赛克、证件照、老照片修复、压缩转格式、批量处理。</li>
 <li>滤镜扩至 180+ 款：收藏夹、相机滤镜（风格模拟非官方）等分类，缩略图预览。</li>
@@ -202,8 +203,8 @@ h1 .ticon{width:28px!important;height:28px!important;vertical-align:-6px;margin-
 <div id="pModal" class="pmodal hide" onclick="if(event.target===this)closeFull()"><div class="box"><b id="pmTitle"></b><p class="muted" id="pmMeta"></p><textarea id="pmText" readonly></textarea><div class="row"><button class="on" id="pmCopy">复制提示词</button><button id="pmCopyEn">复制英文版</button><button onclick="closeFull()">关闭</button></div></div></div>
 <div id="fViewer" class="fviewer hide"><b id="fvTitle" style="color:#fff"></b><img id="fvImg"><div class="row"><button onclick="fvStep(-1)">上一帧</button><button class="on" onclick="saveFrame(fvIdx)">保存图片</button><button onclick="fvStep(1)">下一帧</button><button onclick="closeViewer()">关闭</button></div></div>
 <div class="toast" id="toast"></div>
-<script src="prompts-data.js"></script><script>
-const PROMPTS=window.PROMPTS_DATA||[], QUOTES0=window.QUOTES_DATA||[];
+<script src="prompts-data.js?v=20261228b"></script><script>if(!window.PROMPTS_DATA||window.PROMPTS_DATA.length<377)document.write('<script src="https://cdn.jsdelivr.net/gh/lkm800/video-prompt@main/prompts-data.js"><\/script>')</script><script>
+const PROMPTS=window.PROMPTS_DATA||[];window.PROMPTS=PROMPTS;const QUOTES_FALLBACK=["生来未逢好时，爱时未遇对人，所到之处，皆是命运的安排，关于你的风景都成了我的曾经。", "就算错过了落日余晖，也还会遇见满天星辰，人生从来不会因为一回遗憾，就再也看不到好的风景。", "学着与不完美和解，接纳一切事与愿违，再继续向前走去。", "这个世界，从来都不缺少清醒的人，真正缺的，是能够温柔接住眼泪的人。", "装作安然无恙，内心却早已伤痕累累，有些苦楚，只能独自咽下，有些疲惫，只能独自扛着。", "并不是所有委屈都可以诉说，并不是所有心事都有人能理解，成年人的世界，从来都是默默自愈。", "人人都有难以言说的苦衷，事事都是身不由己，不说出口，不代表心里不痛，沉默，是成年人最后留给自己的体面。", "这一路走来，风里来雨里去，低头默默赶路，抬头仰望星空。不说心中的酸楚，不问世间冷暖，只愿心里有光，脚下有路。", "许多事看透了，许多事也看淡了，想说的话慢慢变少，藏在心里的却越来越多。", "有人懂我，是一种幸运；无人理解，也能从容地独自前行。", "不必埋怨世界太过现实，只怪曾经的自己太过天真。学会收好真心，让善良带上锋芒，世界反而会对你多一分尊重。", "很多时候，一句“我忘了”，其实是不想再提起；一句“算了吧”，看似是放下了，心里却仍有不甘。", "嘴上说记不清了，心里是不愿再翻旧账；嘴上说就这样吧，骨子里是低头却没放下。", "有些人走进你的生命，未必是为了陪你走到最后，而是为了让你成为如今这个更勇敢、更成熟的自己，继续走向更远的地方。", "人生没有撤回键，说出口的话、走过的弯路、爱过的人，都化作岁月里抹不去的印记。", "生活中，别人的话听听就好，不妄加评论，也不随意过问、介入。待人真诚是好事，但也要懂得分寸，别让自己陷入尴尬，也别让别人为难。", "每一站都有独特的风景，每一段路都有属于自己的成长。心怀期许，去看值得看的风景，也耐心等待值得等待的人。", "人生本就是为了取悦自己，不必被他人的眼光束缚。与其费尽心思讨好世界，不如好好善待自己一次。", "情绪珍贵，多靠近那些能让自己开心的人；时间宝贵，要留给真正懂你的人。", "人生没有重来，只有后来。可走到后来才明白，很多事情早已无法回头。最遗憾的是，当你终于看透生活、真正活明白时，岁月却早已带走了青春。", "生活未必每天都有新鲜感，安稳才最难得。那些没有太多情绪起伏、平静如常的日子，其实就已经很幸福了。", "生活忙忙碌碌，谁都会有疲惫的时候，只是每个人的宣泄方式不同，有的人选择沉默，懒得诉说。", "岁月不同，取舍各异。人生自有万般滋味，不必强求，随心就好。", "前路未必有答案，日子却要继续。纵然心里满是迷茫，也只能一边摸索，一边认真生活。"];const QUOTES0=(window.QUOTES_DATA&&window.QUOTES_DATA.length)?window.QUOTES_DATA:QUOTES_FALLBACK;
 const $=id=>document.getElementById(id);
 let curTab='rev',srcLabel='',skillLabel='';
 const ICON_G={rev:'<path d="M10 8.2v7.6L16.8 12z" fill="#B9975B"/>',lib:'<path d="M7.2 5.8h9.6v12.4H7.2zM10.2 5.8v12.4" fill="none" stroke="#B9975B" stroke-width="1.9" stroke-linejoin="round"/>',quote:'<path d="M6.2 6.8h11.6v8.6H10l-3.2 3v-3H6.2z" fill="none" stroke="#B9975B" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="11.1" r="1.15" fill="#B9975B"/><circle cx="12.6" cy="11.1" r="1.15" fill="#B9975B"/><circle cx="15.8" cy="11.1" r="1.15" fill="#B9975B"/>',skill:'<path d="M12 4.8l1.9 5.3 5.3 1.9-5.3 1.9L12 19.2l-1.9-5.3L4.8 12l5.3-1.9z" fill="#B9975B"/>',image:'<circle cx="15.6" cy="8.8" r="1.5" fill="#B9975B"/><path d="M5.8 18.2l4.6-5.4 3 3.4 2.4-2.8 2.4 4.8z" fill="none" stroke="#B9975B" stroke-width="1.9" stroke-linejoin="round"/>',upload:'<path d="M12 16.5V7.8M8.6 11l3.4-3.4L15.4 11" fill="none" stroke="#B9975B" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 17.8h12" stroke="#B9975B" stroke-width="1.9" stroke-linecap="round"/>',about:'<circle cx="12" cy="8" r="1.6" fill="#B9975B"/><path d="M12 11v6" stroke="#B9975B" stroke-width="2.2" stroke-linecap="round"/>',person:'<path d="M12 16.5V7.8M8.6 11l3.4-3.4L15.4 11" fill="none" stroke="#B9975B" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 17.8h12" stroke="#B9975B" stroke-width="1.9" stroke-linecap="round"/>'};function iconSvg(k,cls){return '<svg class="'+(cls||'ticon')+'" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.6" y="1.6" width="20.8" height="20.8" rx="6" fill="#FFFDF8" stroke="#B9975B" stroke-width="2"/>'+(ICON_G[k]||ICON_G.rev)+'</svg>'}
@@ -378,7 +379,7 @@ if(mode==='video'&&vidSub==='img'){copyText('视频图片版同步反推：我�
 if(mode==='video'){copyText('视频版反推：请识别我附上的视频，人物、服装、背景、动作、运镜全部按视频本身反推。每秒抽一帧、动作变化处加帧，自动识别每个动作细节：每个不同动作单独成段（可细到0.5秒），头部视线、表情、左右臂、掌心手指、躯干腰胯、双腿双脚、重心、幅度节奏逐项写清。用途：'+purpose+'。脸锁定主图不变，相似度100%。抽帧动作图作为动作参考图加进提示词最前面：顺序以图上编号为准、乱序也要按编号重排，附顺序拼图定顺序。输出细节拆解、逐秒时间轴、中文视频提示词一整段、英文提示词、负面提示词。'+extra);return}
 if(mode==='image'){copyText('请识别我附上的图片所有细节：人物外貌服装、场景、光线、构图、角度、色彩、质感，反推出精简版一整段提示词+细节拆解+英文提示词+负面提示词。'+extra);return}
 copyText('请按下面反推词识别我附上的图片所有细节，反推结果样式照结果范文一整段，整体关键词不要改变，只换识别到的姿势、发型、服装、背景、光线细节。'+extra+'\n\n【反推词】\n'+($('tplBox').value||curTpl())+'\n\n【结果范文】\n'+curFan()+douyinExamplesText())}
-let quotes=JSON.parse(localStorage.getItem('quotes')||'null')||QUOTES0.slice();
+let quotes=(function(){let saved=[];try{saved=JSON.parse(localStorage.getItem('quotes')||'[]')||[]}catch(e){}if(!Array.isArray(saved))saved=[];let merged=[];saved.concat(QUOTES0).forEach(function(q){if(q&&!merged.includes(q))merged.push(q)});try{localStorage.setItem('quotes',JSON.stringify(merged))}catch(e){}return merged})();
 function randQuote(){let q=quotes[Math.floor(Math.random()*quotes.length)];$('qText').textContent=q;$('qMeta').textContent='共 '+quotes.length+' 条文案'}
 function renderQuotes(){let k=$('qSearch').value;$('qList').innerHTML=quotes.filter(q=>q.includes(k)).map(q=>`<div class="card"><div>${q}</div><button onclick="copyText(this.parentNode.firstChild.textContent)">复制</button></div>`).join('')}
 function addQuote(){let v=$('qNew').value.trim();if(!v)return;quotes.unshift(v);localStorage.setItem('quotes',JSON.stringify(quotes));$('qNew').value='';renderQuotes();randQuote();toast('已添加')}
@@ -508,11 +509,11 @@ return fetch(LOG,{method:'POST',headers:{'Content-Type':'application/json'},body
 .tabs button.on{background:linear-gradient(90deg,#D9BA7D,#C3A15F);color:#fff}
 .tabs button.on svg *{stroke:#fff!important}
 .tabs button.on svg [fill="#B9975B"]{fill:#fff!important}
-#imgSubTabs{position:fixed;bottom:62px;left:10px;right:10px;z-index:998;display:none;background:#F7ECD2;border:1px solid #EADFC6;border-radius:28px;padding:6px;margin:0;gap:6px;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;box-sizing:border-box}
+#imgSubTabs{position:fixed;bottom:60px;left:10px;right:10px;z-index:998;display:none;background:#F7ECD2;border:1px solid #EADFC6;border-radius:24px;padding:4px;margin:0;gap:6px;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;box-sizing:border-box}
 #imgSubTabs::-webkit-scrollbar{display:none}
 body.zm-img #imgSubTabs{display:flex!important}
-#imgSubTabs button{flex:0 0 auto;height:40px;background:#FFFDF8;border:none;border-radius:99px;color:#6F5B3E;display:flex;align-items:center;justify-content:center;gap:4px;padding:0 14px;font-size:12px;white-space:nowrap;cursor:pointer}
-#imgSubTabs button svg{width:16px;height:16px;flex:0 0 16px}
+#imgSubTabs button{flex:0 0 auto;height:32px;box-sizing:border-box;background:#FFFDF8;border:none;border-radius:99px;color:#6F5B3E;display:flex;align-items:center;justify-content:center;gap:3px;padding:0 10px;font-size:11px;white-space:nowrap;cursor:pointer}
+#imgSubTabs button svg{width:14px;height:14px;flex:0 0 14px}
 #imgSubTabs button.on{background:linear-gradient(90deg,#D9BA7D,#C3A15F);color:#fff}
 body{padding-bottom:70px!important}
 body.zm-img{padding-bottom:128px!important}
