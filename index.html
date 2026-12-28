@@ -49,6 +49,7 @@ h1 .ticon{width:28px!important;height:28px!important;vertical-align:-6px;margin-
 #libCount{font-size:14.5px;font-weight:700;color:#3d2c14;margin-right:auto;white-space:nowrap}
 .libbar button{height:32px;padding:0 14px;font-size:13px;border-radius:99px;white-space:nowrap}
 #updMsg{font-size:11.5px;color:#8a6d3b;margin:0 0 8px;line-height:1.5}
+#cpSyncMsg{font-size:11.5px;color:#8a6d3b;margin:-4px 0 8px;line-height:1.5}
 .libsearch{display:flex;align-items:center;background:#fffdf8;border:1px solid #e3cf9f;border-radius:99px;height:52px;padding:5px;box-sizing:border-box}
 .libsearch input{flex:1;min-width:0;border:0;background:transparent;padding:0 12px;font-size:15px;outline:none;height:40px;margin:0}
 .libsearch button{flex:0 0 40px;width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#d9ba7d,#c3a15f);color:#fff;border:0;font-size:18px;padding:0}
@@ -271,6 +272,7 @@ h1 .ticon{width:28px!important;height:28px!important;vertical-align:-6px;margin-
 <section id="lib" class="hide">
 <div class="libbar"><b id="libCount">全部提示词 显示 377/377 条</b><button type="button" onclick="updateLib()">更新</button><button type="button" onclick="randPrompt()">随机一条</button></div>
 <p id="updMsg">上次更新 2026-12-28·共377条·点更新拉四仓库（含lkm800）</p>
+<p id="cpSyncMsg">公开提示词同步中…</p>
 <div class="libsearch"><input id="libHeroSearch" placeholder="搜索提示词，例如：雪山、自拍"><button id="libHeroGo" type="button" aria-label="搜索">→</button></div>
 <div class="hotrow"><span>热门搜索：</span><div class="hotwords" id="hotWords"></div></div>
 <div id="libCats"><div id="catChips"></div></div>
@@ -339,7 +341,7 @@ window.zmApiToggle=function(k,el){var d=document.getElementById('zmApiDetail');v
 <p class="muted" style="margin:4px 2px 6px">按日期分组，最新在前；点日期可折叠/展开，默认只展开最新一天。</p>
 <div class="upd-day"><button type="button" class="upd-head" aria-expanded="true" aria-label="2026-12-28 更新，共 35 条，收起" onclick="updToggle(this)">2026-12-28<span class="upd-cnt">共 35 条</span><span class="upd-arrow" aria-hidden="true">▾</span></button>
 <ul>
-<li>公开提示词空间/公版/APP三方实时同步：空间新增的公开提示词，公版/APP打开、回到前台、进提示词库页签自动同步显示；公版/APP反推或手动新增的公开提示词也自动同步回空间，不用点确认。</li>
+<li>公开提示词空间/公版/APP三方实时同步：空间新增的公开提示词，公版/APP打开、回到前台、进提示词库页签自动同步显示；公版/APP反推或手动新增的公开提示词也自动同步回空间，不用点确认。同步改云端+仓库多来源并行、哪个先到先显示，单个来源网络挂起/旧缓存空数据不再挡住其他来源，提示词库更新小字行显示同步状态与条数。</li>
 <li>关于页接口统计补离线数据，与空间版一样显示：顶部在线接口总共69个、离线总共59个模型/方法，五大板块每格同时显示在线与离线，点开详情也含离线，图片处理十七板块逐项显示在线与离线。</li>
 <li>语录文案所有按钮排全部一整排完整显示：今日上新/语录库/复制记录分段、随机语录/复制、同步语录/复制分享网址、每条语录的复制行（时间/复制次数/复制）、添加文案，同一行不换行、不重叠、不溢出，文字在各自框内居中；背景与最下面一排主导航不改。</li>
 <li>语录文案改第三种紧凑列表版（只改软件/公版）：今日上新/语录库/复制记录分段在上，搜索框在分段按钮下面，今日一句大卡带淡猫咪水印可保存图片，随机/复制一排，下方列表带复制次数；最下面一排主导航按钮不改。语录正文居中显示（今日一句大卡与列表正文居中，按钮与复制次数小字行不变）；编辑/删除等按钮文字在各自框内居中连排显示。</li>
@@ -1869,7 +1871,7 @@ function fpCandidates(text,board){
  return out;
 }
 function isDeleted(id,text,board,entryTime){
- if(id&&tomb.ids[id])return true;
+ if(id&&tomb.ids[id]){if(!(entryTime&&tomb.ids[id]&&entryTime>tomb.ids[id]))return true}
  if(!text)return false;
  var cands=fpCandidates(text,board);
  for(var i=0;i<cands.length;i++){
@@ -1878,7 +1880,7 @@ function isDeleted(id,text,board,entryTime){
  }
  return false;
 }
-window.__isSyncDeleted=function(id,text,board){return isDeleted(id,text,board,0)};
+window.__isSyncDeleted=function(id,text,board,entryTime){return isDeleted(id,text,board,entryTime||0)};
 function pruneList(key,boardOf){
  var a;try{a=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){return 0}
  if(!Array.isArray(a)||!a.length)return 0;
@@ -1960,7 +1962,15 @@ var KEY='lib_custom_v1';
 function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]}}
 function save(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){toast('本机空间不足，先导出备份（删除条目在空间里操作）')}}
 function norm(p){var isVid=p.kind==='image'?!!p.videoLocal:!!(p.video||p.videoLocal||p.kind==='video'||p.cat==='公开提示词·视频');var _txt=p.text||'';if((isVid||/【动作参考图】|顺序拼图/.test(_txt))&&window.normalizeVideoPromptText)_txt=normalizeVideoPromptText(_txt);return {id:p.id||('custom-'+Date.now()+'-'+Math.random().toString(36).slice(2,7)),src:'lkm800',cat:isVid?'公开提示词·视频':'公开提示词',title:p.title||'未命名提示词',text:_txt,textEn:p.textEn||'',video:p.video||'',videoLocal:!!p.videoLocal,cover:p.cover||p.thumb||'',refCover:p.refCover||'',thumb:p.cover||p.thumb||'',kind:isVid?'video':(p.kind||'image'),author:(window.__authorName?__authorName(p.author):(p.author||'@lkm800/video-prompt')),date:p.date||new Date().toISOString().slice(0,10),time:p.time||0,chars:_txt.length,ref:!!p.ref,aspect:p.aspect||'',url:(window.__realPostUrl?__realPostUrl({src:'lkm800',url:p.url||''}):(p.url||''))}}
-function updSyncCounts(){try{var n=PROMPTS.filter(function(x){return x.cat&&x.cat.indexOf('公开提示词')===0}).length;var e=document.getElementById('lkmRepoCount');if(e)e.textContent=n+' 条 · 公开提示词 · custom-prompts.json';var st=document.getElementById('statTotal');if(st)st.textContent=PROMPTS.length;var hp=document.querySelector('.libhero p');if(hp)hp.textContent=hp.textContent.replace(/共 \d+ 条/,'共 '+PROMPTS.length+' 条');var pt=document.querySelector('#pageTitle small');if(pt&&typeof curTab!=='undefined'&&curTab==='lib'&&/条/.test(pt.textContent))pt.textContent=PROMPTS.length+' 条';var chip=document.getElementById('revSyncChip');if(chip)chip.textContent='公开提示词 '+n;var rc=document.getElementById('lkmRepoCardCount');if(rc)rc.textContent=n+' 条';var ac=document.getElementById('allRepoCount');if(ac)ac.textContent=PROMPTS.length+' 条'}catch(e){}}
+function updSyncCounts(){try{var n=PROMPTS.filter(function(x){return x.cat&&x.cat.indexOf('公开提示词')===0}).length;var e=document.getElementById('lkmRepoCount');if(e)e.textContent=n+' 条 · 公开提示词 · custom-prompts.json';var st=document.getElementById('statTotal');if(st)st.textContent=PROMPTS.length;var hp=document.querySelector('.libhero p');if(hp)hp.textContent=hp.textContent.replace(/共 \d+ 条/,'共 '+PROMPTS.length+' 条');var pt=document.querySelector('#pageTitle small');if(pt&&typeof curTab!=='undefined'&&curTab==='lib'&&/条/.test(pt.textContent))pt.textContent=PROMPTS.length+' 条';var chip=document.getElementById('revSyncChip');if(chip)chip.textContent='公开提示词 '+n;var rc=document.getElementById('lkmRepoCardCount');if(rc)rc.textContent=n+' 条';var ac=document.getElementById('allRepoCount');if(ac)ac.textContent=PROMPTS.length+' 条';
+ /* 合并后立即刷新提示词库/关于页统计行与作者数(与refreshMeta同口径,不等2秒定时) */
+ var authors={'@lkm800/video-prompt':1};PROMPTS.forEach(function(p){if(p.author)authors[window.__authorName?__authorName(p.author):p.author]=1});
+ var stat='共 '+PROMPTS.length+' 条 · 视频 '+PROMPTS.filter(function(p){return p.kind==='video'}).length+' · 图片 '+PROMPTS.filter(function(p){return p.kind==='image'}).length+' · 带成片 '+PROMPTS.filter(function(p){return p.kind!=='image'&&!!(p.video||p.videoLocal)}).length+' · 需参考图 '+PROMPTS.filter(function(p){return !!p.ref}).length+' · 作者 '+Object.keys(authors).length+' 位 · 公开提示词 '+n+' 条';
+ var sl=document.getElementById('libStatLine');if(sl)sl.textContent=stat;
+ var als=document.getElementById('aboutLibStat');if(als)als.textContent='提示词库：'+stat;
+ var _al=document.getElementById('aboutAuthorList');if(_al){var _names=Object.keys(authors).sort(function(x,y){return x==='@lkm800/video-prompt'?-1:(y==='@lkm800/video-prompt'?1:x.localeCompare(y))});_al.textContent=_names.join('、');var _ac=document.getElementById('aboutAuthorCnt');if(_ac)_ac.textContent=_names.length}
+ var um=document.getElementById('updMsg');if(um&&um.textContent.indexOf('上次更新')===0)um.textContent='上次更新 2026-12-28·共'+PROMPTS.length+'条·点更新拉四仓库（含lkm800）';
+ }catch(e){}}
 window.updSyncCounts=updSyncCounts;setInterval(updSyncCounts,2000);
 var _rawMine=load(),_migChanged=false;
 _rawMine.forEach(function(p){if(p&&p.text&&!p.id){p.id='custom-'+Date.now()+'-'+Math.random().toString(36).slice(2,7);_migChanged=true}});
@@ -1994,7 +2004,7 @@ function cpMergeIntoPrompts(arr){
  var added=0,changed=false;
  items.slice().reverse().forEach(function(p){
   var np=norm(p);np.author=CP_AUTHOR;np.src='lkm800';np.cat=np.kind==='video'?'公开提示词·视频':'公开提示词';
-  if(window.__isSyncDeleted&&__isSyncDeleted(np.id,np.text,np.kind))return;
+  if(window.__isSyncDeleted&&__isSyncDeleted(np.id,np.text,np.kind,cpTime(np)))return;
   var dup=null;
   for(var k=0;k<PROMPTS.length;k++){var x=PROMPTS[k];if(x.id===np.id||(x.cat&&x.cat.indexOf('公开提示词')===0&&cpSimDup(x,np.text))){dup=x;break}}
   if(!dup){
@@ -2014,48 +2024,66 @@ function cpMergeIntoPrompts(arr){
  if(changed){updSyncCounts();if(typeof renderPrompts==='function')try{renderPrompts()}catch(e){}updSyncCounts()}
  return added;
 }
-function cpFetchCloud(){
+/* 每个来源单独超时(2026-12-28修复:此前无超时+等全部来源齐了才合并,云端或相对路径在手机网络挂起时,
+   仓库已拿到的公开提示词也被挡住不显示;相对路径返回旧缓存空数组[]也挡住后面的仓库来源) */
+function cpFetchJson(url,ms){
  if(!window.fetch)return Promise.reject(new Error('no fetch'));
- return fetch(CLOUD_CP_URL,{cache:'no-store'}).then(function(r){
-  if(r.status===404)return{items:[]};
+ var ctl=null,timer=null;
+ var opts={cache:'no-store'};
+ try{if(window.AbortController){ctl=new AbortController();opts.signal=ctl.signal}}catch(e){}
+ var p=fetch(url,opts).then(function(r){
+  if(r.status===404&&url===CLOUD_CP_URL)return{items:[]};
   if(!r.ok)throw new Error(r.status);
   return r.json();
- }).then(function(d){
+ });
+ var timeout=new Promise(function(_,rej){timer=setTimeout(function(){try{if(ctl)ctl.abort()}catch(e){}rej(new Error('timeout'))},ms||8000)});
+ return Promise.race([p,timeout]).then(function(d){clearTimeout(timer);return d},function(e){clearTimeout(timer);throw e});
+}
+function cpFetchCloud(){
+ return cpFetchJson(CLOUD_CP_URL,8000).then(function(d){
   var items=Array.isArray(d)?d:(d&&Array.isArray(d.items)?d.items:null);
   if(!items)throw new Error('bad cloud format');
   return items;
  });
 }
-function cpFetchRepo(){
- var urls=['custom-prompts.json','https://lkm800.github.io/video-prompt/custom-prompts.json','https://raw.githubusercontent.com/lkm800/video-prompt/main/custom-prompts.json','https://cdn.jsdelivr.net/gh/lkm800/video-prompt@main/custom-prompts.json'];
- function tryNext(i){
-  if(i>=urls.length||!window.fetch)return Promise.resolve(null);
-  return fetch(urls[i]+'?t='+Date.now(),{cache:'no-store'}).then(function(r){
-   if(!r.ok)throw new Error(r.status);
-   return r.json();
-  }).then(function(arr){
-   if(!Array.isArray(arr))throw new Error('bad repo format');
-   return arr;
-  }).catch(function(){return tryNext(i+1)});
- }
- return tryNext(0);
+var CP_REPO_URLS=['custom-prompts.json','https://lkm800.github.io/video-prompt/custom-prompts.json','https://raw.githubusercontent.com/lkm800/video-prompt/main/custom-prompts.json','https://cdn.jsdelivr.net/gh/lkm800/video-prompt@main/custom-prompts.json'];
+function cpFetchRepoOne(url){
+ return cpFetchJson(url+'?t='+Date.now(),8000).then(function(arr){
+  if(!Array.isArray(arr))throw new Error('bad repo format');
+  return arr;
+ });
 }
+function cpPublicCount(){return PROMPTS.filter(function(x){return x.cat&&x.cat.indexOf('公开提示词')===0}).length}
+function cpSetStatus(txt){try{var el=document.getElementById('cpSyncMsg');if(el)el.textContent=txt}catch(e){}}
+function cpNow(){var d=new Date();function p(x){return(x<10?'0':'')+x}return p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds())}
 function cpPending(){try{return localStorage.getItem('lib_custom_cloud_pending_v1')==='1'}catch(e){return false}}
 function cpSetPending(v){try{if(v)localStorage.setItem('lib_custom_cloud_pending_v1','1');else localStorage.removeItem('lib_custom_cloud_pending_v1')}catch(e){}}
 window.__refreshPublicPrompts=function(){
  if(_cpRefreshP)return _cpRefreshP;
- /* 两个来源都拉、拉齐后一次合并去重(顺序按time定,不受哪个先返回影响);任一失败另一来源照常合并,已有不清空 */
- var jobs=[
-  cpFetchCloud().catch(function(){return null}),
-  cpFetchRepo().catch(function(){return null})
- ];
- _cpRefreshP=Promise.all(jobs).then(function(rs){
+ /* 云端+仓库四个地址全部并行拉,哪个先回来先合并显示(按id/>=98%相似去重,顺序按time定);
+    任一来源空数组/旧数据/失败/挂起超时都不挡其他来源,已有不清空;状态写在提示词库更新小字行,不弹窗 */
+ cpSetStatus('公开提示词同步中…（现有 '+cpPublicCount()+' 条）');
+ var settled=0,okCount=0,total=1+CP_REPO_URLS.length;
+ function onOk(items){
+  okCount++;settled++;
+  try{if(items&&items.length)cpMergeIntoPrompts(items)}catch(e){}
+  updSyncCounts();
+  cpSetStatus('公开提示词已同步 '+cpPublicCount()+' 条 · 共 '+PROMPTS.length+' 条 · '+cpNow()+(settled<total?'（其余来源同步中…）':''));
+ }
+ function onFail(){
+  settled++;
+  if(settled>=total){
+   if(okCount)cpSetStatus('公开提示词已同步 '+cpPublicCount()+' 条 · 共 '+PROMPTS.length+' 条 · '+cpNow());
+   else cpSetStatus('公开提示词同步没成功（网络不通），现有 '+cpPublicCount()+' 条 · 共 '+PROMPTS.length+' 条，点「更新」重试或等60秒自动重试');
+  }
+ }
+ var jobs=[cpFetchCloud().then(onOk,onFail)];
+ CP_REPO_URLS.forEach(function(u){jobs.push(cpFetchRepoOne(u).then(onOk,onFail))});
+ _cpRefreshP=Promise.all(jobs).then(function(){
   _cpRefreshP=null;
-  var all=(rs[0]||[]).concat(rs[1]||[]);
-  if(all.length)cpMergeIntoPrompts(all);
   updSyncCounts();
   if(cpPending())cpPushCloud(); /* 上次写回失败静默重试,不弹窗打扰 */
-  return !!(rs[0]||rs[1]);
+  return okCount>0;
  }).catch(function(){_cpRefreshP=null;return false});
  return _cpRefreshP;
 };
@@ -2070,7 +2098,7 @@ function cpDedupeItems(items){
  (items||[]).forEach(function(p){
   if(!p||p.deleted||!p.text)return;
   var it=cpSerialize(p);
-  if(window.__isSyncDeleted&&__isSyncDeleted(it.id,it.text,it.kind))return;
+  if(window.__isSyncDeleted&&__isSyncDeleted(it.id,it.text,it.kind,it.time||0))return;
   var dup=null;
   for(var k=0;k<out.length;k++){if(out[k].id===it.id||cpSimDup(out[k],it.text)){dup=out[k];break}}
   if(!dup)out.push(it);else cpFillMissing(dup,it);
@@ -2108,7 +2136,7 @@ function cpPushCloud(){
  return _cpPushP;
 }
 window.__pushPublicPromptsCloud=cpPushCloud;
-__refreshPublicPrompts();setInterval(__refreshPublicPrompts,60000);document.addEventListener('visibilitychange',function(){if(!document.hidden)__refreshPublicPrompts()});document.querySelectorAll('.tabs button').forEach(function(b){if(b.dataset.t==='lib')b.addEventListener('click',function(){__refreshPublicPrompts()})});
+__refreshPublicPrompts();setInterval(__refreshPublicPrompts,60000);document.addEventListener('visibilitychange',function(){if(!document.hidden)__refreshPublicPrompts()});document.querySelectorAll('.tabs button').forEach(function(b){if(b.dataset.t==='lib')b.addEventListener('click',function(){__refreshPublicPrompts()})});document.querySelectorAll('button[onclick*="updateLib"]').forEach(function(b){b.addEventListener('click',function(){__refreshPublicPrompts()})});
 // 自定义添加那排已删（已联动不用显示），反推自动同步保留
 // ===== 原视频本机保存（2026-12-28）：IndexedDB 存 Blob，不塞 localStorage =====
 // 视频只保存在本机浏览器/APP内；仓库 custom-prompts.json 同步只有封面和文字（仓库存不了视频文件）。
