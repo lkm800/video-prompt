@@ -151,8 +151,9 @@ h1 .ticon{width:28px!important;height:28px!important;vertical-align:-6px;margin-
 <style>.upd-day{border:1px solid #e3c87e;border-radius:12px;background:#fffdf8;margin:8px 0;overflow:hidden}.upd-head{width:100%;display:flex;align-items:center;gap:8px;padding:11px 12px;font-size:15px;font-weight:700;color:#6b4d1f;background:#f7e8c3;border:none;border-radius:0;text-align:left;min-height:44px}.upd-head .upd-cnt{font-size:12px;font-weight:400;color:#8a5a10;background:#fffdf4;border:1px solid #d9b96a;border-radius:99px;padding:2px 9px}.upd-head .upd-arrow{margin-left:auto;color:#9a6414;font-size:15px}.upd-day ul{margin:0;padding:8px 14px 10px 30px}.upd-day li{font-size:14px;line-height:1.65;color:#6b4d1f;margin:6px 0}</style>
 <div class="card" id="updHistory"><div class="secttl">最近更新</div>
 <p class="muted" style="margin:4px 2px 6px">按日期分组，最新在前；点日期可折叠/展开，默认只展开最新一天。</p>
-<div class="upd-day"><button type="button" class="upd-head" aria-expanded="true" aria-label="2026-12-28 更新，共 8 条，收起" onclick="updToggle(this)">2026-12-28<span class="upd-cnt">共 8 条</span><span class="upd-arrow" aria-hidden="true">▾</span></button>
+<div class="upd-day"><button type="button" class="upd-head" aria-expanded="true" aria-label="2026-12-28 更新，共 9 条，收起" onclick="updToggle(this)">2026-12-28<span class="upd-cnt">共 9 条</span><span class="upd-arrow" aria-hidden="true">▾</span></button>
 <ul>
+<li>图片处理底部两排高矮与其它板块统一，第二排胶囊完整显示不裁切。</li>
 <li>修复提示词库/语录文案显示 0 条：数据本地兜底+备用源重试，377 条提示词与 24 条语录恢复。</li>
 <li>关于「最近更新」改按日期分组：每天一组带条数，默认只展开最新一天，点日期展开/收起；条目精简为一句话大概介绍，太细重复的合并删除。</li>
 <li>图片处理扩到十七个板块：新增裁剪、调整、美颜、滤镜、抠图换背景、拼图、加文字贴纸、边框、马赛克、证件照、老照片修复、压缩转格式、批量处理。</li>
@@ -509,14 +510,14 @@ return fetch(LOG,{method:'POST',headers:{'Content-Type':'application/json'},body
 .tabs button.on{background:linear-gradient(90deg,#D9BA7D,#C3A15F);color:#fff}
 .tabs button.on svg *{stroke:#fff!important}
 .tabs button.on svg [fill="#B9975B"]{fill:#fff!important}
-#imgSubTabs{position:fixed;bottom:60px;left:10px;right:10px;z-index:998;display:none;background:#F7ECD2;border:1px solid #EADFC6;border-radius:24px;padding:4px;margin:0;gap:6px;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;box-sizing:border-box}
+#imgSubTabs{position:fixed;bottom:60px;height:40px;left:10px;right:10px;z-index:998;display:none;background:#F7ECD2;border:1px solid #EADFC6;border-radius:24px;padding:4px;margin:0;gap:6px;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;box-sizing:border-box}
 #imgSubTabs::-webkit-scrollbar{display:none}
 body.zm-img #imgSubTabs{display:flex!important}
-#imgSubTabs button{flex:0 0 auto;height:32px;box-sizing:border-box;background:#FFFDF8;border:none;border-radius:99px;color:#6F5B3E;display:flex;align-items:center;justify-content:center;gap:3px;padding:0 10px;font-size:11px;white-space:nowrap;cursor:pointer}
+#imgSubTabs button{flex:0 0 auto;height:30px;box-sizing:border-box;background:#FFFDF8;border:none;border-radius:99px;color:#6F5B3E;display:flex;align-items:center;justify-content:center;gap:3px;padding:0 10px;font-size:11px;white-space:nowrap;cursor:pointer}
 #imgSubTabs button svg{width:14px;height:14px;flex:0 0 14px}
 #imgSubTabs button.on{background:linear-gradient(90deg,#D9BA7D,#C3A15F);color:#fff}
 body{padding-bottom:70px!important}
-body.zm-img{padding-bottom:128px!important}
+body.zm-img{padding-bottom:118px!important}
 </style><script>(function(){document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.tabs button');if(b)document.body.classList.toggle('zm-img',b.dataset.t==='img')});var img=document.getElementById('img');if(img&&!img.classList.contains('hide'))document.body.classList.add('zm-img')})();</script><script id="zm-pub-detect">/*公版自动识别加满: 多方法自动轮换兜底, 哪个失败跳下一个, 进度详情显示当前方法*/
 (function(){
 function $(id){return document.getElementById(id)}
