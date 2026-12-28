@@ -503,21 +503,21 @@ return fetch(LOG).then(function(r){return r.ok?r.json():{items:[]}}).catch(funct
 var items=Array.isArray(old.items)?old.items:[];items.push(rec);
 return fetch(LOG,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:items.slice(-500)})})})}).catch(function(){});
 }catch(e){}})();</script><style id="zm-bottom-space">/*底部两排与空间一模一样: 子板块横滑排+六主页签排*/
-.tabs{position:fixed!important;top:auto!important;bottom:0;left:0;right:0;height:60px;z-index:999;background:#FFFDF8;border-top:1px solid #EADFC6;display:grid;grid-template-columns:repeat(6,1fr);gap:2px;padding:4px 6px;margin:0!important;box-sizing:border-box}
-.tabs button{background:transparent;border:none;border-radius:16px;color:#6F5B3E;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:2px 0;font-size:11px;letter-spacing:0;white-space:nowrap;min-width:0;overflow:hidden;cursor:pointer}
-.tabs button svg{width:22px;height:22px;flex:0 0 22px;display:block}
+.tabs{position:fixed!important;top:auto!important;bottom:0;left:0;right:0;height:calc(60px + env(safe-area-inset-bottom,0px));z-index:999;background:#FFFDF8;border-top:1px solid #EADFC6;display:grid;grid-template-columns:repeat(6,1fr);gap:2px;padding:4px 6px calc(4px + env(safe-area-inset-bottom,0px));margin:0!important;box-sizing:border-box}
+.tabs button{background:transparent;border:none;border-radius:16px;color:#6F5B3E;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:2px 0;font-size:10px;letter-spacing:0;white-space:nowrap;min-width:0;overflow:hidden;cursor:pointer}
+.tabs button svg{width:18px;height:18px;flex:0 0 18px;display:block}
 .tabs button svg rect{display:none}
 .tabs button.on{background:linear-gradient(90deg,#D9BA7D,#C3A15F);color:#fff}
 .tabs button.on svg *{stroke:#fff!important}
 .tabs button.on svg [fill="#B9975B"]{fill:#fff!important}
-#imgSubTabs{position:fixed;bottom:60px;height:40px;left:10px;right:10px;z-index:998;display:none;background:#F7ECD2;border:1px solid #EADFC6;border-radius:24px;padding:4px;margin:0;gap:6px;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;box-sizing:border-box}
+#imgSubTabs{position:fixed;bottom:calc(60px + env(safe-area-inset-bottom,0px));height:40px;left:10px;right:10px;z-index:998;display:none;background:#F7ECD2;border:1px solid #EADFC6;border-radius:24px;padding:4px;margin:0;gap:6px;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;box-sizing:border-box}
 #imgSubTabs::-webkit-scrollbar{display:none}
 body.zm-img #imgSubTabs{display:flex!important}
 #imgSubTabs button{flex:0 0 auto;height:30px;box-sizing:border-box;background:#FFFDF8;border:none;border-radius:99px;color:#6F5B3E;display:flex;align-items:center;justify-content:center;gap:3px;padding:0 10px;font-size:11px;white-space:nowrap;cursor:pointer}
 #imgSubTabs button svg{width:14px;height:14px;flex:0 0 14px}
 #imgSubTabs button.on{background:linear-gradient(90deg,#D9BA7D,#C3A15F);color:#fff}
-body{padding-bottom:70px!important}
-body.zm-img{padding-bottom:118px!important}
+body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))!important}
+body.zm-img{padding-bottom:calc(108px + env(safe-area-inset-bottom,0px))!important}
 </style><script>(function(){document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.tabs button');if(b)document.body.classList.toggle('zm-img',b.dataset.t==='img')});var img=document.getElementById('img');if(img&&!img.classList.contains('hide'))document.body.classList.add('zm-img')})();</script><script id="zm-pub-detect">/*公版自动识别加满: 多方法自动轮换兜底, 哪个失败跳下一个, 进度详情显示当前方法*/
 (function(){
 function $(id){return document.getElementById(id)}
