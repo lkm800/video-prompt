@@ -327,7 +327,7 @@ window.zmApiToggle=function(k,el){var d=document.getElementById('zmApiDetail');v
 </div>
 <div class="card"><div class="secttl">功能介绍</div>
 <p class="intro2" style="font-size:14px"><b>反推提示词</b>：抖音AI图片专区（正常版/酒窝版固定模板）、图片反推、视频反推（视频版/视频图片版，抽帧识别每个动作）；抖音专区、图片、视频反推都是在线版（33个免费接口轮换，不用登录绑卡）与离线版（6个模型本地生成）并排一排，任选其一。<span class="demo-badge" style="margin-left:0">已收录示范 <b data-demo-count>27</b> 条</span>（参考样本库：收录的好提示词样本，反推提示词按这些样本的格式生成；示范不用确认自动三方同步，空间/公版/APP 新增示范自动同步到另外两处，生成时实时调用最新示范）。</p>
-<p class="intro2" style="font-size:14px"><b>提示词库</b>：377 条 Muse 提示词，搜索、分类、随机、复制就能复刻；图片/视频反推完自动同步到「公开提示词」分类（视频类「公开提示词·视频」），抖音AI图片专区结果单独记录为示范样本、不进提示词库。视频反推同步的条目详情里可直接播放原视频，封面图同时显示、可点开全屏；原视频保存在本机浏览器/APP内，仓库 custom-prompts.json 同步只有封面和文字（仓库存不了视频文件），换设备打开时在详情里点「补传视频」重新绑定即可。图片类卡片封面带绿色「图片」徽章，小按钮行可点「成图」全屏看图（反推图片同步条目同样显示，来源 lkm800/video-prompt、作者@lkm800/video-prompt）。</p>
+<p class="intro2" style="font-size:14px"><b>提示词库</b>：377 条 Muse 提示词，搜索、分类、随机、复制就能复刻；图片/视频反推完自动同步到「公开提示词」分类（视频类「公开提示词·视频」），抖音AI图片专区结果单独记录为示范样本、不进提示词库。视频反推同步的条目详情里可直接播放原视频，封面图同时显示、可点开全屏。原图/原视频原画质同步：你给的图/视频是什么样就同步多清晰，原始文件不缩放不重编码分片同步（列表封面小图只作快速预览，详情成图/封面/主图与全屏、原视频播放都用原文件，换设备自动下载原文件播放，不用补传；同步失败自动重试并明说状态，旧条目无原文件时明说封面已压缩）。图片类卡片封面带绿色「图片」徽章，小按钮行可点「成图」全屏看图（反推图片同步条目同样显示，来源 lkm800/video-prompt、作者@lkm800/video-prompt）。</p>
 <p class="intro2" style="font-size:14px"><b>语录文案</b>：今日上新/语录库/复制记录分段在上，搜索框在分段按钮下面，今日一句大卡与列表语录正文居中显示，今日一句大卡可保存图片，随机/复制一排，下方紧凑列表带复制次数；语录所有按钮排（分段、随机/复制、同步语录/复制分享网址、每条复制行、添加文案）全部一整排完整显示，不换行不重叠不溢出，文字在框内居中；可同步仓库最新语录、复制分享网址、添加自己的文案。</p>
 <p class="intro2" style="font-size:14px"><b>技能入口</b>：长视频拼接、火柴人故事、电影级视频、热舞导演、电影写真五技能，填好复制指令发聊天就开工。</p>
 <p class="intro2" style="font-size:14px"><b>图片处理</b>：AI智能画质修复、扩图、AI改图、涂抹修复、裁剪、调整、美颜、滤镜、抠图换背景、拼图、加文字贴纸、边框、马赛克、证件照、老照片修复、压缩转格式、批量处理十七个板块，各自独立选图互不干扰；APP 里是离线模型本地处理，网页版是轻量画布处理。</p>
@@ -339,9 +339,9 @@ window.zmApiToggle=function(k,el){var d=document.getElementById('zmApiDetail');v
 <style>.upd-day{border:1px solid #e3c87e;border-radius:12px;background:#fffdf8;margin:8px 0;overflow:hidden}.upd-head{width:100%;display:flex;align-items:center;gap:8px;padding:11px 12px;font-size:15px;font-weight:700;color:#6b4d1f;background:#f7e8c3;border:none;border-radius:0;text-align:left;min-height:44px}.upd-head .upd-cnt{font-size:12px;font-weight:400;color:#8a5a10;background:#fffdf4;border:1px solid #d9b96a;border-radius:99px;padding:2px 9px}.upd-head .upd-arrow{margin-left:auto;color:#9a6414;font-size:15px}.upd-day ul{margin:0;padding:8px 14px 10px 30px}.upd-day li{font-size:14px;line-height:1.65;color:#6b4d1f;margin:6px 0}</style>
 <div class="card" id="updHistory"><div class="secttl">最近更新</div>
 <p class="muted" style="margin:4px 2px 6px">按日期分组，最新在前；点日期可折叠/展开，默认只展开最新一天。</p>
-<div class="upd-day"><button type="button" class="upd-head" aria-expanded="true" aria-label="2026-12-28 更新，共 35 条，收起" onclick="updToggle(this)">2026-12-28<span class="upd-cnt">共 35 条</span><span class="upd-arrow" aria-hidden="true">▾</span></button>
+<div class="upd-day"><button type="button" class="upd-head" aria-expanded="true" aria-label="2026-12-28 更新，共 36 条，收起" onclick="updToggle(this)">2026-12-28<span class="upd-cnt">共 36 条</span><span class="upd-arrow" aria-hidden="true">▾</span></button>
 <ul>
-<li>同步图片/视频清晰：封面自适应高清生成（640宽起、过大自动降档保证同步成功），视频抽帧提到640宽，卡片/详情/全屏不再发糊；旧封面已压缩无法变清晰，新同步的图片/视频封面更清晰（原视频仍存本机，换设备需补传）。</li><li>示范提示词不用确认自动三方同步：空间/公版/APP 任意一处新增示范，自动同步到另外两处（打开、回前台、每60秒、生成前自动对账，失败自动重试），计数与生成调用的示范原文立即更新，不用点确认、不用刷新打包。</li><li>公开提示词空间/公版/APP三方实时同步：空间新增的公开提示词，公版/APP打开、回到前台、进提示词库页签自动同步显示；公版/APP反推或手动新增的公开提示词也自动同步回空间，不用点确认。同步改云端+仓库多来源并行、哪个先到先显示，单个来源网络挂起/旧缓存空数据不再挡住其他来源，提示词库更新小字行显示同步状态与条数。</li>
+<li>原图/原视频原画质同步：给的图/视频是什么样就同步多清晰，原始文件不缩放不重编码，封面、图片、视频都清晰（列表封面小图只作快速预览，详情成图/封面/主图与全屏、原视频播放用原文件，换设备自动下载不用补传，失败自动重试明说状态；旧条目封面已压缩无法变清晰，明说不冒充原图）。</li><li>同步图片/视频封面预览清晰：列表封面小图自适应高清生成保证同步成功，视频抽帧封面预览更清晰；详情与全屏看原文件原画质。</li><li>示范提示词不用确认自动三方同步：空间/公版/APP 任意一处新增示范，自动同步到另外两处（打开、回前台、每60秒、生成前自动对账，失败自动重试），计数与生成调用的示范原文立即更新，不用点确认、不用刷新打包。</li><li>公开提示词空间/公版/APP三方实时同步：空间新增的公开提示词，公版/APP打开、回到前台、进提示词库页签自动同步显示；公版/APP反推或手动新增的公开提示词也自动同步回空间，不用点确认。同步改云端+仓库多来源并行、哪个先到先显示，单个来源网络挂起/旧缓存空数据不再挡住其他来源，提示词库更新小字行显示同步状态与条数。</li>
 <li>关于页接口统计补离线数据，与空间版一样显示：顶部在线接口总共69个、离线总共59个模型/方法，五大板块每格同时显示在线与离线，点开详情也含离线，图片处理十七板块逐项显示在线与离线。</li>
 <li>语录文案所有按钮排全部一整排完整显示：今日上新/语录库/复制记录分段、随机语录/复制、同步语录/复制分享网址、每条语录的复制行（时间/复制次数/复制）、添加文案，同一行不换行、不重叠、不溢出，文字在各自框内居中；背景与最下面一排主导航不改。</li>
 <li>语录文案改第三种紧凑列表版（只改软件/公版）：今日上新/语录库/复制记录分段在上，搜索框在分段按钮下面，今日一句大卡带淡猫咪水印可保存图片，随机/复制一排，下方列表带复制次数；最下面一排主导航按钮不改。语录正文居中显示（今日一句大卡与列表正文居中，按钮与复制次数小字行不变）；编辑/删除等按钮文字在各自框内居中连排显示。</li>
@@ -884,11 +884,11 @@ $('pList').innerHTML='<div class="pgrid">'+list.slice(0,80).map(p=>{let i=PROMPT
 let top=[p.seconds?p.seconds+' 秒':'',p.aspect||''].filter(Boolean).join(' · ');
 let thumb=p.thumb?`<img loading="lazy" src="${p.thumb}" alt="${esc(p.title)}">`:`<div class="ph">${iconSvg(p.kind==='image'?'image':'rev','')}<small>${p.kind==='image'?'图片提示词':'视频提示词'}</small></div>`;
 let prev=esc((p.text||'').replace(/\*\*/g,'').replace(/\s+/g,' ').slice(0,110));
-return `<div class="pcard"><div class="pthumb">${thumb}${top?`<span class="pbadge tl">${esc(top)}</span>`:''}${p.kind==='image'?'<span class="pbadge img">图片</span>':((p.video||p.videoLocal)?'<span class="pplay">▶</span>':'')}${p.ref?'<span class="pbadge ref">需参考图</span>':''}</div><div class="pbody"><span class="badge src-${p.src}">${(p.src==='lkm800'||p.src==='我的添加')?'lkm800/video-prompt':p.src}</span><div class="muted">${esc(__catLabel(p))}${(p.id&&p.src!=='lkm800'&&p.src!=='我的添加')?' · '+esc(p.id):''}</div><b class="ptitle">${esc(p.title)}</b>${(p.author||p.date)?`<div class="muted">${esc(__authorLabel(p))}</div>`:''}<div class="muted">${(p.textEn||'').trim()?'中英双语':'中文'} ${p.chars||(p.text||'').length} 字</div><p class="pprev">${prev}…</p><button class="on copybtn" onclick="copyText(PROMPTS[${i}].text)">⧉ 复制提示词</button><div class="row"><button onclick="showFull(${i})">看全文</button>${__realPostUrl(p)?`<button onclick="window.open(__realPostUrl(PROMPTS[${i}]),'_blank')">原帖 ↗</button>`:''}${p.kind==='image'?(__chengtuSrc(p)?`<button onclick="openChengtu(${i})">成图 ↗</button>`:''):((p.video||p.videoLocal)?`<button onclick="showFull(${i})">播放视频</button>`:'')}</div></div></div>`}).join('')+'</div>'+(list.length>80?'<p class="muted">只显示前80条，搜索缩小范围</p>':'')}
+return `<div class="pcard"><div class="pthumb">${thumb}${top?`<span class="pbadge tl">${esc(top)}</span>`:''}${p.kind==='image'?'<span class="pbadge img">图片</span>':((p.video||p.videoLocal||(p.media&&p.media.video))?'<span class="pplay">▶</span>':'')}${p.ref?'<span class="pbadge ref">需参考图</span>':''}</div><div class="pbody"><span class="badge src-${p.src}">${(p.src==='lkm800'||p.src==='我的添加')?'lkm800/video-prompt':p.src}</span><div class="muted">${esc(__catLabel(p))}${(p.id&&p.src!=='lkm800'&&p.src!=='我的添加')?' · '+esc(p.id):''}</div><b class="ptitle">${esc(p.title)}</b>${(p.author||p.date)?`<div class="muted">${esc(__authorLabel(p))}</div>`:''}<div class="muted">${(p.textEn||'').trim()?'中英双语':'中文'} ${p.chars||(p.text||'').length} 字</div><p class="pprev">${prev}…</p><button class="on copybtn" onclick="copyText(PROMPTS[${i}].text)">⧉ 复制提示词</button><div class="row"><button onclick="showFull(${i})">看全文</button>${__realPostUrl(p)?`<button onclick="window.open(__realPostUrl(PROMPTS[${i}]),'_blank')">原帖 ↗</button>`:''}${p.kind==='image'?(__chengtuSrc(p)?`<button onclick="openChengtu(${i})">成图 ↗</button>`:''):((p.video||p.videoLocal||(p.media&&p.media.video))?`<button onclick="showFull(${i})">播放视频</button>`:'')}</div></div></div>`}).join('')+'</div>'+(list.length>80?'<p class="muted">只显示前80条，搜索缩小范围</p>':'')}
 function showFull(i){let p=PROMPTS[i];$('pmTitle').textContent=p.title;$('pmMeta').textContent=[p.src,p.cat,p.id,p.author,p.date,p.aspect].filter(Boolean).join(' · ');$('pmText').value=p.text||'';$('pmCopy').onclick=()=>copyText(p.text);let en=$('pmCopyEn');en.classList.toggle('hide',!p.textEn);en.onclick=()=>copyText(p.textEn);$('pModal').classList.remove('hide')}
 function closeFull(){$('pModal').classList.add('hide')}
 function randPrompt(){let p=PROMPTS[Math.floor(Math.random()*PROMPTS.length)];$('pSearch').value=p.title;renderPrompts()}
-async function updateLib(){toast('正在同步提示词库…');$('updMsg').textContent='更新中…';try{let r=await fetch('https://raw.githubusercontent.com/apimodels/muse-video-prompts/main/data/prompts.json');let d=await r.json();let own=0,added=0;try{let r2=await fetch('https://raw.githubusercontent.com/lkm800/video-prompt/main/custom-prompts.json?t='+Date.now());let arr=r2.ok?await r2.json():[];if(Array.isArray(arr)){own=arr.filter(function(p){return p&&!p.deleted}).length;arr.slice().reverse().forEach(function(p){if(p&&p.deleted){if(window.__syncDeletedApply)__syncDeletedApply([p]);return}if(p&&p.id&&!(window.__isSyncDeleted&&__isSyncDeleted(p.id,p.text,''))&&!PROMPTS.some(function(x){return x.id===p.id})){PROMPTS.unshift({id:p.id,src:'lkm800',cat:(p.kind==='image'?!!p.videoLocal:!!(p.video||p.videoLocal||p.kind==='video'))?'公开提示词·视频':'公开提示词',title:p.title||'未命名提示词',text:((p.kind==='image'?!!p.videoLocal:!!(p.video||p.videoLocal||p.kind==='video'))&&window.normalizeVideoPromptText)?normalizeVideoPromptText(p.text||''):(p.text||''),textEn:p.textEn||'',video:p.video||'',videoLocal:!!p.videoLocal,cover:p.cover||p.thumb||'',refCover:p.refCover||'',thumb:p.cover||p.thumb||'',kind:((p.kind==='image'&&!p.videoLocal)?'image':((p.video||p.videoLocal||p.kind==='video')?'video':(p.kind||'image'))),author:(window.__authorName?__authorName(p.author):(p.author||'@lkm800/video-prompt')),date:p.date||'',chars:(((p.kind==='image'?!!p.videoLocal:!!(p.video||p.videoLocal||p.kind==='video'))&&window.normalizeVideoPromptText)?normalizeVideoPromptText(p.text||''):(p.text||'')).length,ref:!!p.ref,aspect:p.aspect||'',url:(window.__realPostUrl?__realPostUrl({src:'lkm800',url:p.url||''}):(p.url||''))});added++}})}}catch(e){}renderPrompts();if(window.updSyncCounts)updSyncCounts();$('updMsg').textContent='仓库最新 '+d.length+' 条（apimodels）+ lkm800/video-prompt '+own+' 条（新增合并 '+added+' 条），本地共 '+PROMPTS.length+' 条，更新时间 '+new Date().toLocaleString();toast('提示词库已同步，本地共 '+PROMPTS.length+' 条')}catch(e){toast('提示词库同步失败，已保留当前版');$('updMsg').textContent='更新失败，已保留当前 '+PROMPTS.length+' 条';onlineFailPopup('在线更新提示词库',(e&&e.message?e.message:'网络不通')+'，已保留当前 '+PROMPTS.length+' 条')}}
+async function updateLib(){toast('正在同步提示词库…');$('updMsg').textContent='更新中…';try{let r=await fetch('https://raw.githubusercontent.com/apimodels/muse-video-prompts/main/data/prompts.json');let d=await r.json();let own=0,added=0;try{let r2=await fetch('https://raw.githubusercontent.com/lkm800/video-prompt/main/custom-prompts.json?t='+Date.now());let arr=r2.ok?await r2.json():[];if(Array.isArray(arr)){own=arr.filter(function(p){return p&&!p.deleted}).length;arr.slice().reverse().forEach(function(p){if(p&&p.deleted){if(window.__syncDeletedApply)__syncDeletedApply([p]);return}if(p&&p.id&&!(window.__isSyncDeleted&&__isSyncDeleted(p.id,p.text,''))&&!PROMPTS.some(function(x){return x.id===p.id})){PROMPTS.unshift({id:p.id,src:'lkm800',cat:(p.kind==='image'?!!p.videoLocal:!!(p.video||p.videoLocal||p.kind==='video'))?'公开提示词·视频':'公开提示词',title:p.title||'未命名提示词',text:((p.kind==='image'?!!p.videoLocal:!!(p.video||p.videoLocal||p.kind==='video'))&&window.normalizeVideoPromptText)?normalizeVideoPromptText(p.text||''):(p.text||''),textEn:p.textEn||'',video:p.video||'',videoLocal:!!p.videoLocal,cover:p.cover||p.thumb||'',refCover:p.refCover||'',thumb:p.cover||p.thumb||'',kind:((p.kind==='image'&&!p.videoLocal)?'image':((p.video||p.videoLocal||p.kind==='video')?'video':(p.kind||'image'))),author:(window.__authorName?__authorName(p.author):(p.author||'@lkm800/video-prompt')),date:p.date||'',chars:(((p.kind==='image'?!!p.videoLocal:!!(p.video||p.videoLocal||p.kind==='video'))&&window.normalizeVideoPromptText)?normalizeVideoPromptText(p.text||''):(p.text||'')).length,ref:!!p.ref,aspect:p.aspect||'',url:(window.__realPostUrl?__realPostUrl({src:'lkm800',url:p.url||''}):(p.url||'')),media:p.media||{}});added++}})}}catch(e){}renderPrompts();if(window.updSyncCounts)updSyncCounts();$('updMsg').textContent='仓库最新 '+d.length+' 条（apimodels）+ lkm800/video-prompt '+own+' 条（新增合并 '+added+' 条），本地共 '+PROMPTS.length+' 条，更新时间 '+new Date().toLocaleString();toast('提示词库已同步，本地共 '+PROMPTS.length+' 条')}catch(e){toast('提示词库同步失败，已保留当前版');$('updMsg').textContent='更新失败，已保留当前 '+PROMPTS.length+' 条';onlineFailPopup('在线更新提示词库',(e&&e.message?e.message:'网络不通')+'，已保留当前 '+PROMPTS.length+' 条')}}
 $('sk').onchange=e=>{skillLabel=e.target.value.replace(/（.*?）/,'').trim();updateTitle()};loadBoxes();randQuote();renderQuotes();renderPrompts();showQuota();updateTitle();syncDouyinOfflineOnly();syncRevChrome();
 </script><script>
 // ===== 空间同款：五页签/图标/技能卡/图片处理四板块（网页轻量画布）=====
@@ -1348,7 +1348,7 @@ var GROUPS=[
 function catCount(g){
  if(g[0]==='all')return PROMPTS.length;
  if(g[2]==='__public')return PROMPTS.filter(function(p){return p.cat&&p.cat.indexOf('公开提示词')===0}).length;
- if(g[2]==='__video')return PROMPTS.filter(function(p){return p.kind!=='image'&&!!(p.video||p.videoLocal)}).length;
+ if(g[2]==='__video')return PROMPTS.filter(function(p){return p.kind!=='image'&&!!(p.video||p.videoLocal||(p.media&&p.media.video))}).length;
  if(g[2]==='__ref')return PROMPTS.filter(function(p){return !!p.ref}).length;
  if(g[2]==='__fav')return favs.length;
  if(g[2]==='__src')return null;
@@ -1428,7 +1428,7 @@ window.renderPrompts=function(){
   var top=[p.seconds?p.seconds+' 秒':'',p.aspect||''].filter(Boolean).join(' · ');
   var thumb=p.thumb?('<img loading="lazy" src="'+p.thumb+'" alt="'+esc(p.title)+'">'):('<div class="ph">'+iconSvg(p.kind==='image'?'image':'rev','')+'<small>'+(p.kind==='image'?'图片提示词':'视频提示词')+'</small></div>');
   var prev=esc((p.text||'').replace(/\*\*/g,'').replace(/\s+/g,' ').slice(0,110));
-  return '<div class="pcard"><div class="pthumb">'+thumb+(top?'<span class="pbadge tl">'+esc(top)+'</span>':'')+(p.kind==='image'?'<span class="pbadge img">图片</span>':((p.video||p.videoLocal)?'<span class="pplay">▶</span>':''))+(p.ref?'<span class="pbadge ref">需参考图</span>':'')+'</div><div class="pbody"><button type="button" class="favbtn" onclick="toggleFav('+i+',this)">'+(favs.includes(i)?'♥ 已收藏':'♡ 收藏')+'</button><span class="badge src-'+p.src+'">'+((p.src==='lkm800'||p.src==='我的添加')?'lkm800/video-prompt':p.src)+'</span><div class="muted">'+esc(__catLabel(p))+((p.id&&p.src!=='lkm800'&&p.src!=='我的添加')?' · '+esc(p.id):'')+'</div><b class="ptitle">'+esc(p.title)+'</b>'+((p.author||p.date)?'<div class="muted">'+esc(__authorLabel(p))+'</div>':'')+'<div class="muted">'+((p.textEn||'').trim()?'中英双语 ':'中文 ')+(p.chars||(p.text||'').length)+' 字</div><p class="pprev">'+prev+'…</p><button class="on copybtn" onclick="copyText(PROMPTS['+i+'].text)">⧉ 复制提示词</button><div class="row"><button onclick="showFull('+i+')">看全文</button>'+(__realPostUrl(p)?'<button onclick="window.open(__realPostUrl(PROMPTS['+i+']),\'_blank\')">原帖 ↗</button>':'')+(p.kind==='image'?(__chengtuSrc(p)?'<button onclick="openChengtu('+i+')">成图 ↗</button>':''):((p.video||p.videoLocal)?'<button onclick="showFull('+i+')">播放视频</button>':''))+'</div></div></div>';
+  return '<div class="pcard"><div class="pthumb">'+thumb+(top?'<span class="pbadge tl">'+esc(top)+'</span>':'')+(p.kind==='image'?'<span class="pbadge img">图片</span>':((p.video||p.videoLocal||(p.media&&p.media.video))?'<span class="pplay">▶</span>':''))+(p.ref?'<span class="pbadge ref">需参考图</span>':'')+'</div><div class="pbody"><button type="button" class="favbtn" onclick="toggleFav('+i+',this)">'+(favs.includes(i)?'♥ 已收藏':'♡ 收藏')+'</button><span class="badge src-'+p.src+'">'+((p.src==='lkm800'||p.src==='我的添加')?'lkm800/video-prompt':p.src)+'</span><div class="muted">'+esc(__catLabel(p))+((p.id&&p.src!=='lkm800'&&p.src!=='我的添加')?' · '+esc(p.id):'')+'</div><b class="ptitle">'+esc(p.title)+'</b>'+((p.author||p.date)?'<div class="muted">'+esc(__authorLabel(p))+'</div>':'')+'<div class="muted">'+((p.textEn||'').trim()?'中英双语 ':'中文 ')+(p.chars||(p.text||'').length)+' 字</div><p class="pprev">'+prev+'…</p><button class="on copybtn" onclick="copyText(PROMPTS['+i+'].text)">⧉ 复制提示词</button><div class="row"><button onclick="showFull('+i+')">看全文</button>'+(__realPostUrl(p)?'<button onclick="window.open(__realPostUrl(PROMPTS['+i+']),\'_blank\')">原帖 ↗</button>':'')+(p.kind==='image'?(__chengtuSrc(p)?'<button onclick="openChengtu('+i+')">成图 ↗</button>':''):((p.video||p.videoLocal||(p.media&&p.media.video))?'<button onclick="showFull('+i+')">播放视频</button>':''))+'</div></div></div>';
  }).join('')+'</div>'+(list.length>80?'<p class="muted">只显示前80条，搜索缩小范围</p>':'');
  refreshChips();
 };
@@ -1454,7 +1454,7 @@ function refreshMeta(){
  if(um&&um.textContent.indexOf('上次更新')===0)um.textContent='上次更新 2026-12-28·共'+PROMPTS.length+'条·点更新拉四仓库（含lkm800）';
  var sl=document.getElementById('libStatLine');
  if(sl){var authors={'@lkm800/video-prompt':1};PROMPTS.forEach(function(p){if(p.author)authors[window.__authorName?__authorName(p.author):p.author]=1});var _al=document.getElementById('aboutAuthorList');if(_al){var _names=Object.keys(authors).sort(function(x,y){return x==='@lkm800/video-prompt'?-1:(y==='@lkm800/video-prompt'?1:x.localeCompare(y))});_al.textContent=_names.join('、');var _ac=document.getElementById('aboutAuthorCnt');if(_ac)_ac.textContent=_names.length}
-  var stat='共 '+PROMPTS.length+' 条 · 视频 '+PROMPTS.filter(function(p){return p.kind==='video'}).length+' · 图片 '+PROMPTS.filter(function(p){return p.kind==='image'}).length+' · 带成片 '+PROMPTS.filter(function(p){return p.kind!=='image'&&!!(p.video||p.videoLocal)}).length+' · 需参考图 '+PROMPTS.filter(function(p){return !!p.ref}).length+' · 作者 '+Object.keys(authors).length+' 位 · 公开提示词 '+PROMPTS.filter(function(p){return p.cat&&p.cat.indexOf('公开提示词')===0}).length+' 条';sl.textContent=stat;var als=document.getElementById('aboutLibStat');if(als)als.textContent='提示词库：'+stat}
+  var stat='共 '+PROMPTS.length+' 条 · 视频 '+PROMPTS.filter(function(p){return p.kind==='video'}).length+' · 图片 '+PROMPTS.filter(function(p){return p.kind==='image'}).length+' · 带成片 '+PROMPTS.filter(function(p){return p.kind!=='image'&&!!(p.video||p.videoLocal||(p.media&&p.media.video))}).length+' · 需参考图 '+PROMPTS.filter(function(p){return !!p.ref}).length+' · 作者 '+Object.keys(authors).length+' 位 · 公开提示词 '+PROMPTS.filter(function(p){return p.cat&&p.cat.indexOf('公开提示词')===0}).length+' 条';sl.textContent=stat;var als=document.getElementById('aboutLibStat');if(als)als.textContent='提示词库：'+stat}
 }
 applyExpand(); saveFavs(); renderPrompts(); refreshMeta(); setInterval(refreshMeta,2000);
 })();
@@ -2112,11 +2112,264 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden)fetc
 var KEY='lib_custom_v1';
 function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]}}
 function save(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){toast('本机空间不足，先导出备份（删除条目在空间里操作）')}}
-function norm(p){var isVid=p.kind==='image'?!!p.videoLocal:!!(p.video||p.videoLocal||p.kind==='video'||p.cat==='公开提示词·视频');var _txt=p.text||'';if((isVid||/【动作参考图】|顺序拼图/.test(_txt))&&window.normalizeVideoPromptText)_txt=normalizeVideoPromptText(_txt);return {id:p.id||('custom-'+Date.now()+'-'+Math.random().toString(36).slice(2,7)),src:'lkm800',cat:isVid?'公开提示词·视频':'公开提示词',title:p.title||'未命名提示词',text:_txt,textEn:p.textEn||'',video:p.video||'',videoLocal:!!p.videoLocal,cover:p.cover||p.thumb||'',refCover:p.refCover||'',thumb:p.cover||p.thumb||'',kind:isVid?'video':(p.kind||'image'),author:(window.__authorName?__authorName(p.author):(p.author||'@lkm800/video-prompt')),date:p.date||new Date().toISOString().slice(0,10),time:p.time||0,chars:_txt.length,ref:!!p.ref,aspect:p.aspect||'',url:(window.__realPostUrl?__realPostUrl({src:'lkm800',url:p.url||''}):(p.url||''))}}
+
+/* ===== 原图/原视频原画质三方同步(2026-12-28用户定:给的什么样就同步多清晰,封面/图片/视频都要清晰)=====
+   统一协议与空间一致:列表封面小图只作快速预览;详情成图/封面/主图与全屏、原视频播放用原始文件字节,
+   不缩放不重编码。原文件 base64 按40000字符(30000字节)切片存云端存档,描述符随公开提示词条目 media 字段同步;
+   合并推送后仓库 media/ 原文件 url 优先、失败回退分片;本机 IndexedDB 缓存原文件+待同步队列自动重试,不用确认。 */
+var MEDIA_BASE='https://mantledb.sh/v2/vp-visits-211686c5f9b3/';
+var MEDIA_ROLES=['cover','ref','video'];
+var MEDIA_LABEL={cover:'原图',ref:'主图原图',video:'原视频'};
+var _mediaMem={},_mediaInflight={},_mediaObjUrls={},_mediaProcessing=false,_mediaQueued=false;
+function mediaCleanId(id){return String(id||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,48)||'item'}
+function mediaKey(id,role){return 'm-'+mediaCleanId(id)+'-'+role}
+function sanitizeMedia(m){
+ var out={};if(!m||typeof m!=='object')return out;
+ MEDIA_ROLES.forEach(function(role){var d=m[role];
+  if(d&&typeof d==='object'&&d.key&&+d.chunks>0&&+d.size>0){
+   out[role]={v:1,key:String(d.key),chunks:+d.chunks,size:+d.size,type:String(d.type||''),name:String(d.name||''),hash:String(d.hash||''),url:String(d.url||'')}}});
+ return out;
+}
+function mediaBetter(a,b){ /* 同role优先有url的,其次size大的 */
+ if(!a)return b;if(!b)return a;
+ if(!!a.url!==!!b.url)return a.url?a:b;
+ return (+b.size>+a.size)?b:a;
+}
+function mergeMedia(dst,src){
+ var changed=false,sm=sanitizeMedia(src&&src.media);
+ if(!dst.media||typeof dst.media!=='object')dst.media={};
+ MEDIA_ROLES.forEach(function(role){if(!sm[role])return;
+  var best=mediaBetter(dst.media[role],sm[role]);
+  if(JSON.stringify(best)!==JSON.stringify(dst.media[role]||null)){dst.media[role]=best;changed=true}});
+ return changed;
+}
+function mediaQueue(){try{var a=JSON.parse(localStorage.getItem('lib_media_pending_v1')||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
+function mediaQueueSave(a){try{localStorage.setItem('lib_media_pending_v1',JSON.stringify(a))}catch(e){}}
+function mediaIsPendingDesc(d){
+ if(!d)return false;
+ return mediaQueue().some(function(q){return q.key===d.key&&+q.size===+d.size&&(!q.hash||!d.hash||q.hash===d.hash)});
+}
+function mediaForSync(m){
+ var sm=sanitizeMedia(m),out={};
+ MEDIA_ROLES.forEach(function(role){if(sm[role]&&!mediaIsPendingDesc(sm[role]))out[role]=sm[role]});
+ return out;
+}
+function mediaStatus(txt){
+ try{var el=document.getElementById('mediaSyncMsg');
+  if(!el){var cp=document.getElementById('cpSyncMsg');if(!cp)return;
+   el=document.createElement('p');el.id='mediaSyncMsg';
+   el.style.cssText='font-size:11.5px;color:#8a6d3b;margin:-4px 0 8px;line-height:1.5';
+   cp.parentNode.insertBefore(el,cp.nextSibling)}
+  el.textContent=txt}catch(e){}
+}
+function mediaIdb(mode,fn){return new Promise(function(res,rej){
+ if(!window.indexedDB){rej(new Error('no idb'));return}
+ var r=indexedDB.open('lib_media_v1',1);
+ r.onupgradeneeded=function(){if(!r.result.objectStoreNames.contains('media'))r.result.createObjectStore('media')};
+ r.onsuccess=function(){var db=r.result;
+  try{var tx=db.transaction('media',mode),req=fn(tx.objectStore('media')),out;
+   if(req)req.onsuccess=function(){out=req.result};
+   tx.oncomplete=function(){db.close();res(out)};
+   tx.onerror=function(){db.close();rej(tx.error||new Error('idb'))};
+   tx.onabort=function(){db.close();rej(tx.error||new Error('idb abort'))};
+  }catch(e){db.close();rej(e)}};
+ r.onerror=function(){rej(r.error||new Error('idb open'))};
+ r.onblocked=function(){rej(new Error('idb blocked'))};
+})}
+function mediaCacheGet(key){return mediaIdb('readonly',function(st){return st.get(key)}).then(function(rec){
+ var b=rec&&(rec.blob||rec);return (b&&typeof b.size==='number')?b:null}).catch(function(){return null})}
+function mediaCachePut(key,blob,desc){return mediaIdb('readwrite',function(st){return st.put({blob:blob,desc:desc||null,ts:Date.now()},key)}).catch(function(){})}
+function mediaPendingPut(key,rec){_mediaMem[key]=rec;
+ return mediaIdb('readwrite',function(st){return st.put(rec,'pending:'+key)}).catch(function(){})}
+function mediaPendingGet(key){if(_mediaMem[key])return Promise.resolve(_mediaMem[key]);
+ return mediaIdb('readonly',function(st){return st.get('pending:'+key)}).catch(function(){return null})}
+function mediaPendingDel(key){delete _mediaMem[key];
+ return mediaIdb('readwrite',function(st){return st.delete('pending:'+key)}).catch(function(){})}
+function mediaSleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
+function mediaFetchRetry(url,opts,tries){
+ var attempt=0;
+ function go(){attempt++;
+  return fetch(url,opts).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r})
+   .catch(function(e){if(attempt>=(tries||3))throw e;return mediaSleep(500*Math.pow(2,attempt-1)).then(go)})}
+ return go();
+}
+function mediaMapLimit(items,limit,fn){
+ return new Promise(function(res,rej){var i=0,running=0,done=0,failed=false;
+  if(!items.length){res([]);return}
+  var out=new Array(items.length);
+  function next(){if(failed)return;
+   while(running<limit&&i<items.length){(function(idx){running++;
+    Promise.resolve().then(function(){return fn(items[idx],idx)}).then(function(v){
+     out[idx]=v;running--;done++;if(done===items.length)res(out);else next();
+    },function(e){failed=true;rej(e)})})(i++)}}
+  next()});
+}
+function mediaSha256(blob){
+ if(!window.crypto||!crypto.subtle||!crypto.subtle.digest||blob.size>128*1024*1024)return Promise.resolve('');
+ return blob.arrayBuffer().then(function(buf){return crypto.subtle.digest('SHA-256',buf)}).then(function(h){
+  return Array.prototype.map.call(new Uint8Array(h),function(b){return ('0'+b.toString(16)).slice(-2)}).join('')}).catch(function(){return ''});
+}
+function mediaBytesToB64(bytes){var bin='',CH=0x8000;
+ for(var i=0;i<bytes.length;i+=CH)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+CH));
+ return btoa(bin)}
+function mediaB64ToBytes(b64){var bin=atob(b64),out=new Uint8Array(bin.length);
+ for(var i=0;i<bin.length;i++)out[i]=bin.charCodeAt(i);return out}
+function mediaUpload(desc,blob,onProg){
+ var idx=[];for(var i=0;i<desc.chunks;i++)idx.push(i);
+ var done=0;
+ return mediaMapLimit(idx,6,function(i){
+  var start=i*30000,end=Math.min(desc.size,start+30000);
+  return blob.slice(start,end).arrayBuffer().then(function(buf){
+   var d=mediaBytesToB64(new Uint8Array(buf));
+   return mediaFetchRetry(MEDIA_BASE+desc.key+'-'+i,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({d:d})},3);
+  }).then(function(){done++;if(onProg)onProg(Math.round(done/desc.chunks*100))});
+ }).then(function(){
+  var meta={};Object.keys(desc).forEach(function(k){meta[k]=desc[k]});
+  meta.done=true;meta.updatedAt=Date.now();
+  return mediaFetchRetry(MEDIA_BASE+desc.key+'-meta',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(meta)},3);
+ }).then(function(){ /* 写完读回meta并抽查首/尾分片长度核实 */
+  return mediaFetchRetry(MEDIA_BASE+desc.key+'-meta',{},3).then(function(r){return r.json()});
+ }).then(function(meta){
+  if(!meta||meta.key!==desc.key||+meta.size!==desc.size||+meta.chunks!==desc.chunks)throw new Error('meta核实不对');
+  var checks=[0];if(desc.chunks>1)checks.push(desc.chunks-1);
+  return mediaMapLimit(checks,2,function(i){
+   return mediaFetchRetry(MEDIA_BASE+desc.key+'-'+i,{},3).then(function(r){return r.json()}).then(function(j){
+    var want=Math.ceil(Math.min(30000,desc.size-i*30000)/3)*4;
+    if(!j||typeof j.d!=='string'||j.d.length!==want)throw new Error('分片核实不对')});
+  });
+ });
+}
+function mediaVerifyBlob(desc,blob){
+ if(blob.size!==desc.size)return Promise.reject(new Error('原文件大小对不上'));
+ if(!desc.hash)return Promise.resolve(blob);
+ return mediaSha256(blob).then(function(h){
+  if(h&&h!==desc.hash)throw new Error('原文件校验对不上');return blob});
+}
+function mediaDownload(desc,onProg){
+ if(_mediaInflight[desc.key])return _mediaInflight[desc.key];
+ var job=mediaCacheGet(desc.key).then(function(cached){
+  if(cached&&cached.size===desc.size){if(onProg)onProg(100);return cached}
+  var tryUrl=function(){
+   if(!desc.url)return Promise.reject(new Error('no url'));
+   var urls=/^https?:\/\//.test(desc.url)?[desc.url]:[
+    'https://lkm800.github.io/video-prompt/'+desc.url,
+    'https://raw.githubusercontent.com/lkm800/video-prompt/main/'+desc.url,
+    'https://cdn.jsdelivr.net/gh/lkm800/video-prompt@main/'+desc.url];
+   var chain=Promise.reject(new Error('url'));
+   urls.forEach(function(u){chain=chain.catch(function(){
+    return mediaFetchRetry(u,{},2).then(function(r){return r.blob()}).then(function(b){return mediaVerifyBlob(desc,b)})})});
+   return chain;
+  };
+  return tryUrl().catch(function(){
+   var idx=[];for(var i=0;i<desc.chunks;i++)idx.push(i);
+   var done=0;
+   return mediaMapLimit(idx,8,function(i){
+    return mediaFetchRetry(MEDIA_BASE+desc.key+'-'+i,{},3).then(function(r){return r.json()}).then(function(j){
+     if(!j||typeof j.d!=='string')throw new Error('分片格式不对');
+     done++;if(onProg)onProg(Math.round(done/desc.chunks*100));
+     return mediaB64ToBytes(j.d)});
+   }).then(function(parts){
+    var blob=new Blob(parts,{type:desc.type||'application/octet-stream'});
+    return mediaVerifyBlob(desc,blob)});
+  }).then(function(blob){if(onProg)onProg(100);
+   return mediaCachePut(desc.key,blob,desc).then(function(){return blob})});
+ });
+ _mediaInflight[desc.key]=job;
+ job.then(function(){delete _mediaInflight[desc.key]},function(){delete _mediaInflight[desc.key]});
+ return job;
+}
+function mediaObjectUrl(desc,onProg){
+ if(_mediaObjUrls[desc.key])return Promise.resolve(_mediaObjUrls[desc.key]);
+ return mediaDownload(desc,onProg).then(function(blob){
+  if(!_mediaObjUrls[desc.key])_mediaObjUrls[desc.key]=URL.createObjectURL(blob);
+  return _mediaObjUrls[desc.key]});
+}
+function persistMediaLocal(p){
+ try{var a=load(),hit=false;
+  a.forEach(function(x){if(x.id===p.id){mergeMedia(x,p);if(p.cover)x.cover=p.cover;if(p.refCover)x.refCover=p.refCover;hit=true}});
+  if(hit)save(a)}catch(e){}
+}
+function queueMedia(entry,role,file){
+ if(!entry||!file||!file.size)return Promise.resolve(false);
+ return mediaSha256(file).then(function(hash){
+  var desc={v:1,key:mediaKey(entry.id,role),chunks:Math.ceil(file.size/30000),size:file.size,
+   type:file.type||'',name:file.name||'',hash:hash||'',url:''};
+  if(!entry.media||typeof entry.media!=='object')entry.media={};
+  entry.media[role]=desc;
+  var q=mediaQueue().filter(function(x){return x.key!==desc.key});
+  q.push({key:desc.key,entryId:entry.id,role:role,size:desc.size,hash:desc.hash});
+  mediaQueueSave(q);
+  try{cpSetPending(true)}catch(e){}
+  syncLocalEntry(entry);persistMediaLocal(entry);
+  mediaStatus(MEDIA_LABEL[role]+'同步中（原画质）…');
+  return mediaPendingPut(desc.key,{blob:file,desc:desc,entryId:entry.id,role:role,ts:Date.now()}).then(function(){
+   processMediaQueue();return true});
+ });
+}
+function processMediaQueue(){
+ if(_mediaProcessing){_mediaQueued=true;return Promise.resolve(false)}
+ var q=mediaQueue();
+ if(!q.length)return Promise.resolve(true);
+ _mediaProcessing=true;
+ var chain=Promise.resolve(),anyFail=false;
+ q.forEach(function(item){
+  chain=chain.then(function(){
+   return mediaPendingGet(item.key).then(function(rec){
+    if(!rec||!rec.blob){
+     /* 本机待同步原文件已不在:去掉未上传的描述符,不拿预览冒充原图 */
+     mediaQueueSave(mediaQueue().filter(function(x){return x.key!==item.key}));
+     try{var a=load();a.forEach(function(x){if(x.id===item.entryId&&x.media&&x.media[item.role]&&x.media[item.role].key===item.key&&+x.media[item.role].size===+item.size)delete x.media[item.role]});save(a)}catch(e){}
+     PROMPTS.forEach(function(x){if(x.id===item.entryId&&x.media&&x.media[item.role]&&+x.media[item.role].size===+item.size)delete x.media[item.role]});
+     mediaStatus(MEDIA_LABEL[item.role]+'本机原文件已不在，未同步（当前封面是预览小图）');
+     return;
+    }
+    var desc=rec.desc;
+    mediaStatus(MEDIA_LABEL[item.role]+'同步中（原画质）… 0%');
+    return mediaUpload(desc,rec.blob,function(pct){
+     mediaStatus(MEDIA_LABEL[item.role]+'同步中（原画质）… '+pct+'%');
+    }).then(function(){
+     return mediaCachePut(desc.key,rec.blob,desc).then(function(){return mediaPendingDel(desc.key)});
+    }).then(function(){
+     mediaQueueSave(mediaQueue().filter(function(x){return x.key!==desc.key}));
+     mediaStatus(MEDIA_LABEL[item.role]+'已同步（原画质）');
+     toast(MEDIA_LABEL[item.role]+'已同步（原画质）');
+     try{cpPushCloud()}catch(e){}
+    }).catch(function(){
+     anyFail=true;
+     mediaStatus(MEDIA_LABEL[item.role]+'同步失败，自动重试中（打开/回前台/每60秒/联网恢复重试）');
+    });
+   });
+  });
+ });
+ return chain.then(function(){
+  _mediaProcessing=false;
+  if(_mediaQueued){_mediaQueued=false;return processMediaQueue()}
+  return !anyFail;
+ });
+}
+window.__media={queue:queueMedia,process:processMediaQueue,download:mediaDownload,objectUrl:mediaObjectUrl,merge:mergeMedia,sanitize:sanitizeMedia};
+/* 成图按钮:有原图描述符就打开原文件(未到先加载提示),不拿压缩封面冒充原图 */
+window.openChengtu=function(i){var p=PROMPTS[i];if(!p)return;
+ var desc=p.media&&p.media.cover;
+ if(desc){toast('原图加载中（原画质）…');
+  mediaObjectUrl(desc,function(pct){mediaStatus('原图加载中（原画质）… '+pct+'%')}).then(function(u){
+   mediaStatus('原图已加载（原画质）');
+   if(window.openFullImage)window.openFullImage(u);else window.open(u,'_blank');
+  }).catch(function(){mediaStatus('原图加载失败，当前封面是预览小图（已压缩），稍后自动重试');
+   toast('原图加载失败，当前封面是预览小图（已压缩），稍后重试')});
+  return}
+ var src=window.__chengtuSrc(p);if(!src)return;
+ if(window.openFullImage)window.openFullImage(src);else window.open(src,'_blank')};
+setTimeout(function(){if(mediaQueue().length)processMediaQueue()},800);
+setInterval(function(){if(mediaQueue().length)processMediaQueue()},60000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&mediaQueue().length)processMediaQueue()});
+window.addEventListener('online',function(){if(mediaQueue().length)processMediaQueue()});
+
+function norm(p){var isVid=p.kind==='image'?!!p.videoLocal:!!(p.video||p.videoLocal||p.kind==='video'||p.cat==='公开提示词·视频');var _txt=p.text||'';if((isVid||/【动作参考图】|顺序拼图/.test(_txt))&&window.normalizeVideoPromptText)_txt=normalizeVideoPromptText(_txt);return {id:p.id||('custom-'+Date.now()+'-'+Math.random().toString(36).slice(2,7)),src:'lkm800',cat:isVid?'公开提示词·视频':'公开提示词',title:p.title||'未命名提示词',text:_txt,textEn:p.textEn||'',video:p.video||'',videoLocal:!!p.videoLocal,cover:p.cover||p.thumb||'',refCover:p.refCover||'',thumb:p.cover||p.thumb||'',kind:isVid?'video':(p.kind||'image'),author:(window.__authorName?__authorName(p.author):(p.author||'@lkm800/video-prompt')),date:p.date||new Date().toISOString().slice(0,10),time:p.time||0,chars:_txt.length,ref:!!p.ref,aspect:p.aspect||'',url:(window.__realPostUrl?__realPostUrl({src:'lkm800',url:p.url||''}):(p.url||'')),media:sanitizeMedia(p.media)}}
 function updSyncCounts(){try{var n=PROMPTS.filter(function(x){return x.cat&&x.cat.indexOf('公开提示词')===0}).length;var e=document.getElementById('lkmRepoCount');if(e)e.textContent=n+' 条 · 公开提示词 · custom-prompts.json';var st=document.getElementById('statTotal');if(st)st.textContent=PROMPTS.length;var hp=document.querySelector('.libhero p');if(hp)hp.textContent=hp.textContent.replace(/共 \d+ 条/,'共 '+PROMPTS.length+' 条');var pt=document.querySelector('#pageTitle small');if(pt&&typeof curTab!=='undefined'&&curTab==='lib'&&/条/.test(pt.textContent))pt.textContent=PROMPTS.length+' 条';var chip=document.getElementById('revSyncChip');if(chip)chip.textContent='公开提示词 '+n;var rc=document.getElementById('lkmRepoCardCount');if(rc)rc.textContent=n+' 条';var ac=document.getElementById('allRepoCount');if(ac)ac.textContent=PROMPTS.length+' 条';
  /* 合并后立即刷新提示词库/关于页统计行与作者数(与refreshMeta同口径,不等2秒定时) */
  var authors={'@lkm800/video-prompt':1};PROMPTS.forEach(function(p){if(p.author)authors[window.__authorName?__authorName(p.author):p.author]=1});
- var stat='共 '+PROMPTS.length+' 条 · 视频 '+PROMPTS.filter(function(p){return p.kind==='video'}).length+' · 图片 '+PROMPTS.filter(function(p){return p.kind==='image'}).length+' · 带成片 '+PROMPTS.filter(function(p){return p.kind!=='image'&&!!(p.video||p.videoLocal)}).length+' · 需参考图 '+PROMPTS.filter(function(p){return !!p.ref}).length+' · 作者 '+Object.keys(authors).length+' 位 · 公开提示词 '+n+' 条';
+ var stat='共 '+PROMPTS.length+' 条 · 视频 '+PROMPTS.filter(function(p){return p.kind==='video'}).length+' · 图片 '+PROMPTS.filter(function(p){return p.kind==='image'}).length+' · 带成片 '+PROMPTS.filter(function(p){return p.kind!=='image'&&!!(p.video||p.videoLocal||(p.media&&p.media.video))}).length+' · 需参考图 '+PROMPTS.filter(function(p){return !!p.ref}).length+' · 作者 '+Object.keys(authors).length+' 位 · 公开提示词 '+n+' 条';
  var sl=document.getElementById('libStatLine');if(sl)sl.textContent=stat;
  var als=document.getElementById('aboutLibStat');if(als)als.textContent='提示词库：'+stat;
  var _al=document.getElementById('aboutAuthorList');if(_al){var _names=Object.keys(authors).sort(function(x,y){return x==='@lkm800/video-prompt'?-1:(y==='@lkm800/video-prompt'?1:x.localeCompare(y))});_al.textContent=_names.join('、');var _ac=document.getElementById('aboutAuthorCnt');if(_ac)_ac.textContent=_names.length}
@@ -2138,7 +2391,7 @@ var CP_AUTHOR='@lkm800/video-prompt';
 var _cpRefreshP=null,_cpPushP=null,_cpPushQueued=false;
 function cpTime(p){var t=+(p&&p.time)||0;if(t)return t;var d=Date.parse((p&&p.date)||'');return isNaN(d)?0:d}
 function cpSimDup(x,text){return !!(window.__demoSim&&__demoSim(x.text,text)>=0.98)}
-function cpFillMissing(dst,src){var changed=false;['cover','refCover','textEn','aspect','date'].forEach(function(k){if(!dst[k]&&src[k]){dst[k]=src[k];changed=true}});if(!dst.time&&src.time){dst.time=src.time;changed=true}if(!dst.ref&&src.ref){dst.ref=true;changed=true}if(dst.cover&&'thumb' in dst&&!dst.thumb)dst.thumb=dst.cover;return changed}
+function cpFillMissing(dst,src){var changed=false;['cover','refCover','textEn','aspect','date'].forEach(function(k){if(!dst[k]&&src[k]){dst[k]=src[k];changed=true}});if(!dst.time&&src.time){dst.time=src.time;changed=true}if(!dst.ref&&src.ref){dst.ref=true;changed=true}if(dst.cover&&'thumb' in dst&&!dst.thumb)dst.thumb=dst.cover;if(mergeMedia(dst,src))changed=true;return changed}
 function cpMergeIntoPrompts(arr){
  if(!Array.isArray(arr))return 0;
  arr.forEach(function(p){if(p&&p.deleted&&window.__syncDeletedApply)__syncDeletedApply([p])});
@@ -2163,7 +2416,7 @@ function cpMergeIntoPrompts(arr){
    var at=0;while(at<PROMPTS.length&&PROMPTS[at].cat&&PROMPTS[at].cat.indexOf('公开提示词')===0&&cpTime(PROMPTS[at])>cpTime(np))at++;
    PROMPTS.splice(at,0,np);added++;changed=true;return;
   }
-  if(cpFillMissing(dup,np))changed=true;
+  if(cpFillMissing(dup,np)){changed=true;persistMediaLocal(dup)}
   if(cpTime(np)>cpTime(dup)){dup.time=cpTime(np);changed=true}
   if(dup.cat&&dup.cat.indexOf('公开提示词')===0&&dup.author!==CP_AUTHOR){dup.author=CP_AUTHOR;changed=true}
   if(dup.id===np.id&&cpTime(np)>=cpTime(dup)){
@@ -2250,7 +2503,9 @@ window.__refreshPublicPrompts=function(){
 // GET失败不POST(防覆盖云端已有),整体失败只记待重试标记静默下次重试,不阻塞本地使用、不弹窗报错。
 function cpSerialize(p){
  var np=norm(p);
- return{id:np.id,title:np.title,text:np.text,textEn:np.textEn||'',kind:np.kind,cover:np.cover||'',refCover:np.refCover||'',aspect:np.aspect||'',date:np.date||'',time:cpTime(np),author:CP_AUTHOR,ref:!!np.ref};
+ var out={id:np.id,title:np.title,text:np.text,textEn:np.textEn||'',kind:np.kind,cover:np.cover||'',refCover:np.refCover||'',aspect:np.aspect||'',date:np.date||'',time:cpTime(np),author:CP_AUTHOR,ref:!!np.ref};
+ var _m=mediaForSync(np.media);if(Object.keys(_m).length)out.media=_m;
+ return out;
 }
 function cpDedupeItems(items){
  var out=[];
@@ -2277,7 +2532,7 @@ function cpPushCloud(){
    for(var k=0;k<cloud.length;k++){if(cloud[k].id===it.id){dup=cloud[k];sameId=true;break}if(cpSimDup(cloud[k],it.text)){dup=cloud[k];break}}
    if(!dup){fresh.push(it);return}
    cpFillMissing(dup,it);
-   if(sameId){dup.kind=it.kind;if(it.title)dup.title=it.title;if(it.text)dup.text=it.text;if(it.cover)dup.cover=it.cover;if(it.refCover)dup.refCover=it.refCover;if(it.time>dup.time)dup.time=it.time}
+   if(sameId){dup.kind=it.kind;if(it.title)dup.title=it.title;if(it.text)dup.text=it.text;if(it.cover)dup.cover=it.cover;if(it.refCover)dup.refCover=it.refCover;mergeMedia(dup,it);if(it.time>dup.time)dup.time=it.time}
   });
   /* 顺云端现有顺序插新条目:云端旧到新就追加新条目(旧到新),新到旧/无time就新条目在前 */
   var ascending=cloud.length>1&&cpTime(cloud[0])>0&&cpTime(cloud[cloud.length-1])>cpTime(cloud[0]);
@@ -2316,7 +2571,7 @@ window.__pushPublicPromptsCloud=cpPushCloud;
 __refreshPublicPrompts();setInterval(__refreshPublicPrompts,60000);document.addEventListener('visibilitychange',function(){if(!document.hidden)__refreshPublicPrompts()});document.querySelectorAll('.tabs button').forEach(function(b){if(b.dataset.t==='lib')b.addEventListener('click',function(){__refreshPublicPrompts()})});document.querySelectorAll('button[onclick*="updateLib"]').forEach(function(b){b.addEventListener('click',function(){__refreshPublicPrompts()})});
 // 自定义添加那排已删（已联动不用显示），反推自动同步保留
 // ===== 原视频本机保存（2026-12-28）：IndexedDB 存 Blob，不塞 localStorage =====
-// 视频只保存在本机浏览器/APP内；仓库 custom-prompts.json 同步只有封面和文字（仓库存不了视频文件）。
+// 原视频本机 IndexedDB 缓存 + 原画质分片同步云端/仓库 media/；换设备自动下载原文件播放。
 var VDB='lib_video_v1',VSTORE='videos',VMAX=200*1024*1024; /* 单个视频上限200MB，超了只存封面并明说 */
 function idbOpen(){return new Promise(function(res,rej){
  if(!window.indexedDB){rej(new Error('此浏览器不支持 IndexedDB'));return}
@@ -2341,20 +2596,20 @@ function idbVideoKeys(){return idbTx('readonly',function(st){return st.getAllKey
 window.__idbVideo={put:idbPutVideo,get:idbGetVideo,del:idbDelVideo,keys:idbVideoKeys};
 function srcName(p){return (p.src==='lkm800'||p.src==='我的添加')?'lkm800/video-prompt':(p.src||'')}
 function isOwn(p){return p&&(p.src==='lkm800'||p.src==='我的添加')}
-function syncLocalEntry(entry){var a=load(),hit=false;a.forEach(function(x){if(x.id===entry.id){x.videoLocal=!!entry.videoLocal;x.kind=entry.kind;x.cat=entry.cat;if(entry.text){x.text=entry.text;x.chars=entry.text.length}hit=true}});if(!hit)a.unshift(norm(entry));save(a)}
+function syncLocalEntry(entry){var a=load(),hit=false;a.forEach(function(x){if(x.id===entry.id){x.videoLocal=!!entry.videoLocal;x.kind=entry.kind;x.cat=entry.cat;if(entry.text){x.text=entry.text;x.chars=entry.text.length}if(entry.cover)x.cover=entry.cover;if(entry.refCover)x.refCover=entry.refCover;mergeMedia(x,entry);hit=true}});if(!hit)a.unshift(norm(entry));save(a)}
 /* 把原视频存本机；成功标记 videoLocal，失败/过大明确提示只存了封面和文字，绝不假装 */
 function persistVideo(entry,file){
  if(!file)return Promise.resolve(false);
  if(file.type&&file.type.indexOf('video')!==0){toast('选的不是视频文件，只存了封面和文字');return Promise.resolve(false)}
  if(file.size>VMAX){entry.videoLocal=false;syncLocalEntry(entry);
-  toast('视频太大（'+Math.round(file.size/1048576)+'MB，超过200MB上限），只存了封面和文字，详情里可补传小一点的视频');
+  toast('视频太大（'+Math.round(file.size/1048576)+'MB，超过200MB本机上限），本机没存下，正在同步原视频原画质到云端');
   return Promise.resolve(false)}
  return idbPutVideo(entry.id,file).then(function(){
   if(PROMPTS.indexOf(entry)<0){idbDelVideo(entry.id).catch(function(){});return false} /* 保存途中已删，不留孤儿视频 */
   entry.videoLocal=true;entry.kind='video';entry.cat='公开提示词·视频';syncLocalEntry(entry);return true;
  }).catch(function(e){
   entry.videoLocal=false;syncLocalEntry(entry);
-  toast('原视频没存上（'+((e&&e.message)||'本机空间不足')+'），只存了封面和文字，详情里可补传视频');
+  toast('原视频本机没存上（'+((e&&e.message)||'本机空间不足')+'），正在同步原视频原画质到云端');
   return false;
  });
 }
@@ -2362,10 +2617,13 @@ window.addCustomPrompt=function(p){
  var np=norm(p);if(!np.time)np.time=Date.now();np.author=CP_AUTHOR;var a=load();a.unshift(np);save(a);PROMPTS.unshift(np);
  if(typeof renderPrompts==='function')renderPrompts();updSyncCounts();
  toast('已添加到提示词库：'+np.title);
+ if(p&&p.imageFile)queueMedia(np,'cover',p.imageFile);
+ if(p&&p.refFile)queueMedia(np,'ref',p.refFile);
+ if(p&&p.videoFile)queueMedia(np,'video',p.videoFile);
  cpPushCloud(); /* 三方同步:静默写回云端,空间同步到;失败待重试不打扰 */
  if(p&&p.videoFile){persistVideo(np,p.videoFile).then(function(ok){
   if(typeof renderPrompts==='function')renderPrompts();updSyncCounts();
-  if(ok){toast('原视频已存本机，提示词库详情里可直接播放（视频+封面图都显示）');cpPushCloud()}
+  if(ok){toast('原视频已存本机，原画质同步中，详情里可直接播放');cpPushCloud()}
  })}
  return np;
 };
@@ -2398,12 +2656,30 @@ window.showFull=function(i){
  var media=document.getElementById('pmMedia');media.innerHTML='';
  var cover=p.kind==='image'?__chengtuSrc(p):(p.cover||p.thumb||'');
  function note(txt){var d=document.createElement('p');d.className='muted';d.style.cssText='font-size:12px;margin:4px 0 8px;line-height:1.6';d.textContent=txt;return d}
- function addImg(src,label){
-  if(!src)return;var im=document.createElement('img');im.src=src;im.alt=label;
+ function addImg(src,label,desc){
+  if(!src&&!desc)return;var im=document.createElement('img');if(src)im.src=src;im.alt=label;
   im.title='点开全屏查看图片';
   im.style.cssText='display:block;width:100%;max-height:340px;object-fit:contain;background:#fff8ea;border:1px solid #e3c87e;border-radius:12px;cursor:zoom-in';
-  im.onclick=function(){if(window.openFullImage)window.openFullImage(src)};
-  media.appendChild(im);media.appendChild(note(label+'（点开全屏查看）'));
+  var nt=note('');
+  var origUrl='';
+  function loadOrig(openAfter){
+   if(!desc)return;
+   nt.textContent=label+'（预览小图，原图加载中…）';
+   mediaObjectUrl(desc,function(pct){if(seq===pmSeq)nt.textContent=label+'（预览小图，原图加载中 '+pct+'%）'}).then(function(u){
+    origUrl=u;if(seq!==pmSeq)return;
+    im.src=u;nt.textContent=label+'（原图原画质，点开全屏查看）';
+    if(openAfter&&window.openFullImage)window.openFullImage(u);
+   }).catch(function(){if(seq!==pmSeq)return;
+    nt.textContent=label+'（原图加载失败，当前是预览小图已压缩，点图片重试加载原图）'});
+  }
+  im.onclick=function(){
+   if(origUrl){if(window.openFullImage)window.openFullImage(origUrl);return}
+   if(desc){toast('原图加载中（原画质）…');loadOrig(true);return}
+   if(src&&window.openFullImage)window.openFullImage(src)};
+  media.appendChild(im);media.appendChild(nt);
+  if(desc)loadOrig(false);
+  else if(isOwn(p))nt.textContent=label+'（旧条目封面已压缩、无原图，点开全屏查看；新同步为原画质）';
+  else nt.textContent=label+'（点开全屏查看）';
  }
  function addVideoEl(src,poster){
   var v=document.createElement('video');v.controls=true;v.playsInline=true;
@@ -2419,36 +2695,65 @@ window.showFull=function(i){
   b.onclick=function(){inp.click()};
   inp.onchange=function(){var f=inp.files&&inp.files[0];if(!f)return;
    b.disabled=true;b.textContent='正在保存视频到本机…';
+   queueMedia(p,'video',f);
    persistVideo(p,f).then(function(ok){
-    if(ok){if(typeof renderPrompts==='function')renderPrompts();updSyncCounts();
-     var j=PROMPTS.indexOf(p);window.showFull(j>=0?j:i);
-     toast('视频已绑定并存本机，现在可直接播放')}
-    else{b.disabled=false;b.textContent=label||'补传视频'}
+    if(typeof renderPrompts==='function')renderPrompts();updSyncCounts();
+    var j=PROMPTS.indexOf(p);window.showFull(j>=0?j:i);
+    toast(ok?'视频已绑定并存本机，原画质同步中，现在可直接播放':'原视频原画质同步中，同步好后换设备也能直接播放');
    })};
   slot.appendChild(b);slot.appendChild(inp);
  }
  var slot=document.createElement('div');media.appendChild(slot);
  /* 图片永远显示：视频条目封面图在视频下面，图片条目直接显示图片；主图（视频图片版）另显示 */
- addImg(cover,p.kind==='video'?'封面图':'成图');
- if(p.refCover&&p.refCover!==cover)addImg(p.refCover,'主图');
- var localNote='原视频保存在本机浏览器/APP内，可直接播放；仓库 custom-prompts.json 同步只有封面和文字（仓库存不了视频文件），换设备需补传。';
- if(p.kind!=='image'&&p.videoLocal){
-  slot.appendChild(note('正在读取本机保存的原视频…'));
-  idbGetVideo(p.id).then(function(blob){
+ addImg(cover,p.kind==='video'?'封面图':'成图',p.media&&p.media.cover);
+ if((p.refCover&&p.refCover!==cover)||(p.media&&p.media.ref))addImg(p.refCover,'主图',p.media&&p.media.ref);
+ var hasMediaVideo=!!(p.media&&p.media.video);
+ function playBlob(blob,noteTxt){
+  pmObjUrl=URL.createObjectURL(blob);
+  slot.appendChild(addVideoEl(pmObjUrl,cover));slot.appendChild(note(noteTxt));
+ }
+ function downloadMediaVideo(){
+  slot.innerHTML='';
+  var dn=note('原视频下载中（原画质）… 0%');slot.appendChild(dn);
+  mediaDownload(p.media.video,function(pct){if(seq===pmSeq)dn.textContent='原视频下载中（原画质）… '+pct+'%'}).then(function(blob){
    if(seq!==pmSeq)return;slot.innerHTML='';
-   if(blob){pmObjUrl=URL.createObjectURL(blob);
-    slot.appendChild(addVideoEl(pmObjUrl,cover));slot.appendChild(note(localNote));
-   }else if(p.video){
+   playBlob(blob,'原视频已同步（原画质），已缓存本机，可直接播放；封面图在下面，点开看原图。');
+  }).catch(function(){
+   if(seq!==pmSeq)return;slot.innerHTML='';
+   slot.appendChild(note('原视频下载失败（网络不通），封面图在下面；联网恢复后重新打开详情会自动重试下载原画质。'));
+   var rb=document.createElement('button');rb.type='button';rb.className='on';
+   rb.textContent='重试下载原视频';rb.style.cssText='width:100%;margin:2px 0 8px';
+   rb.onclick=function(){downloadMediaVideo()};slot.appendChild(rb);
+  });
+ }
+ if(p.kind!=='image'&&(p.videoLocal||hasMediaVideo)){
+  slot.appendChild(note(p.videoLocal?'正在读取本机保存的原视频…':'原视频下载中（原画质）…'));
+  idbGetVideo(p.id).then(function(blob){
+   if(seq!==pmSeq)return;
+   if(blob){slot.innerHTML='';
+    if(isOwn(p)&&!hasMediaVideo){
+     /* 旧条目本机还存有原视频:迁移上传为 media 原画质同步,不用确认 */
+     queueMedia(p,'video',new File([blob],(p.title||'原视频')+'.mp4',{type:blob.type||'video/mp4'}));
+     playBlob(blob,'原视频在本机可直接播放，正在同步原画质（同步好后换设备自动下载播放）；封面图在下面。');
+    }else{
+     playBlob(blob,hasMediaVideo?'原视频已同步（原画质），本机可直接播放，换设备自动下载原文件；封面图在下面，点开看原图。':'原视频保存在本机，可直接播放；封面图在下面。');
+    }
+   }else if(hasMediaVideo){downloadMediaVideo()}
+   else if(p.video){
+    slot.innerHTML='';
     slot.appendChild(addVideoEl(p.video,cover));
-    slot.appendChild(note('本机没找到已存的原视频，先播外链成片；可补传原视频存本机。'));
+    slot.appendChild(note('本机没找到已存的原视频，先播外链成片；可补传原视频同步原画质。'));
     if(isOwn(p))addReupload(slot,'补传视频');
    }else{
-    slot.appendChild(note('本机没找到已存的原视频（可能清过缓存或换了设备），现在只有封面图和文字。点下面补传，绑定后可直接播放。'));
+    slot.innerHTML='';
+    slot.appendChild(note('本机没找到已存的原视频（可能清过缓存或换了设备），现在只有封面图和文字。点下面补传，绑定后同步原画质可直接播放。'));
     if(isOwn(p))addReupload(slot,'补传视频');
    }
   }).catch(function(){
-   if(seq!==pmSeq)return;slot.innerHTML='';
-   slot.appendChild(note('本机视频读取失败，现在只有封面图和文字。可补传视频重新绑定。'));
+   if(seq!==pmSeq)return;
+   if(hasMediaVideo){downloadMediaVideo();return}
+   slot.innerHTML='';
+   slot.appendChild(note('本机视频读取失败，现在只有封面图和文字。可补传视频重新绑定并同步原画质。'));
    if(isOwn(p))addReupload(slot,'补传视频');
   });
  }else if(p.kind!=='image'&&p.video){
@@ -2457,7 +2762,7 @@ window.showFull=function(i){
    var d=note('外链视频加载失败，可点卡片「原帖」查看。');d.className+=' pmverr';slot.appendChild(d)}};
   slot.appendChild(v);slot.appendChild(note('成片视频可直接播放，封面图在下面。'));
  }else if(isOwn(p)&&p.kind==='video'){
-  slot.appendChild(note('这条还没有可播放的视频（之前只存了封面图和文字）。点下面从相册补传原视频，绑定后保存在本机、详情里可直接播放；仓库同步只有封面和文字。'));
+  slot.appendChild(note('这条还没有可播放的视频（旧条目之前只存了封面图和文字）。点下面从相册补传原视频，绑定后同步原画质、详情里可直接播放，换设备自动下载。'));
   addReupload(slot,'补传视频');
  }
  document.getElementById('pmText').style.minHeight=media.children.length>1?'180px':'';
@@ -2483,7 +2788,7 @@ if(_rp){window.renderPrompts=function(){_rp();
      cb.onclick=function(){window.openChengtu(PROMPTS.indexOf(p))};row.appendChild(cb)}}
    return;
   }
-  if(p.video||p.videoLocal){
+  if(p.video||p.videoLocal||(p.media&&p.media.video)){
    if(th){th.querySelectorAll('.pbadge.img').forEach(function(x){x.remove()});
     if(!th.querySelector('.pplay')){var sp=document.createElement('span');sp.className='pplay';sp.textContent='▶';th.appendChild(sp)}}
    var vb=null;
@@ -2495,8 +2800,7 @@ if(_rp){window.renderPrompts=function(){_rp();
  });};}
 // ---- 反推结果同步（图片+视频，确认才加）----
 function thumbFrom(imgEl){
- /* 同步图片清晰(2026-12-28用户定):封面先640宽/0.82,云端单包约64KB上限,超过42KB自动降520/0.80、440/0.78,
-    保证同步得过去的同时尽量清晰,不再320宽发糊 */
+ /* 列表封面小图只作快速预览(640宽起自适应降档保证同步成功);详情/全屏用 media 原文件原画质,不拿此图冒充原图 */
  try{
   var tiers=[[640,0.82],[520,0.80],[440,0.78]],out='';
   for(var i=0;i<tiers.length;i++){
@@ -2522,6 +2826,12 @@ function currentRefCover(){
 function currentVideoFile(){
  try{return (typeof selFile!=='undefined'&&selFile&&selFile.type&&selFile.type.indexOf('video')===0)?selFile:null}catch(e){return null}
 }
+function currentImageFile(){
+ try{return (typeof selFile!=='undefined'&&selFile&&selFile.type&&selFile.type.indexOf('image')===0)?selFile:null}catch(e){return null}
+}
+function currentRefFile(){
+ try{return (typeof selRef!=='undefined'&&selRef&&selRef.type&&selRef.type.indexOf('image')===0)?selRef:null}catch(e){return null}
+}
 var lastHash='';
 setInterval(function(){
  var ta=document.getElementById('revResult'),wrap=document.getElementById('revResultWrap');
@@ -2544,7 +2854,7 @@ setInterval(function(){
   var first=v.split('\n').map(function(s){return s.trim()}).filter(Boolean)[0]||'';
   var title=(isVideo?'视频反推·':'图片反推·')+first.replace(/^[#【\d\.\s]+/,'').slice(0,18);
   var en='';var ei=v.indexOf('英文提示词');if(ei>=0)en=v.slice(ei+5,ei+1205).trim();
-  addCustomPrompt({title:title,cat:isVideo?'公开提示词·视频':'公开提示词',text:v,textEn:en,cover:currentCover(),refCover:isVideo?currentRefCover():'',kind:isVideo?'video':'image',ref:true,videoFile:isVideo?currentVideoFile():null});
+  addCustomPrompt({title:title,cat:isVideo?'公开提示词·视频':'公开提示词',text:v,textEn:en,cover:currentCover(),refCover:isVideo?currentRefCover():'',kind:isVideo?'video':'image',ref:true,videoFile:isVideo?currentVideoFile():null,imageFile:isVideo?null:currentImageFile(),refFile:isVideo?currentRefFile():null});
  },600);
 },1500);
 })();
