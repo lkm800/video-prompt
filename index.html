@@ -108,7 +108,7 @@ h1 .ticon{width:28px!important;height:28px!important;vertical-align:-6px;margin-
 
 <section id="lib" class="hide"><div id="libHero">
 <div class="libnav" id="libNav">
-<button class="on" data-act="home">⌂ 首页</button><button data-act="all">▦ 全部提示词</button>
+<button class="on" data-act="all">▦ 全部提示词</button>
 <button data-q="男友 POV">♡ 男友 POV</button><button data-q="多镜头卡点">⚡ 多镜头卡点</button><button data-q="自拍 Vlog">◎ 自拍 Vlog</button>
 <button data-act="cats">◇ 分类浏览</button><button data-act="fav">♥ 我的收藏 <span id="favCount">0</span></button><button data-act="src">⬇ 下载与来源</button>
 </div>
@@ -717,7 +717,7 @@ var _rp=window.renderPrompts;
 window.renderPrompts=function(){_rp(); if(favOnly){var cards=document.querySelectorAll('#pList .pcard');cards.forEach(function(c){var b=c.querySelector('.copybtn');var m=b&&b.getAttribute('onclick').match(/PROMPTS\[(\d+)\]/);if(!m||!favs.includes(+m[1]))c.style.display='none'})}
  document.querySelectorAll('#pList .pcard').forEach(function(c){if(c.querySelector('.favbtn'))return;var b=c.querySelector('.copybtn');var m=b&&b.getAttribute('onclick').match(/PROMPTS\[(\d+)\]/);if(!m)return;var i=+m[1];var fb=document.createElement('button');fb.className='favbtn';fb.textContent=favs.includes(i)?'♥ 已收藏':'♡ 收藏';fb.onclick=function(){toggleFav(i,fb)};c.querySelector('.pbody').prepend(fb)}); saveFavs()};
 function search(q){favOnly=false;window.__catList=null;var s=document.getElementById('pSearch');s.value=q;var h=document.getElementById('libHeroSearch');if(h)h.value=q;renderPrompts();document.getElementById('pList').scrollIntoView({behavior:'smooth'})}
-['雪山','海边','男友 POV','自拍','电影感','雨夜','猫'].forEach(function(w){var b=document.createElement('button');b.textContent=w;b.onclick=function(){search(w)};document.getElementById('hotWords').appendChild(b)});
+['雪山','海边','男友 POV','自拍','电影感'].forEach(function(w){var b=document.createElement('button');b.textContent=w;b.onclick=function(){search(w)};document.getElementById('hotWords').appendChild(b)});
 document.getElementById('libHeroGo').onclick=function(){search(document.getElementById('libHeroSearch').value)};
 document.getElementById('libHeroSearch').addEventListener('keydown',function(e){if(e.key==='Enter')search(this.value)});
 var GROUPS=[['男友 POV',['男友 POV','男友POV']],['自拍 Vlog',['自拍Vlog','自拍 / Vlog']],['多镜头卡点',['多镜头卡点（参考图模板）']],['人像写真',['人像','时尚人像','时尚街拍','电影写真·都市夜','电影写真·复古','电影写真·史诗','电影写真·浪漫','电影写真·总裁']],['古风奇幻',['古风 / 历史','奇幻 / 动画 CG','古典油画','东方美学']],['舞蹈转场',['舞蹈','转场 / 变装']],['电影剧情',['电影感','怀旧','一句话 / 对话式','长视频 / 多段脚本','电影感 / 剧情','情绪特写']],['风光场景',['纪实 / 风光','冬日雪景','海边','夜景']],['创意其他',['创意风格','ASMR','电商海报','手势互动']]];
