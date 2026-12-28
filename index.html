@@ -739,6 +739,12 @@ var FILTERS=[['只看带视频','video',function(pr){return !!pr.video}],['只�
 FILTERS.forEach(function(f){var n=PROMPTS.filter(f[2]).length;var b=document.createElement('button');b.textContent=f[0]+' '+n;b.dataset.kind=f[1];b.onclick=function(){var was=window.__kindFilter===f[1];window.__kindFilter=was?null:f[1];document.querySelectorAll('#catChips button[data-kind]').forEach(function(x){x.classList.toggle('on',x.dataset.kind===window.__kindFilter)});renderPrompts();document.getElementById('pList').scrollIntoView({behavior:'smooth'})};document.getElementById('catChips').appendChild(b)});
 // 我的收藏/下载与来源并入分类框同一排版
 var cc=document.getElementById('catChips');document.querySelectorAll('#libNav button').forEach(function(b){cc.appendChild(b)});
+// 全部提示词/更新/随机/上次更新移到搜索框上面紧凑排（2026-12-28）
+var bar=document.createElement('div');bar.style.cssText='display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 8px';
+var lc2=document.getElementById('libCount');if(lc2){lc2.textContent='全部提示词 377 / 377 条';lc2.style.cssText='font-size:14px;margin-right:auto';bar.appendChild(lc2)}
+document.querySelectorAll('#lib .card .row button').forEach(function(b){if(/随机|更新/.test(b.textContent)){b.style.cssText='padding:6px 12px;font-size:13px;border-radius:99px';bar.appendChild(b)}});
+var um=document.getElementById('updMsg');if(um){um.style.cssText='font-size:12px;margin:0;width:100%';bar.appendChild(um)}
+var hero=document.querySelector('.libhero');var ls=document.querySelector('.libsearch');if(hero&&ls)hero.insertBefore(bar,ls);
 saveFavs(); renderPrompts();
 })();
 </script><script>
