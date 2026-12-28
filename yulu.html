@@ -484,8 +484,7 @@
         { key: "quote-002", text: "并不是所有委屈都可以诉说，并不是所有心事都有人能理解，成年人的世界，从来都是默默自愈。", createdAt: "2026-12-23T05:36:15.395Z" },
         { key: "quote-003", text: "人人都有难以言说的苦衷，事事都是身不由己，不说出口，不代表心里不痛，沉默，是成年人最后留给自己的体面。", createdAt: "2026-12-23T05:34:26.697Z" },
         { key: "quote-004", text: "这一路走来，风里来雨里去，低头默默赶路，抬头仰望星空。不说心中的酸楚，不问世间冷暖，只愿心里有光，脚下有路。", createdAt: "2026-12-23T05:33:20.599Z" },
-        { key: "quote-005", text: "许多事看透了，许多事也看淡了，
-想说的话慢慢变少，藏在心里的却越来越多。", createdAt: "2026-12-23T05:32:39.498Z" },
+        { key: "quote-005", text: "许多事看透了，许多事也看淡了，想说的话慢慢变少，藏在心里的却越来越多。", createdAt: "2026-12-23T05:32:39.498Z" },
         { key: "quote-006", text: "有人懂我，是一种幸运；无人理解，也能从容地独自前行。", createdAt: "2026-12-23T05:31:51.002Z" },
         { key: "quote-007", text: "不必埋怨世界太过现实，只怪曾经的自己太过天真。学会收好真心，让善良带上锋芒，世界反而会对你多一分尊重。", createdAt: "2026-12-23T05:29:13.115Z" },
         { key: "quote-008", text: "很多时候，一句“我忘了”，其实是不想再提起；一句“算了吧”，看似是放下了，心里却仍有不甘。", createdAt: "2026-12-23T05:28:24.771Z" },
@@ -1459,7 +1458,8 @@
          文案：本地每条「我用过的」记录按编号 key 保留，
          云端删掉的文案本地也删掉，新文案带原添加时间进今日上新。
          打开页面不自动拉取，只有点按钮才更新。 */
-      var CLOUD_QUOTES_URL = "https://mantledb.sh/v2/yulu-8c0f6d7c228f/quotes";
+      /* 2026-12-28 换仓库地址:手动更新先拉仓库 yulu-quotes.json,失败再拉云端存档兜底 */
+      var CLOUD_QUOTES_URLS = ["yulu-quotes.json", "https://cdn.jsdelivr.net/gh/lkm800/video-prompt@main/yulu-quotes.json", "https://mantledb.sh/v2/yulu-8c0f6d7c228f/quotes"];
       var syncBtn = document.getElementById("sync-btn");
       var syncLabel = document.getElementById("sync-label");
       var syncMeta = document.getElementById("sync-meta");
@@ -1527,14 +1527,21 @@
           ? setTimeout(function () { controller.abort(); }, 15000)
           : null;
 
-        fetch(CLOUD_QUOTES_URL, {
-          method: "GET",
-          cache: "no-store",
-          signal: controller ? controller.signal : undefined
-        }).then(function (res) {
-          if (!res.ok) throw new Error("HTTP " + res.status);
-          return res.json();
-        }).then(function (data) {
+        (function tryNext(i) {
+          if (i >= CLOUD_QUOTES_URLS.length) return Promise.reject(new Error("all sources failed"));
+          var url = CLOUD_QUOTES_URLS[i] + (CLOUD_QUOTES_URLS[i].indexOf("?") < 0 ? "?t=" + Date.now() : "");
+          return fetch(url, {
+            method: "GET",
+            cache: "no-store",
+            signal: controller ? controller.signal : undefined
+          }).then(function (res) {
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            return res.json();
+          }).then(function (data) {
+            if (!data || !Array.isArray(data.quotes) || data.quotes.length === 0) throw new Error("empty");
+            return data;
+          }).catch(function () { return tryNext(i + 1); });
+        })(0).then(function (data) {
           /* 云端存档还没推送过（为空）时不清空本地文案。 */
           if (data && Array.isArray(data.quotes) && data.quotes.length === 0 && quotes.length > 0) {
             showNotice("云端暂无文案，已保留原有文案");

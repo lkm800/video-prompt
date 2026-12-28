@@ -139,7 +139,7 @@ h1 .ticon{width:28px!important;height:28px!important;vertical-align:-6px;margin-
 </section>
 
 <section id="quote" class="hide"><div class="card"><div class="quote" id="qText"></div>
-<div class="row"><button class="on" onclick="randQuote()">随机语录</button><button onclick="copyText(document.getElementById('qText').textContent)">复制</button></div></div>
+<div class="row"><button class="on" onclick="randQuote()">随机语录</button><button onclick="copyText(document.getElementById('qText').textContent)">复制</button><button onclick="syncQuotes(true)">同步语录</button><button onclick="copyText('https://lkm800.github.io/video-prompt/yulu.html');toast('已复制语录分享网址，粘贴发给别人即可')">复制分享网址</button></div></div>
 <div class="card"><input id="qSearch" placeholder="关键词搜索语录" oninput="renderQuotes()"><div id="qList"></div>
 <textarea id="qNew" placeholder="添加我的文案（保存在本机）"></textarea><button onclick="addQuote()">添加文案</button></div>
 </section>
@@ -203,8 +203,9 @@ window.zmApiToggle=function(k,el){var d=document.getElementById('zmApiDetail');v
 <style>.upd-day{border:1px solid #e3c87e;border-radius:12px;background:#fffdf8;margin:8px 0;overflow:hidden}.upd-head{width:100%;display:flex;align-items:center;gap:8px;padding:11px 12px;font-size:15px;font-weight:700;color:#6b4d1f;background:#f7e8c3;border:none;border-radius:0;text-align:left;min-height:44px}.upd-head .upd-cnt{font-size:12px;font-weight:400;color:#8a5a10;background:#fffdf4;border:1px solid #d9b96a;border-radius:99px;padding:2px 9px}.upd-head .upd-arrow{margin-left:auto;color:#9a6414;font-size:15px}.upd-day ul{margin:0;padding:8px 14px 10px 30px}.upd-day li{font-size:14px;line-height:1.65;color:#6b4d1f;margin:6px 0}</style>
 <div class="card" id="updHistory"><div class="secttl">最近更新</div>
 <p class="muted" style="margin:4px 2px 6px">按日期分组，最新在前；点日期可折叠/展开，默认只展开最新一天。</p>
-<div class="upd-day"><button type="button" class="upd-head" aria-expanded="true" aria-label="2026-12-28 更新，共 26 条，收起" onclick="updToggle(this)">2026-12-28<span class="upd-cnt">共 26 条</span><span class="upd-arrow" aria-hidden="true">▾</span></button>
+<div class="upd-day"><button type="button" class="upd-head" aria-expanded="true" aria-label="2026-12-28 更新，共 27 条，收起" onclick="updToggle(this)">2026-12-28<span class="upd-cnt">共 27 条</span><span class="upd-arrow" aria-hidden="true">▾</span></button>
 <ul>
+<li>语录分享版换仓库地址：分享网址改 https://lkm800.github.io/video-prompt/yulu.html，语录数据同步仓库 yulu-quotes.json；公版/APP 语录文案打开自动同步仓库最新语录（自己添加的保留），也可点「同步语录」手动同步、「复制分享网址」复制分享版地址。</li>
 <li>视频版用途补齐六个：参考图做动作、动作照搬、幅度加大、复刻视频、提取封面、换人保运镜，与视频图片版一致一排显示，默认仍选复刻视频。</li>
 <li>「换一张」按钮常驻：反推全部板块（抖音专区/图片/视频版/视频图片版双上传位各自独立）与图片处理各板块，在线/离线那一排紧挨离线框旁一直显示加宽的换按钮（在线/离线框相应缩短，全部板块统一，整排不溢出），没上传显示「待上传」半透明点不动，上传后显示「换一张」（视频「换一个视频」、拼图/批量「换几张」）能点，上传前后位置大小不变不跳动；选中图片/视频按原比例紧凑居中显示、不占整宽大框，点图片全屏查看、视频可播放，清空恢复「待上传」。</li>
 <li>在线/离线移到上传框上面、复制按钮移到上传框下面，全部板块都这样排。</li>
@@ -561,6 +562,10 @@ let quotes=(function(){let saved=[];try{saved=JSON.parse(localStorage.getItem('q
 function randQuote(){let q=quotes[Math.floor(Math.random()*quotes.length)];$('qText').textContent=q;var qm=$('qMeta');if(qm)qm.textContent=''}
 function renderQuotes(){let k=$('qSearch').value;$('qList').innerHTML=quotes.filter(q=>q.includes(k)).map(q=>`<div class="card"><div>${q}</div><button onclick="copyText(this.parentNode.firstChild.textContent)">复制</button></div>`).join('')}
 function addQuote(){let v=$('qNew').value.trim();if(!v)return;quotes.unshift(v);localStorage.setItem('quotes',JSON.stringify(quotes));$('qNew').value='';renderQuotes();randQuote();toast('已添加')}
+/* 语录同步仓库(2026-12-28用户定):公版/APP打开自动拉仓库 yulu-quotes.json 最新语录,
+   自己添加的保留,主库删掉的同步删掉;拉不到用内置24条兜底不清空。分享版地址同仓库 yulu.html */
+function syncQuotes(manual){var urls=['yulu-quotes.json?t='+Date.now(),'https://lkm800.github.io/video-prompt/yulu-quotes.json?t='+Date.now(),'https://cdn.jsdelivr.net/gh/lkm800/video-prompt@main/yulu-quotes.json','https://mantledb.sh/v2/yulu-8c0f6d7c228f/quotes'];(function tryNext(i){if(i>=urls.length){if(manual)toast('同步失败，网络恢复后再点同步语录');return}fetch(urls[i],{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){var list=(d.quotes||[]).map(function(q){return typeof q==='string'?q:q.text}).filter(Boolean);if(!list.length)throw 0;var prev;try{prev=JSON.parse(localStorage.getItem('quotesSynced')||'null')||QUOTES0}catch(e){prev=QUOTES0}var own=quotes.filter(function(q){return prev.indexOf(q)<0&&list.indexOf(q)<0});quotes=own.concat(list);try{localStorage.setItem('quotes',JSON.stringify(quotes));localStorage.setItem('quotesSynced',JSON.stringify(list))}catch(e){}renderQuotes();if(typeof curTab!=='undefined'&&curTab==='quote')updateTitle();if(manual)toast('语录已同步，共 '+quotes.length+' 条')}).catch(function(){tryNext(i+1)})})(0)}
+syncQuotes(false);
 function copySkill(){copyText(`用${$('sk').value}做个视频，主题是${$('skTheme').value} ${$('skParam').value}。先排分镜给我确认，再分段生成、抽帧检查，最后拼接成片。`)}
 let src='';
 document.querySelectorAll('.src').forEach(b=>b.onclick=()=>{document.querySelectorAll('.src').forEach(x=>x.classList.remove('on'));b.classList.add('on');src=b.dataset.src;srcLabel=b.textContent.trim();renderPrompts();updateTitle()});
