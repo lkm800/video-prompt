@@ -151,56 +151,37 @@ h1 .ticon{width:28px!important;height:28px!important;vertical-align:-6px;margin-
 <style>.upd-day{border:1px solid #e3c87e;border-radius:12px;background:#fffdf8;margin:8px 0;overflow:hidden}.upd-head{width:100%;display:flex;align-items:center;gap:8px;padding:11px 12px;font-size:15px;font-weight:700;color:#6b4d1f;background:#f7e8c3;border:none;border-radius:0;text-align:left;min-height:44px}.upd-head .upd-cnt{font-size:12px;font-weight:400;color:#8a5a10;background:#fffdf4;border:1px solid #d9b96a;border-radius:99px;padding:2px 9px}.upd-head .upd-arrow{margin-left:auto;color:#9a6414;font-size:15px}.upd-day ul{margin:0;padding:8px 14px 10px 30px}.upd-day li{font-size:14px;line-height:1.65;color:#6b4d1f;margin:6px 0}</style>
 <div class="card" id="updHistory"><div class="secttl">最近更新</div>
 <p class="muted" style="margin:4px 2px 6px">按日期分组，最新在前；点日期可折叠/展开，默认只展开最新一天。</p>
-<div class="upd-day"><button type="button" class="upd-head" aria-expanded="true" aria-label="2026-12-28 更新，共 17 条，收起" onclick="updToggle(this)">2026-12-28<span class="upd-cnt">共 17 条</span><span class="upd-arrow" aria-hidden="true">▾</span></button>
+<div class="upd-day"><button type="button" class="upd-head" aria-expanded="true" aria-label="2026-12-28 更新，共 7 条，收起" onclick="updToggle(this)">2026-12-28<span class="upd-cnt">共 7 条</span><span class="upd-arrow" aria-hidden="true">▾</span></button>
 <ul>
-<li>关于「最近更新」改按日期分组显示：每天一组带条数，默认只展开最新一天，点日期展开/收起，全部更新历史按日期保留。</li>
-<li>图片处理新增裁剪、调整、美颜、滤镜四个板块（裁剪比例/旋转/透视/扩图，调整十三项滑杆，美颜十七项，滤镜分类缩略图预览），八板块排版。</li>
-<li>滤镜新增 CSSgram 开源 39 款并扩至 180+ 款（胶片/人像/风光/黑白等分类，相机滤镜为风格模拟非官方）。</li>
-<li>提示词库与反推联动：图片/视频反推完自动同步提示词库不弹确认、推送仓库自动带 custom-prompts.json；自己分类最终定名「公开提示词」（视频类「公开提示词·视频」）；自定义添加按钮排删除，数据合并保留。</li>
-<li>抖音AI图片专区结果不进提示词库，单独记录为示范样本（现 19 条规格+记录示范），反推时调用示范学习，推送时单独同步 douyin-examples.json。</li>
-<li>涂抹修复布局与手感：六功能移到上传框上方、自动识别阈值调严防乱框、长按换图、没涂抹时上下滑动放行、预览调小单击放大。</li>
-<li>AI智能画质修复细节：一键应用、着色仅适用于黑白照片（彩色图提示不开启）、四开关开启香槟金高亮/关闭灰色、画质设置关闭/人像/超清三档。</li>
-<li>反推提示词三区（抖音AI图片专区/图片反推/视频反推）在线版·22个接口轮换、离线版·6个模型轮换（抽帧时序/帧差动作/主色光线/肤色位置/构图边缘/色调服装，本地canvas分析，失败自动跳下一个，进度显示当前模型）并排紧凑一行，框内小字显示数量；视频离线版本地抽帧帧差逐秒时间轴，输出细节拆解/逐秒时间轴/中文/英文/负面，脸部锁定与动作参考图编号保留，抽帧可查看保存；图片反推在线+离线独立格式（画面/人物/皮肤/表情/姿态/服装/背景/光线/构图地标/避免+英文一整段），不套抖音专区固定模板，抖音专区保持原模板；图片/视频反推完自动同步提示词库不弹确认、推送仓库自动带上；抖音AI图片专区不进提示词库，结果单独记录示范样本、反推时调用示范学习（19条规格+记录示范，越多越准）、推送时单独同步仓库 douyin-examples.json。</li>
-<li>所有板块说明默认收起一行（前20字+「详情▸」），点详情展开全文、点「收起▴」折回，不占地方；图片处理最底部十七板块总说明完整显示、不折叠。空间、APP、公版同步。</li>
-<li>离线/在线全部并排紧凑一行不占地方：反推提示词在线版与离线版并排（在线框内小字「在线版·22个接口轮换」、离线小字「离线版·6个模型轮换」，三区都有，说明合并成一行小字）；图片处理十七个板块离线/联网按钮数量改框内小字（真实数量、无在线标 0 个）。空间、APP、公版同步。</li>
-<li>涂抹修复自动识别修复：六功能（AI智能橡皮擦/消除/路人消除/镜面污渍/文字消除/杂物消除）离线版联网版都能识别，多方法自动轮换（显著性/肤色人物形/高对比文字块/镜面亮斑/降门槛/强闭合/边缘密集），哪个识别到用哪个、不用选模型，进度和结果显示用的识别方法；空间网页轻量识别，APP 离线人物分割+物体检测模型更强。</li>
-<li>在线接口多路调用轮换：画质修复在线版 2 个接口共6路（着色3路+修复3路）、涂抹修复联网版 1 个接口3路、美颜在线分析 1 个接口3路、反推在线版 22 个接口轮换、离线版 6 个模型轮换，失败自动跳下一路，进度详情显示当前调用，全失败只报错不回离线。十七个板块离线/在线按钮小字标注真实数量（滤镜185款、调整13项、美颜25项滑杆等），没有在线接口的标 0 个。APP/公版接口更多（画质修复49个、改图/涂抹/着色22个、扩图10个），三处同步。</li>
-<li>图片处理顶部「十七个板块各自独立选图…」说明移到最底部完整显示，不占顶部位置；其它板块说明保持原样。空间、公版、APP 同步。</li>
-<li>图片处理新增九个板块：抠图换背景、拼图、加文字贴纸、边框、马赛克、证件照、老照片修复、压缩转格式、批量处理，共十七个板块子页签下方一排横滑；十七个板块顶部统一离线版/在线版一排在显示框上方，显示框统一调小、功能框统一尺寸；非实时处理加进度横条和详情说明（批量显示第几张），小圈不占地方。空间和APP功能同步。</li>
-<li>AI智能画质修复图片正下方加显眼大按钮「臻清晰·一键超高清修复」：自动分析模糊程度自动提清晰，标准版离线快、在线版试更清晰，修复后滑动对比（左原图右修复后）再保存。</li>
-<li>图片处理里面「变清晰」改名「AI智能画质修复」，加画质设置、色彩增强、噪点消除、着色四个开关（图片下方一排，显示关闭/开启），主按钮「一键应用」一键自动完成；再分离线版/在线版两个大类，在线版失败只报错不回离线版。</li>
-<li>涂抹修复分离线版/联网版两个大类，每类六个功能（AI智能橡皮擦、消除、路人消除、镜面污渍、文字消除、杂物消除），能自动识别生成蒙版点选/取消一键消除（识别不到手动兜底）、橡皮擦擦蒙版局部、可放大涂抹、可撤回涂抹和结果。</li>
+<li>关于「最近更新」改按日期分组：每天一组带条数，默认只展开最新一天，点日期展开/收起；条目精简为一句话大概介绍，太细重复的合并删除。</li>
+<li>图片处理扩到十七个板块：新增裁剪、调整、美颜、滤镜、抠图换背景、拼图、加文字贴纸、边框、马赛克、证件照、老照片修复、压缩转格式、批量处理。</li>
+<li>滤镜扩至 180+ 款：收藏夹、相机滤镜（风格模拟非官方）等分类，缩略图预览。</li>
+<li>「变清晰」改名「AI智能画质修复」：离线/在线两大类，四开关，一键修复，失败只报错不回离线。</li>
+<li>涂抹修复：离线/联网两大类六功能，自动识别一键消除，可放大涂抹、撤回。</li>
+<li>反推与提示词库联动：图片/视频反推自动同步「公开提示词」分类，抖音专区结果单独记示范样本（现 19 条）。</li>
+<li>在线接口与离线模型加满轮换、失败自动跳下一个；各板块说明默认收起，离线/在线并排紧凑排版。</li>
 </ul></div>
-<div class="upd-day"><button type="button" class="upd-head" aria-expanded="false" aria-label="2026-12-27 更新，共 11 条，展开" onclick="updToggle(this)">2026-12-27<span class="upd-cnt">共 11 条</span><span class="upd-arrow" aria-hidden="true">▸</span></button>
+<div class="upd-day"><button type="button" class="upd-head" aria-expanded="false" aria-label="2026-12-27 更新，共 6 条，展开" onclick="updToggle(this)">2026-12-27<span class="upd-cnt">共 6 条</span><span class="upd-arrow" aria-hidden="true">▸</span></button>
 <ul class="hide">
-<li>APP 功能同步到空间：图片处理四板块（变清晰/扩图/AI改图/涂抹消除）独立选图、拖动对比，网页轻量画布如实标注；全站图标统一奶白圆角框香槟金线条。</li>
-<li>抖音AI图片专区新增离线版识别（本地分析按固定模板拼装，不联网），与在线识别上下对照。</li>
-<li>状态保存恢复：页签、滚动位置、已填内容、识别结果重新打开回到上次位置。</li>
-<li>关于新增酷安账号 Lineslet 及复制按钮。</li>
-<li>访问量移到实时时钟正下方；访问记录恢复逐条记录（时间/IP/归属地/设备），关于底部保留提示小字。</li>
-<li>APP/公版新增「同步更新内容」按钮；推送改为全部内容一次合并推送（公版+语录分享版）。</li>
-<li>关于板块新增已收录参考提示词数量：参考样本库现收录 19 条好提示词样本，反推提示词按这些样本的格式生成。</li>
-<li>顶部左上角新增实时时钟：年月日、星期、时分秒每秒跳动；大标题调小，与图标协调。</li>
-<li>新增「关于」板块：软件名、版本号、作者、抖音号、仓库与公版域名链接、更新和全部功能介绍，空间、公版、APP 同步。</li>
-<li>顶部页签统一：六个页签等宽同款显示，选中香槟金、未选中奶白，文字完整收在框内。</li>
-<li>上传框全站统一虚线框样式；图片处理涂抹修复单独成板块。</li>
+<li>六页签统一奶白香槟金，顶部实时时钟，上传框与图标全站统一。</li>
+<li>图片处理四板块同步到空间，独立选图、拖动对比。</li>
+<li>抖音AI图片专区新增离线版识别，与在线识别上下对照。</li>
+<li>新增「关于」板块：版本、作者、抖音号、酷安、链接与功能介绍。</li>
+<li>状态保存恢复，重新打开回到上次位置；访问记录逐条记录、底部保留提示。</li>
+<li>APP/公版新增「同步更新内容」，推送改为全部内容一次合并推送。</li>
 </ul></div>
-<div class="upd-day"><button type="button" class="upd-head" aria-expanded="false" aria-label="2026-12-26 更新，共 9 条，展开" onclick="updToggle(this)">2026-12-26<span class="upd-cnt">共 9 条</span><span class="upd-arrow" aria-hidden="true">▸</span></button>
+<div class="upd-day"><button type="button" class="upd-head" aria-expanded="false" aria-label="2026-12-26 更新，共 5 条，展开" onclick="updToggle(this)">2026-12-26<span class="upd-cnt">共 5 条</span><span class="upd-arrow" aria-hidden="true">▸</span></button>
 <ul class="hide">
-<li>「自媒体工作台」建成（曾名长视频拼接/视频生成提示词）。</li>
-<li>提示词库 377 条从原「Muse Video prompts」空间整体搬入合并（视频 325+图片 52，保留作者与来源）。</li>
-<li>反推提示词板块新增：抖音AI图片专区（正常版/酒窝版）、图片反推、视频反推。</li>
-<li>视频反推分视频版/视频图片版：每秒抽帧+动作变化加帧、抽帧编号黑条、顺序拼图、脸部锁定主图。</li>
-<li>抖音固定模板分反推词与结果范文两部分，可打开/编辑/复制/恢复默认；正常版/酒窝版各自可加自定义反推词。</li>
-<li>语录文案页签整合抖音语录文案主库，数据直连主库读写。</li>
-<li>技能入口五技能：长视频拼接、火柴人故事、电影级视频、热舞导演、电影写真。</li>
-<li>顶部「分享网址」与「推送更新」按钮；访问量（仅空间显示，可逐条看访客记录）。</li>
-<li>公版（GitHub Pages）与安卓 APP 上线，内容与空间同步。</li>
+<li>「自媒体工作台」建成，公版与安卓 APP 上线。</li>
+<li>提示词库 377 条整体搬入（视频 325+图片 52）。</li>
+<li>反推提示词：抖音AI图片专区、图片反推、视频反推（抽帧编号、拼图、脸部锁定）。</li>
+<li>语录文案整合主库；技能入口五技能。</li>
+<li>顶部分享网址/推送更新，访问量仅空间显示。</li>
 </ul></div>
 <div class="upd-day"><button type="button" class="upd-head" aria-expanded="false" aria-label="2026-12-25 及更早 更新，共 2 条，展开" onclick="updToggle(this)">2026-12-25 及更早<span class="upd-cnt">共 2 条</span><span class="upd-arrow" aria-hidden="true">▸</span></button>
 <ul class="hide">
-<li>2026-12-25：377 条提示词三仓库合并版在原空间建成，后整体搬入本工作台。</li>
-<li>更早：抖音语录文案主库与分享版已建成（2026-12-23 大改定版），12-26 整合进工作台语录页签。</li>
+<li>2026-12-25：377 条提示词三仓库合并版建成，后整体搬入工作台。</li>
+<li>更早：抖音语录文案主库与分享版建成（2026-12-23 大改定版）。</li>
 </ul></div>
 </div>
 <script>function updToggle(b){var ul=b.parentElement.querySelector('ul');var open=ul.classList.toggle('hide')===false;b.setAttribute('aria-expanded',open?'true':'false');b.querySelector('.upd-arrow').textContent=open?'▾':'▸';b.setAttribute('aria-label',b.getAttribute('aria-label').replace(/，(展开|收起)$/,'，'+(open?'收起':'展开')))}</script>
