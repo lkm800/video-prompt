@@ -125,7 +125,7 @@ h1 .ticon{width:28px!important;height:28px!important;vertical-align:-6px;margin-
 <div class="secttl"><span data-icon="lib"></span>按仓库看</div>
 <p class="muted">点一个仓库，只看该仓库的提示词；点「全部」回到合并主页</p>
 <div class="repogrid">
-<button data-src="" class="src repocard on"><b>全部</b><small>377 条</small><small>三个仓库</small></button>
+<button data-src="" class="src repocard on"><b>全部</b><small id="allRepoCount">377 条</small><small>四个仓库</small></button> <button data-src="lkm800" class="src repocard"><b>● lkm800/video-prompt</b><small id="lkmRepoCardCount">0 条</small><small>公开提示词 · 自动同步</small></button>
 <button data-src="apimodels" class="src repocard"><b>● apimodels</b><small>205 条</small><small>视频提示词</small></button>
 <button data-src="museaigen" class="src repocard"><b>● museaigen</b><small>132 条</small><small>视频 + 图片</small></button>
 <button data-src="bo-anh" class="src repocard"><b>● bo-anh 电影写真</b><small>40 条</small><small>电影写真 · 图片</small></button>
@@ -358,7 +358,7 @@ return `<div class="pcard"><div class="pthumb">${thumb}${top?`<span class="pbadg
 function showFull(i){let p=PROMPTS[i];$('pmTitle').textContent=p.title;$('pmMeta').textContent=[p.src,p.cat,p.id,p.author,p.date,p.aspect].filter(Boolean).join(' · ');$('pmText').value=p.text||'';$('pmCopy').onclick=()=>copyText(p.text);let en=$('pmCopyEn');en.classList.toggle('hide',!p.textEn);en.onclick=()=>copyText(p.textEn);$('pModal').classList.remove('hide')}
 function closeFull(){$('pModal').classList.add('hide')}
 function randPrompt(){let p=PROMPTS[Math.floor(Math.random()*PROMPTS.length)];$('pSearch').value=p.title;renderPrompts()}
-async function updateLib(){$('updMsg').textContent='更新中…';try{let r=await fetch('https://raw.githubusercontent.com/apimodels/muse-video-prompts/main/data/prompts.json');let d=await r.json();$('updMsg').textContent='仓库最新 '+d.length+' 条（apimodels），本地 '+PROMPTS.length+' 条，更新时间 '+new Date().toLocaleString()}catch(e){$('updMsg').textContent='更新失败，已保留当前 '+PROMPTS.length+' 条'}}
+async function updateLib(){$('updMsg').textContent='更新中…';try{let r=await fetch('https://raw.githubusercontent.com/apimodels/muse-video-prompts/main/data/prompts.json');let d=await r.json();let own=0,added=0;try{let r2=await fetch('https://raw.githubusercontent.com/lkm800/video-prompt/main/custom-prompts.json?t='+Date.now());let arr=r2.ok?await r2.json():[];if(Array.isArray(arr)){own=arr.length;arr.slice().reverse().forEach(function(p){if(p&&p.id&&!PROMPTS.some(function(x){return x.id===p.id})){PROMPTS.unshift({id:p.id,src:'lkm800',cat:p.video?'公开提示词·视频':'公开提示词',title:p.title||'未命名提示词',text:p.text||'',textEn:p.textEn||'',video:p.video||'',cover:p.cover||'',thumb:p.cover||'',kind:p.video?'video':(p.kind||'image'),author:p.author||'lkm800',date:p.date||'',chars:(p.text||'').length,ref:!!p.ref,aspect:p.aspect||''});added++}})}}catch(e){}renderPrompts();if(window.updSyncCounts)updSyncCounts();$('updMsg').textContent='仓库最新 '+d.length+' 条（apimodels）+ lkm800/video-prompt '+own+' 条（新增合并 '+added+' 条），本地共 '+PROMPTS.length+' 条，更新时间 '+new Date().toLocaleString()}catch(e){$('updMsg').textContent='更新失败，已保留当前 '+PROMPTS.length+' 条'}}
 $('sk').onchange=e=>{skillLabel=e.target.value.replace(/（.*?）/,'').trim();updateTitle()};loadBoxes();randQuote();renderQuotes();renderPrompts();showQuota();updateTitle();
 </script><script>
 // ===== 空间同款：五页签/图标/技能卡/图片处理四板块（网页轻量画布）=====
@@ -1347,8 +1347,8 @@ function saveCompress(){
 var KEY='lib_custom_v1';
 function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]}}
 function save(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){toast('本机空间不足，先删几条我的添加或导出备份')}}
-function norm(p){return {id:p.id||('custom-'+Date.now()),src:'我的添加',cat:p.cat||(p.video?'公开提示词·视频':'公开提示词'),title:p.title||'未命名提示词',text:p.text||'',textEn:p.textEn||'',video:p.video||'',cover:p.cover||'',thumb:p.cover||'',kind:p.video?'video':(p.kind||'image'),author:p.author||'奶盖超萌',date:p.date||new Date().toISOString().slice(0,10),chars:(p.text||'').length,ref:!!p.ref,aspect:p.aspect||''}}
-function updSyncCounts(){try{var n=PROMPTS.filter(function(x){return x.cat&&x.cat.indexOf('公开提示词')===0}).length;var e=document.getElementById('lkmRepoCount');if(e)e.textContent=n+' 条 · 公开提示词 · custom-prompts.json';var st=document.getElementById('statTotal');if(st)st.textContent=PROMPTS.length;var hp=document.querySelector('.libhero p');if(hp)hp.textContent=hp.textContent.replace(/共 \d+ 条/,'共 '+PROMPTS.length+' 条');var pt=document.querySelector('#pageTitle small');if(pt&&/条/.test(pt.textContent))pt.textContent=PROMPTS.length+' 条';var chip=document.getElementById('revSyncChip');if(chip)chip.textContent='公开提示词 '+n}catch(e){}}
+function norm(p){return {id:p.id||('custom-'+Date.now()),src:'lkm800',cat:p.cat||(p.video?'公开提示词·视频':'公开提示词'),title:p.title||'未命名提示词',text:p.text||'',textEn:p.textEn||'',video:p.video||'',cover:p.cover||'',thumb:p.cover||'',kind:p.video?'video':(p.kind||'image'),author:p.author||'奶盖超萌',date:p.date||new Date().toISOString().slice(0,10),chars:(p.text||'').length,ref:!!p.ref,aspect:p.aspect||''}}
+function updSyncCounts(){try{var n=PROMPTS.filter(function(x){return x.cat&&x.cat.indexOf('公开提示词')===0}).length;var e=document.getElementById('lkmRepoCount');if(e)e.textContent=n+' 条 · 公开提示词 · custom-prompts.json';var st=document.getElementById('statTotal');if(st)st.textContent=PROMPTS.length;var hp=document.querySelector('.libhero p');if(hp)hp.textContent=hp.textContent.replace(/共 \d+ 条/,'共 '+PROMPTS.length+' 条');var pt=document.querySelector('#pageTitle small');if(pt&&/条/.test(pt.textContent))pt.textContent=PROMPTS.length+' 条';var chip=document.getElementById('revSyncChip');if(chip)chip.textContent='公开提示词 '+n;var rc=document.getElementById('lkmRepoCardCount');if(rc)rc.textContent=n+' 条';var ac=document.getElementById('allRepoCount');if(ac)ac.textContent=PROMPTS.length+' 条'}catch(e){}}
 window.updSyncCounts=updSyncCounts;setInterval(updSyncCounts,2000);
 var mine=load().map(norm);mine.forEach(function(p){p.cat=p.kind==='video'?'公开提示词·视频':'公开提示词'});
 // 合并进库（最前面），去重
@@ -1356,7 +1356,7 @@ mine.slice().reverse().forEach(function(p){if(!PROMPTS.some(function(x){return x
 // 从仓库拉别人/自己同步的自定义（custom-prompts.json），有就合并
 fetch('https://raw.githubusercontent.com/lkm800/video-prompt/main/custom-prompts.json?t='+Date.now()).then(function(r){return r.ok?r.json():[]}).then(function(arr){
  if(!Array.isArray(arr)||!arr.length)return;var added=0;
- arr.slice().reverse().forEach(function(p){p=norm(p);p.cat=p.kind==='video'?'公开提示词·视频':'公开提示词';if(p.src==='我的添加')p.src='仓库同步';if(!PROMPTS.some(function(x){return x.id===p.id})){PROMPTS.unshift(p);added++}});
+ arr.slice().reverse().forEach(function(p){p=norm(p);p.cat=p.kind==='video'?'公开提示词·视频':'公开提示词';p.src='lkm800';if(!PROMPTS.some(function(x){return x.id===p.id})){PROMPTS.unshift(p);added++}});
  updSyncCounts();if(added&&typeof renderPrompts==='function')renderPrompts();updSyncCounts();
 }).catch(function(){});
 // 自定义添加那排已删（已联动不用显示），反推自动同步保留
@@ -1375,7 +1375,7 @@ var _rp=window.renderPrompts;
 if(_rp){window.renderPrompts=function(){_rp();
  document.querySelectorAll('#pList .pcard').forEach(function(c){
   var b=c.querySelector('.copybtn');var m=b&&b.getAttribute('onclick')&&b.getAttribute('onclick').match(/PROMPTS\[(\d+)\]/);if(!m)return;
-  var p=PROMPTS[+m[1]];if(!p||p.src!=='我的添加'||c.querySelector('.delbtn'))return;
+  var p=PROMPTS[+m[1]];if(!p||p.src!=='lkm800'&&p.src!=='我的添加'||c.querySelector('.delbtn'))return;
   var d=document.createElement('button');d.className='delbtn';d.textContent='删除这条';
   d.onclick=function(){if(!confirm('删除「'+p.title+'」？'))return;save(load().filter(function(x){return x.id!==p.id}));var i=PROMPTS.indexOf(p);if(i>=0)PROMPTS.splice(i,1);renderPrompts();updSyncCounts()};
   c.querySelector('.pbody').appendChild(d);
