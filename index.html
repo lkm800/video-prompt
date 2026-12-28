@@ -2196,10 +2196,12 @@ function cpFetchCloud(){
  return cpFetchJson(CLOUD_CP_URL,8000).then(function(d){
   var items=Array.isArray(d)?d:(d&&Array.isArray(d.items)?d.items:null);
   if(!items)throw new Error('bad cloud format');
-  var shards=(d&&+d.shards)||1;
-  if(shards<=1)return items;
-  var jobs=[];
-  for(var i=2;i<=shards;i++)(function(i){jobs.push(cpFetchJson(cpCloudUrl(i),8000).then(function(dd){return(dd&&Array.isArray(dd.items))?dd.items:[]},function(){return[]}))})(i);
+  /* shards兼容两种格式:数字总数 / 分片键名数组(空间现有,如["custom-prompts-2"]) */
+  var shardUrls=[];
+  if(d&&Array.isArray(d.shards))shardUrls=d.shards.map(function(k){return 'https://mantledb.sh/v2/vp-visits-211686c5f9b3/'+k});
+  else{var shards=(d&&+d.shards)||1;for(var i=2;i<=shards;i++)shardUrls.push(cpCloudUrl(i))}
+  if(!shardUrls.length)return items;
+  var jobs=shardUrls.map(function(u){return cpFetchJson(u,8000).then(function(dd){return(dd&&Array.isArray(dd.items))?dd.items:[]},function(){return[]})});
   return Promise.all(jobs).then(function(parts){parts.forEach(function(a){items=items.concat(a)});return items});
  });
 }
@@ -2290,7 +2292,8 @@ function cpPushCloud(){
    chunks[chunks.length-1].push(it);sizes[sizes.length-1]+=n;
   });
   var jobs=chunks.map(function(chunk,idx){
-   var body=idx===0?{shards:chunks.length,items:chunk}:{items:chunk};
+   var shardNames=[];for(var si=2;si<=chunks.length;si++)shardNames.push('custom-prompts-'+si);
+   var body=idx===0?{shards:shardNames,total:merged.length,updatedAt:Date.now(),items:chunk}:{items:chunk};
    return fetch(cpCloudUrl(idx+1),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
     .then(function(r){return r.ok},function(){return false});
   });
