@@ -2428,7 +2428,7 @@ function queueMedia(entry,role,file){
   mediaQueueSave(q);
   try{cpSetPending(true)}catch(e){}
   syncLocalEntry(entry);persistMediaLocal(entry);
-  mediaStatus(MEDIA_LABEL[role]+'同步中（原画质·多线路）…');
+  mediaStatus(MEDIA_LABEL[role]+'同步中（原画质）…');
   return mediaPendingPut(desc.key,{blob:file,desc:desc,entryId:entry.id,role:role,ts:Date.now()}).then(function(){
    processMediaQueue();return true});
  });
@@ -2452,9 +2452,9 @@ function processMediaQueue(){
     }
     var desc=mediaUpgradeDesc(rec.desc);
     if(rec.desc!==desc||!mediaDescRoutes(rec.desc)){rec.desc=desc;mediaPendingPut(desc.key,rec)}
-    mediaStatus(MEDIA_LABEL[item.role]+'同步中（原画质·多线路）… 0%');
+    mediaStatus(MEDIA_LABEL[item.role]+'同步中（原画质）… 0%');
     return mediaUpload(desc,rec.blob,function(pct,doneN,totalN){
-     mediaStatus(MEDIA_LABEL[item.role]+'同步中（原画质·多线路）… '+pct+'%（已传 '+doneN+'/'+totalN+' 分片，失败自动换线续传）');
+     mediaStatus(MEDIA_LABEL[item.role]+'同步中（原画质）… '+pct+'%（已传 '+doneN+'/'+totalN+' 分片）');
     }).then(function(){
      return mediaCachePut(desc.key,rec.blob,desc).then(function(){return mediaPendingDel(desc.key)});
     }).then(function(){
@@ -2465,7 +2465,7 @@ function processMediaQueue(){
     }).catch(function(e){
      anyFail=true;
      var doneN=mediaDoneLoad(desc.key,desc).length;
-     mediaStatus(MEDIA_LABEL[item.role]+'同步还没完成（'+((e&&e.message)||'网络')+'），已传 '+doneN+'/'+desc.chunks+' 分片保留不重来，自动换线重试中（打开/回前台/每60秒/联网恢复重试）');
+     mediaStatus(MEDIA_LABEL[item.role]+'同步还没完成（'+((e&&e.message)||'网络')+'），已传 '+doneN+'/'+desc.chunks+' 分片保留不重来，自动重试中（打开/回前台/每60秒/联网恢复重试）');
     });
    });
   });
