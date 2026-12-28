@@ -1,0 +1,2419 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>抖音语录文案库·分享版</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f7f3ea;
+        --bg-gradient:
+          radial-gradient(560px 380px at 88% -60px, rgba(233, 197, 106, 0.5), transparent 65%),
+          radial-gradient(700px 520px at -140px 30%, rgba(201, 162, 39, 0.22), transparent 60%),
+          linear-gradient(180deg, #f7f3ea 0%, #efe7d6 100%);
+        --surface: #fffdf8;
+        --surface-2: #faf5e9;
+        --text: #211c14;
+        --dim: #6e6455;
+        --border: #e2d9c6;
+        --accent: #bc3226;
+        --accent-soft: #f8e9e3;
+        --gold: #a97f1f;
+        --gold-bright: #c9a227;
+        --gold-soft: rgba(169, 127, 31, 0.14);
+        --line: rgba(120, 96, 40, 0.22);
+        --danger: #b3402e;
+        --on-gold: #fff8e6;
+        --hole: #f1e9d8;
+        --radius: 12px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #12100c;
+          --bg-gradient:
+            radial-gradient(560px 380px at 88% -60px, rgba(217, 180, 92, 0.28), transparent 65%),
+            radial-gradient(700px 520px at -140px 30%, rgba(160, 120, 40, 0.16), transparent 60%),
+            linear-gradient(180deg, #12100c 0%, #0b0a08 100%);
+          --surface: #201a14;
+          --surface-2: #242019;
+          --text: #f4eee1;
+          --dim: #ada08c;
+          --border: #3b342a;
+          --accent: #e0654a;
+          --accent-soft: #38231d;
+          --gold: #d9b45c;
+          --gold-bright: #e9c76a;
+          --gold-soft: rgba(217, 180, 92, 0.16);
+          --line: rgba(217, 180, 92, 0.26);
+          --danger: #e08a76;
+          --on-gold: #241b04;
+          --hole: #12100c;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background-color: var(--bg);
+        background-image: var(--bg-gradient);
+        background-attachment: fixed;
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      }
+      button { font: inherit; }
+      button, input { min-height: 2.25rem; }
+      .font-quote { font-family: "Noto Serif SC", "Songti SC", STSong, "SimSun", serif; }
+      main { margin: 0 auto; width: 100%; max-width: 768px; padding: 0 16px 48px; }
+
+      /* 顶部时间行：左实时时钟、中间当前页签标题（今日上新 X 条等）、
+         右总条数。两侧等宽列让标题居中，窄屏字号小一档保一行。 */
+      .dateline {
+        display: grid; grid-template-columns: 1fr auto 1fr; align-items: baseline; gap: 8px;
+        padding-top: 12px; font-size: 12px; color: var(--dim);
+      }
+      @media (min-width: 400px) { .dateline { font-size: 13px; } }
+      @media (min-width: 640px) { .dateline { font-size: 14px; } }
+      .dateline .clock { justify-self: start; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .dateline .section-title {
+        margin: 0; justify-self: center; white-space: nowrap; text-align: center;
+        font-size: inherit; font-weight: 600; color: var(--gold);
+      }
+      .dateline .total { justify-self: end; white-space: nowrap; color: var(--accent); }
+
+      /* 随机文案和列表文案都用白色圆角卡片显示：大字号正文，
+         卡片底部虚线分隔，下面一行小字信息。 */
+      .hero { padding: 12px 0 4px; }
+      .hero-card, ul.quotes li {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        box-shadow: 0 6px 18px rgba(120, 96, 40, 0.08);
+      }
+      .hero-card { position: relative; overflow: hidden; padding: 24px 22px 16px; }
+      @media (max-width: 359px) {
+        .hero-card { padding-left: 18px; padding-right: 18px; }
+      }
+      /* 随机文案卡片顶边靠左两个浅色小圆点，像活页纸打孔，
+         半个露在卡片里，「今日一句」标签在它下方。 */
+      .hero-card::before, .hero-card::after {
+        content: ""; position: absolute; top: -8px;
+        width: 16px; height: 16px; border-radius: 50%;
+        background: var(--hole);
+      }
+      .hero-card::before { left: 57px; }
+      .hero-card::after { left: 87px; }
+      /* 随机文案卡片右下角的动物水印：100 组，每组只一大一小
+         两只动物、没有多余装饰。页面正常显示时大一点（约
+         156px 宽）、半透明垫在正文下方，文字可以压在它上面；
+         只有保存图片时才缩小到约 108px 并完整落在正文下方
+         不挡文案（见保存图片的 canvas 绘制）。 */
+      .hero-decor {
+        position: absolute; right: 10px; bottom: 54px; z-index: 0;
+        width: min(156px, 42vw); height: auto; display: block;
+        opacity: 0.6;
+        pointer-events: none; user-select: none;
+      }
+      .hero-tag, .hero blockquote, .hero .meta { position: relative; z-index: 1; }
+      .hero-tag {
+        margin: 0 0 12px; font-size: 13px; font-weight: 600;
+        letter-spacing: 0.35em; color: var(--gold);
+      }
+      .hero blockquote {
+        margin: 0; padding-bottom: 40px;
+        font-size: 20px; line-height: 1.6; font-weight: 700;
+        overflow-wrap: anywhere;
+      }
+      /* 随机卡片底部信息行：字数、上新时间、「保存图片」按钮
+         三段在一排显示、不折行，两端和正文左右边缘对齐，
+         剩余空间在两段之间均匀分开，间距不挨近；窄屏字号
+         随宽度缩小，给三段留出位置。 */
+      .hero .meta {
+        margin: 18px 0 0; padding-top: 12px;
+        border-top: 1px dashed var(--line);
+        display: flex; flex-wrap: nowrap; align-items: center;
+        justify-content: space-between;
+        gap: clamp(12px, 4vw, 20px);
+        white-space: nowrap;
+        font-size: clamp(10.5px, 3.1vw, 12px); color: var(--dim);
+        font-variant-numeric: tabular-nums;
+      }
+      .hero .meta .chars, .hero .meta .meta-src { flex: none; line-height: 1.2; }
+      .hero .meta .meta-src { text-align: center; }
+      /* 字数不要框框，只用红色文字显示（随机文案和列表都一样）。 */
+      .hero .meta .chars { color: var(--accent); }
+      /* 时间那一排右端的小「保存图片」按钮：点它把整个框框生成
+         PNG（按钮本身不进图）。浅金底小药丸，不抢正文。 */
+      .hero-save {
+        flex: none;
+        appearance: none; border: 1px solid var(--line);
+        background: var(--gold-soft); color: var(--gold);
+        border-radius: 999px; height: 28px; min-height: 28px;
+        padding: 0 9px; font-size: 11px; font-weight: 700; line-height: 1;
+        display: inline-flex; align-items: center; gap: 4px; cursor: pointer;
+        white-space: nowrap; -webkit-tap-highlight-color: transparent;
+        transition: transform 0.1s ease, opacity 0.15s ease;
+      }
+      .hero-save:active { transform: scale(0.96); }
+      .hero-save:disabled { opacity: 0.55; cursor: default; }
+      .hero-save svg { width: 12px; height: 12px; flex: none; }
+      @media (max-width: 359px) { .hero-save svg { display: none; } }
+      @media (min-width: 640px) {
+        .hero .meta { font-size: 13px; gap: 24px; }
+        .hero-save { padding: 0 11px; font-size: 12px; gap: 5px; }
+        .hero-save svg { width: 13px; height: 13px; }
+      }
+
+      /* 保存图片的预览层：生成的 PNG 显示在这里，手机上长按图片
+         就能存到相册（微信/抖音里下载常被拦，长按最稳），也可以
+         点「下载图片」直接下载。 */
+      .img-preview {
+        position: fixed; inset: 0; z-index: 60;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: 14px; padding: 20px 16px;
+        padding-bottom: max(20px, env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+        background: rgba(0, 0, 0, 0.55);
+      }
+      .img-preview img {
+        max-width: min(92vw, 560px); max-height: 70vh; width: auto; height: auto;
+        border-radius: 20px; box-shadow: 0 20px 44px rgba(0, 0, 0, 0.35);
+        -webkit-touch-callout: default;
+      }
+      .img-preview p { margin: 0; font-size: 13px; color: rgba(255, 255, 255, 0.85); text-align: center; }
+      .img-preview-actions { display: flex; gap: 12px; }
+      .img-preview-actions button {
+        appearance: none; border: 0; border-radius: 999px; height: 44px; min-height: 44px;
+        padding: 0 26px; font-size: 15px; font-weight: 700; cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .img-preview-actions .dl {
+        background: linear-gradient(160deg, var(--gold-bright), var(--gold)); color: var(--on-gold);
+      }
+      .img-preview-actions .close { background: var(--surface); color: var(--text); }
+      /* 顶部一排按钮：两等分等宽、统一高度和圆角，大小形状对齐，
+         不随按钮文字长短（复制/随机语录）变化。关键词搜索已合并到
+         「语录库」里面，这里不再单独放搜索入口。 */
+      .hero-actions {
+        margin-top: 14px; display: grid; align-items: stretch;
+        grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px;
+      }
+      @media (min-width: 640px) { .hero-actions { gap: 12px; } }
+      .hero-actions .btn {
+        width: 100%; min-width: 0; height: 42px; min-height: 42px;
+        padding: 0 2px; border-radius: 12px; line-height: 1;
+      }
+      .hero-empty { margin-top: 0; }
+      .hero-empty p { margin: 0; font-size: 16px; color: var(--dim); }
+      .hero-empty p + p { margin-top: 8px; font-size: 14px; }
+
+      .btn {
+        appearance: none; border: 1px solid var(--line); background: var(--surface); color: var(--text);
+        border-radius: 12px; min-height: 42px; padding: 8px 2px;
+        font-size: 11px; font-weight: 600; letter-spacing: 0.02em; cursor: pointer;
+        display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+        white-space: nowrap; width: 100%;
+        transition: background 0.15s ease, transform 0.1s ease, opacity 0.15s ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+      @media (min-width: 400px) { .btn { font-size: 12px; } }
+      @media (min-width: 640px) { .btn { font-size: 14px; } }
+      /* 按钮文字对齐：标签撑到固定字宽两端对齐，2 字（如「复制」）
+         中间自动拉开空格，和同排 4 字（如「随机语录」）文字宽度
+         一致。-4 是 4 字宽（顶部一排、页签、列表复制按钮）。 */
+      .btn-label {
+        display: inline-block; letter-spacing: 0; line-height: 1;
+        text-align: justify; text-align-last: justify;
+      }
+      .btn-label-4 { width: 4em; }
+      .btn:active { transform: scale(0.97); }
+      .btn:disabled { opacity: 0.55; cursor: default; }
+      .btn svg { width: 15px; height: 15px; flex: none; display: none; }
+      @media (min-width: 640px) { .btn svg { display: block; } }
+      .btn-danger { background: var(--danger); border-color: var(--danger); color: #fff; }
+      .btn-lg { height: 48px; font-size: 16px; }
+
+      .notice {
+        margin: 16px 0 0; border-radius: 8px; background: var(--accent-soft);
+        padding: 6px 8px 6px 16px; font-size: 14px; color: var(--accent);
+        display: flex; align-items: center; gap: 8px;
+      }
+      .notice span { flex: 1; line-height: 1.5; padding: 6px 0; }
+      .notice button {
+        appearance: none; border: 0; background: transparent; color: inherit; cursor: pointer;
+        min-width: 36px; min-height: 36px; font-size: 15px; flex: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .form-card {
+        margin-top: 20px; border-radius: var(--radius);
+        border: 1px solid var(--border); background: var(--surface); padding: 16px;
+      }
+      .form-card h2 { margin: 0; font-size: 18px; font-weight: 600; }
+      .form-card label { display: block; margin-top: 12px; font-size: 14px; color: var(--dim); }
+      .form-card textarea {
+        margin-top: 4px; width: 100%; border-radius: 8px;
+        border: 1px solid var(--line); background: var(--surface-2); color: var(--text);
+        padding: 12px; font-size: 18px; line-height: 1.6; outline: none; resize: vertical;
+      }
+      .form-card textarea:focus { border-color: var(--gold); }
+      .form-hint {
+        margin-top: 4px; display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+        font-size: 12px; color: var(--dim);
+      }
+      .form-hint .count { white-space: nowrap; }
+      .rewrite-row { margin-top: 12px; display: flex; align-items: center; gap: 12px; }
+      .rewrite-row span { font-size: 12px; color: var(--dim); line-height: 1.5; }
+      .rewrite-box {
+        margin-top: 12px; border-radius: 8px;
+        border: 1px solid var(--gold); background: var(--gold-soft); padding: 12px;
+      }
+      .rewrite-box .rw-head { margin: 0; font-size: 12px; font-weight: 600; color: var(--gold); }
+      .rewrite-box .rw-text { margin: 6px 0 0; font-size: 18px; line-height: 1.6; overflow-wrap: anywhere; }
+      .rewrite-box .rw-actions { margin-top: 12px; display: flex; gap: 12px; flex-wrap: wrap; }
+      .form-error { margin: 12px 0 0; font-size: 14px; color: var(--accent); }
+      .form-actions { margin-top: 16px; display: flex; gap: 12px; }
+      .form-actions .mini { flex: 1; height: 44px; font-size: 16px; }
+
+      .mini {
+        appearance: none; border: 1px solid var(--line); background: var(--surface-2); color: var(--text);
+        border-radius: 9px; min-height: 36px; padding: 6px 13px;
+        font-size: 13px; font-weight: 600; cursor: pointer;
+        display: inline-flex; align-items: center; justify-content: center;
+        white-space: nowrap; transition: transform 0.1s ease, opacity 0.15s ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .mini:active { transform: scale(0.96); }
+      .mini:disabled { opacity: 0.55; cursor: default; }
+      .mini-danger { color: var(--danger); }
+      .mini-confirm { background: var(--danger); border-color: var(--danger); color: #fff; }
+      .mini-wide { min-width: 96px; }
+      .mini-list { min-width: 72px; }
+
+      .sync-row { margin-top: 16px; }
+      .sync-btn {
+        appearance: none; border: 0; width: 100%; min-height: 52px; padding: 8px 12px; border-radius: 999px;
+        background: linear-gradient(160deg, var(--gold-bright), var(--gold));
+        color: var(--on-gold); font-size: clamp(13px, 4.2vw, 16px); font-weight: 700; cursor: pointer;
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        white-space: nowrap; -webkit-tap-highlight-color: transparent;
+        transition: transform 0.1s ease, opacity 0.15s ease;
+      }
+      .sync-btn:active { transform: scale(0.98); }
+      .sync-btn:disabled { opacity: 0.6; cursor: default; }
+      .sync-btn svg { width: 18px; height: 18px; flex: none; }
+      .sync-btn.syncing svg { animation: sync-spin 0.9s linear infinite; }
+      @keyframes sync-spin { to { transform: rotate(360deg); } }
+      .sync-meta { margin: 6px 0 0; text-align: center; font-size: 12px; color: var(--dim); }
+      /* 「打开请手动更新再使用」和「每天不定时更新」放一排对齐；
+         后者不要白底，只用红色文字显示。 */
+      .sync-text {
+        display: inline-flex; flex-direction: row; align-items: center;
+        justify-content: center; gap: 8px; line-height: 1.25; white-space: nowrap;
+      }
+      .sync-note {
+        padding: 0; border-radius: 0; background: transparent;
+        font-size: 0.875em; font-weight: 700; color: #b30000;
+      }
+
+      .tabs { margin-top: 16px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .tab {
+        appearance: none; border: 1px solid var(--line); background: transparent; color: var(--dim);
+        border-radius: 999px; min-height: 38px; padding: 7px 12px;
+        font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; width: 100%;
+        -webkit-tap-highlight-color: transparent;
+      }
+      @media (min-width: 431px) { .tab { font-size: 14px; padding: 7px 15px; } }
+      .tab-active { background: var(--gold-soft); border-color: var(--gold); color: var(--gold); }
+
+      .search-wrap { margin-top: 16px; }
+      .search-wrap input {
+        height: 44px; width: 100%; border-radius: 12px;
+        border: 1px solid var(--line); background: var(--surface); color: var(--text);
+        padding: 0 16px; font-size: 16px; outline: none;
+      }
+      .search-wrap input:focus { border-color: var(--gold); }
+      .sr-only {
+        position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+        overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+      }
+
+      .list-section { margin-top: 12px; }
+      .empty-text { margin: 24px 0 0; line-height: 1.7; color: var(--dim); }
+      ul.quotes { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+      ul.quotes li { padding: 18px 20px 14px; }
+      ul.quotes .q-text { margin: 0; font-size: 18px; line-height: 1.65; overflow-wrap: anywhere; }
+      .q-meta {
+        margin-top: 16px; padding-top: 12px;
+        border-top: 1px dashed var(--line);
+        display: flex; flex-wrap: wrap; align-items: center;
+        column-gap: 4px; row-gap: 6px; font-size: 12px; color: var(--dim);
+      }
+      .q-meta .chars { color: var(--accent); }
+      .q-meta .src { padding: 0 4px; }
+      .q-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+
+      .sources { margin-top: 40px; border-top: 1px solid var(--border); padding-top: 24px; }
+      .sources h2 { margin: 0; font-size: 20px; font-weight: 600; }
+      .sources > p { margin: 8px 0 0; font-size: 14px; line-height: 1.6; color: var(--dim); }
+      .sources ul { list-style: none; margin: 12px 0 0; padding: 0; }
+      .sources li { border-bottom: 1px solid var(--border); padding: 12px 0; }
+      .sources a {
+        font-size: 16px; font-weight: 600; color: var(--accent); text-decoration: none;
+        display: inline-flex; align-items: center; min-height: 36px;
+      }
+      .sources li p { margin: 2px 0 0; font-size: 14px; color: var(--dim); line-height: 1.5; }
+
+      .dialog-backdrop {
+        position: fixed; inset: 0; z-index: 50;
+        display: flex; align-items: flex-end; justify-content: center;
+        background: rgba(0, 0, 0, 0.45); padding: 16px;
+        padding-bottom: max(16px, env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      @media (min-width: 640px) { .dialog-backdrop { align-items: center; } }
+      .dialog {
+        width: 100%; max-width: 448px; border-radius: 16px;
+        border: 1px solid var(--border); background: var(--surface); padding: 20px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      }
+      .dialog h2 { margin: 0; font-size: 18px; font-weight: 600; }
+      .dialog blockquote { margin: 12px 0 0; font-size: 18px; line-height: 1.6; overflow-wrap: anywhere; }
+      .dialog p { margin: 12px 0 0; font-size: 14px; line-height: 1.6; color: var(--dim); }
+      .dialog-actions { margin-top: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+      .bottom-bar {
+        position: fixed; left: 0; right: 0; bottom: 0;
+        border-top: 1px solid var(--border);
+        background: color-mix(in srgb, var(--surface) 85%, transparent);
+        backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      .bottom-bar-inner { margin: 0 auto; width: 100%; max-width: 768px; padding: 12px 16px; }
+      .addbtn {
+        appearance: none; border: 1px dashed var(--gold); background: var(--gold-soft); color: var(--gold);
+        border-radius: 999px; height: 48px; width: 100%;
+        font-size: 16px; font-weight: 700; cursor: pointer; white-space: nowrap;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .addbtn:active { transform: scale(0.98); }
+      [hidden] { display: none !important; }
+      @media (prefers-reduced-motion: reduce) {
+        .btn, .mini, .addbtn, .sync-btn { transition: none; }
+        .sync-btn.syncing svg { animation: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="dateline">
+        <span class="clock" id="clock"></span>
+        <h1 class="section-title" id="section-title"></h1>
+        <span class="total" id="total"></span>
+      </div>
+
+      <section class="hero" id="hero"></section>
+
+      <p class="notice" id="notice" role="alert" hidden>
+        <span id="notice-text"></span>
+        <button type="button" id="notice-close" aria-label="关闭提示">✕</button>
+      </p>
+
+      <div class="sync-row">
+        <button type="button" class="sync-btn" id="sync-btn">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36" /><path d="M21 3v6h-6" /></svg>
+          <span class="sync-text">
+            <span id="sync-label">打开请手动更新再使用</span>
+            <span class="sync-note">每天不定时更新</span>
+          </span>
+        </button>
+        <p class="sync-meta" id="sync-meta" hidden></p>
+      </div>
+
+      <nav class="tabs" aria-label="文案视图" id="tabs"></nav>
+
+      <div class="search-wrap" id="search-wrap" hidden>
+        <label class="sr-only" for="quote-search">搜索文案</label>
+        <input id="quote-search" type="search" placeholder="搜一句文案，比如「努力」「月亮」" />
+      </div>
+
+      <!-- 列表标题在顶部时间行中间，列表上方不再占一行 -->
+      <section class="list-section">
+        <div id="list-body"></div>
+      </section>
+
+      <p style="margin:32px 0 0;text-align:center;font-size:12px;color:var(--dim)">复制文案或保存图片时，会记录操作时间、IP 地址、IP 归属地（国家、省份、城市等）和使用的手机型号，供文案库主人查看复制和保存记录。</p>
+
+      <section class="sources" id="sources" hidden>
+        <h2 class="font-quote">文案库来源</h2>
+        <p>想自己淘句子，这几个文案库也可以逛逛。</p>
+        <ul id="sources-list"></ul>
+      </section>
+    </main>
+
+    <div class="img-preview" id="img-preview" hidden role="dialog" aria-label="保存随机文案图片">
+      <img id="img-preview-img" alt="随机文案图片预览" />
+      <p>长按图片可保存到相册，或点下面按钮下载</p>
+      <div class="img-preview-actions">
+        <button type="button" class="dl" id="img-download">下载图片</button>
+        <button type="button" class="close" id="img-preview-close">关闭</button>
+      </div>
+    </div>
+
+    <script>
+      "use strict";
+
+      /* 2026-12-23 同步进来的 20 条：用户在主库里当天添加的文案，
+         带原添加时间，所以当天会出现在「今日上新」里，零点后自动
+         移出（仍留在语录库）。这 20 条是分享版的初始文案；之后点
+         「实时更新」按钮会从云端存档拉主库的最新文案全量替换
+         （打开页面不自动拉）。分享版只看不改：没有添加、编辑、删除。
+         每条的 key 是固定编号（quote-001…quote-020），和主库统计
+         区一一对应：主库新加的文案配新编号，老编号不要改、不要
+         复用，否则复制次数会对错文案。 */
+      var SYNCED = [
+        { key: "quote-026", text: "生来未逢好时，爱时未遇对人，所到之处，皆是命运的安排，关于你的风景都成了我的曾经。", createdAt: "2026-12-25T15:38:12.351Z" },
+        { key: "quote-025", text: "就算错过了落日余晖，也还会遇见满天星辰，人生从来不会因为一回遗憾，就再也看不到好的风景。", createdAt: "2026-12-25T15:37:43.440Z" },
+        { key: "quote-024", text: "学着与不完美和解，接纳一切事与愿违，再继续向前走去。", createdAt: "2026-12-25T15:36:54.258Z" },
+        { key: "quote-023", text: "这个世界，从来都不缺少清醒的人，真正缺的，是能够温柔接住眼泪的人。", createdAt: "2026-12-25T15:36:06.599Z" },
+        { key: "quote-001", text: "装作安然无恙，内心却早已伤痕累累，有些苦楚，只能独自咽下，有些疲惫，只能独自扛着。", createdAt: "2026-12-23T05:36:49.139Z" },
+        { key: "quote-002", text: "并不是所有委屈都可以诉说，并不是所有心事都有人能理解，成年人的世界，从来都是默默自愈。", createdAt: "2026-12-23T05:36:15.395Z" },
+        { key: "quote-003", text: "人人都有难以言说的苦衷，事事都是身不由己，不说出口，不代表心里不痛，沉默，是成年人最后留给自己的体面。", createdAt: "2026-12-23T05:34:26.697Z" },
+        { key: "quote-004", text: "这一路走来，风里来雨里去，低头默默赶路，抬头仰望星空。不说心中的酸楚，不问世间冷暖，只愿心里有光，脚下有路。", createdAt: "2026-12-23T05:33:20.599Z" },
+        { key: "quote-005", text: "许多事看透了，许多事也看淡了，
+想说的话慢慢变少，藏在心里的却越来越多。", createdAt: "2026-12-23T05:32:39.498Z" },
+        { key: "quote-006", text: "有人懂我，是一种幸运；无人理解，也能从容地独自前行。", createdAt: "2026-12-23T05:31:51.002Z" },
+        { key: "quote-007", text: "不必埋怨世界太过现实，只怪曾经的自己太过天真。学会收好真心，让善良带上锋芒，世界反而会对你多一分尊重。", createdAt: "2026-12-23T05:29:13.115Z" },
+        { key: "quote-008", text: "很多时候，一句“我忘了”，其实是不想再提起；一句“算了吧”，看似是放下了，心里却仍有不甘。", createdAt: "2026-12-23T05:28:24.771Z" },
+        { key: "quote-009", text: "嘴上说记不清了，心里是不愿再翻旧账；嘴上说就这样吧，骨子里是低头却没放下。", createdAt: "2026-12-23T05:25:26.893Z" },
+        { key: "quote-010", text: "有些人走进你的生命，未必是为了陪你走到最后，而是为了让你成为如今这个更勇敢、更成熟的自己，继续走向更远的地方。", createdAt: "2026-12-23T05:14:37.620Z" },
+        { key: "quote-011", text: "人生没有撤回键，说出口的话、走过的弯路、爱过的人，都化作岁月里抹不去的印记。", createdAt: "2026-12-23T05:09:29.975Z" },
+        { key: "quote-012", text: "生活中，别人的话听听就好，不妄加评论，也不随意过问、介入。待人真诚是好事，但也要懂得分寸，别让自己陷入尴尬，也别让别人为难。", createdAt: "2026-12-23T05:00:28.344Z" },
+        { key: "quote-013", text: "每一站都有独特的风景，每一段路都有属于自己的成长。心怀期许，去看值得看的风景，也耐心等待值得等待的人。", createdAt: "2026-12-23T04:59:58.121Z" },
+        { key: "quote-014", text: "人生本就是为了取悦自己，不必被他人的眼光束缚。与其费尽心思讨好世界，不如好好善待自己一次。", createdAt: "2026-12-23T04:59:22.418Z" },
+        { key: "quote-015", text: "情绪珍贵，多靠近那些能让自己开心的人；时间宝贵，要留给真正懂你的人。", createdAt: "2026-12-23T04:58:24.400Z" },
+        { key: "quote-016", text: "人生没有重来，只有后来。可走到后来才明白，很多事情早已无法回头。最遗憾的是，当你终于看透生活、真正活明白时，岁月却早已带走了青春。", createdAt: "2026-12-23T04:57:40.092Z" },
+        { key: "quote-017", text: "生活未必每天都有新鲜感，安稳才最难得。那些没有太多情绪起伏、平静如常的日子，其实就已经很幸福了。", createdAt: "2026-12-23T04:55:29.241Z" },
+        { key: "quote-018", text: "生活忙忙碌碌，谁都会有疲惫的时候，只是每个人的宣泄方式不同，有的人选择沉默，懒得诉说。", createdAt: "2026-12-23T04:54:44.974Z" },
+        { key: "quote-019", text: "岁月不同，取舍各异。人生自有万般滋味，不必强求，随心就好。", createdAt: "2026-12-23T04:53:57.597Z" },
+        { key: "quote-020", text: "前路未必有答案，日子却要继续。纵然心里满是迷茫，也只能一边摸索，一边认真生活。", createdAt: "2026-12-23T04:52:48.751Z" }
+      ];
+
+      var LIBRARIES = [
+        { name: "一言 Hitokoto", note: "开源短句子库，短句子很多，可以按 25–60 字淘句", url: "https://v1.hitokoto.cn" },
+        { name: "句子迷", note: "名家语录、影视台词、文案金句、治愈短句", url: "https://www.juzimi.com.cn" },
+        { name: "金句谷", note: "高品质文案句子、美句佳句分享社区", url: "https://www.jinjugu.com" },
+        { name: "名言通", note: "名言和美句佳句的文案分享社区", url: "https://www.mingyantong.com" },
+        { name: "句子控", note: "名人名言、经典名句、电影台词和歌词摘抄", url: "https://www.juzikong.com" },
+        { name: "抖音文案合集", note: "按主题整理的抖音文案，贴近标题风格", url: "http://www.jzd365.com/douyinwenan/" }
+      ];
+
+      var STORAGE_KEY = "douyin-yulu-share-v1";
+      var quotes = [];
+      var nextId = 1;
+      /* 本地库是否已经清理成「只留同步文案」。清理过之后就以本地
+         存的列表为准（可能是点「实时更新」拉下来的最新列表），
+         不能每次打开都重置回初始 20 条，否则更新完一刷新就没了。 */
+      var cleanedToSynced = false;
+      /* 上次点「实时更新」拉到的云端存档时间（云端 updatedAt）。 */
+      var cloudUpdatedAt = null;
+      /* 已经同步进这台设备本地库的 SYNCED 文案（按原文记）。
+         记过的不再补，所以自己删掉或改掉同步文案后不会复活；
+         没记过的只补一次，已有相同文字的不重复添加。 */
+      var mergedSyncTexts = [];
+
+      function seedQuotes() {
+        return SYNCED.map(function (item, i) {
+          return {
+            id: i + 1, key: item.key, text: item.text, source: "synced", edited: false,
+            usedAt: null,
+            createdAt: item.createdAt
+          };
+        });
+      }
+
+      /* 分享版只留同步过来的文案：还没清理过的本地库（旧版打开过
+         的人），内置文案和自己添加的文案都清掉，只保留初始 20 条；
+         这 20 条各自「我用过的」记录保留不动。只清理这一次，之后以
+         「实时更新」拉下来的列表为准。 */
+      function mergeSyncedQuotes() {
+        var byText = {};
+        quotes.forEach(function (q) { byText[q.text] = q; });
+        var kept = SYNCED.map(function (item, i) {
+          var existing = byText[item.text];
+          return {
+            id: existing && typeof existing.id === "number" ? existing.id : i + 1,
+            key: item.key,
+            text: item.text, source: "synced", edited: false,
+            usedAt: existing ? existing.usedAt : null,
+            createdAt: item.createdAt
+          };
+        });
+        var changed = JSON.stringify(quotes) !== JSON.stringify(kept);
+        quotes = kept;
+        var maxId = 0;
+        quotes.forEach(function (q) { if (q.id > maxId) maxId = q.id; });
+        nextId = maxId + 1;
+        mergedSyncTexts = SYNCED.map(function (item) { return item.text; });
+        return changed;
+      }
+
+      function loadState() {
+        try {
+          var raw = window.localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            var data = JSON.parse(raw);
+            if (data && Array.isArray(data.quotes)) {
+              quotes = data.quotes;
+              nextId = typeof data.nextId === "number" ? data.nextId : quotes.length + 1;
+              mergedSyncTexts = Array.isArray(data.mergedSyncTexts)
+                ? data.mergedSyncTexts.filter(function (t) { return typeof t === "string"; })
+                : [];
+              cleanedToSynced = data.cleanedToSynced === true;
+              cloudUpdatedAt = typeof data.cloudUpdatedAt === "string" ? data.cloudUpdatedAt : null;
+              /* 恢复上次的随机轮次（打乱后的顺序 + 当前位置），
+                 这样关掉页面再进来也接着这一轮抽，不会重头随机、
+                 老抽到同一条。顺序按文案编号 key 记，同步后编号
+                 不变，顺序就不会对错文案。 */
+              if (data.randomRound && Array.isArray(data.randomRound.order)) {
+                var savedOrder = [];
+                data.randomRound.order.forEach(function (k) {
+                  if (typeof k === "string" && k && savedOrder.indexOf(k) === -1) savedOrder.push(k);
+                });
+                if (savedOrder.length > 0) {
+                  var savedPos = typeof data.randomRound.pos === "number"
+                    ? Math.floor(data.randomRound.pos) : 0;
+                  round = {
+                    order: savedOrder,
+                    pos: Math.max(0, Math.min(savedPos, savedOrder.length - 1)),
+                    sig: ""
+                  };
+                  roundRestored = true;
+                }
+              }
+              if (!cleanedToSynced) {
+                mergeSyncedQuotes();
+                cleanedToSynced = true;
+              } else {
+                var maxId = 0;
+                quotes.forEach(function (q) { if (q.id > maxId) maxId = q.id; });
+                if (nextId <= maxId) nextId = maxId + 1;
+              }
+              /* 旧版本地存的复制次数/轮次/待删标记一律清掉：
+                 分享版只上报统计，不累计次数、不满次数删文案。 */
+              quotes.forEach(function (q) {
+                delete q.usedCount;
+                delete q.copyRound;
+                delete q.pendingDelete;
+              });
+              saveState();
+              return;
+            }
+          }
+        } catch (e) { /* 存储不可用时退回内存，页面照常能用 */ }
+        quotes = seedQuotes();
+        nextId = quotes.length + 1;
+        mergedSyncTexts = SYNCED.map(function (item) { return item.text; });
+        cleanedToSynced = true;
+        saveState();
+      }
+
+      function saveState() {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            quotes: quotes, nextId: nextId, mergedSyncTexts: mergedSyncTexts,
+            cleanedToSynced: cleanedToSynced, cloudUpdatedAt: cloudUpdatedAt,
+            randomRound: { order: round.order.slice(), pos: round.pos }
+          }));
+        } catch (e) { /* 存不下也不打断使用 */ }
+      }
+
+      function charCount(text) { return Array.from(text).length; }
+      function pad(n) { return String(n).padStart(2, "0"); }
+
+      function nowLabel(d) {
+        return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) +
+          " " + pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds());
+      }
+      function dateTimeLabel(iso) {
+        var d = new Date(iso);
+        if (isNaN(d.getTime())) return "";
+        return nowLabel(d);
+      }
+      /* 同步文案的上新时间按上海时区显示，和主库一致，不随看的人的时区变。 */
+      function shanghaiLabel(iso) {
+        var d = new Date(iso);
+        if (isNaN(d.getTime())) return "";
+        var parts = {};
+        new Intl.DateTimeFormat("en-CA", {
+          timeZone: "Asia/Shanghai", year: "numeric", month: "2-digit", day: "2-digit",
+          hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23"
+        }).formatToParts(d).forEach(function (part) { parts[part.type] = part.value; });
+        return parts.year + "-" + parts.month + "-" + parts.day + " " +
+          parts.hour + ":" + parts.minute + ":" + parts.second;
+      }
+      function shanghaiDateKey(date) {
+        return new Intl.DateTimeFormat("en-CA", {
+          timeZone: "Asia/Shanghai", year: "numeric", month: "2-digit", day: "2-digit"
+        }).format(date);
+      }
+
+      function sourceLabel(q) {
+        var base;
+        if (q.source === "mine") {
+          var label = dateTimeLabel(q.createdAt);
+          base = label ? label + " 添加" : "我添加的";
+        } else if (q.source === "synced") {
+          var syncedLabel = shanghaiLabel(q.createdAt);
+          base = syncedLabel ? syncedLabel + " 上新" : "今日上新";
+        } else {
+          base = "上新文案";
+        }
+        return q.edited ? base + " · 已编辑" : base;
+      }
+
+      function esc(s) {
+        return String(s)
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+      }
+
+      /* ---------- 页面状态 ---------- */
+      var view = "today"; /* today | library | used */
+      var keyword = "";
+      var copiedId = null;
+      var copyTimer = null;
+      var noticeTimer = null;
+
+      /* 随机规则（主库、分享版一样）：全库文案先全部打乱成一轮，
+         依次抽，一轮内每条只出现一次、绝不重复；这一轮全部抽完
+         后再重新打乱来一遍，新一轮第一条不与上一轮最后一条相同，
+         所以连着抽永远不会是同一条。轮次顺序和位置存在本地，
+         关掉页面再点进来接着这一轮往下抽（进来时自动抽下一条），
+         不会每次进来重头随机、老是同一条。顺序按文案编号 key 记。 */
+      var round = { order: [], pos: 0, sig: "" };
+      var roundRestored = false;
+
+      function quoteKey(q) { return q.key ? String(q.key) : "id:" + q.id; }
+      function quoteKeys() { return quotes.map(quoteKey); }
+      function findQuoteByKey(key) {
+        for (var i = 0; i < quotes.length; i++) if (quoteKey(quotes[i]) === key) return quotes[i];
+        return null;
+      }
+
+      function shuffled(ids) {
+        var a = ids.slice();
+        for (var i = a.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var t = a[i]; a[i] = a[j]; a[j] = t;
+        }
+        return a;
+      }
+
+      /* 新开一轮：全库重新打乱；avoidFirstKey 是上一轮最后抽到的
+         那条，新一轮第一条避开它，保证不连着重复同一条。 */
+      function newRound(avoidFirstKey) {
+        var keys = quoteKeys();
+        var order = shuffled(keys);
+        if (order.length > 1 && avoidFirstKey && order[0] === avoidFirstKey) {
+          var j = 1 + Math.floor(Math.random() * (order.length - 1));
+          var t = order[0]; order[0] = order[j]; order[j] = t;
+        }
+        round = { order: order, pos: 0, sig: keys.join(",") };
+      }
+
+      /* 文案增删后把轮次对齐到现在的文案：删掉的从轮次里去掉；
+         新增的随机插进还没抽到的那一段，这一轮里也会抽到一次；
+         当前这条还在就停在它上面，不因为同步/渲染就换一条。 */
+      function reconcileRound() {
+        var keys = quoteKeys();
+        var sig = keys.join(",");
+        if (sig === round.sig) return;
+        if (keys.length === 0) { round = { order: [], pos: 0, sig: sig }; return; }
+        if (round.order.length === 0) { newRound(null); return; }
+        var valid = {};
+        keys.forEach(function (k) { valid[k] = true; });
+        var known = {};
+        round.order.forEach(function (k) { known[k] = true; });
+        var added = keys.filter(function (k) { return !known[k]; });
+        var kept = round.order.filter(function (k) { return valid[k]; });
+        var currentKey = round.order[round.pos];
+        var anchorKey = (currentKey !== undefined && valid[currentKey])
+          ? currentKey
+          : round.order.slice(round.pos + 1).filter(function (k) { return valid[k]; })[0];
+        if (anchorKey === undefined) {
+          /* 这一轮剩下的都删没了：直接新开一轮，第一条避开刚看的。 */
+          newRound(currentKey);
+          return;
+        }
+        var order = kept.slice();
+        var pos = order.indexOf(anchorKey);
+        added.forEach(function (k) {
+          var at = pos + 1 + Math.floor(Math.random() * (order.length - pos));
+          order.splice(at, 0, k);
+        });
+        round = { order: order, pos: pos, sig: sig };
+      }
+
+      /* 抽下一条：本轮还有没抽的就顺着抽；抽完就重新打乱来一遍。
+         如果对齐轮次时当前条已被删掉、已经落到下一条上，那就停在
+         那条，不再多跳一条，免得跳过一条没抽。 */
+      function drawNext() {
+        if (quotes.length === 0) return;
+        var beforeKey = round.order[round.pos];
+        reconcileRound();
+        if (quotes.length === 1) {
+          round.pos = 0;
+        } else if (round.order[round.pos] === beforeKey) {
+          if (round.pos + 1 < round.order.length) round.pos += 1;
+          else newRound(beforeKey);
+        }
+        saveState();
+      }
+
+      /* 每次点进页面自动抽下一条：第一次进来新打乱一轮抽第一条；
+         之后每次进来接着上一轮的位置抽下一条，全部抽完再重打乱，
+         不会每次进来都随机到同一条。 */
+      function advanceOnEntry() {
+        if (quotes.length === 0) return;
+        if (!roundRestored || round.order.length === 0) {
+          reconcileRound();
+          saveState();
+          return;
+        }
+        drawNext();
+      }
+
+      function sortedQuotes() {
+        return quotes.slice().sort(function (a, b) { return new Date(b.createdAt) - new Date(a.createdAt) || b.id - a.id; });
+      }
+      function findQuote(id) {
+        for (var i = 0; i < quotes.length; i++) if (quotes[i].id === id) return quotes[i];
+        return null;
+      }
+      function todayQuotes() {
+        var today = shanghaiDateKey(new Date());
+        return sortedQuotes().filter(function (q) {
+          return (q.source === "mine" || q.source === "synced") && shanghaiDateKey(new Date(q.createdAt)) === today;
+        }).sort(function (a, b) {
+          return new Date(b.createdAt) - new Date(a.createdAt) || b.id - a.id;
+        });
+      }
+      function featuredQuote() {
+        var beforeSig = round.sig;
+        reconcileRound();
+        /* 同步增删文案后轮次变了就存下来，下次进来接着抽。 */
+        if (round.sig !== beforeSig) saveState();
+        return round.order.length ? findQuoteByKey(round.order[round.pos]) : null;
+      }
+      /* ---------- 提示：5 秒自动消失，✕ 可提前关 ---------- */
+      var noticeEl = document.getElementById("notice");
+      var noticeTextEl = document.getElementById("notice-text");
+      function showNotice(text) {
+        noticeTextEl.textContent = text;
+        noticeEl.hidden = false;
+        if (noticeTimer) clearTimeout(noticeTimer);
+        noticeTimer = setTimeout(function () { noticeEl.hidden = true; }, 5000);
+      }
+      document.getElementById("notice-close").addEventListener("click", function () {
+        noticeEl.hidden = true;
+        if (noticeTimer) clearTimeout(noticeTimer);
+      });
+
+      /* ---------- 复制：只上报统计，不显示次数、不删文案 ----------
+         分享版的复制只往计数服务报一次，供主库「分享版复制」统计区
+         查看；不套用主库「复制满几次就删掉」的规则：复制多少次都
+         不删文案、不弹删除确认，分享版里也不显示复制了几次。
+         本地只记「用过」时间，好让「我用过的」里能找到复制过的。 */
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(text).then(function () { return true; }, function () {
+            return fallbackCopy(text);
+          });
+        }
+        return Promise.resolve(fallbackCopy(text));
+      }
+      function fallbackCopy(text) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      /* 复制成功后给这条文案的计数 +1，主库统计区读这个数。
+         只上报文案编号，不上报文案内容；
+         上报失败静默忽略，不影响复制本身、也不弹错误。 */
+      var COUNT_HIT_URL = "https://abacus.jasoncameron.dev/hit/yulu-3d371da320ecee24/";
+      function reportCopy(q) {
+        if (!q || !q.key) return;
+        try {
+          var p = fetch(COUNT_HIT_URL + encodeURIComponent(q.key), {
+            method: "GET", cache: "no-store", keepalive: true
+          });
+          if (p && p.catch) p.catch(function () { /* 统计失败不打扰使用 */ });
+        } catch (e) { /* 同上 */ }
+      }
+
+      /* 复制成功后把这次复制的时间、IP、IP 归属地和使用的手机
+         型号记进云端事件存档，主库每条文案时间后面的「分享版
+         复制记录」按钮点开读的就是这份记录，逐条显示第几次、
+         时间、「IP x.x.x.x · 中国 广东省 深圳市 电信」一类
+         归属地和手机型号（红字）。每条文案一个条目 log/{key}，
+         兼容格式 {"times":[...],"events":[{"t":"ISO",
+         "ip":"x.x.x.x","geo":"中国 广东省 深圳市 电信",
+         "device":"SM-S918B · Android 14 · 微信"}]}（旧到新，
+         最多保留最近 200 次）：先取公网 IP、归属地和手机型号，
+         再读现有记录（不存在按空），把这次追加进去再全量写回。
+         旧记录没有 IP/归属地/型号的读时留空（主库显示 IP 未知、
+         不编造归属地和型号）。挂梯子时取到的是梯子出口 IP 和
+         它的归属地。只上报编号、时间、IP、归属地和手机型号，
+         不上报文案内容；取 IP/归属地/型号或记录失败静默忽略
+         （留空），不影响复制本身。分享版里不显示复制次数和
+         记录，只负责上报；页面底部已明示会记录时间、IP 归属地
+         和手机型号。 */
+      var COPY_LOG_URL = "https://mantledb.sh/v2/yulu-ev-f2acce24b94e/log/";
+      /* 保存图片记录和复制记录同一个云端命名空间、同一套格式，
+         只是键换成 save/{key}，事件多带 type:"save"、来源
+         source:"share"、文案编号 key 和设备时区 tz。主库读
+         save/{key} 就能逐条看分享版的保存记录（时间、IP、
+         归属地、手机型号），和复制记录分开、不混计数。 */
+      var SAVE_LOG_URL = "https://mantledb.sh/v2/yulu-ev-f2acce24b94e/save/";
+      /* 取公网 IP 不能只靠一个接口：之前只用 api.ipify.org 一个
+         境外接口，国内直连常被拦或超时，取不到就记成了 IP 未知。
+         现在多个接口同时取、哪个先返回有效 IP 就用哪个：境外几个
+         都支持跨域，搜狐那个是国内接口、走 script 标签绕开跨域
+         （挂梯子时它返回 127.0.0.1，校验时会剔掉，改用境外接口
+         取到的梯子出口 IP）。归属地另外多个接口同时查（搜狐、
+         太平洋电脑网、ipwho.is、ipapi.co、ip.sb、freeipapi、
+         ipinfo），国家、省份/州、城市、区县、运营商、时区能
+         拿到多少算多少，中文优先、越详细越好：按详细程度打分，
+         够详细了再等一小会儿看有没有更详细的，超时就用目前
+         最好的一份；归属地全失败时至少带上 IP。打开页面就提前
+         取好缓存 5 分钟，复制时直接带上，不用现等接口；全都
+         取不到才记空。 */
+      var cachedIp = "";
+      var cachedGeo = "";
+      var cachedIpAt = 0;
+      var ipFetchPromise = null;
+
+      function validIp(ip) {
+        if (typeof ip !== "string") return "";
+        ip = ip.trim();
+        if (!/^[0-9a-fA-F.:]{3,45}$/.test(ip)) return "";
+        if (ip === "127.0.0.1" || ip === "0.0.0.0" || ip === "::1") return "";
+        if (ip.indexOf(".") !== -1 && ip.indexOf(":") === -1) {
+          var parts = ip.split(".");
+          if (parts.length !== 4) return "";
+          for (var i = 0; i < 4; i++) {
+            if (!/^\d{1,3}$/.test(parts[i]) || Number(parts[i]) > 255) return "";
+          }
+        }
+        return ip;
+      }
+
+      function ipFromText(text) {
+        if (typeof text !== "string") return "";
+        var m = text.match(/ip=([0-9a-fA-F.:]+)/); /* Cloudflare trace 格式 */
+        if (m) return validIp(m[1]);
+        return validIp(text.trim().split(/\s+/)[0]);
+      }
+
+      function fetchIpFrom(url, asJson) {
+        var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+        var timeout = controller
+          ? setTimeout(function () { controller.abort(); }, 6000)
+          : null;
+        function clear() { if (timeout) clearTimeout(timeout); }
+        return fetch(url, {
+          method: "GET", cache: "no-store",
+          signal: controller ? controller.signal : undefined
+        }).then(function (res) {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return asJson ? res.json() : res.text();
+        }).then(function (data) {
+          clear();
+          var ip = asJson ? validIp(data && data.ip) : ipFromText(data);
+          if (!ip) throw new Error("no ip");
+          return ip;
+        }).catch(function (err) {
+          clear();
+          throw err;
+        });
+      }
+
+      /* 搜狐接口一次返回 IP 和中文归属地，形如
+         returnCitySN = {"cip":"x.x.x.x","cid":"440300",
+         "cname":"中国 广东省 深圳市 电信"}。 */
+      function fetchSohuInfo() {
+        return new Promise(function (resolve, reject) {
+          var script = document.createElement("script");
+          var timer = setTimeout(function () {
+            cleanup();
+            reject(new Error("timeout"));
+          }, 6000);
+          function cleanup() {
+            clearTimeout(timer);
+            if (script.parentNode) script.parentNode.removeChild(script);
+          }
+          script.onload = function () {
+            var info = null;
+            try {
+              var d = window.returnCitySN || {};
+              info = {
+                ip: validIp(d.cip),
+                geo: joinGeoParts(String(d.cname || "").split(/\s+/))
+              };
+            } catch (e) { /* 读不到就当这个接口失败 */ }
+            cleanup();
+            if (info && (info.ip || info.geo)) resolve(info);
+            else reject(new Error("no ip"));
+          };
+          script.onerror = function () {
+            cleanup();
+            reject(new Error("load fail"));
+          };
+          script.src = "https://pv.sohu.com/cityjson?ie=utf-8&_=" + Date.now();
+          document.head.appendChild(script);
+        });
+      }
+
+      function fetchIpFromSohu() {
+        return fetchSohuInfo().then(function (info) {
+          if (!info.ip) throw new Error("no ip");
+          return info.ip;
+        });
+      }
+
+      /* ---------- IP 归属地：国家 省份/州 城市 区县 邮编 运营商 时区 ---------- */
+      /* 有些接口带邮编，拼成「邮编 xxxxxx」一段带进归属地；
+         没有就留空，不编造。 */
+      function postalPart(v) {
+        if (typeof v === "number" && isFinite(v)) v = String(v);
+        if (typeof v !== "string") return "";
+        v = v.trim();
+        return v ? "邮编 " + v : "";
+      }
+      function joinGeoParts(parts) {
+        var seen = {};
+        var out = [];
+        (parts || []).forEach(function (p) {
+          if (typeof p !== "string") return;
+          p = p.trim();
+          if (!p || seen[p]) return;
+          seen[p] = true;
+          out.push(p);
+        });
+        return out.join(" ");
+      }
+
+      /* 把各接口返回的字段拼成一份归属地并打分：字段越多越详细，
+         中文的再加分（主库里看着顺），时区有一点加分。 */
+      function buildGeo(ip, parts, timezone) {
+        var geo = joinGeoParts(parts);
+        if (!geo) return null;
+        /* 按字段个数打分，不按词数：英文的「United States」
+           「Mountain View」是多词字段，按词数会虚高抢过中文。 */
+        var seen = {};
+        var fieldCount = 0;
+        (parts || []).forEach(function (p) {
+          if (typeof p !== "string") return;
+          p = p.trim();
+          if (!p || seen[p]) return;
+          seen[p] = true;
+          fieldCount += 1;
+        });
+        var score = fieldCount * 2;
+        if (/[一-鿿]/.test(geo)) score += 4;
+        if (timezone && typeof timezone === "string" && geo.indexOf(timezone) === -1) {
+          geo += " (" + timezone + ")";
+          score += 1;
+        }
+        return { ip: validIp(ip), geo: geo, score: score };
+      }
+
+      function fetchGeoFrom(url, parse) {
+        var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+        var timeout = controller
+          ? setTimeout(function () { controller.abort(); }, 6000)
+          : null;
+        function clear() { if (timeout) clearTimeout(timeout); }
+        return fetch(url, {
+          method: "GET", cache: "no-store",
+          signal: controller ? controller.signal : undefined
+        }).then(function (res) {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return res.json();
+        }).then(function (data) {
+          clear();
+          var info = parse(data || {});
+          if (!info) throw new Error("no geo");
+          return info;
+        }).catch(function (err) {
+          clear();
+          throw err;
+        });
+      }
+
+      /* 太平洋电脑网接口是国内的，省份、城市、区县、运营商都
+         有中文；返回 GBK 编码，要按 GBK 解码不然中文乱码。 */
+      function fetchGeoFromPconline() {
+        var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+        var timeout = controller
+          ? setTimeout(function () { controller.abort(); }, 6000)
+          : null;
+        function clear() { if (timeout) clearTimeout(timeout); }
+        return fetch("https://whois.pconline.com.cn/ipJson.jsp?json=true&_=" + Date.now(), {
+          method: "GET", cache: "no-store",
+          signal: controller ? controller.signal : undefined
+        }).then(function (res) {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return res.arrayBuffer();
+        }).then(function (buf) {
+          clear();
+          var text;
+          try {
+            text = new TextDecoder("gbk").decode(buf);
+          } catch (e) {
+            text = new TextDecoder().decode(buf);
+          }
+          var d = JSON.parse(text);
+          var addr = typeof d.addr === "string" ? d.addr.trim() : "";
+          var isp = "";
+          var addrParts = addr.split(/\s+/);
+          if (addrParts.length > 1) isp = addrParts[addrParts.length - 1];
+          var info = d.pro
+            ? buildGeo(d.ip, ["中国", d.pro, d.city, d.region, isp], "")
+            : buildGeo(d.ip, addrParts, "");
+          if (!info) throw new Error("no geo");
+          return info;
+        }).catch(function (err) {
+          clear();
+          throw err;
+        });
+      }
+
+      function raceGeoLookups() {
+        var attempts = [
+          fetchSohuInfo().then(function (info) {
+            var built = buildGeo(info.ip, info.geo ? info.geo.split(" ") : [], "");
+            if (!built) throw new Error("no geo");
+            return built;
+          }),
+          fetchGeoFromPconline(),
+          fetchGeoFrom("https://ipwho.is/?lang=zh-CN", function (d) {
+            if (d.success === false) return null;
+            return buildGeo(d.ip, [
+              d.country, d.region, d.city, postalPart(d.postal),
+              d.connection && (d.connection.isp || d.connection.org)
+            ], d.timezone && d.timezone.id);
+          }),
+          fetchGeoFrom("https://ipapi.co/json/", function (d) {
+            if (d.error) return null;
+            return buildGeo(d.ip, [
+              d.country_name || d.country, d.region, d.city, postalPart(d.postal), d.org
+            ], d.timezone);
+          }),
+          fetchGeoFrom("https://api.ip.sb/geoip", function (d) {
+            return buildGeo(d.ip, [
+              d.country, d.region, d.city, postalPart(d.postal_code), d.isp || d.organization
+            ], d.timezone);
+          }),
+          fetchGeoFrom("https://freeipapi.com/api/json", function (d) {
+            return buildGeo(d.ipAddress || d.ip, [
+              d.countryName, d.regionName, d.cityName, postalPart(d.zipCode)
+            ], d.timeZones && d.timeZones[0]);
+          }),
+          fetchGeoFrom("https://ipinfo.io/json", function (d) {
+            return buildGeo(d.ip, [
+              d.country, d.region, d.city, postalPart(d.postal), d.org
+            ], d.timezone);
+          })
+        ];
+        return new Promise(function (resolve) {
+          var pending = attempts.length;
+          var best = null;
+          var done = false;
+          var graceTimer = null;
+          var capTimer = setTimeout(finish, 3500);
+          function finish() {
+            if (done) return;
+            done = true;
+            clearTimeout(capTimer);
+            if (graceTimer) clearTimeout(graceTimer);
+            resolve(best);
+          }
+          attempts.forEach(function (p) {
+            p.then(function (info) {
+              pending -= 1;
+              if (info && (!best || info.score > best.score)) best = info;
+              /* 已经够详细（中文的国家+省份+城市+运营商一类）就
+                 再等一小会儿，看有没有带区县的更详细结果进来；
+                 不够详细就继续等别的接口，最多等到上限。 */
+              if (best && best.score >= 12 && !graceTimer) {
+                graceTimer = setTimeout(finish, 800);
+              }
+              if (pending === 0) finish();
+            }, function () {
+              pending -= 1;
+              if (pending === 0) finish();
+            });
+          });
+        });
+      }
+
+      function raceIpLookups() {
+        var attempts = [
+          fetchIpFrom("https://api.ipify.org?format=json", true),
+          fetchIpFrom("https://ipv4.icanhazip.com", false),
+          fetchIpFrom("https://ipinfo.io/ip", false),
+          fetchIpFrom("https://v4.ident.me/json", true),
+          fetchIpFrom("https://api.ip.sb/ip", false),
+          fetchIpFrom("https://www.cloudflare.com/cdn-cgi/trace", false),
+          fetchIpFromSohu()
+        ];
+        return new Promise(function (resolve) {
+          var pending = attempts.length;
+          var done = false;
+          attempts.forEach(function (p) {
+            p.then(function (ip) {
+              if (!done && ip) { done = true; resolve(ip); }
+            }, function () {
+              pending -= 1;
+              if (!done && pending === 0) { done = true; resolve(""); }
+            });
+          });
+        });
+      }
+
+      function withTimeout(promise, ms, fallback) {
+        return new Promise(function (resolve) {
+          var done = false;
+          var timer = setTimeout(function () {
+            if (!done) { done = true; resolve(fallback); }
+          }, ms);
+          promise.then(function (v) {
+            if (!done) { done = true; clearTimeout(timer); resolve(v); }
+          }, function () {
+            if (!done) { done = true; clearTimeout(timer); resolve(fallback); }
+          });
+        });
+      }
+
+      /* 同时取 IP 和归属地：归属地接口本身也带 IP，优先用那份；
+         归属地全失败或没带 IP 时，用纯 IP 接口竞速的结果补上，
+         至少 IP 不丢。结果缓存 5 分钟。 */
+      function fetchIpGeo() {
+        if ((cachedIp || cachedGeo) && Date.now() - cachedIpAt < 5 * 60 * 1000) {
+          return Promise.resolve({ ip: cachedIp, geo: cachedGeo });
+        }
+        if (ipFetchPromise) return ipFetchPromise;
+        var ipRace = raceIpLookups();
+        ipFetchPromise = raceGeoLookups().then(function (best) {
+          var ip = best ? best.ip : "";
+          var geo = best ? best.geo : "";
+          if (ip) return { ip: ip, geo: geo };
+          return withTimeout(ipRace, 3000, "").then(function (fallbackIp) {
+            return { ip: fallbackIp || "", geo: geo };
+          });
+        }).then(function (info) {
+          ipFetchPromise = null;
+          if (info.ip || info.geo) {
+            cachedIp = info.ip;
+            cachedGeo = info.geo;
+            cachedIpAt = Date.now();
+          }
+          /* 这次全失败但之前取到过，就用上次的，总比未知强。 */
+          return {
+            ip: info.ip || cachedIp || "",
+            geo: info.geo || cachedGeo || ""
+          };
+        });
+        return ipFetchPromise;
+      }
+      /* 打开页面就提前取 IP 和归属地缓存好，复制时直接带上。 */
+      fetchIpGeo();
+
+      /* ---------- 手机型号：从浏览器标识（UA）解析 ----------
+         安卓的 UA 里带机型代号（如 SM-S918B、Pixel 8 Pro、
+         23049RAD8C），连同安卓版本和用的浏览器/应用一起记；
+         苹果浏览器不给具体型号，只能记 iPhone/iPad + iOS 版本，
+         如实记、不编造具体型号。电脑记系统 + 浏览器。安卓
+         Chrome 新版 UA 把型号藏成了「K」，再用浏览器提供的
+         设备信息接口（userAgentData）补真实型号，补不到就只记
+         「Android 手机」。打开页面就先解析好缓存，复制时直接
+         带上。 */
+      function browserLabel(ua) {
+        if (/MicroMessenger/i.test(ua)) return "微信";
+        if (/QQBrowser/i.test(ua)) return "QQ浏览器";
+        if (/\bQQ\//i.test(ua)) return "QQ";
+        if (/Quark/i.test(ua)) return "夸克浏览器";
+        if (/UCBrowser/i.test(ua)) return "UC浏览器";
+        if (/SamsungBrowser/i.test(ua)) return "三星浏览器";
+        if (/EdgA?\/|Edge\//i.test(ua)) return "Edge";
+        if (/Firefox\/|FxiOS/i.test(ua)) return "Firefox";
+        if (/CriOS/i.test(ua)) return "Chrome";
+        if (/Chrome\/|Chromium\//i.test(ua)) return "Chrome";
+        if (/Safari\//i.test(ua)) return "Safari";
+        return "";
+      }
+
+      function parseDevice(ua) {
+        ua = String(ua || "");
+        var browser = browserLabel(ua);
+        var parts = [];
+        var m;
+        if (/iPhone/i.test(ua)) {
+          parts.push("iPhone");
+          m = ua.match(/OS (\d+)[_.](\d+)/i);
+          if (m) parts.push("iOS " + m[1] + "." + m[2]);
+        } else if (/iPad/i.test(ua) ||
+                   (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1)) {
+          /* 新款 iPad 的 UA 伪装成 Mac，靠触摸点区分。 */
+          parts.push("iPad");
+          m = ua.match(/OS (\d+)[_.](\d+)/i);
+          if (m) parts.push("iOS " + m[1] + "." + m[2]);
+        } else if (/Android/i.test(ua)) {
+          var ver = ua.match(/Android[ /](\d+(?:\.\d+)?)/i);
+          /* 型号在括号里「Android 版本」那段后面，如
+             「Android 14; SM-S918B Build/…」；中间可能夹着
+             语言标记（zh-CN 一类）或 wv，跳过它们取第一段
+             真型号；藏型号的「K」不算型号。 */
+          var model = "";
+          m = ua.match(/\(([^)]*)\)/);
+          if (m) {
+            var segs = m[1].split(";");
+            var seenAndroid = false;
+            for (var i = 0; i < segs.length && !model; i++) {
+              var seg = segs[i].replace(/\s+Build\/.*$/i, "")
+                .replace(/\s+/g, " ").trim();
+              if (!seenAndroid) {
+                if (/^Android\b/i.test(seg)) seenAndroid = true;
+                continue;
+              }
+              if (!seg || seg === "K" || seg === "wv" ||
+                  /^[a-z]{2}(-[A-Za-z]{2})?$/.test(seg)) continue;
+              model = seg;
+            }
+          }
+          parts.push(model || "Android 手机");
+          if (ver) parts.push("Android " + ver[1]);
+        } else if (/Windows NT/i.test(ua)) {
+          parts.push("Windows 电脑");
+        } else if (/Macintosh|Mac OS X/i.test(ua)) {
+          parts.push("Mac 电脑");
+          m = ua.match(/Mac OS X (\d+)[_.](\d+)/i);
+          if (m) parts.push("macOS " + m[1] + "." + m[2]);
+        } else if (/Linux/i.test(ua)) {
+          parts.push("Linux 电脑");
+        } else if (/Mobile/i.test(ua)) {
+          parts.push("手机");
+        }
+        if (browser) parts.push(browser);
+        return parts.join(" · ").slice(0, 80);
+      }
+
+      var cachedDevice = parseDevice(navigator.userAgent);
+      var devicePromise = Promise.resolve(cachedDevice);
+      try {
+        if (navigator.userAgentData &&
+            typeof navigator.userAgentData.getHighEntropyValues === "function") {
+          devicePromise = navigator.userAgentData
+            .getHighEntropyValues(["model", "platform", "platformVersion"])
+            .then(function (hints) {
+              var model = hints && typeof hints.model === "string"
+                ? hints.model.trim() : "";
+              if (model && cachedDevice.indexOf("Android 手机") === 0) {
+                cachedDevice = (model + cachedDevice.slice("Android 手机".length))
+                  .slice(0, 80);
+              }
+              return cachedDevice;
+            })
+            .catch(function () { return cachedDevice; });
+        }
+      } catch (e) { /* 拿不到就用 UA 解析的结果 */ }
+      /* 往云端事件存档追加一条记录（复制和保存图片共用）：
+         baseUrl 是 log/ 或 save/，extra 是这条事件多带的字段
+         （保存记录的 type/source/key/tz，复制记录不带）。
+         fire-and-forget：失败静默忽略，不影响复制/保存本身。 */
+      function appendEventLog(baseUrl, q, extra) {
+        if (!q || !q.key) return;
+        var url = baseUrl + encodeURIComponent(q.key);
+        var now = new Date().toISOString();
+        try {
+          Promise.all([
+            fetchIpGeo(),
+            withTimeout(devicePromise, 1500, cachedDevice)
+          ]).then(function (results) {
+            var info = results[0];
+            var device = typeof results[1] === "string" && results[1]
+              ? results[1] : cachedDevice;
+            return fetch(url, { method: "GET", cache: "no-store", keepalive: true })
+              .then(function (res) {
+                if (res.status === 404) return {};
+                if (!res.ok) throw new Error("HTTP " + res.status);
+                return res.json();
+              })
+              .then(function (data) {
+                var times = data && Array.isArray(data.times)
+                  ? data.times.filter(function (t) { return typeof t === "string"; })
+                  : [];
+                var events = data && Array.isArray(data.events)
+                  ? data.events.filter(function (e) {
+                      return e && typeof e.t === "string";
+                    }).map(function (e) {
+                      var kept = {
+                        t: e.t,
+                        ip: typeof e.ip === "string" ? e.ip : "",
+                        geo: typeof e.geo === "string" ? e.geo : "",
+                        device: typeof e.device === "string" ? e.device : ""
+                      };
+                      /* 保存记录多带的字段原样保留，别在追加时丢掉。 */
+                      ["type", "source", "key", "tz"].forEach(function (f) {
+                        if (typeof e[f] === "string" && e[f]) kept[f] = e[f];
+                      });
+                      return kept;
+                    })
+                  : [];
+                if (times.length > events.length) {
+                  /* 旧记录只有 times（或旧版页面只写了 times）：
+                     按时间对齐补齐，补出来的 IP、归属地和手机
+                     型号未知。 */
+                  var byTime = {};
+                  events.forEach(function (e) { byTime[e.t] = e; });
+                  events = times.map(function (t) {
+                    return byTime[t] || { t: t, ip: "", geo: "", device: "" };
+                  });
+                }
+                var event = { t: now, ip: info.ip, geo: info.geo, device: device };
+                if (extra) {
+                  Object.keys(extra).forEach(function (f) { event[f] = extra[f]; });
+                }
+                events.push(event);
+                if (events.length > 200) events = events.slice(events.length - 200);
+                times = events.map(function (e) { return e.t; });
+                return fetch(url, {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({ times: times, events: events }),
+                  keepalive: true
+                });
+              });
+          }).catch(function () { /* 记录失败不打扰使用 */ });
+        } catch (e) { /* 同上 */ }
+      }
+
+      function reportCopyTime(q) {
+        appendEventLog(COPY_LOG_URL, q, null);
+      }
+
+      /* 保存图片成功后上报一条保存记录到 save/{key}，字段和
+         复制记录一样（时间、IP、归属地、手机型号），再带事件
+         类型、来源、文案编号和设备时区，主库读这个键就能看到。
+         只上报编号，不上报文案内容；上报失败静默忽略。 */
+      function reportSaveImage(q) {
+        var tz = "";
+        try {
+          tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+        } catch (e) { /* 拿不到时区就留空 */ }
+        appendEventLog(SAVE_LOG_URL, q, {
+          type: "save", source: "share",
+          key: q && q.key ? String(q.key) : "", tz: tz
+        });
+      }
+
+      function markCopied(q) {
+        /* 只记用过的时间，不在本地累计复制次数。 */
+        q.usedAt = new Date().toISOString();
+        saveState();
+        render();
+      }
+
+      function handleCopy(q) {
+        copyText(q.text).then(function (ok) {
+          if (ok) {
+            reportCopy(q);
+            reportCopyTime(q);
+            copiedId = q.id;
+            if (copyTimer) clearTimeout(copyTimer);
+            copyTimer = setTimeout(function () { copiedId = null; render(); }, 1600);
+            markCopied(q);
+          } else {
+            showNotice("复制失败，长按文案手动复制吧");
+          }
+        });
+      }
+
+      /* ---------- 实时更新：点按钮才从云端存档拉主库最新文案 ----------
+         主库每次添加、编辑、删除文案后，会把全部文案同步到云端
+         存档；这里只读拉取（无需任何 key），成功后全量替换本地
+         文案：本地每条「我用过的」记录按编号 key 保留，
+         云端删掉的文案本地也删掉，新文案带原添加时间进今日上新。
+         打开页面不自动拉取，只有点按钮才更新。 */
+      var CLOUD_QUOTES_URL = "https://mantledb.sh/v2/yulu-8c0f6d7c228f/quotes";
+      var syncBtn = document.getElementById("sync-btn");
+      var syncLabel = document.getElementById("sync-label");
+      var syncMeta = document.getElementById("sync-meta");
+      var syncing = false;
+
+      function renderSyncMeta() {
+        var label = cloudUpdatedAt ? shanghaiLabel(cloudUpdatedAt) : "";
+        syncMeta.hidden = !label;
+        syncMeta.textContent = label ? "已同步至 " + label : "";
+      }
+
+      function applyCloudQuotes(data) {
+        if (!data || !Array.isArray(data.quotes)) throw new Error("bad cloud data");
+        var seen = {};
+        var items = data.quotes.filter(function (item) {
+          if (!item || typeof item.key !== "string" || !item.key) return false;
+          if (typeof item.text !== "string" || !item.text.trim()) return false;
+          if (seen[item.key]) return false;
+          seen[item.key] = true;
+          return true;
+        });
+        if (data.quotes.length > 0 && items.length === 0) throw new Error("bad cloud data");
+
+        var byKey = {};
+        var byText = {};
+        var maxId = 0;
+        quotes.forEach(function (q) {
+          if (q.key) byKey[q.key] = q;
+          byText[q.text] = q;
+          if (q.id > maxId) maxId = q.id;
+        });
+        if (nextId <= maxId) nextId = maxId + 1;
+
+        quotes = items.map(function (item) {
+          var existing = byKey[item.key] || byText[item.text];
+          return {
+            id: existing && typeof existing.id === "number" ? existing.id : nextId++,
+            key: item.key,
+            text: item.text, source: "synced", edited: false,
+            usedAt: existing ? existing.usedAt : null,
+            createdAt: typeof item.createdAt === "string" && !isNaN(new Date(item.createdAt).getTime())
+              ? item.createdAt
+              : new Date().toISOString()
+          };
+        });
+        cloudUpdatedAt = typeof data.updatedAt === "string" && !isNaN(new Date(data.updatedAt).getTime())
+          ? data.updatedAt
+          : new Date().toISOString();
+        cleanedToSynced = true;
+        copiedId = null;
+        saveState();
+        render();
+        return quotes.length;
+      }
+
+      function handleSync() {
+        if (syncing) return;
+        syncing = true;
+        syncBtn.disabled = true;
+        syncBtn.classList.add("syncing");
+        syncLabel.textContent = "正在更新…";
+
+        var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+        var timeout = controller
+          ? setTimeout(function () { controller.abort(); }, 15000)
+          : null;
+
+        fetch(CLOUD_QUOTES_URL, {
+          method: "GET",
+          cache: "no-store",
+          signal: controller ? controller.signal : undefined
+        }).then(function (res) {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return res.json();
+        }).then(function (data) {
+          /* 云端存档还没推送过（为空）时不清空本地文案。 */
+          if (data && Array.isArray(data.quotes) && data.quotes.length === 0 && quotes.length > 0) {
+            showNotice("云端暂无文案，已保留原有文案");
+            return;
+          }
+          var count = applyCloudQuotes(data);
+          showNotice("已更新到最新，共 " + count + " 条");
+        }).catch(function () {
+          showNotice("更新失败，已保留原有文案");
+        }).then(function () {
+          if (timeout) clearTimeout(timeout);
+          syncing = false;
+          syncBtn.disabled = false;
+          syncBtn.classList.remove("syncing");
+          syncLabel.textContent = "打开请手动更新再使用";
+        });
+      }
+      syncBtn.addEventListener("click", handleSync);
+
+      /* ---------- 关键词搜索：合并在「语录库」里面 ----------
+         没有单独的「关键词搜索」入口；切到语录库时列表上方出现
+         搜索框，输入即按关键词筛选语录库，清空恢复全部。 */
+      var searchWrap = document.getElementById("search-wrap");
+      var searchInput = document.getElementById("quote-search");
+      searchInput.addEventListener("input", function () {
+        keyword = searchInput.value;
+        renderList();
+      });
+
+      /* ---------- 渲染 ---------- */
+      var clockEl = document.getElementById("clock");
+      var totalEl = document.getElementById("total");
+      var heroEl = document.getElementById("hero");
+      var tabsEl = document.getElementById("tabs");
+      var sectionTitleEl = document.getElementById("section-title");
+      var listBodyEl = document.getElementById("list-body");
+      var sourcesEl = document.getElementById("sources");
+
+      var ICON_COPY = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2" /><path d="M5 15V5a2 2 0 0 1 2-2h10" /></svg>';
+      var ICON_SHUFFLE = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5" /><path d="M4 20 21 3" /><path d="M21 16v5h-5" /><path d="m15 15 6 6" /><path d="M4 4l5 5" /></svg>';
+
+      /* ---------- 随机卡片水印：重新设计的 100 组动物 ----------
+         之前的整套全部不要。新版每组只显示一大一小两只同种
+         动物（大只 + 宝宝），不加爱心星星等任何装饰，也不撒点、
+         不加光晕。25 种动物 × 4 种一大一小搭配 = 100 组，每组
+         的种类、大小比例、左右位置、朝向、倾斜、表情和深浅都
+         不一样；浅色半透明，完整坐在右下角虚线分隔线上方，
+         不压时间行、正文在它上面。每次点「随机语录」从打乱的
+         100 组里抽下一组，一轮内不重复、不会和上一次一样，
+         抽完再重新打乱。保存图片时按当前这一组画进图里。
+         与主库同一套 100 组。纯装饰，不读屏、不挡点击。 */
+      /* 每种动物：[名字, 身体色, 肚皮/脸色, 特征色, 描边色]（RGB），
+         全部换成更浅的粉彩色，做水印不抢正文。 */
+      var DECOR_ANIMALS = [
+        ["兔子", "244,220,205", "255,252,246", "236,165,175", "178,140,110"],
+        ["小猫", "248,196,140", "255,246,230", "214,150,92", "184,128,76"],
+        ["小狗", "228,192,148", "255,246,230", "176,132,88", "158,120,80"],
+        ["熊猫", "250,250,246", "255,255,252", "92,86,80", "128,120,110"],
+        ["小熊", "206,164,120", "246,224,192", "172,128,86", "146,108,70"],
+        ["狐狸", "248,164,104", "255,248,236", "150,96,62", "188,118,66"],
+        ["企鹅", "124,140,162", "255,253,248", "248,178,96", "92,108,130"],
+        ["小猪", "250,204,214", "255,238,242", "240,158,178", "210,140,156"],
+        ["小羊", "250,244,232", "244,220,192", "226,192,154", "186,162,128"],
+        ["长颈鹿", "250,220,144", "255,244,214", "208,158,94", "192,150,82"],
+        ["考拉", "192,198,206", "244,246,248", "110,116,124", "138,144,154"],
+        ["刺猬", "248,228,198", "255,244,226", "180,142,102", "150,118,84"],
+        ["小鸡", "252,230,142", "255,246,204", "248,178,96", "214,176,78"],
+        ["鸭子", "252,250,238", "255,253,248", "250,182,96", "208,174,120"],
+        ["青蛙", "168,222,168", "238,250,230", "118,188,122", "100,164,108"],
+        ["老虎", "250,190,112", "255,244,224", "122,92,66", "198,140,74"],
+        ["狮子", "244,210,152", "255,246,224", "218,156,92", "184,144,88"],
+        ["小鹿", "232,190,142", "255,246,228", "178,132,90", "174,134,92"],
+        ["松鼠", "238,170,122", "255,244,228", "200,126,84", "182,124,84"],
+        ["猴子", "210,172,130", "248,228,198", "178,134,92", "156,120,86"],
+        ["大象", "192,204,224", "236,242,250", "246,200,208", "140,156,180"],
+        ["河马", "206,194,218", "242,234,246", "238,188,198", "156,142,172"],
+        ["斑马", "250,250,248", "255,253,250", "96,92,88", "142,136,128"],
+        ["猫头鹰", "192,168,200", "250,242,230", "156,128,168", "140,118,152"],
+        ["小鸟", "168,214,244", "244,250,255", "124,180,222", "108,162,202"]
+      ];
+
+      function decorRgba(rgb, a) { return "rgba(" + rgb + "," + a + ")"; }
+
+      /* 一只卡通动物（本地坐标 0 0 120 134）：圆头圆身子打底，
+         耳朵/鬃毛/尾巴/斑纹/嘴型按物种换，一眼认得出是哪种。
+         x、y 是它在底图里的左上角，s 是缩放，flip 左右翻转。 */
+      function decorAnimal(spec, x, y, s, flip, opts) {
+        opts = opts || {};
+        var name = spec[0];
+        var B = decorRgba(spec[1], 0.3);         /* 身体 */
+        var W = decorRgba(spec[2], 0.5);         /* 肚皮/脸 */
+        var A = decorRgba(spec[3], 0.38);        /* 特征色 */
+        var As = decorRgba(spec[3], 0.27);
+        var L = decorRgba(spec[4], 0.46);        /* 描边 */
+        var D = "rgba(90,70,55,0.55)";           /* 眼睛鼻子 */
+        var P = "rgba(235,150,160,0.36)";        /* 腮红/内耳 */
+        var sw = (1.5 / s).toFixed(2);
+        function C(cx, cy, r, f, stroke) {
+          return '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="' + f + '"' +
+            (stroke ? ' stroke="' + L + '" stroke-width="' + sw + '"' : "") + "/>";
+        }
+        function E(cx, cy, rx, ry, f, stroke, rot) {
+          return '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + rx + '" ry="' + ry + '" fill="' + f + '"' +
+            (stroke ? ' stroke="' + L + '" stroke-width="' + sw + '"' : "") +
+            (rot ? ' transform="rotate(' + rot + " " + cx + " " + cy + ')"' : "") + "/>";
+        }
+        function Pth(d, f, stroke) {
+          return '<path d="' + d + '" fill="' + f + '"' +
+            (stroke ? ' stroke="' + L + '" stroke-width="' + sw + '" stroke-linejoin="round"' : "") + "/>";
+        }
+        function Line(d, color, w) {
+          return '<path d="' + d + '" fill="none" stroke="' + color + '" stroke-width="' +
+            (w || sw) + '" stroke-linecap="round"/>';
+        }
+        var h = "";
+
+        /* —— 身后：尾巴 / 鬃毛 / 刺 / 羊毛 —— */
+        if (name === "狮子") {
+          for (var i = 0; i < 10; i++) {
+            var ang = i / 10 * Math.PI * 2;
+            h += C((60 + Math.cos(ang) * 34).toFixed(1), (67 + Math.sin(ang) * 34).toFixed(1), 15, A, false);
+          }
+          h += C(60, 67, 40, A, true);
+        } else if (name === "刺猬") {
+          for (var j = 0; j < 9; j++) {
+            var a2 = Math.PI * (0.05 + j * 0.11);
+            h += Pth("M" + (60 - Math.cos(a2) * 34) + " " + (78 - Math.sin(a2) * 34) +
+              " L" + (60 - Math.cos(a2) * 48) + " " + (78 - Math.sin(a2) * 48) +
+              " L" + (60 - Math.cos(a2 + 0.3) * 34) + " " + (78 - Math.sin(a2 + 0.3) * 34) + " Z", A, false);
+          }
+          h += C(60, 72, 38, A, true);
+        } else if (name === "松鼠") {
+          h += E(98, 76, 19, 42, A, true, 16) + E(98, 58, 11, 24, As, false, 16);
+        } else if (name === "狐狸") {
+          h += E(97, 92, 16, 34, B, true, 24) + E(104, 116, 11, 15, W, false, 24);
+        } else if (name === "小猫" || name === "老虎") {
+          h += Line("M86 114 Q112 108 108 76", A, (9 / s).toFixed(1));
+          h += Line("M104 92 Q110 90 111 96M102 104 Q108 102 109 108", D, sw);
+        } else if (name === "小狗") {
+          h += E(94, 104, 9, 16, A, true, -30);
+        } else if (name === "小猪") {
+          h += Line("M90 104 q14 -2 12 -12 q-2 -8 -9 -5 q-6 3 -1 8", A, (2.4 / s).toFixed(1));
+        } else if (name === "猴子") {
+          h += Line("M88 112 Q114 100 104 70", A, (5 / s).toFixed(1));
+        } else if (name === "兔子") {
+          h += C(94, 110, 11, W, true);
+        }
+
+        /* —— 耳朵 / 头顶特征 —— */
+        if (name === "兔子") {
+          h += E(39, 29, 11, 27, B, true, -10) + E(81, 29, 11, 27, B, true, 10);
+          h += E(39, 31, 5, 18, P, false, -10) + E(81, 31, 5, 18, P, false, 10);
+        } else if (name === "小猫" || name === "老虎" || name === "狐狸" || name === "松鼠") {
+          h += Pth("M29 54 L33 20 L55 40 Z", B, true) + Pth("M91 54 L87 20 L65 40 Z", B, true);
+          h += Pth("M35 46 L37 30 L48 40 Z", P, false) + Pth("M85 46 L83 30 L72 40 Z", P, false);
+        } else if (name === "小狗") {
+          h += E(29, 68, 11, 25, A, true, 12) + E(91, 68, 11, 25, A, true, -12);
+        } else if (name === "熊猫") {
+          h += C(37, 44, 14, A, true) + C(83, 44, 14, A, true);
+        } else if (name === "考拉") {
+          h += C(27, 58, 18, B, true) + C(93, 58, 18, B, true);
+          h += C(27, 58, 10, W, false) + C(93, 58, 10, W, false);
+        } else if (name === "大象") {
+          h += E(26, 72, 17, 25, B, true, 10) + E(94, 72, 17, 25, B, true, -10);
+          h += E(28, 72, 10, 17, P, false, 10) + E(92, 72, 10, 17, P, false, -10);
+        } else if (name === "小鹿") {
+          h += Line("M44 42 Q34 24 26 16M36 30 Q28 28 24 20M76 42 Q86 24 94 16M84 30 Q92 28 96 20",
+            A, (3.4 / s).toFixed(1));
+          h += E(31, 54, 12, 7, B, true, -28) + E(89, 54, 12, 7, B, true, 28);
+        } else if (name === "长颈鹿") {
+          h += Line("M48 42 L46 24M72 42 L74 24", A, (3.4 / s).toFixed(1));
+          h += C(46, 21, 6, A, true) + C(74, 21, 6, A, true);
+          h += E(30, 54, 12, 7, B, true, -24) + E(90, 54, 12, 7, B, true, 24);
+        } else if (name === "斑马") {
+          h += Pth("M50 44 Q52 22 60 18 Q68 22 70 44 L64 50 L56 50 Z", A, true);
+          h += E(32, 50, 10, 6, B, true, -26) + E(88, 50, 10, 6, B, true, 26);
+        } else if (name === "小羊") {
+          h += E(29, 62, 11, 7, A, true, -24) + E(91, 62, 11, 7, A, true, 24);
+        } else if (name === "猴子") {
+          h += C(29, 68, 12, B, true) + C(91, 68, 12, B, true);
+          h += C(29, 68, 6.5, W, false) + C(91, 68, 6.5, W, false);
+        } else if (name === "猫头鹰") {
+          h += Pth("M34 46 L30 26 L50 38 Z", B, true) + Pth("M86 46 L90 26 L70 38 Z", B, true);
+        } else if (name === "小鸡" || name === "鸭子" || name === "小鸟") {
+          h += Line("M54 40 Q50 26 42 22M60 38 Q60 24 54 18M66 40 Q70 26 78 22",
+            name === "小鸟" ? A : L, (2.6 / s).toFixed(1));
+        } else if (name !== "企鹅" && name !== "青蛙" && name !== "狮子" && name !== "刺猬") {
+          h += C(38, 44, 13, B, true) + C(82, 44, 13, B, true);
+          h += C(38, 44, 6.5, name === "小猪" || name === "河马" ? P : W, false);
+          h += C(82, 44, 6.5, name === "小猪" || name === "河马" ? P : W, false);
+        }
+
+        /* —— 身体 / 肚皮 / 脚 / 翅膀手臂 —— */
+        var winged = name === "企鹅" || name === "小鸡" || name === "鸭子" ||
+          name === "猫头鹰" || name === "小鸟";
+        if (winged) {
+          h += E(27, 102, 9, 19, name === "企鹅" ? B : A, true, 18);
+          h += E(93, 102, 9, 19, name === "企鹅" ? B : A, true, -18);
+        } else if (name === "熊猫") {
+          h += E(28, 100, 9, 18, A, true, 20) + E(92, 100, 9, 18, A, true, -20);
+        } else {
+          h += E(29, 102, 8, 16, B, true, 20) + E(91, 102, 8, 16, B, true, -20);
+        }
+        h += E(60, 104, 32, 26, B, true);
+        if (name === "小羊") {
+          h += C(38, 90, 12, B, false) + C(56, 84, 13, B, false) +
+            C(74, 84, 13, B, false) + C(86, 92, 11, B, false);
+        }
+        h += E(60, 108, name === "企鹅" ? 22 : 16, name === "企鹅" ? 23 : 18, W, false);
+        if (name === "长颈鹿" || name === "小鹿") {
+          var spot = name === "长颈鹿" ? As : W;
+          h += C(42, 96, 5, spot, false) + C(80, 92, 4.4, spot, false) +
+            C(84, 112, 5, spot, false) + C(38, 114, 4.2, spot, false);
+        }
+        if (name === "老虎" || name === "斑马") {
+          h += Line("M32 94 q8 3 12 8M30 108 q8 2 12 6M88 94 q-8 3 -12 8M90 108 q-8 2 -12 6", A, (2.6 / s).toFixed(1));
+        }
+        if (name === "猫头鹰") {
+          h += Line("M48 100 q6 6 12 0 q6 6 12 0M48 112 q6 6 12 0 q6 6 12 0", A, sw);
+        }
+        if (name === "松鼠") {
+          h += E(60, 106, 8, 10, A, true) + Pth("M50 100 Q60 92 70 100 Q60 104 50 100 Z", D, false);
+        }
+        var footFill = name === "熊猫" ? A : (name === "企鹅" || name === "小鸡" || name === "鸭子"
+          ? decorRgba("240,150,60", 0.45) : B);
+        h += E(36, 127, 14, 6, footFill, true) + E(84, 127, 14, 6, footFill, true);
+
+        /* —— 头 —— */
+        var headFill = name === "小羊" || name === "刺猬" ? W : B;
+        h += C(60, 67, 29, headFill, true);
+        if (name === "小羊") {
+          h += C(38, 46, 12, B, false) + C(52, 38, 13, B, false) +
+            C(68, 38, 13, B, false) + C(82, 46, 12, B, false);
+        }
+        if (name === "猴子") h += E(60, 70, 22, 20, W, false);
+        if (name === "长颈鹿") {
+          h += C(42, 56, 4.6, As, false) + C(80, 50, 4, As, false) + C(84, 68, 3.6, As, false);
+        }
+        if (name === "老虎" || name === "斑马") {
+          h += Line("M60 40 v9M48 42 q2 6 1 10M72 42 q-2 6 -1 10", A, (2.6 / s).toFixed(1));
+        }
+        if (name === "小猫") {
+          h += Line("M52 42 q1 5 0 9M60 40 v9M68 42 q-1 5 0 9", A, sw);
+        }
+        if (name === "小狗") h += E(76, 60, 13, 15, As, false, 14);
+        if (name === "熊猫") {
+          h += E(48, 64, 8, 11, A, false, -18) + E(72, 64, 8, 11, A, false, 18);
+        }
+        if (name === "青蛙") {
+          h += C(42, 42, 12, B, true) + C(78, 42, 12, B, true);
+          h += C(42, 42, 7.5, W, false) + C(78, 42, 7.5, W, false);
+          h += C(42, 43, 3.6, D, false) + C(78, 43, 3.6, D, false);
+          h += C(43.5, 41.5, 1.2, W, false) + C(79.5, 41.5, 1.2, W, false);
+        } else if (name === "猫头鹰") {
+          h += C(48, 64, 11, W, true) + C(72, 64, 11, W, true);
+          h += C(48, 65, 4.6, D, false) + C(72, 65, 4.6, D, false);
+          h += C(49.6, 63.4, 1.5, W, false) + C(73.6, 63.4, 1.5, W, false);
+        } else if (opts.mood === 1) { /* 开心弯弯眼 */
+          h += Line("M43 67 Q49 60 55 67M65 67 Q71 60 77 67", D, (2.2 / s).toFixed(2));
+        } else if (opts.mood === 2) { /* 闭眼乖乖的 */
+          h += Line("M43 64 Q49 69 55 64M65 64 Q71 69 77 64", D, (2.2 / s).toFixed(2));
+        } else {
+          h += C(49, 65, 2.8, D, false) + C(71, 65, 2.8, D, false);
+          h += C(50, 64, 0.9, W, false) + C(72, 64, 0.9, W, false);
+        }
+        h += E(41, 77, 6, 3.6, P, false) + E(79, 77, 6, 3.6, P, false);
+
+        /* —— 鼻子 / 嘴 / 喙 —— */
+        var mouth = Line("M60 76v3M60 79q-3 3.4-6.5 1.4M60 79q3 3.4 6.5 1.4", D, (1.8 / s).toFixed(2));
+        if (name === "企鹅" || name === "小鸡" || name === "小鸟") {
+          h += Pth("M52 71 Q60 67 68 71 Q64 79 60 80 Q56 79 52 71 Z",
+            decorRgba("240,150,60", 0.5), true);
+        } else if (name === "鸭子") {
+          h += E(60, 75, 14, 6.5, decorRgba("242,154,62", 0.5), true);
+          h += Line("M47 75h26", L, sw);
+        } else if (name === "猫头鹰") {
+          h += Pth("M55 76h10L60 83Z", decorRgba("240,150,60", 0.5), true);
+        } else if (name === "小猪") {
+          h += E(60, 76, 13, 9, A, true);
+          h += E(55, 76, 2.2, 3.2, D, false) + E(65, 76, 2.2, 3.2, D, false);
+        } else if (name === "河马") {
+          h += E(60, 81, 20, 13, A, true);
+          h += C(52, 78, 2.2, D, false) + C(68, 78, 2.2, D, false);
+          h += Pth("M52 90h6v6h-6Z", W, true) + Pth("M62 90h6v6h-6Z", W, true);
+        } else if (name === "大象") {
+          h += Pth("M40 82 q-4 8 -10 10 q8 2 12 -4 Z", W, true);
+          h += Pth("M52 70 Q50 98 39 107 Q31 113 27 105 Q37 96 42 72 Q47 66 52 70 Z", B, true);
+          h += Line("M44 88 q-3 6 -7 10", L, sw);
+        } else if (name === "考拉") {
+          h += E(60, 71, 7.5, 10.5, A, true);
+          h += Line("M54 86q6 4 12 0", D, (1.8 / s).toFixed(2));
+        } else if (name === "青蛙") {
+          h += C(55, 60, 1.4, D, false) + C(65, 60, 1.4, D, false);
+          h += Line("M42 72 Q60 86 78 72", D, (2 / s).toFixed(2));
+        } else if (name === "狐狸" || name === "狮子" || name === "小熊" || name === "猴子") {
+          h += E(60, 79, 16, 11, W, false);
+          h += E(60, 73, 4, 3, D, false) + mouth;
+        } else if (name === "长颈鹿" || name === "小鹿" || name === "斑马") {
+          h += E(60, 81, 17, 12, W, false);
+          h += C(53, 79, 2, D, false) + C(67, 79, 2, D, false);
+          h += Line("M53 87q7 4 14 0", D, (1.8 / s).toFixed(2));
+        } else if (name === "小狗") {
+          h += E(60, 73, 5, 3.6, D, false) + mouth;
+          h += E(60, 84, 4.6, 5.6, P, true);
+        } else {
+          h += Pth("M56.5 71.5h7L60 76Z", D, false) + mouth;
+          if (name === "松鼠" || name === "兔子") {
+            h += Pth("M56 82h8v6h-8Z", W, true) + Line("M60 82v6", L, sw);
+          }
+        }
+        if (name === "小猫" || name === "老虎" || name === "狐狸") {
+          h += Line("M30 72l14 2M31 80l13-2M90 72l-14 2M89 80l-13-2", L, sw);
+        }
+
+        var tx = flip ? x + 120 * s : x;
+        var tilt = opts.tilt || 0;
+        return '<g opacity="' + (opts.opacity == null ? 1 : opts.opacity) +
+          '" transform="translate(' + tx.toFixed(1) + " " + y.toFixed(1) +
+          ") rotate(" + tilt + " " + (60 * s).toFixed(1) + " " + (92 * s).toFixed(1) +
+          ") scale(" + (flip ? -s : s) + " " + s + ')">' + h + "</g>";
+      }
+
+      /* 把一种颜色往白色调浅（宝宝更浅）或往深里压一点，
+         让每组的深浅都不一样。f>0 调浅，f<0 调深。 */
+      function decorShade(rgb, f) {
+        return rgb.split(",").map(function (n) {
+          var v = parseInt(n, 10);
+          v = f >= 0 ? v + (255 - v) * f : v * (1 + f);
+          return Math.round(Math.max(0, Math.min(255, v)));
+        }).join(",");
+      }
+      function decorSpec(spec, f) {
+        return [spec[0], decorShade(spec[1], f), spec[2],
+          decorShade(spec[3], f), decorShade(spec[4], f * 0.7)];
+      }
+
+      /* 100 组 = 25 种动物 × 4 种一大一小搭配。每组只有大只和
+         宝宝两只：搭配决定谁左谁右、比例差多少、宝宝是否抬高
+         一点；再按动物序号微调大小、位置、朝向、倾斜、表情、
+         深浅，所以 100 组组组不同，没有一组是多只或带装饰的。
+         坐标都在 210×150 的框内，两只都完整不裁切。 */
+      var DECOR_VARIANTS = [];
+      DECOR_ANIMALS.forEach(function (spec, ai) {
+        for (var style = 0; style < 4; style++) {
+          var bigS, ratio, bigX, smallX, lift;
+          if (style === 0) {        /* 并肩：大只右、宝宝左，底齐 */
+            bigS = 0.9; ratio = 0.54; bigX = 94; smallX = 30; lift = 0;
+          } else if (style === 1) { /* 比例差大：大只特大、宝宝小小只在左前 */
+            bigS = 0.97; ratio = 0.45; bigX = 90; smallX = 28; lift = 0;
+          } else if (style === 2) { /* 换边：大只左、宝宝右，底齐 */
+            bigS = 0.87; ratio = 0.62; bigX = 50; smallX = 130; lift = 0;
+          } else {                  /* 宝宝抬高一点，像蹦到大只身边 */
+            bigS = 0.92; ratio = 0.58; bigX = 96; smallX = 22; lift = 13;
+          }
+          bigS += ((ai * 7 + style * 3) % 5 - 2) * 0.014;
+          ratio += ((ai * 5 + style * 2) % 5 - 2) * 0.018;
+          var smallS = bigS * ratio;
+          var jx = ((ai * 3 + style) % 5 - 2) * 2;
+          bigX = Math.max(4, Math.min(206 - 120 * bigS, bigX + jx));
+          smallX = Math.max(4, Math.min(206 - 120 * smallS, smallX - jx));
+          var swapFlip = (ai + style) % 3 === 0;
+          DECOR_VARIANTS.push({
+            animal: ai, style: style,
+            bigS: bigS, smallS: smallS,
+            bigX: bigX, smallX: smallX,
+            bigY: 146 - 134 * bigS,
+            smallY: 146 - lift - ((ai + style) % 3) * 2 - 134 * smallS,
+            bigFlip: (style === 2) !== swapFlip,
+            smallFlip: (style !== 2) !== swapFlip,
+            bigTilt: ((ai * 2 + style) % 5 - 2) * 1.4,
+            smallTilt: ((ai + style * 2) % 5 - 2) * 1.8,
+            bigMood: (ai + style) % 3,
+            smallMood: (ai * 2 + style + 1) % 3,
+            bigShade: -0.04 + ((ai + style) % 4) * 0.035,
+            smallShade: 0.14 + ((ai * 3 + style) % 4) * 0.05,
+            bigOpacity: 0.86 + ((ai + style * 2) % 4) * 0.045,
+            smallOpacity: 0.8 + ((ai * 2 + style) % 4) * 0.05
+          });
+        }
+      });
+
+      /* 抽签袋：100 组先打乱再依次抽，一轮内不重复；抽完重新
+         打乱，新一轮第一组避开上一组，不会和上一次一样。 */
+      var decorBag = [];
+      var decorIndex = 0;
+      function refillDecorBag(avoid) {
+        decorBag = shuffled(DECOR_VARIANTS.map(function (_, i) { return i; }));
+        if (avoid !== undefined && decorBag[decorBag.length - 1] === avoid) {
+          var t = decorBag[0];
+          decorBag[0] = decorBag[decorBag.length - 1];
+          decorBag[decorBag.length - 1] = t;
+        }
+      }
+      refillDecorBag(undefined);
+      decorIndex = decorBag.pop();
+
+      function nextDecor() {
+        if (decorBag.length === 0) refillDecorBag(decorIndex);
+        decorIndex = decorBag.pop();
+      }
+
+      /* 只画一大一小两只，别的什么都不加。 */
+      function heroDecorHtml() {
+        var v = DECOR_VARIANTS[decorIndex];
+        var spec = DECOR_ANIMALS[v.animal];
+        var body =
+          decorAnimal(decorSpec(spec, v.bigShade), v.bigX, v.bigY, v.bigS,
+            v.bigFlip, { tilt: v.bigTilt, mood: v.bigMood, opacity: v.bigOpacity }) +
+          decorAnimal(decorSpec(spec, v.smallShade), v.smallX, v.smallY, v.smallS,
+            v.smallFlip, { tilt: v.smallTilt, mood: v.smallMood, opacity: v.smallOpacity });
+        return '<svg class="hero-decor" data-decor="' + decorIndex +
+          '" data-animal="' + spec[0] +
+          '" viewBox="0 0 210 150" aria-hidden="true" focusable="false">' +
+          body + "</svg>";
+      }
+
+      function tickClock() { clockEl.textContent = nowLabel(new Date()); }
+      tickClock();
+      setInterval(tickClock, 1000);
+
+      /* ---------- 保存图片：把整个随机框框生成 PNG ----------
+         白色圆角框、「今日一句」、正文、动物水印都在图里，
+         「保存图片」按钮本身不进图（生成时先把按钮藏起来，
+         生成完再显示）。图里底部那排不显示字数、不显示文案
+         添加/上新时间、不显示复制次数，只居中显示保存当天的
+         日期+星期（用添加时间那排的字体），也不再在右下角
+         单独加一行日期；页面本身的显示不变。按页面上实际
+         排版的位置逐项画到 canvas 上（3 倍大小，存下来清晰），
+         不依赖截图库，微信/抖音内置浏览器里也能生成。生成后
+         弹预览：长按图片存相册，或点「下载图片」下载 PNG。 */
+      var ICON_SAVE = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /><path d="M12 15V3" /></svg>';
+      var imgPreviewEl = document.getElementById("img-preview");
+      var imgPreviewImg = document.getElementById("img-preview-img");
+      var savedImgUrl = "";
+      var savedImgName = "";
+
+      function closeImgPreview() {
+        imgPreviewEl.hidden = true;
+        if (savedImgUrl) {
+          var url = savedImgUrl;
+          savedImgUrl = "";
+          setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+        }
+        imgPreviewImg.removeAttribute("src");
+      }
+      document.getElementById("img-preview-close").addEventListener("click", closeImgPreview);
+      imgPreviewEl.addEventListener("click", function (e) {
+        if (e.target === imgPreviewEl) closeImgPreview();
+      });
+      document.getElementById("img-download").addEventListener("click", function () {
+        if (!savedImgUrl) return;
+        var a = document.createElement("a");
+        a.href = savedImgUrl;
+        a.download = savedImgName || "语录文案.png";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      });
+
+      function roundedRectPath(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + w - r, y);
+        ctx.arcTo(x + w, y, x + w, y + r, r);
+        ctx.lineTo(x + w, y + h - r);
+        ctx.arcTo(x + w, y + h, x + w - r, y + h, r);
+        ctx.lineTo(x + r, y + h);
+        ctx.arcTo(x, y + h, x, y + h - r, r);
+        ctx.lineTo(x, y + r);
+        ctx.arcTo(x, y, x + r, y, r);
+        ctx.closePath();
+      }
+
+      /* 把卡片里的动物水印 SVG 变成图片画进 canvas：先把每个图形
+         实际的颜色（CSS 变量算出来的值）写死到克隆上，不然
+         单独成图时变量没定义、动物会变黑。 */
+      function svgToImage(svg, w, h) {
+        var clone = svg.cloneNode(true);
+        clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+        clone.setAttribute("width", String(Math.round(w)));
+        clone.setAttribute("height", String(Math.round(h)));
+        clone.removeAttribute("class");
+        var origEls = [svg].concat(Array.prototype.slice.call(svg.querySelectorAll("*")));
+        var cloneEls = [clone].concat(Array.prototype.slice.call(clone.querySelectorAll("*")));
+        origEls.forEach(function (orig, i) {
+          var cs = window.getComputedStyle(orig);
+          var el = cloneEls[i];
+          el.removeAttribute("class");
+          el.removeAttribute("style");
+          if (cs.fill) el.setAttribute("fill", cs.fill);
+          if (cs.stroke && cs.stroke !== "none") {
+            el.setAttribute("stroke", cs.stroke);
+            el.setAttribute("stroke-width", cs.strokeWidth);
+            el.setAttribute("stroke-linecap", cs.strokeLinecap);
+            el.setAttribute("stroke-linejoin", cs.strokeLinejoin);
+          } else {
+            el.setAttribute("stroke", "none");
+          }
+        });
+        var str = new XMLSerializer().serializeToString(clone);
+        var url = URL.createObjectURL(new Blob([str], { type: "image/svg+xml;charset=utf-8" }));
+        return new Promise(function (resolve, reject) {
+          var img = new Image();
+          img.onload = function () { resolve({ img: img, url: url }); };
+          img.onerror = function () { URL.revokeObjectURL(url); reject(new Error("svg load fail")); };
+          img.src = url;
+        });
+      }
+
+      /* 按页面实际排版画一段文字：逐字量它在页面上的位置、按行
+         分组，图里的换行和页面上一模一样，不会多一行挤到日期行。
+         centerLine 时（保存图里的文案正文）每行按量出的行宽在
+         卡片里居中画，页面上的排版不变。 */
+      function drawCardText(ctx, el, cardRect, color, charByChar, centerLine) {
+        var node = el.firstChild;
+        if (!node || node.nodeType !== 3) return;
+        var cs = window.getComputedStyle(el);
+        var fontSize = parseFloat(cs.fontSize) || 16;
+        ctx.font = cs.fontStyle + " " + cs.fontWeight + " " + fontSize + "px " + cs.fontFamily;
+        ctx.fillStyle = color;
+        ctx.textAlign = "left";
+        ctx.textBaseline = "alphabetic";
+        var range = document.createRange();
+        var lines = [];
+        var text = node.textContent;
+        for (var i = 0; i < text.length; i++) {
+          range.setStart(node, i);
+          range.setEnd(node, i + 1);
+          var r = range.getBoundingClientRect();
+          if (!r.width && !r.height) continue;
+          var top = Math.round(r.top);
+          var line = lines[lines.length - 1];
+          if (!line || Math.abs(line.top - top) > 2) {
+            line = { top: top, height: r.height, chars: [] };
+            lines.push(line);
+          }
+          line.chars.push({ ch: text[i], left: r.left, right: r.right });
+          if (r.height > line.height) line.height = r.height;
+        }
+        lines.forEach(function (line) {
+          var baseline = line.top - cardRect.top +
+            (line.height - fontSize) / 2 + fontSize * 0.86;
+          if (charByChar) {
+            line.chars.forEach(function (c) {
+              ctx.fillText(c.ch, c.left - cardRect.left, baseline);
+            });
+          } else {
+            var s = line.chars.map(function (c) { return c.ch; }).join("");
+            var lineX = line.chars[0].left - cardRect.left;
+            if (centerLine) {
+              var lineW = line.chars[line.chars.length - 1].right -
+                line.chars[0].left;
+              lineX = (cardRect.width - lineW) / 2;
+            }
+            ctx.fillText(s, lineX, baseline);
+          }
+        });
+      }
+
+      function saveHeroImage(btn, q) {
+        var card = heroEl.querySelector(".hero-card");
+        if (!card || btn.disabled) return;
+        btn.disabled = true;
+        var label = btn.querySelector("span");
+        var oldLabel = label ? label.textContent : "";
+        if (label) label.textContent = "生成中…";
+        /* 按钮不进图：藏起来后卡片高度按没按钮的样子量，
+           图里底部那排只画居中的保存日期+星期。 */
+        btn.style.display = "none";
+        function done() {
+          btn.style.display = "";
+          btn.disabled = false;
+          if (label) label.textContent = oldLabel;
+        }
+        var ready = (document.fonts && document.fonts.ready)
+          ? document.fonts.ready : Promise.resolve();
+        ready.then(function () {
+          var cardRect = card.getBoundingClientRect();
+          var W = card.offsetWidth;
+          /* 保存图里水印单独缩小到约 108px 宽（页面上是约
+             156px 半透明垫在文字下方）。小水印要完整落在正文
+             下方、虚线分隔线上方不挡文案：页面上正文与虚线
+             之间的空位不够高时，图片比卡片多留 extraH 高度，
+             虚线和底部日期行一起下移 extraH，正文位置不变。 */
+          var decorW = Math.min(108, W * 0.32);
+          var decorH = decorW * 150 / 210;
+          var metaEl0 = card.querySelector(".meta");
+          var quoteEl0 = card.querySelector("blockquote");
+          var extraH = 0;
+          if (metaEl0 && quoteEl0) {
+            var metaTop0 = metaEl0.getBoundingClientRect().top - cardRect.top;
+            var quoteRect0 = quoteEl0.getBoundingClientRect();
+            var quotePadB = parseFloat(
+              window.getComputedStyle(quoteEl0).paddingBottom) || 0;
+            var textBottom0 = quoteRect0.bottom - cardRect.top - quotePadB;
+            extraH = Math.max(0, textBottom0 + 4 + decorH + 4 - metaTop0);
+          }
+          var H = card.offsetHeight + extraH;
+          var scale = 3;
+          var canvas = document.createElement("canvas");
+          canvas.width = Math.round(W * scale);
+          canvas.height = Math.round(H * scale);
+          var ctx = canvas.getContext("2d");
+          ctx.scale(scale, scale);
+          var rootCs = window.getComputedStyle(document.documentElement);
+          function varColor(name) { return rootCs.getPropertyValue(name).trim(); }
+
+          /* 页面底色 + 白色圆角框 + 描边阴影 */
+          ctx.fillStyle = varColor("--bg");
+          ctx.fillRect(0, 0, W, H);
+          ctx.save();
+          ctx.shadowColor = "rgba(120, 96, 40, 0.18)";
+          ctx.shadowBlur = 18;
+          ctx.shadowOffsetY = 6;
+          roundedRectPath(ctx, 0.5, 0.5, W - 1, H - 1, 20);
+          ctx.fillStyle = varColor("--surface");
+          ctx.fill();
+          ctx.restore();
+          roundedRectPath(ctx, 0.5, 0.5, W - 1, H - 1, 20);
+          ctx.strokeStyle = varColor("--border");
+          ctx.lineWidth = 1;
+          ctx.stroke();
+
+          /* 框内内容都裁在圆角里：顶边两个打孔小圆点先画 */
+          ctx.save();
+          roundedRectPath(ctx, 0, 0, W, H, 20);
+          ctx.clip();
+          ctx.fillStyle = varColor("--hole");
+          [65, 95].forEach(function (cx) {
+            ctx.beginPath();
+            ctx.arc(cx, 0, 8, 0, Math.PI * 2);
+            ctx.fill();
+          });
+
+          var svgs = Array.prototype.slice.call(
+            card.querySelectorAll("svg.hero-decor"));
+          var jobs = svgs.map(function (svg) {
+            /* 只在保存图里缩小：约 108px 宽、不带页面上的
+               半透明，底边贴在（下移后的）虚线分隔线上方
+               4px、右边距 14px，完整落在正文下方不挡文案。 */
+            var flip = svg.getAttribute("data-flip") === "1";
+            var decorX = W - 14 - decorW;
+            var decorY = H - 54 - decorH;
+            if (metaEl0) {
+              decorY = metaEl0.getBoundingClientRect().top - cardRect.top +
+                extraH - 4 - decorH;
+            }
+            return svgToImage(svg, decorW, decorH).then(function (loaded) {
+              ctx.save();
+              if (flip) {
+                ctx.translate(decorX + decorW, decorY);
+                ctx.scale(-1, 1);
+                ctx.drawImage(loaded.img, 0, 0, decorW, decorH);
+              } else {
+                ctx.drawImage(loaded.img, decorX, decorY, decorW, decorH);
+              }
+              ctx.restore();
+              URL.revokeObjectURL(loaded.url);
+            }).catch(function () { /* 水印画不上也不挡整张图 */ });
+          });
+
+          return Promise.all(jobs).then(function () {
+            /* 虚线分隔（底部日期行上方） */
+            var meta = card.querySelector(".meta");
+            var metaRight = W - 22;
+            if (meta) {
+              var metaRect = meta.getBoundingClientRect();
+              metaRight = metaRect.right - cardRect.left;
+              var lineY = metaRect.top - cardRect.top + extraH + 0.5;
+              ctx.save();
+              ctx.strokeStyle = varColor("--line");
+              ctx.lineWidth = 1;
+              ctx.setLineDash([4, 4]);
+              ctx.beginPath();
+              ctx.moveTo(metaRect.left - cardRect.left, lineY);
+              ctx.lineTo(metaRight, lineY);
+              ctx.stroke();
+              ctx.restore();
+            }
+            var tag = card.querySelector(".hero-tag");
+            if (tag) drawCardText(ctx, tag, cardRect, varColor("--gold"), true);
+            var quote = card.querySelector("blockquote");
+            /* 保存图里文案正文居中对齐（每行居中），页面不变。 */
+            if (quote) drawCardText(ctx, quote, cardRect, varColor("--text"), false, true);
+            /* 图里底部那排只显示保存当天的日期+星期，如
+               「2026-12-24 星期四」：不画左边的字数、不画文案
+               添加/上新时间、不画复制次数。日期画在原来添加
+               时间那排的纵向位置上，用添加时间的字体（从
+               .meta-src 的实际样式取字号/字重/字体）和颜色，
+               在整排里居中对齐；右下角不再单独加日期行。 */
+            var src = card.querySelector(".meta .meta-src");
+            var saveDay = new Date();
+            var weekday = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"][saveDay.getDay()];
+            ctx.save();
+            var dateFontSize = 12;
+            if (src) {
+              var srcCs = window.getComputedStyle(src);
+              dateFontSize = parseFloat(srcCs.fontSize) || dateFontSize;
+              ctx.font = srcCs.fontStyle + " " + srcCs.fontWeight + " " +
+                dateFontSize + "px " + srcCs.fontFamily;
+            } else {
+              ctx.font = '12px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif';
+            }
+            ctx.fillStyle = varColor("--dim");
+            ctx.textAlign = "center";
+            ctx.textBaseline = "alphabetic";
+            var dateX = W / 2;
+            var dateBaseline = H - 16;
+            if (meta) {
+              var metaRect2 = meta.getBoundingClientRect();
+              dateX = (metaRect2.left + metaRect2.right) / 2 - cardRect.left;
+            }
+            if (src) {
+              var srcRect = src.getBoundingClientRect();
+              dateBaseline = srcRect.top - cardRect.top + extraH +
+                (srcRect.height - dateFontSize) / 2 + dateFontSize * 0.86;
+            }
+            ctx.fillText(nowLabel(saveDay).slice(0, 10) + " " + weekday, dateX, dateBaseline);
+            ctx.restore();
+            ctx.restore();
+
+            return new Promise(function (resolve, reject) {
+              if (canvas.toBlob) {
+                canvas.toBlob(function (blob) {
+                  if (blob) resolve(blob); else reject(new Error("toBlob fail"));
+                }, "image/png");
+              } else {
+                reject(new Error("no toBlob"));
+              }
+            });
+          });
+        }).then(function (blob) {
+          /* 图片生成成功才算保存了一次：和复制一样上报一条
+             保存记录（时间、IP、归属地、手机型号）到云端，
+             主库能看到；上报是 fire-and-forget，不挡预览。 */
+          reportSaveImage(q);
+          if (savedImgUrl) URL.revokeObjectURL(savedImgUrl);
+          savedImgUrl = URL.createObjectURL(blob);
+          savedImgName = "语录文案-" + nowLabel(new Date()).replace(/[: ]/g, "-") + ".png";
+          imgPreviewImg.src = savedImgUrl;
+          imgPreviewEl.hidden = false;
+          done();
+        }).catch(function () {
+          done();
+          showNotice("图片生成失败，可以直接截图保存这张卡片。");
+        });
+      }
+
+      function renderHero() {
+        var featured = featuredQuote();
+        if (!featured) {
+          heroEl.innerHTML =
+            '<div class="hero-card hero-empty"><p>文案库是空的</p></div>';
+          return;
+        }
+        heroEl.innerHTML =
+          '<div class="hero-card">' + heroDecorHtml() +
+            '<p class="hero-tag">今日一句</p>' +
+            '<blockquote class="font-quote">' + esc(featured.text) + "</blockquote>" +
+            '<p class="meta"><span class="chars">' + charCount(featured.text) + ' 字</span><span class="meta-src">' + esc(sourceLabel(featured)) + "</span>" +
+            '<button type="button" class="hero-save" data-act="save" aria-label="把随机文案框框保存成图片">' +
+              ICON_SAVE + "<span>保存图片</span></button></p>" +
+          "</div>" +
+          '<div class="hero-actions">' +
+            '<button type="button" class="btn" data-act="random">' + ICON_SHUFFLE +
+              '<span class="btn-label btn-label-4">随机语录</span></button>' +
+            '<button type="button" class="btn" data-act="copy">' + ICON_COPY +
+              '<span class="btn-label btn-label-4">' + (copiedId === featured.id ? "已复制✓" : "复制") + "</span></button>" +
+          "</div>";
+        heroEl.querySelectorAll("button[data-act]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var act = btn.getAttribute("data-act");
+            if (act === "copy") handleCopy(featured);
+            else if (act === "random") pickRandom();
+            else if (act === "save") saveHeroImage(btn, featured);
+          });
+        });
+      }
+
+      function pickRandom() {
+        /* 换文案的同时水印底图也随机抽下一组（100 组轮着抽）。 */
+        nextDecor();
+        if (quotes.length > 1) drawNext();
+        renderHero();
+      }
+
+      var TABS = [
+        { key: "today", label: "今日上新" },
+        { key: "library", label: "语录库" },
+        { key: "used", label: "我用过的" }
+      ];
+      function renderTabs() {
+        tabsEl.innerHTML = TABS.map(function (t) {
+          return '<button type="button" class="tab' + (view === t.key ? " tab-active" : "") +
+            '" data-view="' + t.key + '"' + (view === t.key ? ' aria-current="page"' : "") +
+            '><span class="btn-label btn-label-4">' + t.label + "</span></button>";
+        }).join("");
+        tabsEl.querySelectorAll("button[data-view]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            view = btn.getAttribute("data-view");
+            render();
+          });
+        });
+      }
+
+      function visibleQuotes() {
+        var list;
+        if (view === "today") list = todayQuotes();
+        else if (view === "used") list = sortedQuotes().filter(function (q) { return q.usedAt !== null; });
+        else list = sortedQuotes();
+        var kw = keyword.trim();
+        if (kw && view === "library") {
+          list = list.filter(function (q) { return q.text.indexOf(kw) !== -1; });
+        }
+        return list;
+      }
+
+      function renderList() {
+        var today = todayQuotes();
+        var usedCountTotal = quotes.filter(function (q) { return q.usedAt !== null; }).length;
+        /* 标题显示在顶部时间行中间，随页签变，文案保持一行放得下。 */
+        sectionTitleEl.textContent =
+          view === "today" ? "今日上新 " + today.length + " 条"
+          : view === "used" ? "我用过的 " + usedCountTotal + " 条"
+          : "全部语录";
+        /* 搜索框只在语录库里出现，今日上新/我用过的没有。 */
+        searchWrap.hidden = view !== "library";
+
+        var visible = visibleQuotes();
+        if (visible.length === 0) {
+          var msg;
+          if (quotes.length === 0) msg = "文案库是空的。";
+          else if (view === "today") msg = "今天还没有新文案。";
+          else if (view === "used") msg = "还没有复制过的文案。复制过哪条，就会自动记到这里。";
+          else msg = keyword.trim() ? "没找到匹配的文案，换个词试试。" : "暂时没有文案。";
+          listBodyEl.innerHTML = '<p class="empty-text">' + esc(msg) + "</p>";
+        } else {
+          listBodyEl.innerHTML = '<ul class="quotes">' + visible.map(function (q) {
+            return "<li>" +
+              '<p class="q-text font-quote">' + esc(q.text) + "</p>" +
+              '<div class="q-meta">' +
+                '<span class="chars">' + charCount(q.text) + " 字</span>" +
+                '<span class="src">' + esc(sourceLabel(q)) + "</span>" +
+                '<span class="q-actions">' +
+                  '<button type="button" class="mini mini-list" data-act="copy" data-id="' + q.id + '" aria-label="复制：' + esc(q.text) + '">' +
+                    '<span class="btn-label btn-label-4">' + (copiedId === q.id ? "已复制✓" : "复制") + "</span></button>" +
+                "</span>" +
+              "</div></li>";
+          }).join("") + "</ul>";
+          listBodyEl.querySelectorAll("button[data-act]").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              var act = btn.getAttribute("data-act");
+              var q = findQuote(Number(btn.getAttribute("data-id")));
+              if (!q) return;
+              if (act === "copy") handleCopy(q);
+            });
+          });
+        }
+
+        sourcesEl.hidden = !(view === "library" && quotes.length > 0);
+      }
+
+      function render() {
+        totalEl.textContent = "共 " + quotes.length + " 条文案";
+        renderSyncMeta();
+        renderHero();
+        renderTabs();
+        renderList();
+      }
+
+      document.getElementById("sources-list").innerHTML = LIBRARIES.map(function (lib) {
+        return '<li><a href="' + esc(lib.url) + '" target="_blank" rel="noreferrer">' +
+          esc(lib.name) + "</a><p>" + esc(lib.note) + "</p></li>";
+      }).join("");
+
+      loadState();
+      /* 每次点进来抽下一条（接着上次的轮次），再渲染。 */
+      advanceOnEntry();
+      render();
+    </script>
+  </body>
+</html>
