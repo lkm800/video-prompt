@@ -1367,6 +1367,9 @@ window.addCustomPrompt=function(p){
 };
 // 自己分类「公开提示词」：自己/别人反推与仓库同步都放这里，视频分视频类
 (function(){var cc=document.getElementById('catChips');if(!cc||document.getElementById('revSyncChip'))return;var b=document.createElement('button');b.id='revSyncChip';function upd(){var n=PROMPTS.filter(function(x){return x.cat&&x.cat.indexOf('公开提示词')===0}).length;b.textContent='公开提示词 '+n}upd();b.onclick=function(){upd();window.__catList=['公开提示词','公开提示词·视频'];var ps=document.getElementById('pSearch');if(ps)ps.value='';renderPrompts();document.getElementById('pList').scrollIntoView({behavior:'smooth'})};cc.appendChild(b);setInterval(upd,3000)})();
+// 分类只显示两排，展开/收起（2026-12-28）
+(function(){var cc=document.getElementById('catChips');if(!cc||document.getElementById('catToggle'))return;var open=false;var btn=document.createElement('button');btn.id='catToggle';btn.type='button';btn.style.cssText='display:block;margin:6px auto 0;padding:5px 18px;font-size:12px;border-radius:99px';function apply(){var bs=[].slice.call(cc.querySelectorAll('button'));bs.forEach(function(x,i){x.style.display=(!open&&i>=6)?'none':''});btn.textContent=open?'收起 ▴':'展开全部 ▾';btn.style.display=bs.length>6?'block':'none'}btn.onclick=function(){open=!open;apply()};cc.parentNode.insertBefore(btn,cc.nextSibling);apply();setInterval(apply,2000)})();
+
 // 我的添加卡片加删除按钮
 var _rp=window.renderPrompts;
 if(_rp){window.renderPrompts=function(){_rp();
