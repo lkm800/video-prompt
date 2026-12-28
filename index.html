@@ -45,6 +45,7 @@ h1 .ticon{width:28px!important;height:28px!important;vertical-align:-6px;margin-
 .savebtn{flex:1;border-radius:99px!important;padding:14px!important;background:#fffdf8!important}
 .chiprow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.chip{border-radius:99px!important;padding:9px 16px!important}.chip.on{background:#c3a15f!important;color:#fff!important;border-color:#c3a15f!important}
 .imgprev{max-width:100%;border-radius:14px;display:block;margin:8px auto}
+.tabs{position:fixed!important;top:auto!important;bottom:0;left:0;right:0;height:54px;z-index:999;background:#FFFDF8;border-top:1px solid #E3D2AC;display:grid;grid-template-columns:repeat(6,1fr);gap:2px;padding:3px 4px;margin:0!important}.tabs button{font-size:10px!important;padding:2px 0!important;white-space:nowrap;overflow:hidden}body{padding-bottom:64px}
 </style></head><body><div class="wrap"><div class="zm-clock" id="zmClock" aria-label="当前时间"></div><button class="share" onclick="copyText('https://lkm800.github.io/video-prompt/');toast('已复制分享网址，粘贴发给别人即可')">分享网址</button><button class="share" id="syncBtn" style="margin-right:6px;background:#9a6414;color:#fff;border-color:#9a6414" onclick="syncUpdate()">同步更新内容</button><h1 id="pageTitle"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.6" y="1.6" width="20.8" height="20.8" rx="6" fill="#FFFDF8" stroke="#B9975B" stroke-width="2"/><path d="M10 8.2v7.6L16.8 12z" fill="#B9975B"/></svg>抖音AI图片专区·正常版</h1>
 <div class="tabs" id="mainTabs"></div>
 
@@ -70,7 +71,7 @@ h1 .ticon{width:28px!important;height:28px!important;vertical-align:-6px;margin-
 <div id="frameWrap" class="hide"><div class="row" style="align-items:center"><b id="frameTitle">抽帧动作参考图</b><button class="on" onclick="saveAllFrames()">一键保存全部抽帧</button><button onclick="saveCollage()">保存顺序拼图</button></div><div id="frameStrip" class="frames"></div><p class="muted">点缩略图全屏查看，可左右翻帧；每帧可单独保存。保存的图顶部烧入帧号和秒数，生成时按图上编号排序，不按上传先后。</p></div>
 <label class="muted">补充要求（可不填）</label><input id="extra" placeholder="比如：重点写清服装材质 / 保留动作换成海边场景">
 <button id="revBtn" class="on" style="width:100%;padding:10px" onclick="startReverse()">先上传图片</button>
-<p class="muted" id="onlineRevNote">在线版：联网识别，图片/视频帧会发送到免费识别服务；不用登录、不用绑卡，22个免费接口自动轮换竞速，细节比离线版细；忙时自动换接口，全部忙就等一分钟再点，别连点。正常版/酒窝版跟随上面选择，生成固定模板提示词。模板与自定义保存在本机浏览器，不会改到别人的。<span id="revQuota"></span></p>
+<p class="muted" id="onlineRevNote" style="margin:6px 2px 0">在线版联网发送到免费识别服务（不用登录绑卡，22个接口轮换竞速，细节细）；离线版不联网本地生成（细节较粗，结果可编辑）。正常版/酒窝版跟随上面选择。</p>
 <button style="width:100%;padding:8px;margin-top:6px" onclick="copyReverse()">识别不了？复制指令发聊天（附上原文件）</button>
 <p class="muted" id="revMsg"></p>
 <div id="revResultWrap" class="hide"><div class="row" style="align-items:center"><b>识别结果 · 细节拆解</b><button class="on" onclick="copySection('细节拆解')">复制全部拆解</button></div><textarea id="revResult" style="min-height:220px"></textarea>
@@ -85,7 +86,7 @@ h1 .ticon{width:28px!important;height:28px!important;vertical-align:-6px;margin-
 </section>
 
 <section id="skill" class="hide">
-<p class="intro2"><span data-icon="skill"></span>五个视频技能都在这，不用记调用说法。选一个，填好复制指令粘贴到聊天里发送，我就开工。想直接复刻现成提示词，点上面「提示词库」；有图片或视频想反推提示词，点「反推提示词」；照片变清晰、扩图、改图、涂抹修复，点「图片处理」。</p>
+<p class="intro2"><span data-icon="skill"></span>五个视频技能都在这，不用记调用说法。选一个，填好复制指令粘贴到聊天里发送，我就开工。想直接复刻现成提示词，点上面「提示词库」；有图片或视频想反推提示词，点「反推提示词」；照片AI智能画质修复、扩图、改图、涂抹修复，点「图片处理」。</p>
 <div class="row" style="align-items:center"><span style="flex:1;color:#6b4d1f">选技能</span><button style="border-radius:99px" onclick="copyText('更新全部技能到最新版')">更新全部技能</button></div>
 <div class="skillgrid" id="skillGrid"></div>
 <div class="card">
@@ -111,8 +112,8 @@ h1 .ticon{width:28px!important;height:28px!important;vertical-align:-6px;margin-
 
 <section id="img" class="hide">
 <div class="subtabs" id="imgSubTabs"></div>
-<p class="intro2" style="font-size:14px">四个板块各自独立选图、互不干扰，切换不重建、状态保留。网页版是轻量画布处理，不依赖免费额度；处理失败只报错，不会拿其他版本冒充成功。</p>
 <div id="imgPanels"></div>
+<p class="intro2" style="font-size:14px">四个板块各自独立选图、互不干扰，切换不重建、状态保留。网页版是轻量画布处理，不依赖免费额度；处理失败只报错，不会拿其他版本冒充成功。</p>
 </section>
 <section id="about" class="hide">
 <div class="card" style="text-align:center;padding:20px 14px">
@@ -128,7 +129,7 @@ h1 .ticon{width:28px!important;height:28px!important;vertical-align:-6px;margin-
 <p class="intro2" style="font-size:14px"><b>提示词库</b>：377 条 Muse 提示词，搜索、分类、随机、复制就能复刻。</p>
 <p class="intro2" style="font-size:14px"><b>语录文案</b>：随机语录、关键词搜索、复制、添加自己的文案。</p>
 <p class="intro2" style="font-size:14px"><b>技能入口</b>：长视频拼接、火柴人故事、电影级视频、热舞导演、电影写真五技能，填好复制指令发聊天就开工。</p>
-<p class="intro2" style="font-size:14px"><b>图片处理</b>：变清晰、扩图、AI改图、涂抹修复四个板块，各自独立选图互不干扰；APP 里是离线模型本地处理，网页版是轻量画布处理。</p>
+<p class="intro2" style="font-size:14px"><b>图片处理</b>：AI智能画质修复、扩图、AI改图、涂抹修复四个板块，各自独立选图互不干扰；APP 里是离线模型本地处理，网页版是轻量画布处理。</p>
 <p class="intro2" style="font-size:14px"><b>同步更新内容</b>：顶部按钮，点一下同步到最新内容，保留当前页签和已填内容。</p>
 <p class="intro2" style="font-size:14px"><b>保活不掉后台</b>（APP）：通知栏常驻保活，切到别的软件再切回不掉、回到原位置。</p>
 <p class="intro2" style="font-size:14px"><b>权限引导</b>（APP）：第一次打开提示打开必要权限，右上角「权限检查」随时查看。</p>
@@ -169,7 +170,7 @@ function addCustom(){let name=prompt('自定义反推词名称');if(!name)return
 function useCustom(){let i=$('customSel').value;if(i!==''){$('tplBox').value=customs()[i].text;$('tplBox').classList.remove('hide')}}
 let mode='douyin',selFile=null,selRef=null,vidSub='video',purpose='复刻这段视频',curFrames=[],fvIdx=0;
 function updateRevLabel(){let b=$('revBtn');if(!b)return;if(!selFile){b.textContent='先上传'+(mode==='video'?'视频':'图片');return}
-b.textContent=(mode==='video'&&vidSub==='img'&&!selRef)?'先上传人物参考图（视频图片版）':'在线识别（联网 · 免费接口）'}
+if(mode==='video'&&vidSub==='img'&&!selRef){b.textContent='先上传人物参考图（视频图片版）'}else{b.innerHTML='在线识别<br><small>联网 · 22个接口轮换</small>'}}
 const PURPOSES={video:['复刻这段视频','提取封面图提示词','换人物保留动作运镜'],img:['图片人物照视频动作','保留图片衣服背景','只取动作不换脸','复刻这段视频','提取封面图提示词','换人物保留动作运镜']};
 function renderPurposes(){$('purposeRow').innerHTML=PURPOSES[vidSub].map(x=>`<button class="${x===purpose?'on':''}" onclick="purpose='${x}';renderPurposes()">${x}</button>`).join('')}
 function setVidSub(v){vidSub=v;if(!PURPOSES[v].includes(purpose))purpose=PURPOSES[v][0];$('vsVideo').classList.toggle('on',v==='video');$('vsImg').classList.toggle('on',v==='img');$('refWrap').classList.toggle('hide',v!=='img');$('upTitle').textContent=v==='img'?'① 点这里上传视频（只取动作）':'点这里上传视频';renderPurposes();updateRevLabel()}
@@ -354,7 +355,7 @@ $('skillGrid').innerHTML=skills.map(function(k,i){return '<button class="skillca
 document.querySelectorAll('.skillcard').forEach(function(c){c.onclick=function(e){if(e.target.dataset&&e.target.dataset.upd){e.stopPropagation();copyText('更新技能：'+e.target.dataset.upd);return}document.querySelectorAll('.skillcard').forEach(function(x){x.classList.remove('on')});c.classList.add('on');$('sk').selectedIndex=+c.dataset.sk}});
 // 图片处理四板块
 var panels=[
- {id:'clear',name:'变清晰',sub:'放大锐化',desc:'网页版轻量画布变清晰：放大（最高 2 倍、最长边 2048）+ 锐化 + 轻微对比饱和。不是 APP 的离线 Real-ESRGAN 模型，不承诺变成超高清；模糊严重的图改善有限。',btn:'开始变清晰'},
+ {id:'clear',name:'AI智能画质修复',sub:'放大锐化',desc:'臻清晰·一键超高清修复：自动修复图片清晰度，标准版离线快、在线版试更清晰，滑动对比后保存（不用手动调）：网页版轻量画布放大（最高 2 倍、最长边 2048）+ 自动锐化提清晰 + 轻微对比饱和。不是 APP 的离线 Real-ESRGAN 模型，不承诺变成超高清；模糊严重的图改善有限。',btn:'臻清晰·一键超高清修复'},
  {id:'expand',name:'扩图',sub:'补边扩画幅',desc:'网页版轻量画布扩图：扩展区域用原图边缘模糊填充，不是 AI 生成新内容。扩到 9:16 / 1:1 / 16:9 / 3:4，或四边各扩一半。',btn:'开始扩图'},
  {id:'edit',name:'AI改图',sub:'按提示词调色',desc:'网页版轻量画布改图：按提示词关键词或所选效果调色（暖阳 / 冷调 / 胶片 / 黑白 / 柔光 / 鲜艳）。不是 APP 的在线 AI 接口，做不到换背景、换衣服那种生成式改图。',btn:'开始AI改图'},
  {id:'paint',name:'涂抹修复',sub:'去文字/杂物/人物',desc:'点「开始涂抹」后用手指涂住要去掉的文字、杂物或人物，再点「修复涂抹处」。网页版轻量画布处理：涂抹区域周边取样、扩散填充，做不到 APP 离线 MI-GAN 模型效果；大面积或复杂背景可能留痕，可分多次涂抹。失败只报错，不冒充成功。',btn:'修复涂抹处'}];
@@ -436,4 +437,250 @@ return fetch('https://api.ipify.org?format=json').then(function(r){return r.json
 return fetch(LOG).then(function(r){return r.ok?r.json():{items:[]}}).catch(function(){return{items:[]}}).then(function(old){
 var items=Array.isArray(old.items)?old.items:[];items.push(rec);
 return fetch(LOG,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:items.slice(-500)})})})}).catch(function(){});
-}catch(e){}})();</script></body></html>
+}catch(e){}})();</script><style id="zm-bottom-space">/*底部两排与空间一模一样: 子板块横滑排+六主页签排*/
+.tabs{position:fixed!important;top:auto!important;bottom:0;left:0;right:0;height:60px;z-index:999;background:#FFFDF8;border-top:1px solid #EADFC6;display:grid;grid-template-columns:repeat(6,1fr);gap:2px;padding:4px 6px;margin:0!important;box-sizing:border-box}
+.tabs button{background:transparent;border:none;border-radius:16px;color:#6F5B3E;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:2px 0;font-size:11px;letter-spacing:0;white-space:nowrap;min-width:0;overflow:hidden;cursor:pointer}
+.tabs button svg{width:22px;height:22px;flex:0 0 22px;display:block}
+.tabs button svg rect{display:none}
+.tabs button.on{background:linear-gradient(90deg,#D9BA7D,#C3A15F);color:#fff}
+.tabs button.on svg *{stroke:#fff!important}
+.tabs button.on svg [fill="#B9975B"]{fill:#fff!important}
+#imgSubTabs{position:fixed;bottom:62px;left:10px;right:10px;z-index:998;display:none;background:#F7ECD2;border:1px solid #EADFC6;border-radius:28px;padding:6px;margin:0;gap:6px;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;box-sizing:border-box}
+#imgSubTabs::-webkit-scrollbar{display:none}
+body.zm-img #imgSubTabs{display:flex!important}
+#imgSubTabs button{flex:0 0 auto;height:40px;background:#FFFDF8;border:none;border-radius:99px;color:#6F5B3E;display:flex;align-items:center;justify-content:center;gap:4px;padding:0 14px;font-size:12px;white-space:nowrap;cursor:pointer}
+#imgSubTabs button svg{width:16px;height:16px;flex:0 0 16px}
+#imgSubTabs button.on{background:linear-gradient(90deg,#D9BA7D,#C3A15F);color:#fff}
+body{padding-bottom:70px!important}
+body.zm-img{padding-bottom:128px!important}
+</style><script>(function(){document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.tabs button');if(b)document.body.classList.toggle('zm-img',b.dataset.t==='img')});var img=document.getElementById('img');if(img&&!img.classList.contains('hide'))document.body.classList.add('zm-img')})();</script><script id="zm-pub-detect">/*公版自动识别加满: 多方法自动轮换兜底, 哪个失败跳下一个, 进度详情显示当前方法*/
+(function(){
+function $(id){return document.getElementById(id)}
+function toast2(m){if(window.toast)toast(m)}
+var tries=0;
+function init(){
+ var panel=$('panel-paint'); if(!panel){if(++tries<20)setTimeout(init,500);return}
+ if($('pubDetectRow'))return;
+ var row=document.createElement('div');row.className='row';row.id='pubDetectRow';row.style.marginTop='6px';
+ row.innerHTML='<button data-d="person">自动识别路人</button><button data-d="text">自动识别文字</button><button data-d="clutter">自动识别杂物</button><button data-d="stain">自动识别镜面污渍</button>';
+ var msg=$('msg-paint');
+ panel.insertBefore(row,msg);
+ row.querySelectorAll('button').forEach(function(b){b.onclick=function(){detect(b.dataset.d)}});
+}
+function components(mask,w,h,minArea,maxFrac){
+ var lab=new Int32Array(w*h),comps=[];
+ for(var i=0;i<w*h;i++){if(!mask[i]||lab[i])continue;var id=comps.length+1,stack=[i],area=0,minx=w,miny=h,maxx=0,maxy=0;lab[i]=id;
+  while(stack.length){var cur=stack.pop();area++;var cx=cur%w,cy=(cur/w)|0;
+   if(cx<minx)minx=cx;if(cx>maxx)maxx=cx;if(cy<miny)miny=cy;if(cy>maxy)maxy=cy;
+   for(var dy=-1;dy<=1;dy++)for(var dx=-1;dx<=1;dx++){var nx=cx+dx,ny=cy+dy;if(nx<0||ny<0||nx>=w||ny>=h)continue;var ni=ny*w+nx;if(mask[ni]&&!lab[ni]){lab[ni]=id;stack.push(ni)}}}
+  comps.push({id:id,area:area,minx:minx,miny:miny,maxx:maxx,maxy:maxy})}
+ return comps.filter(function(c){return c.area>=minArea&&c.area<=w*h*maxFrac}).sort(function(a,b){return b.area-a.area}).slice(0,8).map(function(c){c.lab=lab;return c});
+}
+function detect(kind){
+ var c=$('paintCanvas'); if(!c){toast2('先选图');return}
+ var msg=$('msg-paint');
+ var methods={
+  person:[['肤色+人物形区域',function(d,w,h,t){var m=new Uint8Array(w*h);for(var i=0;i<w*h;i++){var r=d[i*4],g=d[i*4+1],b=d[i*4+2];m[i]=(r>95&&g>40&&b>20&&r>g&&r>b&&Math.abs(r-g)>15*t&&r-b>15*t)?1:0}return m}],
+          ['显著性区域',saliency]],
+  text:[['高对比文字块',function(d,w,h,t){var m=new Uint8Array(w*h);for(var y=1;y<h-1;y++)for(var x=1;x<w-1;x++){var i=y*w+x,lum=function(j){return .299*d[j*4]+.587*d[j*4+1]+.114*d[j*4+2]};m[i]=Math.abs(lum(i)-lum(i+1))+Math.abs(lum(i)-lum(i+w))>70*t?1:0}return m}]],
+  clutter:[['显著性杂物块',saliency],['边缘密集块',function(d,w,h,t){var m=new Uint8Array(w*h);for(var y=1;y<h-1;y++)for(var x=1;x<w-1;x++){var i=y*w+x,lum=function(j){return .299*d[j*4]+.587*d[j*4+1]+.114*d[j*4+2]};m[i]=Math.abs(lum(i)-lum(i+1))+Math.abs(lum(i)-lum(i+w))>55*t?1:0}return m}]],
+  stain:[['镜面亮斑异常',function(d,w,h,t){var m=new Uint8Array(w*h);for(var i=0;i<w*h;i++){var r=d[i*4],g=d[i*4+1],b=d[i*4+2];m[i]=(r>225*t&&g>225*t&&b>215*t)?1:0}return m}],['显著性异常块',saliency]]
+ };
+ function saliency(d,w,h,t){var sr=0,sg=0,sb=0,n=w*h;for(var i=0;i<n;i++){sr+=d[i*4];sg+=d[i*4+1];sb+=d[i*4+2]}sr/=n;sg/=n;sb/=n;var m=new Uint8Array(n);for(var j=0;j<n;j++){var dr=d[j*4]-sr,dg=d[j*4+1]-sg,db=d[j*4+2]-sb;m[j]=Math.sqrt(dr*dr+dg*dg+db*db)>85*t?1:0}return m}
+ var W=160,H=Math.max(40,Math.round(160*c.height/c.width));
+ var tmp=document.createElement('canvas');tmp.width=W;tmp.height=H;var tx=tmp.getContext('2d');tx.drawImage(c,0,0,W,H);
+ var data=tx.getImageData(0,0,W,H).data;
+ var list=methods[kind]||methods.clutter,found=null,used='';
+ for(var mi=0;mi<list.length&&!found;mi++){
+  for(var ti=0;ti<3&&!found;ti++){
+   var t=[1,0.7,0.45][ti];
+   msg.textContent='自动识别中：当前方法「'+list[mi][0]+'」'+(ti?'（降门槛第'+ti+'次兜底）':'')+'，失败自动跳下一个…';
+   var comps=components(list[mi][1](data,W,H,t),W,H,kind==='stain'?25:90,kind==='person'?0.75:0.4);
+   if(comps.length){found=comps;used=list[mi][0]}
+  }
+ }
+ if(!found){msg.textContent='全部识别方法都试过仍没识别到，点开始涂抹手动涂住要去掉的地方';toast2('没识别到，手动涂抹兜底');return}
+ // 把识别区域涂进蒙版: 开启涂抹后模拟涂抹笔画
+ var toggle=$('paintToggle'); if(toggle&&toggle.textContent.indexOf('开始')>=0)toggle.click();
+ var rect=c.getBoundingClientRect();
+ found.forEach(function(comp){
+  for(var y=comp.miny;y<=comp.maxy;y+=4)for(var x=comp.minx;x<=comp.maxx;x+=4){
+   if(comp.lab[y*W+x]!==comp.id)continue;
+   var cx=rect.left+(x+0.5)/W*rect.width, cy=rect.top+(y+0.5)/H*rect.height;
+   ['pointerdown','pointermove','pointerup'].forEach(function(ev){c.dispatchEvent(new PointerEvent(ev,{clientX:cx,clientY:cy,bubbles:true}))});
+  }
+ });
+ msg.textContent='自动识别到 '+found.length+' 处（方法：'+used+'，多方法自动轮换兜底），已涂好蒙版，点「修复涂抹处」消除';
+}
+init();
+})();
+</script>
+<script>
+// 抖音AI图片专区 · 离线版反推（真离线：不联网、不调接口）
+// 本地 canvas 分析图片的构图/光线/色调/主色/人物位置，按用户15条样本的固定格式拼装一段提示词。
+// 姿势/服装款式等本地分析看不准的细节写成“与参考图一致”，不编造；结果可编辑后复制。
+(function(){
+if(window.__offlineRev)return;window.__offlineRev=1;
+function $(id){return document.getElementById(id);}
+function toast2(s){try{if(typeof toast==='function'){toast(s);return;}}catch(e){} alert(s);}
+function curMode(){try{return mode;}catch(e){return 'douyin';}}
+function curVer(){try{return ver;}catch(e){return 'normal';}}
+function clean(s){return s.replace(/无水印及多余文字，?/g,'').replace(/无多余文字与水印，?/g,'');}
+
+function colorName(r,g,b){
+  var mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/510,d=mx-mn;
+  var s=d===0?0:(l>0.5?d/(510-mx-mn):d/(mx+mn));
+  if(l<0.10)return '黑色'; if(l>0.93&&s<0.25)return '白色';
+  if(s<0.12){return l>0.78?'浅灰白色':(l>0.5?'浅灰色':(l>0.28?'灰色':'深灰色'));}
+  var h; if(mx===r)h=((g-b)/d+(g<b?6:0))*60; else if(mx===g)h=((b-r)/d+2)*60; else h=((r-g)/d+4)*60;
+  var light=l>0.72?'浅':(l<0.30?'深':'');
+  if(h<15||h>=345)return light+(l>0.6?'粉色':'红色');
+  if(h<45)return (s<0.45&&l<0.55)?'棕色':light+'橙色';
+  if(h<70)return (s<0.4)?'卡其色':light+'黄色';
+  if(h<160)return light+'绿色';
+  if(h<200)return light+'青色';
+  if(h<255)return light+'蓝色';
+  if(h<300)return light+'紫色';
+  return light+'粉色';
+}
+function isSkin(r,g,b){return r>90&&g>35&&b>18&&r>g&&r>b&&(r-g)>12&&(r-b)>18&&Math.abs(r-g)<90;}
+function dominant(data,W,x0,y0,x1,y1,excludeSkin){
+  var buckets={},best=null,bestN=0;
+  for(var y=y0;y<y1;y+=2)for(var x=x0;x<x1;x+=2){
+    var i=(y*W+x)*4,r=data[i],g=data[i+1],b=data[i+2];
+    if(excludeSkin&&isSkin(r,g,b))continue;
+    var k=(r>>5)+','+(g>>5)+','+(b>>5);
+    var bk=buckets[k]||(buckets[k]={n:0,r:0,g:0,b:0});
+    bk.n++;bk.r+=r;bk.g+=g;bk.b+=b;
+    if(bk.n>bestN){bestN=bk.n;best=bk;}
+  }
+  if(!best)return null;
+  return {r:best.r/best.n,g:best.g/best.n,b:best.b/best.n};
+}
+function analyze(img){
+  var W=96,H=Math.max(48,Math.min(160,Math.round(96*img.naturalHeight/img.naturalWidth)));
+  var c=document.createElement('canvas');c.width=W;c.height=H;
+  var ctx=c.getContext('2d');ctx.drawImage(img,0,0,W,H);
+  var data=ctx.getImageData(0,0,W,H).data;
+  var sumL=0,sumR=0,sumB=0,n=0,leftL=0,rightL=0,topL=0,botL=0,ln=0,rn=0,tn=0,bn=0;
+  var skinN=0,skinX=0,skinY=0,darkTop=0,topN=0,darkR=0,darkG=0,darkB=0,edge=0,edgeN=0;
+  for(var y=0;y<H;y++)for(var x=0;x<W;x++){
+    var i=(y*W+x)*4,r=data[i],g=data[i+1],b=data[i+2];
+    var lum=0.299*r+0.587*g+0.114*b;
+    sumL+=lum;sumR+=r;sumB+=b;n++;
+    if(x<W/3){leftL+=lum;ln++;} if(x>W*2/3){rightL+=lum;rn++;}
+    if(y<H/3){topL+=lum;tn++;} if(y>H*2/3){botL+=lum;bn++;}
+    if(isSkin(r,g,b)){skinN++;skinX+=x;skinY+=y;}
+    if(y<H*0.4&&x>W*0.25&&x<W*0.75){topN++;if(lum<70){darkTop++;darkR+=r;darkG+=g;darkB+=b;}}
+    if(x+1<W&&(x<W*0.2||x>W*0.8)){var j=i+4;edge+=Math.abs(lum-(0.299*data[j]+0.587*data[j+1]+0.114*data[j+2]));edgeN++;}
+  }
+  var avgL=sumL/n, warm=(sumR-sumB)/n;
+  var bgTop=dominant(data,W,0,0,W,Math.round(H*0.18),true);
+  var bgSide=dominant(data,W,0,Math.round(H*0.3),Math.round(W*0.18),Math.round(H*0.8),true);
+  var cloth=dominant(data,W,Math.round(W*0.3),Math.round(H*0.38),Math.round(W*0.7),Math.round(H*0.78),true);
+  var pos='画面中央';
+  if(skinN>40){var cx=skinX/skinN/W; if(cx<0.4)pos='画面中央偏左'; else if(cx>0.6)pos='画面中央偏右';}
+  var lightDir='柔和均匀的室内光';
+  var dl=leftL/ln,dr=rightL/rn;
+  if(dl-dr>18)lightDir='柔和光线从左侧照入'; else if(dr-dl>18)lightDir='柔和光线从右侧照入';
+  else if(topL/tn-botL/bn>25)lightDir='明亮自然光从上方照入';
+  var tone=avgL>165?'整体色调明亮干净':(avgL<85?'整体色调偏暗柔和':'整体色调柔和自然');
+  if(warm>18)tone+='偏暖'; else if(warm<-14)tone+='偏冷';
+  var hair='乌黑顺直的长发';
+  if(darkTop>20){var hr=darkR/darkTop,hb=darkB/darkTop; if(hr-hb>22)hair='深棕色长发';}
+  if(topN&&darkTop/topN<0.08)hair='长发';
+  var aspect=img.naturalWidth/img.naturalHeight;
+  var frame=aspect<0.8?'竖版构图':(aspect>1.25?'横版构图':'方版构图');
+  var bgBlur=edgeN&&edge/edgeN>26?'背景细节清晰':'背景轻微虚化';
+  return {
+    frame:frame,pos:pos,lightDir:lightDir,tone:tone,hair:hair,bgBlur:bgBlur,
+    bgColor:colorName(bgTop?bgTop.r:240,bgTop?bgTop.g:240,bgTop?bgTop.b:240),
+    sideColor:bgSide?colorName(bgSide.r,bgSide.g,bgSide.b):null,
+    clothColor:cloth?colorName(cloth.r,cloth.g,cloth.b):null
+  };
+}
+function buildPrompt(a,isDimple){
+  var lock=isDimple
+    ?'以原始 AI 形象作为唯一人物主体，严格锁定其原有脸型、面部轮廓、五官形态、比例、位置、肤色、神态、酒窝大小形状深浅位置及独特辨识特征，不改变原本长相，不套用参考人物的面部特征'
+    :'以原始 AI 形象作为唯一人物主体，严格锁定其原有脸型、面部轮廓、五官形态、比例、位置、肤色、神态及独特辨识特征，不改变原本长相，不套用参考人物的面部特征';
+  var smile=isDimple?'自然露齿微笑并轻微露出上排牙齿，左右酒窝清晰立体':'嘴唇自然闭合，嘴角轻微上扬，呈现温柔的闭嘴微笑';
+  var cloth=a.clothColor?('身穿'+a.clothColor+'系服装，服装款式、配饰与道具与参考图一致，保留真实面料纹理与褶皱')
+                         :'服装款式、配饰与道具与参考图一致，保留真实面料纹理与褶皱';
+  var bg='背景以'+a.bgColor+'为主'+(a.sideColor&&a.sideColor!==a.bgColor?'，两侧带'+a.sideColor+'区域':'')
+        +'，场景与可见小物与参考图一致，按原位置保留';
+  var s=lock+'；'
+    +'人物姿势、躯干倾斜、双腿与双手位置与参考图一致，头部端正，脸部正对镜头，双眼柔和直视镜头，'+smile+'；'
+    +a.hair+'自然垂落在肩前与背后，保留真实发丝纹理与自然光泽；'
+    +cloth+'；'+bg+'；'
+    +'采用'+a.frame+'和平视拍摄角度，人物位于'+a.pos+'，'+a.lightDir+'，'+a.tone+'，'+a.bgBlur+'；'
+    +'人物呈现自然梨型身材，37D 视觉胸围，胸部饱满自然，肩部线条柔和，腰部自然收紧，胯部圆润，臀部与大腿比例协调，整体曲线流畅柔和，符合真实人体结构与自然重力效果，服装自然贴合身体；'
+    +'保留原生皮肤纹理、自然毛孔、细腻发丝和真实面料褶皱，肢体结构准确，画面清晰细腻、真实写实，实现与参考图高度一致的 1:1 视觉还原。';
+  return clean(s);
+}
+function pickImageFile(){
+  try{if(typeof selFile!=='undefined'&&selFile&&selFile.type&&selFile.type.indexOf('image')===0)return selFile;}catch(e){}
+  var f=$('file'); if(f&&f.files&&f.files[0]&&f.files[0].type.indexOf('image')===0)return f.files[0];
+  return null;
+}
+function runOffline(){
+  if(curMode()!=='douyin'){toast2('离线版在抖音AI图片专区用，先点上面「抖音AI图片专区」');return;}
+  var file=pickImageFile();
+  var prevImg=document.querySelector('#prev img');
+  if(!file&&!prevImg){toast2('先上传图片，再点离线版识别');return;}
+  var isDimple=curVer()==='dimple';
+  var url=file?URL.createObjectURL(file):prevImg.src;
+  var img=new Image();
+  img.onload=function(){
+    try{
+      var a=analyze(img);
+      var out=buildPrompt(a,isDimple);
+      var wrap=$('revResultWrap'),box=$('revResult'),msg=$('revMsg');
+      if(box)box.value=out;
+      if(wrap)wrap.classList.remove('hide');
+      if(msg)msg.innerHTML='离线版识别完成（本地分析，没联网、没上传）。离线版看的是构图、光线、色调和主色，姿势服装细节不如在线版，结果可直接改，改完点「复制采集的提示词」。';
+      toast2('离线版好了，结果在下面');
+      if(wrap)wrap.scrollIntoView({behavior:'smooth',block:'start'});
+    }catch(e){toast2('离线版识别失败：'+e.message);}
+    if(file)URL.revokeObjectURL(url);
+  };
+  img.onerror=function(){toast2('这张图读不了，换一张试试');};
+  img.src=url;
+}
+function addButton(){
+  var rev=$('revBtn'); if(!rev)return false;
+  if($('offlineRevBtn'))return true;
+  var row=document.createElement('div');
+  row.id='revModeRow';
+  row.style.cssText='display:flex;gap:8px;margin-top:6px';
+  rev.parentNode.insertBefore(row,rev);
+  rev.style.cssText='flex:1;padding:8px 4px;line-height:1.35';
+  row.appendChild(rev);
+  var b=document.createElement('button');
+  b.id='offlineRevBtn';b.type='button';
+  b.innerHTML='离线版识别<br><small>不联网 · 本地分析</small>';
+  b.style.cssText='flex:1;padding:8px 4px;line-height:1.35';
+  b.onclick=function(ev){ev.preventDefault();runOffline();};
+  row.appendChild(b);
+  var note=$('onlineRevNote');
+  if(note){note.style.margin='6px 2px 0';
+    note.textContent='在线版联网发送到免费识别服务（不用登录绑卡，22个接口轮换竞速，细节细）；离线版不联网本地生成（细节较粗，结果可编辑）。正常版/酒窝版跟随上面选择。';}
+  var old=$('offlineRevNote'); if(old)old.remove();
+  function fixLabel(){var t=(rev.textContent||'').trim();
+    if(t.indexOf('在线识别')===0&&t.indexOf('22个接口')<0)
+      rev.innerHTML='在线识别<br><small>联网 · 22个接口轮换</small>';}
+  fixLabel();
+  try{new MutationObserver(fixLabel).observe(rev,{childList:true,characterData:true,subtree:true});}catch(e){}
+  return true;
+}
+if(!addButton()){var t=0,timer=setInterval(function(){t++;if(addButton()||t>20)clearInterval(timer);},250);}
+})();
+
+</script>
+<script>/* zm-fold: 板块说明默认收起一行，点详情展开 */
+(function(){function foldEl(el){if(!el||el.dataset.zmFold)return;var full=(el.textContent||'').trim();if(full.length<=22)return;el.dataset.zmFold=1;var open=false;el.style.cursor='pointer';function render(){el.textContent=open?full+' 收起▴':full.slice(0,20)+'… 详情▸';}el.onclick=function(){open=!open;render();};render();}
+function run(){document.querySelectorAll('#img .intro2').forEach(foldEl);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+new MutationObserver(function(){run();}).observe(document.body,{childList:true,subtree:true});})();
+</script>
+</body></html>
