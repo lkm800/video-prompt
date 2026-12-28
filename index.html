@@ -344,7 +344,7 @@ window.zmApiToggle=function(k,el){var d=document.getElementById('zmApiDetail');v
 <li>语录文案改第三种紧凑列表版（只改软件/公版）：今日上新/语录库/复制记录分段在上，搜索框在分段按钮下面，今日一句大卡带淡猫咪水印可保存图片，随机/复制一排，下方列表带复制次数；最下面一排主导航按钮不改。语录正文居中显示（今日一句大卡与列表正文居中，按钮与复制次数小字行不变）；编辑/删除等按钮文字在各自框内居中连排显示。</li>
 <li>技能入口重新排版：五卡等宽等高紧凑一排排，说明一行点详情，选中浅金，更新按钮对齐。</li>
 <li>关于页照空间显示：留言建议移到功能介绍上面，版本作者/抖音酷安照空间排，接口总数标清五大板块合计口径，作者名单单独一行可点开（含自有作者@lkm800/video-prompt）。</li>
-<li>抖音示范池同步27条：新收录深棕沙发红开衫、浅灰门前眼镜、公园长椅背影、酒窝自拍、背身回眸、健身房自拍、阳台高抬腿7条示范原文，同步仓库reverse-examples.json，空间/公版/APP反推生成时实时拉最新示范池、调用示范原文学习同款写法，新示范同步后不用刷新立即调整。</li><li>软件/公版反推提示词页照空间版式显示：三入口卡紧凑一排标题不换行、视频版/视频图片版移到上传框上面、说明一行点详情展开、用途六个一排完整显示、在线/离线/待上传一排、上传框与时钟照空间，无结果不显示复制采集条，示范数打开自动拉仓库最新。</li>
+<li>抖音示范池同步27条：新收录深棕沙发红开衫、浅灰门前眼镜、公园长椅背影、酒窝自拍、背身回眸、健身房自拍、阳台高抬腿7条示范原文，同步仓库reverse-examples.json，空间/公版/APP反推生成时实时拉最新示范池、调用示范原文学习同款写法，新示范同步后不用刷新立即调整；公开提示词同样实时同步仓库custom-prompts.json。</li><li>软件/公版反推提示词页照空间版式显示：三入口卡紧凑一排标题不换行、视频版/视频图片版移到上传框上面、说明一行点详情展开、用途六个一排完整显示、在线/离线/待上传一排、上传框与时钟照空间，无结果不显示复制采集条，示范数打开自动拉仓库最新。</li>
 <li>语录分享版换仓库地址：分享网址改 https://lkm800.github.io/video-prompt/yulu.html，语录数据同步仓库 yulu-quotes.json；公版/APP 语录文案打开自动同步仓库最新语录（自己添加的保留），也可点「同步语录」手动同步、「复制分享网址」复制分享版地址。</li>
 <li>视频版用途补齐六个：参考图做动作、动作照搬、幅度加大、复刻视频、提取封面、换人保运镜，与视频图片版一致一排显示，默认仍选复刻视频。</li>
 <li>「换一张」按钮常驻：反推全部板块（抖音专区/图片/视频版/视频图片版双上传位各自独立）与图片处理各板块，在线/离线那一排紧挨离线框旁一直显示加宽的换按钮（在线/离线框相应缩短，全部板块统一，整排不溢出），没上传显示「待上传」半透明点不动，上传后显示「换一张」（视频「换一个视频」、拼图/批量「换几张」）能点，上传前后位置大小不变不跳动；选中图片/视频按原比例紧凑居中显示、不占整宽大框，点图片全屏查看、视频可播放，清空恢复「待上传」。</li>
@@ -1968,12 +1968,9 @@ if(_migChanged)save(_rawMine);
 var mine=_rawMine.map(norm);mine.forEach(function(p){p.cat=p.kind==='video'?'公开提示词·视频':'公开提示词'});
 // 合并进库（最前面），去重
 mine.slice().reverse().forEach(function(p){if(!PROMPTS.some(function(x){return x.id===p.id}))PROMPTS.unshift(p)});updSyncCounts();
-// 从仓库拉别人/自己同步的自定义（custom-prompts.json），有就合并
-fetch('https://raw.githubusercontent.com/lkm800/video-prompt/main/custom-prompts.json?t='+Date.now()).then(function(r){return r.ok?r.json():[]}).then(function(arr){
- if(!Array.isArray(arr)||!arr.length)return;var added=0;
- arr.slice().reverse().forEach(function(p){if(p&&p.deleted){if(window.__syncDeletedApply)__syncDeletedApply([p]);return}p=norm(p);if(window.__isSyncDeleted&&__isSyncDeleted(p.id,p.text,p.kind))return;p.cat=p.kind==='video'?'公开提示词·视频':'公开提示词';p.src='lkm800';if(!PROMPTS.some(function(x){return x.id===p.id})){PROMPTS.unshift(p);added++}});
- updSyncCounts();if(added&&typeof renderPrompts==='function')renderPrompts();updSyncCounts();
-}).catch(function(){});
+// 公开提示词实时同步(2026-12-28用户定):打开页面、每60秒、回到前台、进提示词库页签时实时拉仓库custom-prompts.json(no-store+时间戳防缓存),去重合并、删除墓碑同步删、计数动态更新;拉不到或仓库为空保留本机已有不清空
+window.__refreshPublicPrompts=function(){var urls=['custom-prompts.json','https://lkm800.github.io/video-prompt/custom-prompts.json','https://raw.githubusercontent.com/lkm800/video-prompt/main/custom-prompts.json','https://cdn.jsdelivr.net/gh/lkm800/video-prompt@main/custom-prompts.json'];function tryNext(i){if(i>=urls.length||!window.fetch)return Promise.resolve(false);return fetch(urls[i]+'?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(arr){if(!Array.isArray(arr))return false;var added=0;arr.slice().reverse().forEach(function(p){if(p&&p.deleted){if(window.__syncDeletedApply)__syncDeletedApply([p]);return}var np=norm(p);if(window.__isSyncDeleted&&__isSyncDeleted(np.id,np.text,np.kind))return;np.cat=np.kind==='video'?'公开提示词·视频':'公开提示词';np.src='lkm800';var dup=PROMPTS.some(function(x){return x.id===np.id||(window.__demoSim&&x.cat&&x.cat.indexOf('公开提示词')===0&&__demoSim(x.text,np.text)>=0.98)});if(!dup){PROMPTS.unshift(np);added++}});updSyncCounts();if(added&&typeof renderPrompts==='function')renderPrompts();updSyncCounts();return true}).catch(function(){return tryNext(i+1)})}return tryNext(0)};
+__refreshPublicPrompts();setInterval(__refreshPublicPrompts,60000);document.addEventListener('visibilitychange',function(){if(!document.hidden)__refreshPublicPrompts()});document.querySelectorAll('.tabs button').forEach(function(b){if(b.dataset.t==='lib')b.addEventListener('click',function(){__refreshPublicPrompts()})});
 // 自定义添加那排已删（已联动不用显示），反推自动同步保留
 // ===== 原视频本机保存（2026-12-28）：IndexedDB 存 Blob，不塞 localStorage =====
 // 视频只保存在本机浏览器/APP内；仓库 custom-prompts.json 同步只有封面和文字（仓库存不了视频文件）。
