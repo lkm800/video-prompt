@@ -732,6 +732,13 @@ document.querySelectorAll('#libNav button').forEach(function(b){b.onclick=functi
  else if(b.dataset.act==='src')document.getElementById('libSrcInfo').classList.toggle('hide');
  else if(b.dataset.act==='fav'){favOnly=true;renderPrompts();document.getElementById('pList').scrollIntoView({behavior:'smooth'})}
 }});
+// 筛选移到分类框内整齐排版（2026-12-28）
+window.__kindFilter=null;
+var _rp3=window.renderPrompts; window.renderPrompts=function(){_rp3(); if(window.__kindFilter){document.querySelectorAll('#pList .pcard').forEach(function(c){var b=c.querySelector('.copybtn');var m=b&&b.getAttribute('onclick').match(/PROMPTS\[(\d+)\]/);if(!m)return;var pr=PROMPTS[+m[1]];var ok=window.__kindFilter==='video'?!!pr.video:window.__kindFilter==='image'?pr.kind!=='video':!!pr.ref;if(!ok)c.style.display='none'});var vis=[...document.querySelectorAll('#pList .pcard')].filter(function(c){return c.style.display!=='none'}).length;var lc=document.getElementById('libCount');if(lc)lc.textContent='提示词库 '+vis+' / '+PROMPTS.length+' 条（筛选）'}};
+var FILTERS=[['只看带视频','video',function(pr){return !!pr.video}],['只看图片','image',function(pr){return pr.kind!=='video'}],['只看需参考图','ref',function(pr){return !!pr.ref}]];
+FILTERS.forEach(function(f){var n=PROMPTS.filter(f[2]).length;var b=document.createElement('button');b.textContent=f[0]+' '+n;b.dataset.kind=f[1];b.onclick=function(){var was=window.__kindFilter===f[1];window.__kindFilter=was?null:f[1];document.querySelectorAll('#catChips button[data-kind]').forEach(function(x){x.classList.toggle('on',x.dataset.kind===window.__kindFilter)});renderPrompts();document.getElementById('pList').scrollIntoView({behavior:'smooth'})};document.getElementById('catChips').appendChild(b)});
+// 我的收藏/下载与来源并入分类框同一排版
+var cc=document.getElementById('catChips');document.querySelectorAll('#libNav button').forEach(function(b){cc.appendChild(b)});
 saveFavs(); renderPrompts();
 })();
 </script><script>
