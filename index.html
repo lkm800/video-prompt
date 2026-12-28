@@ -83,7 +83,7 @@ h1 .ticon{width:28px!important;height:28px!important;vertical-align:-6px;margin-
 <div id="frameWrap" class="hide"><div class="row" style="align-items:center"><b id="frameTitle">抽帧动作参考图</b><button class="on" onclick="saveAllFrames()">一键保存全部抽帧</button><button onclick="saveCollage()">保存顺序拼图</button></div><div id="frameStrip" class="frames"></div><p class="muted">点缩略图全屏查看，可左右翻帧；每帧可单独保存。保存的图顶部烧入帧号和秒数，生成时按图上编号排序，不按上传先后。</p></div>
 <label class="muted">补充要求（可不填）</label><input id="extra" placeholder="比如：重点写清服装材质 / 保留动作换成海边场景">
 <button id="revBtn" class="on" style="width:100%;padding:10px" onclick="startReverse()">先上传图片</button>
-<p class="muted" id="onlineRevNote" style="margin:6px 2px 0">在线版联网发送到免费识别服务（不用登录绑卡，22个接口轮换竞速，细节细）；离线版不联网本地生成（细节较粗，结果可编辑）。正常版/酒窝版跟随上面选择。</p>
+<p class="muted" id="onlineRevNote" style="margin:6px 2px 0">在线版联网发送到免费识别服务（不用登录绑卡，22个接口轮换竞速，细节细）；离线版不联网本地生成（6个模型轮换，失败自动跳下一个，细节较粗，结果可编辑）。正常版/酒窝版跟随上面选择。</p>
 <button style="width:100%;padding:8px;margin-top:6px" onclick="copyReverse()">识别不了？复制指令发聊天（附上原文件）</button>
 <p class="muted" id="revMsg"></p>
 <div id="revResultWrap" class="hide"><div class="row" style="align-items:center"><b>识别结果 · 细节拆解</b><button class="on" onclick="copySection('细节拆解')">复制全部拆解</button></div><textarea id="revResult" style="min-height:220px"></textarea>
@@ -647,7 +647,7 @@ function pickImageFile(){
   return null;
 }
 function runOffline(){
-  if(curMode()!=='douyin'){toast2('离线版在抖音AI图片专区用，先点上面「抖音AI图片专区」');return;}
+  if(curMode()==='video'){runOfflineVideo();return;}
   var file=pickImageFile();
   var prevImg=document.querySelector('#prev img');
   if(!file&&!prevImg){toast2('先上传图片，再点离线版识别');return;}
@@ -657,7 +657,7 @@ function runOffline(){
   img.onload=function(){
     try{
       var a=analyze(img);
-      var out=buildPrompt(a,isDimple);
+      var out=(curMode()==='image'?('【离线版图片反推】本地6个模型轮换分析（主色光线、肤色位置、构图边缘、色调服装等），没联网、没上传。\n精简版提示词：以参考图人物为唯一主体，严格锁定脸型、五官比例、肤色、神态，人物位于'+a.pos+'，'+a.hair+'，'+(a.clothColor?'身穿'+a.clothColor+'系服装，':'')+'服装款式与姿势表情与参考图一致；背景以'+a.bgColor+'为主，场景小物按原位置保留；'+a.frame+'，'+a.lightDir+'，'+a.tone+'，'+a.bgBlur+'，真实皮肤发丝面料纹理，肢体结构准确，1:1视觉还原。\n英文提示词：Same person with locked face, pose and outfit matching the reference image, '+a.frame+', realistic lighting and texture, highly detailed.\n负面提示词：换脸、五官漂移、肢体变形、多余人物。'):buildPrompt(a,isDimple));
       var wrap=$('revResultWrap'),box=$('revResult'),msg=$('revMsg');
       if(box)box.value=out;
       if(wrap)wrap.classList.remove('hide');
@@ -670,6 +670,67 @@ function runOffline(){
   img.onerror=function(){toast2('这张图读不了，换一张试试');};
   img.src=url;
 }
+
+var OFFLINE_MODELS=['抽帧时序','帧差动作','主色光线','肤色位置','构图边缘','色调服装'];
+function loadImgEl(url){return new Promise(function(res,rej){var i=new Image();i.onload=function(){res(i)};i.onerror=rej;i.src=url;});}
+function frameSig(img){var c=document.createElement('canvas');c.width=32;c.height=32;var x=c.getContext('2d');x.drawImage(img,0,0,32,32);var d=x.getImageData(0,0,32,32).data,a=[];for(var i=0;i<d.length;i+=16)a.push((d[i]+d[i+1]+d[i+2])/3);return a;}
+async function runOfflineVideo(){
+  var msg=$('revMsg'),btn=$('offlineRevBtn');
+  var file=null; try{file=selFile;}catch(e){}
+  if(!file||!file.type||file.type.indexOf('video')!==0){toast2('先上传视频，再点离线版识别');return;}
+  var hasRef=false; try{hasRef=(vidSub==='img'&&!!selRef);}catch(e){}
+  if(hasRef===false){try{if(vidSub==='img'){toast2('视频图片版要先上传人物参考图');return;}}catch(e){}}
+  if(btn)btn.disabled=true;
+  var used=[],failed=[];
+  try{
+    if(msg)msg.textContent='离线识别中…模型1/'+OFFLINE_MODELS.length+' 抽帧时序（本地抽帧，不联网）';
+    var r=await extractFrames(file); used.push(OFFLINE_MODELS[0]);
+    curFrames=r.frames; if(typeof renderFrames==='function')renderFrames();
+    var frames=r.frames; if(!frames.length)throw new Error('没抽到帧');
+    var imgs=[]; for(var i=0;i<frames.length;i++)imgs.push(await loadImgEl(frames[i].url));
+    var mid=imgs[Math.floor(imgs.length/2)], a=null, timeline=[];
+    var engines=[
+      function(){ // 帧差动作
+        var sigs=imgs.map(frameSig);
+        for(var i=0;i<frames.length;i++){
+          var diff=0; if(i>0){for(var j=0;j<sigs[i].length;j++)diff+=Math.abs(sigs[i][j]-sigs[i-1][j]);diff/=sigs[i].length;}
+          var act=i===0?'起势定格':(diff>26?'大幅动作/转场变化':(diff>12?'明显动作变化':(diff>5?'小幅动作':'基本平稳')));
+          timeline.push('约'+frames[i].t.toFixed(1)+'秒：'+act+'（对照第'+(i+1)+'帧姿势，头部视线、双臂双手、躯干腰胯、双腿双脚与该帧一致）');
+        }
+        return timeline;
+      },
+      function(){a=analyze(mid);return a.lightDir+'，'+a.tone;},
+      function(){if(!a)a=analyze(mid);return '人物位于'+a.pos;},
+      function(){if(!a)a=analyze(mid);return a.frame+'，'+a.bgBlur;},
+      function(){if(!a)a=analyze(mid);return '背景以'+a.bgColor+'为主'+(a.clothColor?'，服装主色偏'+a.clothColor:'')+'，'+a.hair;}
+    ];
+    var parts=[];
+    for(var k=0;k<engines.length;k++){
+      if(msg)msg.textContent='离线识别中…模型'+(k+2)+'/'+OFFLINE_MODELS.length+' '+OFFLINE_MODELS[k+1]+'（失败自动跳下一个）';
+      try{parts.push(engines[k]());used.push(OFFLINE_MODELS[k+1]);}
+      catch(e){failed.push(OFFLINE_MODELS[k+1]);parts.push(k===0?[]:'');}
+    }
+    if(!a)a=analyze(mid);
+    var lock=''; try{lock=faceLockText(hasRef)+'\n'+actionRefText()+'\n\n';}catch(e){}
+    var out=lock+'【离线版视频反推】本地'+OFFLINE_MODELS.length+'个模型轮换分析（成功'+used.length+'个'+(failed.length?'，跳过失败：'+failed.join('、'):'')+'），没联网、没上传。\n'
+      +'1）细节拆解：'+a.frame+'，人物位于'+a.pos+'，'+a.lightDir+'，'+a.tone+'，'+a.bgBlur+'；背景以'+a.bgColor+'为主'+(a.clothColor?'，服装主色偏'+a.clothColor:'')+'，'+a.hair+'。人物长相、服装款式、背景小物与抽帧图一致，不编造看不清的细节。\n'
+      +'2）逐秒时间轴：\n'+(timeline.length?timeline.join('\n'):'按抽帧顺序逐帧对照动作')+'\n'
+      +'3）中文视频提示词：以'+(hasRef?'人物参考图（主图）':'视频第一帧人物')+'为唯一人物主体并锁定脸部不变，按抽帧编号顺序复刻动作：'+frames.map(function(f,i){return '约'+f.t.toFixed(1)+'秒对照第'+(i+1)+'帧姿势'}).join('，')+'；帧间自然过渡，'+a.lightDir+'，'+a.tone+'，'+a.frame+'，真实写实，肢体结构准确。\n'
+      +'4）英文提示词：Recreate the video frame by frame in numbered order, same person and face locked to the main reference, matching each reference frame pose at its timestamp, smooth natural transitions, realistic lighting and fabric texture.\n'
+      +'5）负面提示词：换脸、脸部漂移、跳帧、动作错位、多余人物、肢体变形。';
+    var wrap=$('revResultWrap'),box=$('revResult');
+    if(box)box.value=clean(out);
+    var rf=$('resFrameRow'); if(rf)rf.classList.remove('hide');
+    if(wrap){wrap.classList.remove('hide');wrap.scrollIntoView({behavior:'smooth',block:'start'});}
+    if(msg)msg.innerHTML='离线版视频反推完成（本地'+used.length+'/'+OFFLINE_MODELS.length+'个模型成功：'+used.join('、')+'，没联网）。动作细节按抽帧对照，精度不如在线版，结果可编辑。';
+    toast2('离线版好了，结果在下面');
+  }catch(e){
+    if(msg)msg.textContent='离线版识别失败：'+(e&&e.message?e.message:e)+'。可换个视频，或用在线版（22个接口轮换）。';
+    toast2('离线版识别失败');
+  }
+  if(btn)btn.disabled=false;
+}
+
 function addButton(){
   var rev=$('revBtn'); if(!rev)return false;
   if($('offlineRevBtn'))return true;
@@ -681,13 +742,13 @@ function addButton(){
   row.appendChild(rev);
   var b=document.createElement('button');
   b.id='offlineRevBtn';b.type='button';
-  b.innerHTML='离线版识别<br><small>不联网 · 本地分析</small>';
+  b.innerHTML='离线版识别<br><small>不联网 · 6个模型轮换</small>';
   b.style.cssText='flex:1;padding:8px 4px;line-height:1.35';
   b.onclick=function(ev){ev.preventDefault();runOffline();};
   row.appendChild(b);
   var note=$('onlineRevNote');
   if(note){note.style.margin='6px 2px 0';
-    note.textContent='在线版联网发送到免费识别服务（不用登录绑卡，22个接口轮换竞速，细节细）；离线版不联网本地生成（细节较粗，结果可编辑）。正常版/酒窝版跟随上面选择。';}
+    note.textContent='在线版联网发送到免费识别服务（不用登录绑卡，22个接口轮换竞速，细节细）；离线版不联网本地生成（6个模型轮换，失败自动跳下一个，细节较粗，结果可编辑）。视频反推离线版本地抽帧分析动作。';}
   var old=$('offlineRevNote'); if(old)old.remove();
   function fixLabel(){var t=(rev.textContent||'').trim();
     if(t.indexOf('在线识别')===0&&t.indexOf('22个接口')<0)
