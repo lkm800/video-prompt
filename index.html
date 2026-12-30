@@ -450,8 +450,9 @@ window.zmApiToggle=function(k,el){var d=document.getElementById('zmApiDetail');v
 <style>.upd-day{border:1px solid #e3c87e;border-radius:12px;background:#fffdf8;margin:8px 0;overflow:hidden}.upd-head{width:100%;display:flex;align-items:center;gap:8px;padding:11px 12px;font-size:15px;font-weight:700;color:#6b4d1f;background:#f7e8c3;border:none;border-radius:0;text-align:left;min-height:44px}.upd-head .upd-cnt{font-size:12px;font-weight:400;color:#8a5a10;background:#fffdf4;border:1px solid #d9b96a;border-radius:99px;padding:2px 9px}.upd-head .upd-arrow{margin-left:auto;color:#9a6414;font-size:15px}.upd-day ul{margin:0;padding:8px 14px 10px 30px}.upd-day li{font-size:14px;line-height:1.65;color:#6b4d1f;margin:6px 0}</style>
 <div class="card" id="updHistory"><div class="secttl">最近更新</div>
 <p class="muted" style="margin:4px 2px 6px">按日期分组，最新在前；点日期可折叠/展开，默认只展开最新一天。</p>
-<div class="upd-day"><button type="button" class="upd-head" aria-expanded="true" aria-label="2026-12-30 更新，共 15 条，收起" onclick="updToggle(this)">2026-12-30<span class="upd-cnt">共 15 条</span><span class="upd-arrow" aria-hidden="true">▾</span></button>
+<div class="upd-day"><button type="button" class="upd-head" aria-expanded="true" aria-label="2026-12-30 更新，共 16 条，收起" onclick="updToggle(this)">2026-12-30<span class="upd-cnt">共 16 条</span><span class="upd-arrow" aria-hidden="true">▾</span></button>
 <ul>
+<li>添加向下拉刷新：空间版、公版、软件版三版同款，在页面最顶部向下拉、松开就刷新当前板块数据同步，顶部有下拉/松开/正在刷新提示；横滑、输入、全屏看图时不误触，刷新不整页重载、不丢当前板块和已填内容，软件点「同步更新内容」拉新版即可，不用打包。</li>
 <li>公版也加入管理中心，与软件版一模一样：底部第七格管理中心、密码登录、十五区功能一致，未输密码隐藏各板块同步状态与管理操作、后台自动同步照常；各板块同步状态按板块内容显示（示范/历史、提示词条数与公开同步、语录与复制、技能、图片处理接口模型、关于版本接口统计）。提示词库标题与关于计数改动态真实条数（384条），示范与语录计数按真实同步数据统一，图片处理接口模型计数口径与空间一致（画质修复离线4种方法、在线2个接口6路），技能表单补齐分段、时长、画幅与五技能完整填写项，提示词库文案与按钮照空间统一。关于版本号三版统一来源（仓库version.json），打包升版同步显示同一版本；关于页新增免责声明。</li>
 <li>所有板块同步删除全部实时打通仓库不用再确认：反推、提示词库、语录、技能、图片处理、关于等所有板块，空间版、公版、软件版一样，新增或删除云端直接三方实时同步，仓库后台自动实时推送，不用等统一推送、不用再经过确认。</li>
 
@@ -7010,5 +7011,112 @@ syncAll(false);
 })();
 
 
+</script>
+<style id="zm-pull-refresh-style">/* 下拉刷新(2026-12-30用户定):空间/公版/软件三版同款,页面顶部向下拉刷新当前板块数据同步;指示条奶白香槟金与整体一致 */
+html,body{overscroll-behavior-y:none}
+#zmPtr{position:fixed;top:calc(env(safe-area-inset-top,0px) + 6px);left:50%;transform:translate(-50%,-64px);z-index:100001;display:flex;align-items:center;gap:7px;padding:8px 16px;border-radius:99px;background:#FFFDF8;border:1px solid #E3D2AC;box-shadow:0 4px 16px rgba(122,90,20,.18);color:#8a5a10;font-size:13px;font-weight:700;white-space:nowrap;pointer-events:none;opacity:0}
+#zmPtr .zmPtrArrow{display:inline-block;font-size:15px;line-height:1;transition:transform .18s}
+#zmPtr.ready .zmPtrArrow{transform:rotate(180deg)}
+#zmPtr .zmPtrSpin{display:none;width:15px;height:15px;border-radius:50%;border:2px solid #E3D2AC;border-top-color:#B9975B;animation:zmPtrRot .7s linear infinite}
+#zmPtr.refreshing .zmPtrArrow{display:none}
+#zmPtr.refreshing .zmPtrSpin{display:inline-block}
+@keyframes zmPtrRot{to{transform:rotate(360deg)}}
+</style>
+<script id="zm-pull-refresh">/* 下拉刷新(2026-12-30用户定):三版同款设计显示。只在页面最顶部向下拖才触发,横滑/输入/全屏看图/管理中心/免责声明打开时不误触;松手过阈值刷新当前板块数据同步,不整页重载不丢当前板块与已填内容 */
+(function(){
+if(window.__zmPtr)return;window.__zmPtr=true;
+var bar=document.createElement('div');bar.id='zmPtr';bar.setAttribute('aria-hidden','true');
+bar.innerHTML='<span class="zmPtrArrow">↓</span><span class="zmPtrSpin"></span><span class="zmPtrTxt">下拉刷新</span>';
+function mount(){if(document.body&&!document.body.contains(bar))document.body.appendChild(bar)}
+if(document.body)mount();else document.addEventListener('DOMContentLoaded',mount);
+var txt=bar.querySelector('.zmPtrTxt');
+var startX=0,startY=0,pulling=false,engaged=false,pull=0,refreshing=false,TH=58,MAX=96;
+function blocked(t){
+ if(refreshing)return true;
+ if(!t||!t.closest)return true;
+ if(t.closest('input,textarea,select,[contenteditable="true"],canvas,#imgSubTabs,.tabs,#admPanel,#disclaimerBox,#fsViewer,.fviewer'))return true;
+ var d=document.getElementById('disclaimerBox');if(d&&!d.classList.contains('hide'))return true;
+ var a=document.getElementById('admPanel');if(a&&a.classList.contains('open'))return true;
+ var f=document.getElementById('fsViewer');if(f&&f.style.display&&f.style.display!=='none')return true;
+ return false;
+}
+function show(p,ready){
+ bar.style.transition='none';
+ bar.style.transform='translate(-50%,'+(p-64)+'px)';
+ bar.style.opacity=p>4?'1':'0';
+ bar.classList.toggle('ready',!!ready);
+ txt.textContent=ready?'松开刷新':'下拉刷新';
+}
+function hide(){
+ bar.style.transition='transform .25s ease,opacity .25s ease';
+ bar.style.transform='translate(-50%,-64px)';bar.style.opacity='0';
+ bar.classList.remove('ready','refreshing');
+}
+function call(fn){try{var r=fn&&fn();return r&&r.then?r:Promise.resolve()}catch(e){return Promise.resolve()}}
+function refreshCurrent(){
+ var tab=(typeof curTab!=='undefined'&&curTab)||'rev',jobs=[];
+ /* 通用:删除标记对账+各板块同步状态行 */
+ jobs.push(call(window.__syncDeleteRefresh));
+ jobs.push(call(window.__zmRefreshSyncLines));
+ if(tab==='rev'){
+  jobs.push(call(window.__refreshDemoPool));
+  jobs.push(call(window.__refreshImageDemoPool));
+  jobs.push(call(window.refreshDemoCount));
+  jobs.push(call(window.refreshImageDemoCount));
+ }else if(tab==='lib'){
+  jobs.push(call(window.__refreshPublicPrompts));
+  jobs.push(call(window.updSyncCounts));
+ }else if(tab==='quote'){
+  jobs.push(call(function(){return window.syncQuotes&&syncQuotes(false)}));
+ }else{
+  jobs.push(call(window.updSyncCounts));
+  jobs.push(call(window.__refreshPublicPrompts));
+ }
+ var timeout=new Promise(function(res){setTimeout(res,8000)});
+ var minWait=new Promise(function(res){setTimeout(res,700)});
+ return Promise.race([Promise.all(jobs),timeout]).then(function(){return minWait});
+}
+document.addEventListener('touchstart',function(e){
+ if(e.touches.length!==1||refreshing){pulling=false;return}
+ if((window.scrollY||document.documentElement.scrollTop||0)>0){pulling=false;return}
+ if(blocked(e.target)){pulling=false;return}
+ startX=e.touches[0].clientX;startY=e.touches[0].clientY;
+ pulling=true;engaged=false;pull=0;
+},{passive:true});
+document.addEventListener('touchmove',function(e){
+ if(!pulling||refreshing||e.touches.length!==1)return;
+ var dx=e.touches[0].clientX-startX,dy=e.touches[0].clientY-startY;
+ if(!engaged){
+  if(dy<8)return;
+  if(Math.abs(dx)>dy*0.8){pulling=false;return} /* 横滑不误触 */
+  if((window.scrollY||document.documentElement.scrollTop||0)>0){pulling=false;return}
+  engaged=true;
+ }
+ if(dy<=0){pull=0;show(0,false);return}
+ e.preventDefault(); /* 接管下拉,页面不跟着滚不回弹 */
+ pull=Math.min(dy*0.55,MAX);
+ show(pull,pull>=TH);
+},{passive:false});
+function end(){
+ if(!pulling)return;pulling=false;
+ if(!engaged){engaged=false;return}
+ engaged=false;
+ if(pull>=TH&&!refreshing){
+  refreshing=true;
+  bar.classList.add('refreshing');bar.classList.remove('ready');
+  txt.textContent='正在刷新…';
+  bar.style.transition='transform .2s ease,opacity .2s ease';
+  bar.style.transform='translate(-50%,0)';bar.style.opacity='1';
+  refreshCurrent().then(function(){
+   refreshing=false;hide();
+   if(window.toast)toast('已刷新');
+  });
+ }else hide();
+ pull=0;
+}
+document.addEventListener('touchend',end,{passive:true});
+document.addEventListener('touchcancel',end,{passive:true});
+window.__zmPtrRefresh=refreshCurrent; /* 自检/后续调用入口 */
+})();
 </script>
 </body></html>
