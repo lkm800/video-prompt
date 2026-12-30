@@ -3655,6 +3655,12 @@ function cpPendingTombs(){try{var a=JSON.parse(localStorage.getItem('cp_pending_
 function cpSavePendingTombs(a){try{if(a&&a.length)localStorage.setItem('cp_pending_tombs_v1',JSON.stringify(cpMergeTombs(a)));
  else localStorage.removeItem('cp_pending_tombs_v1')}catch(e){}}
 window.__cpQueueTombstone=function(m){var a=cpPendingTombs();a.push(m);cpSavePendingTombs(a)};
+/* 待同步条目队列(2026-12-30修复软件上传空间公版不显示):本机lib_custom存不下(封面大/localStorage满)时,
+   新条目只在内存PROMPTS里,旧cpPush只读load()会漏掉它永远写不进云端。现新增先入待同步队列,
+   cpPush合并 load()+内存公开提示词+待同步队列 三源,读回核实成功才清队列。 */
+function cpPendingItems(){try{var a=JSON.parse(localStorage.getItem('cp_pending_items_v1')||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
+function cpSavePendingItems(a){try{if(a&&a.length)localStorage.setItem('cp_pending_items_v1',JSON.stringify(a.slice(0,50)));else localStorage.removeItem('cp_pending_items_v1')}catch(e){}}
+window.__cpQueuePendingItem=function(p){try{var it=cpSerialize(p);var a=cpPendingItems().filter(function(x){return x.id!==it.id});a.unshift(it);cpSavePendingItems(a);cpSetPending(true)}catch(e){}};
 window.__cpRoutes=CP_ROUTES.slice();
 var CP_AUTHOR='@lkm800/video-prompt';
 var _cpRefreshP=null,_cpPushP=null,_cpPushQueued=false;
@@ -3763,7 +3769,7 @@ function cpFetchCloud(){
   if(rs[1].ok)items=items.concat(rs[1].r.items);
   items.__cpNewMissing=!!(rs[0].ok&&rs[0].r.missing);
   items.__cpNewFail=!rs[0].ok;
-  items.__cpShardFail=(rs[0].ok?rs[0].r.shardFail:0)+(rs[1].ok?rs[1].r.shardFail:0);
+  items.__cpShardFail=(rs[0].ok?rs[0].r.shardFail:0);items.__cpOldShardFail=(rs[1].ok?rs[1].r.shardFail:0);
   items.__cpPrev=rs[0].ok?{shards:rs[0].r.shards||0,routes:(rs[0].r.routes||[]).slice()}:{shards:0,routes:[]};
   return items;
  });
@@ -3820,7 +3826,7 @@ function cpSerialize(p){
  var np=norm(p);
  var out={};
  Object.keys(p||{}).forEach(function(k){
-  if(['src','cat','chars','videoLocal','deleted'].indexOf(k)<0)out[k]=p[k]});
+  if(['src','cat','chars','videoLocal','deleted','thumb','imageFile','videoFile','refFile','sheetFile'].indexOf(k)<0)out[k]=p[k]});
  out.id=np.id;out.title=np.title;out.text=np.text;out.textEn=np.textEn||'';out.kind=np.kind;
  out.cover=np.cover||'';out.refCover=np.refCover||'';out.aspect=np.aspect||'';out.date=np.date||'';
  out.time=cpTime(np);out.author=CP_AUTHOR;out.ref=!!np.ref;
@@ -3840,6 +3846,11 @@ function cpSerialize(p){
  var _m=mediaForSync(np.media);
  Object.keys(_m).forEach(function(role){if(!media[role]){media[role]=_m[role];hasMedia=true}});
  if(hasMedia)out.media=media;else delete out.media;
+ delete out.thumb;
+ /* 单条预算(2026-12-30根因):cover+thumb重复各42KB使单条超49500分片上限,整包被拒主包从不POST。
+    现删thumb,仍超限先丢refCover预览再丢cover预览,正文与media原文件描述符绝不丢。 */
+ if(cpUtf8Len(JSON.stringify(out))>45000&&out.refCover)out.refCover='';
+ if(cpUtf8Len(JSON.stringify(out))>45000&&out.cover)out.cover='';
  return out;
 }
 function cpDedupeItems(items){
@@ -3919,7 +3930,8 @@ function cpPushCloud(){
   var pendingTombs=cpPendingTombs();
   var markers=cpMergeTombs((cloudItems||[]).filter(function(p){return p&&p.deleted}).concat(pendingTombs));
   var cloud=cpDedupeItems(cloudItems);
-  var local=cpDedupeItems(load());
+  var _memPub=(typeof PROMPTS!=='undefined'?PROMPTS.filter(function(x){return x&&x.cat&&x.cat.indexOf('公开提示词')===0}):[]);
+  var local=cpDedupeItems(cpPendingItems().concat(_memPub).concat(load()));
   var fresh=[];
   local.forEach(function(it){
    var dup=null,sameId=false;
@@ -3967,10 +3979,12 @@ function cpPushCloud(){
    var remain=cpPendingTombs().filter(function(m){
     return !pendingTombs.some(function(q){return q.id===m.id&&+(q.t||0)===+(m.t||0)})});
    cpSavePendingTombs(remain);
+   cpSavePendingItems(cpPendingItems().filter(function(x){return !backLive[x.id]}));
+   cpSetStatus('公开提示词已同步 '+mergedLive.length+' 条 · 共 '+PROMPTS.length+' 条 · '+cpNow()+'（空间/公版/软件实时一致）');
    return true;
   });
- }).then(function(ok){cpSetPending(false);window.__cpRetry8=0;return ok})
- .catch(function(){cpSetPending(true);window.__cpRetry8=(window.__cpRetry8||0)+1;if(window.__cpRetry8<=5)setTimeout(function(){try{cpPushCloud()}catch(e){}},8000);return false})
+ }).then(function(ok){if(!cpPendingItems().length)cpSetPending(false);window.__cpRetry8=0;return ok})
+ .catch(function(e){cpSetPending(true);window.__cpRetry8=(window.__cpRetry8||0)+1;cpSetStatus('公开提示词同步还没成功（'+((e&&e.message)||'网络')+'），8秒后自动重试第'+window.__cpRetry8+'次，不用确认');setTimeout(function(){try{cpPushCloud()}catch(e2){}},8000);return false})
  .then(function(ok){
   _cpPushP=null;
   if(_cpPushQueued){_cpPushQueued=false;return cpPushCloud()}
@@ -3979,7 +3993,7 @@ function cpPushCloud(){
  return _cpPushP;
 }
 window.__pushPublicPromptsCloud=cpPushCloud;
-__refreshPublicPrompts();setInterval(__refreshPublicPrompts,60000);document.addEventListener('visibilitychange',function(){if(!document.hidden)__refreshPublicPrompts()});document.querySelectorAll('.tabs button').forEach(function(b){if(b.dataset.t==='lib')b.addEventListener('click',function(){__refreshPublicPrompts()})});document.querySelectorAll('button[onclick*="updateLib"]').forEach(function(b){b.addEventListener('click',function(){__refreshPublicPrompts()})});
+__refreshPublicPrompts();setInterval(__refreshPublicPrompts,15000); /* 实时显示:15秒拉一次云端,别等60秒 */ if(cpPending()||cpPendingItems().length)setTimeout(function(){try{cpPushCloud()}catch(e){}},1500);document.addEventListener('visibilitychange',function(){if(!document.hidden)__refreshPublicPrompts()});document.querySelectorAll('.tabs button').forEach(function(b){if(b.dataset.t==='lib')b.addEventListener('click',function(){__refreshPublicPrompts()})});document.querySelectorAll('button[onclick*="updateLib"]').forEach(function(b){b.addEventListener('click',function(){__refreshPublicPrompts()})});
 // 自定义添加那排已删（已联动不用显示），反推自动同步保留
 // ===== 原视频本机保存（2026-12-28）：IndexedDB 存 Blob，不塞 localStorage =====
 // 原视频本机 IndexedDB 缓存 + 原画质分片同步云端/仓库 media/；换设备自动下载原文件播放。
@@ -4027,7 +4041,8 @@ function persistVideo(entry,file){
 window.addCustomPrompt=function(p){
  var np=norm(p);if(!np.time)np.time=Date.now();np.author=CP_AUTHOR;var a=load();a.unshift(np);save(a);PROMPTS.unshift(np);
  if(typeof renderPrompts==='function')renderPrompts();updSyncCounts();
- toast('已添加到提示词库：'+np.title);
+ if(window.__cpQueuePendingItem)__cpQueuePendingItem(np);
+ toast('已添加到提示词库：'+np.title+'，正在实时同步空间/公版');
  if(p&&p.imageFile)queueMedia(np,'cover',p.imageFile);
  if(p&&p.refFile)queueMedia(np,'ref',p.refFile);
  if(p&&p.videoFile)queueMedia(np,'video',p.videoFile);
