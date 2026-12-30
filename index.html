@@ -26,8 +26,11 @@ textarea{min-height:90px}.row{display:flex;gap:6px;flex-wrap:wrap}.row button{fl
 .pprev{margin:2px 0 6px;color:#8a6d3b;font-size:12px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .pbody .copybtn{width:100%;padding:9px 4px;font-weight:600}
 .pbody .row{margin-top:auto}.pbody .row button{font-size:13px;padding:7px 2px;white-space:nowrap}
-.pmodal{position:fixed;inset:0;background:rgba(40,26,6,.55);z-index:20;display:flex;align-items:flex-end;justify-content:center}
-.pmodal .box{background:#fffdf4;border-radius:16px 16px 0 0;max-width:900px;width:100%;max-height:88vh;overflow:auto;padding:14px}
+.pmodal{position:fixed;inset:0;background:rgba(40,26,6,.55);z-index:9990;display:flex;align-items:flex-end;justify-content:center}
+.pmodal .box{background:#fffdf4;border-radius:16px 16px 0 0;max-width:900px;width:100%;max-height:92dvh;overflow:auto;padding:0 14px 14px;box-sizing:border-box}
+.pm-head{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;background:#fffdf4;padding:12px 0 10px;margin:0 -2px 4px;border-bottom:1px solid #ecd9a8}
+.pm-head b{flex:1;min-width:0;font-size:17px;line-height:1.35;word-break:break-word}
+#pmCloseTop{flex:0 0 auto;padding:9px 18px;font-size:15px;font-weight:700;border-radius:999px;background:#9a6414;color:#fff;border:0;box-shadow:0 2px 8px rgba(122,82,10,.35)}
 .pmodal textarea{min-height:300px}
 .frames{display:flex;gap:6px;overflow-x:auto;padding:6px 0}.frame{flex:0 0 86px;text-align:center}.frame img{width:86px;height:120px;object-fit:cover;border-radius:8px;display:block;cursor:pointer}.frame small{display:block;font-size:11px;color:#8a6d3b;margin:2px 0}.frame button{width:100%;font-size:12px;padding:4px 2px}
 .fviewer{position:fixed;inset:0;background:#000;z-index:9998;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;touch-action:none;overscroll-behavior:none}.fviewer img{width:100vw;height:calc(100dvh - 118px);object-fit:contain;display:block;touch-action:none}.fviewer .row{width:min(96vw,520px)}
@@ -450,8 +453,9 @@ window.zmApiToggle=function(k,el){var d=document.getElementById('zmApiDetail');v
 <style>.upd-day{border:1px solid #e3c87e;border-radius:12px;background:#fffdf8;margin:8px 0;overflow:hidden}.upd-head{width:100%;display:flex;align-items:center;gap:8px;padding:11px 12px;font-size:15px;font-weight:700;color:#6b4d1f;background:#f7e8c3;border:none;border-radius:0;text-align:left;min-height:44px}.upd-head .upd-cnt{font-size:12px;font-weight:400;color:#8a5a10;background:#fffdf4;border:1px solid #d9b96a;border-radius:99px;padding:2px 9px}.upd-head .upd-arrow{margin-left:auto;color:#9a6414;font-size:15px}.upd-day ul{margin:0;padding:8px 14px 10px 30px}.upd-day li{font-size:14px;line-height:1.65;color:#6b4d1f;margin:6px 0}</style>
 <div class="card" id="updHistory"><div class="secttl">最近更新</div>
 <p class="muted" style="margin:4px 2px 6px">按日期分组，最新在前；点日期可折叠/展开，默认只展开最新一天。</p>
-<div class="upd-day"><button type="button" class="upd-head" aria-expanded="true" aria-label="2026-12-30 更新，共 16 条，收起" onclick="updToggle(this)">2026-12-30<span class="upd-cnt">共 16 条</span><span class="upd-arrow" aria-hidden="true">▾</span></button>
+<div class="upd-day"><button type="button" class="upd-head" aria-expanded="true" aria-label="2026-12-30 更新，共 17 条，收起" onclick="updToggle(this)">2026-12-30<span class="upd-cnt">共 17 条</span><span class="upd-arrow" aria-hidden="true">▾</span></button>
 <ul>
+<li>公开提示词三方实时互通自动补传与页面自动更新：软件/公版打开、每15秒、回到前台、联网恢复、进提示词库时自动对账，本机有而云端没有的公开提示词不用点同步、不用确认就自动补传到空间/公版/软件三方一致；单条太大的提示词单独隔离保留待同步并明说状态，不再挡住其余条目同步。页面有新版时每60秒自动检查并刷新到最新版，不用手动点「同步更新内容」。</li>
 <li>添加向下拉刷新：空间版、公版、软件版三版同款，在页面最顶部向下拉、松开就刷新当前板块数据同步，顶部有下拉/松开/正在刷新提示；横滑、输入、全屏看图时不误触，刷新不整页重载、不丢当前板块和已填内容，软件点「同步更新内容」拉新版即可，不用打包。</li>
 <li>公版也加入管理中心，与软件版一模一样：底部第七格管理中心、密码登录、十五区功能一致，未输密码隐藏各板块同步状态与管理操作、后台自动同步照常；各板块同步状态按板块内容显示（示范/历史、提示词条数与公开同步、语录与复制、技能、图片处理接口模型、关于版本接口统计）。提示词库标题与关于计数改动态真实条数（384条），示范与语录计数按真实同步数据统一，图片处理接口模型计数口径与空间一致（画质修复离线4种方法、在线2个接口6路），技能表单补齐分段、时长、画幅与五技能完整填写项，提示词库文案与按钮照空间统一。关于版本号三版统一来源（仓库version.json），打包升版同步显示同一版本；关于页新增免责声明。</li>
 <li>所有板块同步删除全部实时打通仓库不用再确认：反推、提示词库、语录、技能、图片处理、关于等所有板块，空间版、公版、软件版一样，新增或删除云端直接三方实时同步，仓库后台自动实时推送，不用等统一推送、不用再经过确认。</li>
@@ -534,7 +538,7 @@ window.zmApiToggle=function(k,el){var d=document.getElementById('zmApiDetail');v
 </section>
 <p class="muted" style="text-align:center">提示词归原作者 · apimodels CC BY 4.0 / museaigen·bo-anh MIT · 公开版数据保存在本机浏览器</p>
 <p class="muted" style="text-align:center;font-size:11px">打开页面会记录访问时间、IP、归属地与设备，用于站长查看访问记录</p></div>
-<div id="pModal" class="pmodal hide" onclick="if(event.target===this)closeFull()"><div class="box"><b id="pmTitle"></b><p class="muted" id="pmMeta"></p><div id="pmBadges" style="display:flex;flex-wrap:wrap;gap:5px;margin:2px 0 8px"></div><div id="pmMedia"></div><div class="row" id="pmLangRow" style="margin:4px 0 8px"><button class="on" id="pmLangZh" type="button">中文版</button><button id="pmLangEn" type="button">英文版</button></div><textarea id="pmText" readonly></textarea><div class="row"><button class="on" id="pmCopy">复制提示词</button><button id="pmCopyEn">复制英文版</button><button onclick="closeFull()">关闭</button></div></div></div>
+<div id="pModal" class="pmodal hide" onclick="if(event.target===this)closeFull()"><div class="box"><div class="pm-head"><b id="pmTitle"></b><button type="button" id="pmCloseTop" onclick="closeFull()" aria-label="关闭详情">✕ 关闭</button></div><p class="muted" id="pmMeta"></p><div id="pmBadges" style="display:flex;flex-wrap:wrap;gap:5px;margin:2px 0 8px"></div><div id="pmMedia"></div><div class="row" id="pmLangRow" style="margin:4px 0 8px"><button class="on" id="pmLangZh" type="button">中文版</button><button id="pmLangEn" type="button">英文版</button></div><textarea id="pmText" readonly></textarea><div class="row"><button class="on" id="pmCopy">复制提示词</button><button id="pmCopyEn">复制英文版</button><button onclick="closeFull()">关闭</button></div></div></div>
 <div id="fViewer" class="fviewer hide"><b id="fvTitle" style="color:#fff"></b><img id="fvImg"><div class="row"><button onclick="fvStep(-1)">上一帧</button><button class="on" onclick="saveFrame(fvIdx)">保存图片</button><button onclick="fvStep(1)">下一帧</button><button onclick="closeViewer()">关闭</button></div></div>
 <div class="toast" id="toast"></div>
 <script src="prompts-data.js?v=20261228b"></script><script>if(!window.PROMPTS_DATA||window.PROMPTS_DATA.length<384)document.write('<script src="https://cdn.jsdelivr.net/gh/lkm800/video-prompt@main/prompts-data.js"><\/script>')</script><script>
@@ -3638,6 +3642,7 @@ var CP_ROUTES=['vp-cp01-9c227b9d','vp-cp02-1fe930b5','vp-cp03-48db676f','vp-cp04
 var CLOUD_CP_URL='https://mantledb.sh/v2/'+CP_ROUTES[0]+'/custom-prompts';
 var CP_OLD_URL='https://mantledb.sh/v2/vp-visits-211686c5f9b3/custom-prompts';
 var CP_BIN_MAX=49500;
+var CP_ITEM_MAX=49480; /* 单条上限:分片49500减分片包开销,超了隔离该条保留待同步,不挡其余条目 */
 function cpRouteOk(r){return /^[A-Za-z0-9_-]{3,64}$/.test(String(r||''))}
 function cpUtf8Len(s){try{return unescape(encodeURIComponent(s)).length}catch(e){return String(s).length}}
 function cpNormTomb(m){if(!m||typeof m!=='object')return null;var board=m.board||m.kind||'';
@@ -3658,9 +3663,19 @@ window.__cpQueueTombstone=function(m){var a=cpPendingTombs();a.push(m);cpSavePen
 /* 待同步条目队列(2026-12-30修复软件上传空间公版不显示):本机lib_custom存不下(封面大/localStorage满)时,
    新条目只在内存PROMPTS里,旧cpPush只读load()会漏掉它永远写不进云端。现新增先入待同步队列,
    cpPush合并 load()+内存公开提示词+待同步队列 三源,读回核实成功才清队列。 */
-function cpPendingItems(){try{var a=JSON.parse(localStorage.getItem('cp_pending_items_v1')||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
-function cpSavePendingItems(a){try{if(a&&a.length)localStorage.setItem('cp_pending_items_v1',JSON.stringify(a.slice(0,50)));else localStorage.removeItem('cp_pending_items_v1')}catch(e){}}
-window.__cpQueuePendingItem=function(p){try{var it=cpSerialize(p);var a=cpPendingItems().filter(function(x){return x.id!==it.id});a.unshift(it);cpSavePendingItems(a);cpSetPending(true)}catch(e){}};
+var _cpPendingMem=[]; /* 待同步队列本机存不下时的内存兜底(本会话内不丢,自动对账照常补传) */
+function cpStoredPendingItems(){try{var a=JSON.parse(localStorage.getItem('cp_pending_items_v1')||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
+function cpPendingItems(){var seen={},out=[];_cpPendingMem.concat(cpStoredPendingItems()).forEach(function(x){if(x&&x.id&&!seen[x.id]){seen[x.id]=1;out.push(x)}});return out}
+function cpSavePendingItems(a){
+ a=(a||[]).slice(0,50);
+ if(!a.length){_cpPendingMem=[];try{localStorage.removeItem('cp_pending_items_v1')}catch(e){}return true}
+ try{localStorage.setItem('cp_pending_items_v1',JSON.stringify(a));_cpPendingMem=[];return true}catch(e){}
+ /* 存不下自动瘦身:去cover/refCover预览重试保存(正文与media描述符不丢,封面可从本机条目/内存补回) */
+ var slim=a.map(function(x){var y={};Object.keys(x||{}).forEach(function(k){if(k!=='cover'&&k!=='refCover')y[k]=x[k]});y.cover='';y.refCover='';return y});
+ try{localStorage.setItem('cp_pending_items_v1',JSON.stringify(slim));_cpPendingMem=[];return true}catch(e){}
+ _cpPendingMem=a.slice();return false; /* 仍存不下:留内存队列本会话补传,返回false明说没存下 */
+}
+window.__cpQueuePendingItem=function(p){try{var it=cpSerialize(p);var a=cpPendingItems().filter(function(x){return x.id!==it.id});a.unshift(it);var ok=cpSavePendingItems(a);cpSetPending(true);return ok}catch(e){return false}};
 window.__cpRoutes=CP_ROUTES.slice();
 var CP_AUTHOR='@lkm800/video-prompt';
 var _cpRefreshP=null,_cpPushP=null,_cpPushQueued=false;
@@ -3809,13 +3824,20 @@ window.__refreshPublicPrompts=function(){
    else cpSetStatus('公开提示词同步没成功（网络不通），现有 '+cpPublicCount()+' 条 · 共 '+PROMPTS.length+' 条，点「更新」重试或等60秒自动重试');
   }
  }
- var jobs=[markerGate.then(function(){return cpFetchCloud()}).then(onOk,onFail)];
+ var cloudOk=false,cloudItems=null;
+ var jobs=[markerGate.then(function(){return cpFetchCloud()}).then(function(items){cloudOk=true;cloudItems=items;onOk(items)},onFail)];
  CP_REPO_URLS.forEach(function(u){jobs.push(markerGate.then(function(){return cpFetchRepoOne(u)}).then(onOk,onFail))});
  _cpRefreshP=Promise.all(jobs).then(function(){
   _cpRefreshP=null;
   if(window.__syncDeletePrune)__syncDeletePrune();
   updSyncCounts();
-  if(cpPending())cpPushCloud(); /* 上次写回失败静默重试,不弹窗打扰 */
+  /* 自动对账补传(2026-12-30):旧版软件条目只在本机lib_custom/待同步队列、没有待重试标记时,
+     以前刷新只拉不补传,条目永远进不了云端空间/公版不显示。现每次云端拉取成功后比较本机
+     load()+待同步队列与云端活条目,缺失/本地更新/正文不同/media描述符缺失就自动写回,
+     不用确认不用点同步;一致不写,避免每15秒无意义整包写。云端没读全不写,防覆盖。 */
+  if(cloudOk&&cloudItems&&!cloudItems.__cpNewMissing&&!cloudItems.__cpNewFail&&!cloudItems.__cpShardFail){
+   try{if(!_cpPushP&&cpNeedsPush(cloudItems))cpPushCloud()}catch(e){if(cpPending()&&!_cpPushP)cpPushCloud()}
+  }else if(!cloudOk&&cpPending()&&!_cpPushP)cpPushCloud(); /* 云端拉取失败但有待重试:写回流程自带重拉,失败8秒重试 */
   return okCount>0;
  }).catch(function(){_cpRefreshP=null;return false});
  return _cpRefreshP;
@@ -3824,31 +3846,23 @@ window.__refreshPublicPrompts=function(){
 // GET失败不POST(防覆盖云端已有),整体失败只记待重试标记静默下次重试,不阻塞本地使用、不弹窗报错。
 function cpSerialize(p){
  var np=norm(p);
- var out={};
- Object.keys(p||{}).forEach(function(k){
-  if(['src','cat','chars','videoLocal','deleted','thumb','imageFile','videoFile','refFile','sheetFile'].indexOf(k)<0)out[k]=p[k]});
- out.id=np.id;out.title=np.title;out.text=np.text;out.textEn=np.textEn||'';out.kind=np.kind;
- out.cover=np.cover||'';out.refCover=np.refCover||'';out.aspect=np.aspect||'';out.date=np.date||'';
- out.time=cpTime(np);out.author=CP_AUTHOR;out.ref=!!np.ref;
- if(np.frameSheet)out.frameSheet=np.frameSheet;else delete out.frameSheet;
- if(np.video)out.video=np.video;else delete out.video;
+ /* 白名单(2026-12-30):只带协议字段,未知大字段/thumb一律不带,
+    防单条超分片上限整包被拒、8秒无限重试挡住全部同步 */
+ var out={id:np.id,title:np.title,text:np.text,textEn:np.textEn||'',kind:np.kind,
+  cover:np.cover||'',refCover:np.refCover||'',aspect:np.aspect||'',date:np.date||'',
+  time:cpTime(np),author:CP_AUTHOR,ref:!!np.ref};
+ if(np.frameSheet)out.frameSheet=np.frameSheet;
+ if(np.video&&/^https?:\/\//i.test(np.video))out.video=np.video; /* video只带http(s),data:大字段不带 */
+ if(np.url)out.url=np.url;
  /* text/textEn分开:正文混排英文段且textEn为空时拆开存,不混在一个字段 */
  if(!out.textEn&&window.__splitPromptLang){try{
   var sp=__splitPromptLang({text:out.text,textEn:''});
   if(sp&&sp.en&&sp.zh&&sp.zh!==out.text){out.text=sp.zh;out.textEn=sp.en}
  }catch(e){}}
- /* media原样:原描述符字段全保留,只剔除还没传完的pending角色;本机合并补进来的角色再补上 */
- var media={},hasMedia=false;
- if(p&&p.media&&typeof p.media==='object'){
-  Object.keys(p.media).forEach(function(role){var d=p.media[role];
-   if(d&&typeof d==='object'&&!mediaIsPendingDesc(d)){media[role]=d;hasMedia=true}});
- }
- var _m=mediaForSync(np.media);
- Object.keys(_m).forEach(function(role){if(!media[role]){media[role]=_m[role];hasMedia=true}});
- if(hasMedia)out.media=media;else delete out.media;
- delete out.thumb;
- /* 单条预算(2026-12-30根因):cover+thumb重复各42KB使单条超49500分片上限,整包被拒主包从不POST。
-    现删thumb,仍超限先丢refCover预览再丢cover预览,正文与media原文件描述符绝不丢。 */
+ /* media描述符只带协议字段(sanitizeMedia),还没传完的pending角色不带 */
+ var media=mediaForSync(np.media);
+ if(Object.keys(media).length)out.media=media;
+ /* 单条预算:仍超限先丢refCover预览再丢cover预览,正文与media原文件描述符绝不丢 */
  if(cpUtf8Len(JSON.stringify(out))>45000&&out.refCover)out.refCover='';
  if(cpUtf8Len(JSON.stringify(out))>45000&&out.cover)out.cover='';
  return out;
@@ -3865,11 +3879,50 @@ function cpDedupeItems(items){
  });
  return out;
 }
+function cpItemBytes(it){return cpUtf8Len(JSON.stringify(it))}
+function cpOversizeFp(it){var s=(it&&it.text)||'',h=0;for(var i=0;i<s.length;i++)h=((h*31)+s.charCodeAt(i))>>>0;return s.length+'|'+h.toString(36)}
+function cpOversizeMap(){try{var o=JSON.parse(localStorage.getItem('cp_oversize_v1')||'{}');return(o&&typeof o==='object')?o:{}}catch(e){return{}}}
+function cpOversizeSuppressed(it){return!!(it&&it.id&&cpOversizeMap()[it.id]===cpOversizeFp(it))} /* 已隔离的超限条目正文没改就不再反复触发整包写,改短正文后自动补传 */
+function cpMarkOversize(list,writable){var m=cpOversizeMap();(list||[]).forEach(function(it){m[it.id]=cpOversizeFp(it)});(writable||[]).forEach(function(it){delete m[it.id]});try{localStorage.setItem('cp_oversize_v1',JSON.stringify(m))}catch(e){}}
+function cpMediaMissing(cloudRaw,localIt){
+ if(!localIt||!localIt.media)return false;
+ var cm=(cloudRaw&&cloudRaw.media)||{};
+ return Object.keys(localIt.media).some(function(role){return!cm[role]});
+}
+/* 自动对账:本机load()+待同步队列 vs 云端活条目。缺失/同id本地time更新/同id正文不同/
+   同id英文缺失/media描述符缺失 -> 需要补传。cover/refCover差异不触发(预览差异不值得整包写,
+   也防丢封面后反复触发)。已隔离超限条目不触发。 */
+function cpNeedsPush(cloudItems){
+ var local=cpDedupeItems(cpPendingItems().concat(load()));
+ var cloudRaw=(cloudItems||[]).filter(function(p){return p&&!p.deleted&&p.text});
+ var cloud=cpDedupeItems(cloudRaw);
+ var need=false;
+ local.forEach(function(it){
+  if(need||cpOversizeSuppressed(it))return;
+  var match=null,sameId=false,k;
+  for(k=0;k<cloud.length;k++){if(cloud[k].id===it.id){match=cloud[k];sameId=true;break}}
+  if(!match)for(k=0;k<cloud.length;k++){if(cpSimDup(cloud[k],it.text)){match=cloud[k];break}}
+  if(!match){need=true;return}
+  var raw=null;for(k=0;k<cloudRaw.length;k++){if(cloudRaw[k].id===match.id){raw=cloudRaw[k];break}}
+  if(cpMediaMissing(raw||match,it)){need=true;return}
+  if(sameId&&((it.time||0)>(match.time||0)||((it.time||0)>=(match.time||0)&&it.text!==match.text)||(it.textEn&&!match.textEn)))need=true; /* 正文不同只在本机不旧于云端时补传,防本机旧副本覆盖空间新版 */
+ });
+ if(need)return true;
+ if(cpPendingTombs().length)return true;
+ var pend=cpPendingItems();
+ if(pend.length&&pend.some(function(x){return!cpOversizeSuppressed(x)}))return true; /* 队列里有未隔离条目:补传并在读回后清队列 */
+ if(cpPending()&&!(pend.length&&pend.every(function(x){return cpOversizeSuppressed(x)})))return true;
+ return false;
+}
+window.__cpNeedsPush=cpNeedsPush;
 function cpBinItems(items){
- /* 每片UTF8<=49500;bin0预留shards/routes/total/updatedAt开销(routes随片数增长,2500够约100片) */
+ /* 每片UTF8<=49500;bin0预留shards/routes/total/updatedAt开销(routes随片数增长,2500够约100片)。
+    单条大到进不了bin0时放分片,后面小条目回填bin0,主包不空、单条不超片。 */
  var bins=[[]],sizes=[2500];
  (items||[]).forEach(function(it){
   var n=cpUtf8Len(JSON.stringify(it))+1;
+  if(!bins[0].length&&bins.length>1&&sizes[0]+n<=CP_BIN_MAX){bins[0].push(it);sizes[0]+=n;return}
+  if(bins.length===1&&!bins[0].length&&sizes[0]+n>CP_BIN_MAX){bins.push([it]);sizes.push(16+n);return}
   if(sizes[sizes.length-1]+n>CP_BIN_MAX&&bins[bins.length-1].length){bins.push([]);sizes.push(16)}
   bins[bins.length-1].push(it);sizes[sizes.length-1]+=n;
  });
@@ -3945,7 +3998,12 @@ function cpPushCloud(){
   var ascending=cloud.length>1&&cpTime(cloud[0])>0&&cpTime(cloud[cloud.length-1])>cpTime(cloud[0]);
   var mergedLive=ascending?cloud.concat(fresh.slice().reverse()):fresh.concat(cloud);
   mergedLive=cpDedupeItems(mergedLive);
-  var allItems=mergedLive.concat(markers); /* 墓碑同包,最多200 */
+  /* 单条超限隔离(2026-12-30):超分片上限的条目不进包,保留在本机待同步并明说状态,
+     其余条目照常写入+读回核实,不能整包卡死挡住全部同步 */
+  var oversize=mergedLive.filter(function(it){return cpItemBytes(it)>CP_ITEM_MAX});
+  var writable=mergedLive.filter(function(it){return cpItemBytes(it)<=CP_ITEM_MAX});
+  cpMarkOversize(oversize,writable);
+  var allItems=writable.concat(markers); /* 墓碑同包,最多200 */
   var bins=cpBinItems(allItems);
   var routes=new Array(bins.length);routes[0]=CP_ROUTES[0];
   var chain=Promise.resolve();
@@ -3957,7 +4015,7 @@ function cpPushCloud(){
    for(var i=0;i<bins.length;i++)if(!routes[i])routes[i]=CP_ROUTES[i%16];
    routes[0]=CP_ROUTES[0];
    /* 分片先写、主包最后写:主包{shards:N,routes:长度N,items,total:活条目数,updatedAt:ms} */
-   return cpWriteBin(0,{shards:bins.length,routes:routes,total:mergedLive.length,
+   return cpWriteBin(0,{shards:bins.length,routes:routes,total:writable.length,
     updatedAt:Date.now(),items:bins[0]},routes);
   }).then(function(){
    return cpCleanupOldShards(prev,routes);
@@ -3969,7 +4027,7 @@ function cpPushCloud(){
    var backLive={},backTomb={};
    back.items.forEach(function(x){if(!x)return;
     if(x.deleted){if(x.id)backTomb[x.id]=x}else if(x.id)backLive[x.id]=x});
-   mergedLive.forEach(function(it){
+   writable.forEach(function(it){
     var b=backLive[it.id];
     if(!b)throw new Error('readback missing '+it.id);
     if(it.media&&cpCanon(b.media||null)!==cpCanon(it.media))
@@ -3979,11 +4037,17 @@ function cpPushCloud(){
    var remain=cpPendingTombs().filter(function(m){
     return !pendingTombs.some(function(q){return q.id===m.id&&+(q.t||0)===+(m.t||0)})});
    cpSavePendingTombs(remain);
-   cpSavePendingItems(cpPendingItems().filter(function(x){return !backLive[x.id]}));
-   cpSetStatus('公开提示词已同步 '+mergedLive.length+' 条 · 共 '+PROMPTS.length+' 条 · '+cpNow()+'（空间/公版/软件实时一致）');
+   var remainPend=cpPendingItems().filter(function(x){return !backLive[x.id]});
+   oversize.forEach(function(it){ /* 隔离条目保留待同步队列(本机条目不丢),改短正文后自动补传 */
+    if(remainPend.some(function(x){return x.id===it.id}))remainPend=remainPend.map(function(x){return x.id===it.id?it:x});
+    else remainPend.unshift(it);
+   });
+   cpSavePendingItems(remainPend);
+   if(oversize.length)cpSetStatus('公开提示词已同步 '+writable.length+' 条 · 共 '+PROMPTS.length+' 条 · '+cpNow()+'；有 '+oversize.length+' 条单条太大（正文超分片上限）已隔离保留在本机待同步，其余已三方一致，改短正文后会自动补传');
+   else cpSetStatus('公开提示词已同步 '+writable.length+' 条 · 共 '+PROMPTS.length+' 条 · '+cpNow()+'（空间/公版/软件实时一致）');
    return true;
   });
- }).then(function(ok){if(!cpPendingItems().length)cpSetPending(false);window.__cpRetry8=0;return ok})
+ }).then(function(ok){cpSetPending(cpPendingItems().length>0);window.__cpRetry8=0;return ok})
  .catch(function(e){cpSetPending(true);window.__cpRetry8=(window.__cpRetry8||0)+1;cpSetStatus('公开提示词同步还没成功（'+((e&&e.message)||'网络')+'），8秒后自动重试第'+window.__cpRetry8+'次，不用确认');setTimeout(function(){try{cpPushCloud()}catch(e2){}},8000);return false})
  .then(function(ok){
   _cpPushP=null;
@@ -3993,7 +4057,7 @@ function cpPushCloud(){
  return _cpPushP;
 }
 window.__pushPublicPromptsCloud=cpPushCloud;
-__refreshPublicPrompts();setInterval(__refreshPublicPrompts,15000); /* 实时显示:15秒拉一次云端,别等60秒 */ if(cpPending()||cpPendingItems().length)setTimeout(function(){try{cpPushCloud()}catch(e){}},1500);document.addEventListener('visibilitychange',function(){if(!document.hidden)__refreshPublicPrompts()});document.querySelectorAll('.tabs button').forEach(function(b){if(b.dataset.t==='lib')b.addEventListener('click',function(){__refreshPublicPrompts()})});document.querySelectorAll('button[onclick*="updateLib"]').forEach(function(b){b.addEventListener('click',function(){__refreshPublicPrompts()})});
+__refreshPublicPrompts();setInterval(__refreshPublicPrompts,15000); /* 实时:15秒拉云端并自动对账补传本机缺失条目,不用点同步 */ document.addEventListener('visibilitychange',function(){if(!document.hidden)__refreshPublicPrompts()});window.addEventListener('online',function(){__refreshPublicPrompts()});document.querySelectorAll('.tabs button').forEach(function(b){if(b.dataset.t==='lib')b.addEventListener('click',function(){__refreshPublicPrompts()})});document.querySelectorAll('button[onclick*="updateLib"]').forEach(function(b){b.addEventListener('click',function(){__refreshPublicPrompts()})});
 // 自定义添加那排已删（已联动不用显示），反推自动同步保留
 // ===== 原视频本机保存（2026-12-28）：IndexedDB 存 Blob，不塞 localStorage =====
 // 原视频本机 IndexedDB 缓存 + 原画质分片同步云端/仓库 media/；换设备自动下载原文件播放。
@@ -4129,8 +4193,9 @@ var pmObjUrl=null,pmSeq=0;
 function pmCleanup(){var v=document.querySelector('#pmMedia video');
  if(v){try{v.pause()}catch(e){}v.removeAttribute('src');try{v.load()}catch(e){}}
  if(pmObjUrl){URL.revokeObjectURL(pmObjUrl);pmObjUrl=null}}
-window.closeFull=function(){pmSeq++;pmCleanup();var m=document.getElementById('pmMedia');if(m)m.innerHTML='';
- document.getElementById('pModal').classList.add('hide')};
+window.closeFull=function(fromPop){var m0=document.getElementById('pModal');if(m0.classList.contains('hide'))return;pmSeq++;pmCleanup();var m=document.getElementById('pmMedia');if(m)m.innerHTML='';m0.classList.add('hide');document.body.style.overflow='';if(!fromPop&&window.__pmHist){window.__pmHist=false;try{history.back()}catch(e){}}};
+window.addEventListener('popstate',function(){var m=document.getElementById('pModal');if(m&&!m.classList.contains('hide')){window.__pmHist=false;window.closeFull(true)}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){var m=document.getElementById('pModal');if(m&&!m.classList.contains('hide'))window.closeFull()}});
 window.showFull=function(i){
  var p=PROMPTS[i];if(!p)return;pmCleanup();var seq=++pmSeq;
  document.getElementById('pmTitle').textContent=p.title;
@@ -4146,6 +4211,7 @@ window.showFull=function(i){
  document.getElementById('pmCopy').onclick=function(){copyText(window.__pmLangData.zh)};
  var en=document.getElementById('pmCopyEn');en.classList.toggle('hide',!window.__pmLangData.en);
  en.onclick=function(){copyText(window.__pmLangData.en)};
+ var _pm=document.getElementById('pModal');_pm.classList.remove('hide');var _box=_pm.querySelector('.box');if(_box)_box.scrollTop=0;document.body.style.overflow='hidden';if(!window.__pmHist){window.__pmHist=true;try{history.pushState({pmDetail:1},'')}catch(e){window.__pmHist=false}}
  var media=document.getElementById('pmMedia');media.innerHTML='';
  var cover=p.kind==='image'?__chengtuSrc(p):(p.cover||p.thumb||'');
  function note(txt){var d=document.createElement('p');d.className='muted';d.style.cssText='font-size:12px;margin:4px 0 8px;line-height:1.6';d.textContent=txt;return d}
@@ -5626,7 +5692,51 @@ window.__zmZeroOnline={editCount:EDIT.length,expandCount:10};
    else next(i+1);
   }).catch(function(){clearTimeout(timer);next(i+1)});
  })(0);
-})();</script><style>/* 选图后紧凑显示+换按钮常驻(2026-12-28 16:56用户定,16:57补充换按钮加长、在线离线缩短、全部板块统一):反推全部板块+图片处理各板块,换按钮一直显示在在线/离线那一排紧挨离线框旁边,不等上传后才出现;没上传「待上传」禁用半透明点不动,上传后「换一张/换一个视频/换几张」可点;按钮加宽76px固定、与离线行同高,在线/离线框相应缩短,整排不溢出,上传前后位置尺寸不变不跳动;选中后按原比例居中、无整宽大框,隐藏大块上传框,未选图仍原上传框整块可点;点图片全屏、视频可播放保留 */
+})();</script><script id="zm-page-build">/* 页面构建标记与自动更新(2026-12-30):template内置占位,push_all构建时把index构建标记与version.json的pageBuild同步为同一内容哈希;
+   页面每60秒+回到前台+联网恢复查version.json(相对+公版绝对地址,cache no-store),发现新构建先保存当前状态再自动刷新到最新版,不用手动点同步更新;
+   同一build只刷一次(sessionStorage记已尝试,防刷新循环),查不到不刷。软件WebView(loadDataWithBaseURL)里走AndroidBridge.syncUpdate原生拉远程最新页并更新缓存,
+   不靠location.reload;公版浏览器同源刷新保本机数据,file://才跳公版绝对地址。 */
+window.__PAGE_BUILD='8ad99eafaf2785a1';
+(function(){
+ var checking=false;
+ function saveState(){
+  try{var st={extra:document.getElementById('extra')?document.getElementById('extra').value:''};sessionStorage.setItem('zmSyncState',JSON.stringify(st))}catch(e){}
+  try{if(window.__zmSaveState)window.__zmSaveState()}catch(e){}
+ }
+ function refreshToLatest(build){
+  try{
+   if(sessionStorage.getItem('zmPageBuildTried')===build)return; /* 同一build只刷一次,防循环 */
+   sessionStorage.setItem('zmPageBuildTried',build);
+  }catch(e){return} /* 记不下已尝试就不自动刷,防刷新循环,手动同步仍可用 */
+  saveState();
+  if(window.AndroidBridge&&AndroidBridge.syncUpdate){try{AndroidBridge.syncUpdate();return}catch(e){}}
+  if(location.protocol==='file:'){location.replace('https://lkm800.github.io/video-prompt/?sync='+Date.now());return}
+  location.replace(location.pathname+'?sync='+Date.now());
+ }
+ function check(){
+  if(checking||!window.fetch||document.hidden)return Promise.resolve(false);
+  checking=true;
+  var urls=['version.json?t='+Date.now(),'https://lkm800.github.io/video-prompt/version.json?t='+Date.now()];
+  function next(i){
+   if(i>=urls.length){checking=false;return Promise.resolve(false)}
+   var ctl=null,timer=null,opts={cache:'no-store'};
+   try{if(window.AbortController){ctl=new AbortController();opts.signal=ctl.signal}}catch(e){}
+   timer=setTimeout(function(){try{ctl&&ctl.abort()}catch(e){}},8000);
+   return fetch(urls[i],opts).then(function(r){clearTimeout(timer);if(!r.ok)throw 0;return r.json()}).then(function(d){
+    checking=false;
+    var build=(d&&d.pageBuild)?String(d.pageBuild):'';
+    if(build&&build!==window.__PAGE_BUILD){refreshToLatest(build);return true}
+    return false;
+   }).catch(function(){clearTimeout(timer);return next(i+1)});
+  }
+  return next(0);
+ }
+ window.__zmCheckPageBuild=check;
+ setTimeout(check,3000);setInterval(check,60000);
+ document.addEventListener('visibilitychange',function(){if(!document.hidden)check()});
+ window.addEventListener('online',function(){check()});
+})();
+</script><style>/* 选图后紧凑显示+换按钮常驻(2026-12-28 16:56用户定,16:57补充换按钮加长、在线离线缩短、全部板块统一):反推全部板块+图片处理各板块,换按钮一直显示在在线/离线那一排紧挨离线框旁边,不等上传后才出现;没上传「待上传」禁用半透明点不动,上传后「换一张/换一个视频/换几张」可点;按钮加宽76px固定、与离线行同高,在线/离线框相应缩短,整排不溢出,上传前后位置尺寸不变不跳动;选中后按原比例居中、无整宽大框,隐藏大块上传框,未选图仍原上传框整块可点;点图片全屏、视频可播放保留 */
 .upload.zm-has{border:none!important;background:transparent!important;padding:2px 0!important;cursor:default}
 .upload.zm-has>.uicon,.upload.zm-has>b,.upload.zm-has>.muted{display:none!important}
 .upload.zm-has>div[id^="prev"]{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
