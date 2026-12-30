@@ -481,8 +481,8 @@ function demoSupersededMarkers(pairs,board){
  (pairs||[]).forEach(function(p){
   var old=p&&p.item,winner=p&&p.winner;if(!old||!winner)return;
   var oldT=+old.time||0,winT=+winner.time||0;
-  if(old.id&&old.id!==winner.id){var mk={id:old.id,board:board,kind:board,t:Math.max(winT-1,oldT,1),superseded:true,replacedBy:winner.id||''};var kk='id:'+mk.id;if(!seen[kk]){seen[kk]=1;markers.push(mk)}}
-  if(old.text&&winT>1){var ft=Math.max(1,Math.min(oldT||1,winT-1));var mf={fp:demoFp(old.text,board),board:board,kind:board,t:ft,superseded:true,replacedBy:winner.id||''};var kf='fp:'+mf.fp+'|'+(mf.replacedBy||'');if(!seen[kf]){seen[kf]=1;markers.push(mf)}} /* 只写带board的指纹不写fp0,避免抖音旧条标记误杀图片池同文条目(反之亦然) */
+  if(old.id&&old.id!==winner.id){var mk={id:old.id,board:board,kind:'example',t:Math.max(winT-1,oldT,1),superseded:true,replacedBy:winner.id||''};var kk='id:'+mk.id;if(!seen[kk]){seen[kk]=1;markers.push(mk)}}
+  if(old.text&&winT>1){var ft=Math.max(1,Math.min(oldT||1,winT-1));var mf={fp:demoFp(old.text,board),board:board,kind:'example',t:ft,superseded:true,replacedBy:winner.id||''};var kf='fp:'+mf.fp+'|'+(mf.replacedBy||'');if(!seen[kf]){seen[kf]=1;markers.push(mf)}} /* 只写带board的指纹不写fp0,避免抖音旧条标记误杀图片池同文条目(反之亦然) */
  });
  return markers;
 }
@@ -1428,7 +1428,30 @@ function revDetailText(text){
  return parts.join('\n\n');
 }
 window.__revDetailText=revDetailText;
+
+/* 抖音专区结果规范化(2026-12-30用户纠正):六段固定反推词保留,结果只要一份示范词式一整段(锁脸→姿势表情→发型→服装→梨型37D→背景→构图光线摄影→8K质感收尾,分号串联),不堆叠一段话+完整提示词+负面;增加的固定内容(摄影反推、8K直出)自动生成进结果;AI/37D/8K/9:16/35mm/50mm/T恤/V领/1:1原样,禁止人工智能/三十七罩杯/八千级/一比一,旧结果转坏的转回;负面单独复制不混正文 */
+function normalizeDouyinZh(text){let t=String(text||'').trim();if(!t)return t;
+ let sec=t.match(/【抖音版一段话提示词】\s*([\s\S]*?)(?=\n\s*【(?:完整提示词|中文完整提示词|英文完整提示词|负面提示词|细节拆解)】|$)/);
+ if(sec)t=sec[1].trim();else{let full=t.match(/【(?:中文)?完整提示词】\s*([\s\S]*?)(?=\n\s*【(?:英文完整提示词|负面提示词|细节拆解)】|$)/);if(full)t=full[1].trim()}
+ t=t.replace(/^中文完整提示词\s*\n?/,'').replace(/\n\s*【(?:英文完整提示词|负面提示词|细节拆解)】[\s\S]*$/,'').replace(/\n\s*(?:英文完整提示词|负面提示词)[:：][\s\S]*$/,'');
+ t=normalizeImageUnits(t).replace(/([零一二两三四五六七八九十百]+)罩杯/g,function(m,a){let x=_cnNum(a);return x==null?m:x+'D'})
+  .replace(/原始\s*人工智能\s*形象/g,'原始 AI 形象').replace(/人工智能形象/g,'AI 形象')
+  .replace(/(\d+(?:\.\d+)?)\s*等效焦距/g,'$1mm等效焦距').replace(/约\s*(\d+)\s*(?=焦距)/g,'约$1mm')
+  .replace(/尖领/g,'V领').replace(/短袖上衣/g,'T恤');
+ let keep=[];t=t.replace(/AI|\d+:\d+|\d+(?:\.\d+)?mm|\d+K|\d+D(?![A-Za-z])|T恤|V领|f\/\d+(?:\.\d+)?/g,function(m){keep.push(m);return '\uE000'+(keep.length-1)+'\uE001'})
+  .replace(/[A-Za-zＡ-Ｚａ-ｚ]+/g,'').replace(/\uE000(\d+)\uE001/g,function(m,i){return keep[+i]||''})
+  .replace(/\s*\n+\s*/g,'；').replace(/；{2,}/g,'；').replace(/。；/g,'。').replace(/；。/g,'。')
+  .replace(/[ \t]{2,}/g,' ').replace(/ ([，。；：、）】])/g,'$1').trim().replace(/^[；，。]+/,'');
+ if(t&&t.indexOf('以原始 AI 形象')!==0)t='以原始 AI 形象作为唯一人物主体，严格锁定其原有脸型、面部轮廓、五官形态、比例、位置、肤色、神态及独特辨识特征，不改变原本长相，不套用参考人物的面部特征；'+t;
+ if(t&&!/37D/.test(t)){let body='人物呈现自然梨型身材，37D 视觉胸围，胸部饱满自然，腰部自然收紧，臀部与大腿比例协调，整体曲线流畅柔和，符合真实人体结构与自然重力效果，服装自然贴合身体';let idx=t.lastIndexOf('；');t=idx>0?t.slice(0,idx)+'；'+body+t.slice(idx):t.replace(/。?$/,'；'+body+'。')}
+ if(t&&!/(摄影设备风格|白平衡)/.test(t)){let photo='自动识别并反推参考图片的摄影设备风格、镜头类型、约50mm等效焦距、光圈效果、拍摄距离、机位高度、拍摄视角、镜头透视、景深范围、背景虚化程度、曝光效果、白平衡、色彩风格及成像质感，匹配最接近的摄影镜头与拍摄参数，不擅自改变原有构图及视觉透视关系';let idx=t.lastIndexOf('；');t=idx>0?t.slice(0,idx)+'；'+photo+t.slice(idx):t.replace(/。?$/,'；'+photo+'。')}
+ if(t&&!/8K/.test(t))t=t.replace(/。?$/,'；整体真实写实、8K超高清画质、细节清晰，保留自然毛孔及皮肤纹理，呈现真实相机拍摄的高清直出质感。');
+ if(t&&!/[。！？]$/.test(t))t+='。';return t}
+function normalizeDouyinEn(text){let t=String(text||'').trim();let sec=t.match(/\[(?:Complete prompt|Complete English prompt)\]\s*([\s\S]*?)(?=\n\s*\[(?:Negative prompt|Detail breakdown)\]|$)/i);if(sec)t=sec[1].trim();t=t.replace(/^Complete English prompt\s*\n?/i,'').replace(/\n\s*\[(?:Negative prompt|Detail breakdown)\][\s\S]*$/i,'');return stripCjkEn(t,false)}
+window.normalizeDouyinZh=normalizeDouyinZh;window.normalizeDouyinEn=normalizeDouyinEn;
+
 function buildFullZh(text,board){let t=cleanDupNeg(String(text||'').trim());if(!t)return'';
+ if(board==='douyin')return normalizeDouyinZh(t);
  if(_isVideoText(t,board))return assembleVideoFull(t,'zh');
  let sec=extractRevSection(t,['中文完整提示词']);if(sec&&!/【细节拆解】|【逐秒时间轴】/.test(t))return stripLatinZh(cleanDupNeg(sec),board==='image');
  let en=_secPos(t,['英文完整提示词','英文提示词']);
@@ -1437,6 +1460,7 @@ function buildFullZh(text,board){let t=cleanDupNeg(String(text||'').trim());if(!
  t=t.replace(/^【中文完整提示词】[：:]?\s*/,'').replace(/^中文完整提示词[：:]\s*/,'');
  return stripLatinZh(cleanDupNeg(t),board==='image')}
 function buildFullEn(text,board){let t=cleanDupNeg(String(text||'').trim());if(!t)return'';board=board||inferRevBoard(t);
+ if(board==='douyin'){let en0=extractRevSection(t,['英文完整提示词','英文提示词']);return normalizeDouyinEn(en0||t)}
  if(_isVideoText(t,board))return assembleVideoFull(t,'en');
  let secE=extractRevSection(t,['英文完整提示词']);if(secE)return stripCjkEn(cleanDupNeg(secE),board==='image');
  let en=_secPos(t,['英文完整提示词','英文提示词']);let body='';
@@ -1451,7 +1475,7 @@ function buildShortZh(text,board){let t=String(text||'').trim();if(!t)return'';i
 function buildShortEn(text,board){let t=String(text||'').trim();if(!t)return'';if(_isVideoText(t,board))return buildFullEn(t,'video'); /* 视频没有精简版,只要完整版英文翻译 */let sec=extractRevSection(t,['英文精简提示词','精简英文版','英文精简版']);if(sec)return stripCjkEn(sec,board==='image');return deriveShortEn(buildFullEn(t,board),board)}
 window.buildFullZh=buildFullZh;window.buildFullEn=buildFullEn;window.buildShortZh=buildShortZh;window.buildShortEn=buildShortEn;
 function getRevFullText(lang,ver){ver=ver||(revRawBoard==='image'?fullVer:'full');if(revRawBoard==='video')ver='full';let key=ver+(lang==='en'?'En':'Zh');
- if(revEdit[key]!=null){let ed=cleanDupNeg(revEdit[key]);if(revRawBoard==='video')return lang==='en'?buildFullEn(ed,'video'):buildFullZh(ed,'video');return lang==='en'?stripCjkEn(ed,revRawBoard==='image'):stripLatinZh(ed,revRawBoard==='image')}
+ if(revEdit[key]!=null){let ed=cleanDupNeg(revEdit[key]);if(revRawBoard==='video')return lang==='en'?buildFullEn(ed,'video'):buildFullZh(ed,'video');return revRawBoard==='douyin'?(lang==='en'?normalizeDouyinEn(ed):normalizeDouyinZh(ed)):(lang==='en'?stripCjkEn(ed,revRawBoard==='image'):stripLatinZh(ed,revRawBoard==='image'))}
  if(ver==='short')return lang==='en'?buildShortEn(revRawText,revRawBoard):buildShortZh(revRawText,revRawBoard);
  if(lang==='en')return revEditEn!=null?buildFullEn(revEditEn,revRawBoard):buildFullEn(revRawText,revRawBoard);
  return revEditZh!=null?buildFullZh(revEditZh,revRawBoard):buildFullZh(revRawText,revRawBoard)}
@@ -1500,7 +1524,7 @@ var IMAGE_REVERSE_FORMULA='请根据我提供的图片，自动识别并完整�
 /* 视频完整提示词固定格式指令(2026-12-30用户定):只一份完整提示词,双用法,固定段名顺序,英文由中文完整翻译,无精简版 */
 var VIDEO_FULL_SPEC='完整提示词只写一份，不要分成有参考图版和无参考图版：这一份同时兼容两种用法，开头使用说明只写一句「本提示词可配套帧率参考图使用，人物动作顺序与帧率参考图一致；没有帧率参考图时，严格按以下文字描述生成，效果一致。」有帧率参考图时配合参考图生成，没有帧率参考图时只靠文字也能完整生成。生成前根据抽帧得到的帧率参考图逐帧看清全部细节并写进提示词正文，提示词本身自包含，人家不用拿帧率参考图拼凑也能出视频；除使用说明这一句外，正文不要写依赖参考图才能懂的话，不要写如参考图第几帧所示、与该帧一致这类话。中文完整提示词固定结构与顺序、段名不要改：使用说明／人物与造型／场景与光线／分镜与动作／运镜与画质／音频／负面提示词，每段以段名加冒号开头。人物与造型写清外貌、发型、妆容、服装、配饰并全程一致，锁脸相似度100%写在这一段；场景与光线写清场景、背景小物、道具位置、光线色调；分镜与动作写清总时长、机位景别，逐段秒数从开始到结束写满整个视频，每段姿势、手势手指、腿脚、头部眼神表情、身体律动、头发衣摆摆动、道具位置都写清，细节量配得上整个视频，完整版不能只有一小段；运镜与画质写清运镜、景别变化、画幅、清晰度与质感；音频写清音乐、音效、环境声或台词，没有台词就写清无台词时的声音；负面提示词只一份，写在中文完整提示词最后一段，必须含换脸、脸变样、脸相似度低于100%、不按分镜与动作的逐段秒数、动作顺序错乱。不要在完整提示词之外再单独输出负面提示词，也不要把【细节拆解】【逐秒时间轴】标题拼进完整提示词里重复堆叠。中文版不要有英文句子，9:16、35mm、8K这类数字单位保留原样。英文完整提示词是中文完整提示词的完整翻译，同结构同段名顺序同细节量，使用说明双用法一句也翻译，段名依次为 Usage note、Character and styling、Scene and lighting、Storyboard and action、Camera movement and image quality、Audio、Negative prompt，英文版不要有中文，不要另写一份简略英文。视频反推只要完整版中文加英文翻译，不要精简版。';
 function revPrompt(times,hasRef){let extra=$('extra').value.trim()?('\n补充要求：'+$('extra').value.trim()):'';
-if(mode==='douyin')return '请识别这张图片的全部可见细节，按下面反推词和结果范文反推。只输出下面两段，不要标题以外的解释、不要其他分段：第一段以【中文完整提示词】开头，紧跟一整段中文提示词，严格按范文的分段顺序写成一整段：锁脸开头；姿势动作（躯干、双腿、双手各自位置、头部角度、视线、嘴唇与微笑）；发型；服装配饰与道具；背景每个可见小物按位置写清；构图机位与光线色调；自然梨型身材、三十七罩杯固定段；皮肤发丝面料质感与肢体结构准确，结尾实现与参考图高度一致的一比一视觉还原。中文段里绝对不要出现英文字母，原范文里的字母写法改成中文说法。只把识别到的细节换进去，图里没有的不要编。中文段里绝对不要出现“无水印及多余文字”，也不要出现“无多余文字与水印”。第二段以【英文完整提示词】开头，紧跟中文段的完整英文翻译，姿势、发型、服装、背景小物、构图光线、身材和质感细节一句不漏，英文段里绝对不要出现中文。'+extra+'\n\n【反推词】\n'+($('tplBox').value||curTpl())+'\n\n【结果范文】\n'+curFan()+douyinExamplesText();
+if(mode==='douyin')return '请识别这张图片的全部可见细节，按下面六段固定反推词和结果范文反推，固定反推词原样保留逐条落实。只输出下面两段，不要标题以外的解释、不要其他分段、不要第二份完整提示词、不要负面提示词混进正文：第一段以【中文完整提示词】开头，紧跟只要一份一整段中文提示词，像示范词那样分号串联：以原始 AI 形象锁脸开头；姿势动作表情（躯干、双腿、双手各自位置、头部角度、视线、嘴唇与微笑）；发型；服装配饰与道具；自然梨型身材、37D 视觉胸围固定段；背景每个可见小物按位置写清；构图机位与光线色调；增加的固定内容自动生成进结果：按固定反推词第五段写摄影反推（摄影设备风格、镜头类型、约50mm等效焦距、光圈效果、拍摄距离、机位高度、拍摄视角、镜头透视、景深范围、背景虚化、曝光、白平衡、色彩风格及成像质感）；皮肤发丝面料质感与肢体结构准确，8K超高清真实相机直出质感收尾，实现与参考图高度一致的 1:1 视觉还原。AI、37D、8K、9:16、35mm、50mm、T恤、V领、1:1 原样保留，禁止写成人工智能、三十七罩杯、八千级、一比一、五十毫米。只把识别到的细节换进去，图里没有的不要编，不要出现无水印及多余文字及变体。第二段以【英文完整提示词】开头，紧跟中文一整段的完整英文翻译，绝无中文，不要第二份。'+extra+'\n\n【反推词】\n'+($('tplBox').value||curTpl())+'\n\n【结果范文】\n'+curFan()+douyinExamplesText();
 if(mode==='video'&&hasRef)return '这是视频图片版同步反推，图片顺序千万别搞混：第1张是【人物参考图/主图】，后面'+(times?times.length:0)+'张是同一个视频每秒一帧、动作变化处加帧抽出的帧率图，依次对应 '+(times?times.join('、'):'')+'，合起来就是帧率参考图。用途：'+purpose+'。分工必须严格遵守：人物长相、脸型五官、发型、身材、衣服、配饰、背景场景、道具、光线、画幅构图机位，全部只以第1张人物参考图为准并严格锁定，镜头保持参考图视角固定；视频只反推人物肢体动作。绝对不要采用视频里人物的长相、发型、衣服、配饰、背景、道具和运镜。生成效果：参考图里的这个人，穿参考图的衣服，在参考图的背景里，照视频的动作动起来；主图是坐姿而视频是站姿等姿势不一致时，先自然起身/过渡到动作起始姿势再接动作，不要瞬移。逐帧看清帧率参考图每个动作细节：每个不同动作单独成段（可细到0.5秒），头部视线、表情、左右臂、掌心手指手势、躯干腰胯、双腿双脚、重心转移、幅度节奏、头发衣摆摆动、道具位置逐项写清，不漏任何动作；同时把主图的人物发型、服装配饰、背景小物用文字写清进提示词，锁脸主图规则保留、相似度100%措辞不要删。输出顺序固定：1）【细节拆解】（分【图片人物与背景】和【视频动作拆解】两小节，只供查看）2）【逐秒时间轴】（每行写清开始–结束秒干什么动作，覆盖全程每秒不漏，只供查看）3）【中文完整提示词】只一份完整提示词，把细节拆解和逐秒时间轴的全部细节写进正文对应段落，逐段秒数写满总时长。'+VIDEO_FULL_SPEC+' 4）【英文完整提示词】中文完整提示词的完整英文翻译。只写能看到的，不要编。'+extra;
 if(mode==='video')return '这是视频版反推。下面是同一个视频每秒一帧、动作变化处加帧抽出的'+(times?times.length:0)+'张帧率图，依次对应 '+(times?times.join('、'):'')+'，合起来就是帧率参考图。用途：'+purpose+'。人物、服装、背景、动作、运镜全部按视频本身反推，并把人物外貌发型妆容服装配饰、场景道具光线都用文字写清进提示词。逐帧看清帧率参考图每个动作细节：每个不同动作单独成段（可细到0.5秒），头部视线、表情、左右臂、掌心手指手势、躯干腰胯、双腿双脚、重心转移、幅度节奏、头发衣摆摆动、道具位置逐项写清，不漏任何动作。输出顺序固定：1）【细节拆解】（只供查看）2）【逐秒时间轴】（每行写清开始–结束秒干什么动作，覆盖全程每秒不漏，只供查看）3）【中文完整提示词】只一份完整提示词，把细节拆解和逐秒时间轴的全部细节写进正文对应段落，逐段秒数写满总时长。'+VIDEO_FULL_SPEC+' 4）【英文完整提示词】中文完整提示词的完整英文翻译。只写帧里能看到的，不要编。'+extra;
 return '【图片视觉反推通用公式·固定】\n'+IMAGE_REVERSE_FORMULA+'\n\n严格按上面公式反推这张图片。输出分四段，顺序固定：第一段以【中文完整提示词】开头，紧跟按公式写成的完整中文正向提示词，结果按段落分开，段落之间不空行、每段单独一行，语言自然连贯，不要十段标题式拆解、不要多余解释，顺序固定为：第一段写人物外貌、脸型、五官、表情、发型、肤色；第二段写服装配饰细节；第三段写姿势动作手势；第四段写背景环境；第五段写构图比例、人物位置、机位、光线、色彩、摄影风格；最后一段不再带「镜头与画质：」标题，直接写等效焦距、景深、虚化、8K超高清、皮肤发丝面料质感等；中文段保留9:16、35mm、8K、T恤这类数字与单位原样写法，画幅比例写9:16不要写九比十六，焦距写35mm不要写三十五毫米，画质写8K不要写八千级，除这类数字单位外中文段不要混英文句子，六段之间不空行；严格以原图实际内容为唯一依据，不擅自添加、删除或修改任何画面内容，不套用固定的人物形象、服装、动作及摄影风格，不用抖音专区固定模板，不加梨型身材固定段；不输出细节拆解、反向提示词、负面提示词及多余解释说明。第二段以【中文精简提示词】开头，根据中文完整版内容精简出来，保留人物、服装、姿势、背景、构图光线和镜头画质的核心信息，段落顺序与完整版一致、明显更短，同样保留9:16、35mm、8K、T恤等数字单位原样，除此之外不要混英文句子，段间不空行。第三段以【英文完整提示词】开头，是中文完整版的完整英文翻译，保持同样的六段结构、段落之间不空行每段单独一行，最后一段不带标题直接写焦距景深画质，细节一句不漏，英文段绝对不要出现中文。第四段以【英文精简提示词】开头，根据中文精简版翻译，段落顺序与精简中文版一致，英文段绝对不要出现中文。'+extra+imageExamplesText()}
@@ -1526,7 +1550,7 @@ async function copyReverse(){let extra=$('extra').value?'补充要求：'+$('ext
 if(mode==='video'&&vidSub==='img'){copyText('视频图片版同步反推：我附上一个视频和一张人物参考图（主图放第一张）。请先把视频每秒抽一帧、动作变化处加帧，做成帧率参考图逐帧看清细节。人物长相、发型、衣服、配饰、背景场景、光线、画幅构图机位全部以人物参考图为准并严格锁定，镜头保持参考图视角固定；视频只反推肢体动作。不要用视频里人物的长相、衣服、背景和运镜。每个不同动作单独成段（可细到0.5秒），头部视线、表情、左右臂、掌心手指、躯干腰胯、双腿双脚、重心、幅度节奏、头发衣摆摆动、道具位置逐项写清；同时把主图人物发型、服装配饰、背景小物用文字写清进提示词。用途：'+purpose+'。脸锁定主图不变，相似度100%，锁脸措辞不要删。输出顺序固定：【细节拆解】（图片人物与背景+视频动作拆解，只供查看）、【逐秒时间轴】（只供查看）、【中文完整提示词】只一份、【英文完整提示词】中文版完整翻译。'+VIDEO_FULL_SPEC+extra);return}
 if(mode==='video'){copyText('视频版反推：请识别我附上的视频，先每秒抽一帧、动作变化处加帧，做成帧率参考图逐帧看清细节。人物、服装、背景、动作、运镜全部按视频本身反推，并把人物外貌发型妆容服装配饰、场景道具光线都用文字写清进提示词。每个不同动作单独成段（可细到0.5秒），头部视线、表情、左右臂、掌心手指、躯干腰胯、双腿双脚、重心、幅度节奏、头发衣摆摆动、道具位置逐项写清。用途：'+purpose+'。脸锁定不变，相似度100%。输出顺序固定：【细节拆解】（只供查看）、【逐秒时间轴】（只供查看）、【中文完整提示词】只一份、【英文完整提示词】中文版完整翻译。'+VIDEO_FULL_SPEC+extra);return}
 if(mode==='image'){copyText(IMAGE_REVERSE_FORMULA+'\n\n输出分四段：第一段【中文完整提示词】按上面公式写成完整中文正向提示词，结果按段落分开，段落之间不空行、每段单独一行，语言自然连贯，不要十段标题式拆解、不要多余解释，顺序固定为：第一段写人物外貌、脸型、五官、表情、发型、肤色；第二段写服装配饰细节；第三段写姿势动作手势；第四段写背景环境；第五段写构图比例、人物位置、机位、光线、色彩、摄影风格；最后一段不再带「镜头与画质：」标题，直接写等效焦距、景深、虚化、8K超高清、皮肤发丝面料质感等，中文段保留9:16、35mm、8K、T恤这类数字与单位原样写法，不要写九比十六、三十五毫米、八千级，除这类数字单位外不要混英文句子，六段之间不空行，不输出细节拆解、反向提示词、负面提示词及多余解释说明，不用抖音专区固定模板；第二段【中文精简提示词】根据中文完整版内容精简出来，段落顺序一致、明显更短，同样保留9:16、35mm、8K、T恤等数字单位原样，段间不空行；第三段【英文完整提示词】是中文完整版的完整英译，保持同样的六段结构、段落之间不空行每段单独一行，最后一段不带标题直接写焦距景深画质，英文段不要有中文；第四段【英文精简提示词】根据中文精简版翻译，英文段不要有中文。'+extra+imageExamplesText());return}
-try{await Promise.race([__refreshDemoPool(),new Promise(function(r){setTimeout(r,1500)})])}catch(e){}copyText('请按下面反推词识别我附上的图片所有细节，反推结果分两段：【中文完整提示词】照结果范文一整段、固定结构保留在中文段，整体关键词不要改变，只换识别到的姿势、发型、服装、背景、光线细节，中文段不要有英文字母；【英文完整提示词】是中文段的完整英译，英文段不要有中文。'+extra+'\n\n【反推词】\n'+($('tplBox').value||curTpl())+'\n\n【结果范文】\n'+curFan()+douyinExamplesText())}
+try{await Promise.race([__refreshDemoPool(),new Promise(function(r){setTimeout(r,1500)})])}catch(e){}copyText('请按下面反推词识别我附上的图片所有细节，反推结果分两段：【中文完整提示词】照结果范文一整段、固定结构保留在中文段，整体关键词不要改变，只换识别到的姿势、发型、服装、背景、光线细节，只要一份一整段、不要第二份完整提示词、不要负面混进正文，增加的摄影反推与8K直出固定内容自动生成进结果，AI、37D、8K、9:16、35mm、50mm、T恤、V领、1:1原样保留禁止转中文说法；【英文完整提示词】是中文一整段的完整英译，英文段不要有中文。'+extra+'\n\n【反推词】\n'+($('tplBox').value||curTpl())+'\n\n【结果范文】\n'+curFan()+douyinExamplesText())}
 let quotes=(function(){let saved=[];try{saved=JSON.parse(localStorage.getItem('quotes')||'[]')||[]}catch(e){}if(!Array.isArray(saved))saved=[];let merged=[];saved.concat(QUOTES0).forEach(function(q){if(q&&!merged.includes(q))merged.push(q)});try{localStorage.setItem('quotes',JSON.stringify(merged))}catch(e){}return merged})();
 let quoteView='lib';
 function qTodayStr(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
