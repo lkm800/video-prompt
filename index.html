@@ -3604,7 +3604,33 @@ mine.slice().reverse().forEach(function(p){if(window.__isSyncDeleted&&__isSyncDe
 // 公开提示词三方实时同步(2026-12-28用户定):空间/公版/APP共用云端存档mantledb custom-prompts键({items:[{id,title,text,textEn,kind,cover,refCover,aspect,date,time,author,ref}]});
 // 打开页面、每60秒、回到前台、进提示词库页签时同时拉云端键+仓库custom-prompts.json两个来源,合并进PROMPTS公开提示词分类,按id及>=98%相似去重(__demoSim),
 // 删除墓碑(__isSyncDeleted)不复活,作者统一@lkm800/video-prompt,计数动态更新(updSyncCounts/renderPrompts);任一来源失败保留现有不清空,另一来源照常合并。
-var CLOUD_CP_URL='https://mantledb.sh/v2/vp-visits-211686c5f9b3/custom-prompts';
+/* 公开提示词新协议(2026-12-30与空间逐字一致):旧云端vp-visits满1MB写403,空间13条写不进;
+   现16条新线路分片:主包vp-cp01/custom-prompts {shards:N,routes:[长度N,routes0恒vp-cp01],items,total:活条目数,updatedAt:ms},
+   分片custom-prompts-2..N每片{items},bin i默认routes[i%16]失败逐条换线成功记routes[i],每片UTF8<=49500,
+   分片先写主包最后写,清理旧分片,读回核实(含media);墓碑同包最多200 {id,deleted,fp,fp0,board,kind,t},
+   活条目text/textEn分开,media原样。读时再只读合并旧包及其分片,永不写旧包。 */
+var CP_ROUTES=['vp-cp01-9c227b9d','vp-cp02-1fe930b5','vp-cp03-48db676f','vp-cp04-0d32a842','vp-cp05-96e3c761','vp-cp06-9f69cce6','vp-cp07-c4d53a03','vp-cp08-7741fa29','vp-cp09-2bc73ebd','vp-cp10-013416cd','vp-cp11-397034d7','vp-cp12-260ea274','vp-cp13-291b84cb','vp-cp14-dc5ad868','vp-cp15-8c5a6a14','vp-cp16-1f4abdf3'];
+var CLOUD_CP_URL='https://mantledb.sh/v2/'+CP_ROUTES[0]+'/custom-prompts';
+var CP_OLD_URL='https://mantledb.sh/v2/vp-visits-211686c5f9b3/custom-prompts';
+var CP_BIN_MAX=49500;
+function cpRouteOk(r){return /^[A-Za-z0-9_-]{3,64}$/.test(String(r||''))}
+function cpUtf8Len(s){try{return unescape(encodeURIComponent(s)).length}catch(e){return String(s).length}}
+function cpNormTomb(m){if(!m||typeof m!=='object')return null;var board=m.board||m.kind||'';
+ return{id:String(m.id||''),deleted:true,fp:m.fp||'',fp0:m.fp0||'',board:board,kind:m.kind||board,t:+(m.t||m.time||m.deletedAt||0)||0}}
+function cpMergeTombs(list){var by={},out=[];
+ (list||[]).forEach(function(m){var tb=cpNormTomb(m);if(!tb||(!tb.id&&!tb.fp&&!tb.fp0))return;
+  var k=tb.id||tb.fp||tb.fp0,cur=by[k];
+  if(!cur){by[k]=tb;out.push(tb);return}
+  ['fp','fp0','board','kind'].forEach(function(f){if(!cur[f]&&tb[f])cur[f]=tb[f]});
+  if(tb.t>cur.t)cur.t=tb.t});
+ if(out.length>200){var keep=out.slice().sort(function(a,b){return b.t-a.t}).slice(0,200);
+  out=out.filter(function(tb){return keep.indexOf(tb)>=0})}
+ return out}
+function cpPendingTombs(){try{var a=JSON.parse(localStorage.getItem('cp_pending_tombs_v1')||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
+function cpSavePendingTombs(a){try{if(a&&a.length)localStorage.setItem('cp_pending_tombs_v1',JSON.stringify(cpMergeTombs(a)));
+ else localStorage.removeItem('cp_pending_tombs_v1')}catch(e){}}
+window.__cpQueueTombstone=function(m){var a=cpPendingTombs();a.push(m);cpSavePendingTombs(a)};
+window.__cpRoutes=CP_ROUTES.slice();
 var CP_AUTHOR='@lkm800/video-prompt';
 var _cpRefreshP=null,_cpPushP=null,_cpPushQueued=false;
 function cpTime(p){var t=+(p&&p.time)||0;if(t)return t;var d=Date.parse((p&&p.date)||'');return isNaN(d)?0:d}
@@ -3655,28 +3681,69 @@ function cpFetchJson(url,ms){
  var opts={cache:'no-store'};
  try{if(window.AbortController){ctl=new AbortController();opts.signal=ctl.signal}}catch(e){}
  var p=fetch(url,opts).then(function(r){
-  if(r.status===404&&url===CLOUD_CP_URL)return{items:[]};
+  if(r.status===404&&(url===CLOUD_CP_URL||url===CP_OLD_URL))return{items:[],__missing:true};
   if(!r.ok)throw new Error(r.status);
   return r.json();
  });
  var timeout=new Promise(function(_,rej){timer=setTimeout(function(){try{if(ctl)ctl.abort()}catch(e){}rej(new Error('timeout'))},ms||8000)});
  return Promise.race([p,timeout]).then(function(d){clearTimeout(timer);return d},function(e){clearTimeout(timer);throw e});
 }
-function cpCloudUrl(i){return CLOUD_CP_URL+(i>1?'-'+i:'')}
-function cpFetchCloud(){
- /* 分片协议与空间一致:{shards:N,items:[...]}主键含总数,其余custom-prompts-2..键{items};兼容旧{items} */
- return cpFetchJson(CLOUD_CP_URL,8000).then(function(d){
+function cpFetchPkg(mainUrl,baseRoute){
+ /* 读一个包:主包items + 按shards生成的分片;分片bin i走routes[i],缺失默认i%16(旧包无routes走旧命名空间);
+    兼容shards数组(旧格式分片键名)/旧{items};主包404记missing,分片失败记shardFail不假装读全 */
+ return cpFetchJson(mainUrl,8000).then(function(d){
+  if(d&&d.__missing)return{items:[],missing:true,shards:0,routes:[],shardFail:0,total:0};
   var items=Array.isArray(d)?d:(d&&Array.isArray(d.items)?d.items:null);
   if(!items)throw new Error('bad cloud format');
-  /* shards兼容两种格式:数字总数 / 分片键名数组(空间现有,如["custom-prompts-2"]) */
+  items=items.slice();
+  var routes=(d&&Array.isArray(d.routes))?d.routes:[];
   var shardUrls=[];
-  if(d&&Array.isArray(d.shards))shardUrls=d.shards.map(function(k){return 'https://mantledb.sh/v2/vp-visits-211686c5f9b3/'+k});
-  else{var shards=(d&&+d.shards)||1;for(var i=2;i<=shards;i++)shardUrls.push(cpCloudUrl(i))}
-  if(!shardUrls.length)return items;
-  var jobs=shardUrls.map(function(u){return cpFetchJson(u,8000).then(function(dd){return(dd&&Array.isArray(dd.items))?dd.items:[]},function(){return[]})});
-  return Promise.all(jobs).then(function(parts){parts.forEach(function(a){items=items.concat(a)});return items});
+  if(d&&Array.isArray(d.shards)){
+   d.shards.forEach(function(k,idx){var i=idx+1,key=String(k||'');
+    if(/^https?:\/\//.test(key)){shardUrls.push(key);return}
+    if(!/^[A-Za-z0-9_-]+$/.test(key))key='custom-prompts-'+(i+1);
+    var route=cpRouteOk(routes[i])?routes[i]:baseRoute;
+    shardUrls.push('https://mantledb.sh/v2/'+route+'/'+key)});
+  }else{
+   var shards=(d&&+d.shards)||1;
+   for(var i=1;i<shards;i++){
+    var route2=cpRouteOk(routes[i])?routes[i]:(baseRoute===CP_ROUTES[0]?CP_ROUTES[i%16]:baseRoute);
+    shardUrls.push('https://mantledb.sh/v2/'+route2+'/custom-prompts-'+(i+1));
+   }
+  }
+  var shardCount=(d&&Array.isArray(d.shards))?d.shards.length+1:((d&&+d.shards)||1);
+  var total=(d&&+d.total)||0;
+  if(!shardUrls.length)return{items:items,missing:false,shards:shardCount,routes:routes,shardFail:0,total:total};
+  var fail=0;
+  var jobs=shardUrls.map(function(u){return cpFetchJson(u,8000).then(function(dd){
+    var a=(dd&&Array.isArray(dd.items))?dd.items:(Array.isArray(dd)?dd:null);
+    if(!a){fail++;return[]}
+    return a;
+   },function(){fail++;return[]})});
+  return Promise.all(jobs).then(function(parts){
+   parts.forEach(function(a){items=items.concat(a)});
+   return{items:items,missing:false,shards:shardCount,routes:routes,shardFail:fail,total:total};
+  });
  });
 }
+function cpFetchCloud(){
+ /* 新包 + 旧包只读合并(新包在前,去重时新包优先,旧包补墓碑/旧条目);永不写旧包。
+    任一边主包失败另一边照常;两边都失败才抛。附带新包missing/分片失败/旧分片信息供写回把关。 */
+ var newP=cpFetchPkg(CLOUD_CP_URL,CP_ROUTES[0]).then(function(r){return{ok:true,r:r}},function(e){return{ok:false,e:e}});
+ var oldP=cpFetchPkg(CP_OLD_URL,'vp-visits-211686c5f9b3').then(function(r){return{ok:true,r:r}},function(e){return{ok:false,e:e}});
+ return Promise.all([newP,oldP]).then(function(rs){
+  if(!rs[0].ok&&!rs[1].ok)throw rs[0].e||new Error('cloud fetch failed');
+  var items=[];
+  if(rs[0].ok)items=items.concat(rs[0].r.items);
+  if(rs[1].ok)items=items.concat(rs[1].r.items);
+  items.__cpNewMissing=!!(rs[0].ok&&rs[0].r.missing);
+  items.__cpNewFail=!rs[0].ok;
+  items.__cpShardFail=(rs[0].ok?rs[0].r.shardFail:0)+(rs[1].ok?rs[1].r.shardFail:0);
+  items.__cpPrev=rs[0].ok?{shards:rs[0].r.shards||0,routes:(rs[0].r.routes||[]).slice()}:{shards:0,routes:[]};
+  return items;
+ });
+}
+window.__cpFetchCloudItems=cpFetchCloud;
 var CP_REPO_URLS=['custom-prompts.json','https://lkm800.github.io/video-prompt/custom-prompts.json','https://raw.githubusercontent.com/lkm800/video-prompt/main/custom-prompts.json','https://cdn.jsdelivr.net/gh/lkm800/video-prompt@main/custom-prompts.json'];
 function cpFetchRepoOne(url){
  return cpFetchJson(url+'?t='+Date.now(),8000).then(function(arr){
@@ -3726,9 +3793,28 @@ window.__refreshPublicPrompts=function(){
 // GET失败不POST(防覆盖云端已有),整体失败只记待重试标记静默下次重试,不阻塞本地使用、不弹窗报错。
 function cpSerialize(p){
  var np=norm(p);
- var out={id:np.id,title:np.title,text:np.text,textEn:np.textEn||'',kind:np.kind,cover:np.cover||'',refCover:np.refCover||'',aspect:np.aspect||'',date:np.date||'',time:cpTime(np),author:CP_AUTHOR,ref:!!np.ref};
- var _m=mediaForSync(np.media);if(Object.keys(_m).length)out.media=_m;
- if(np.frameSheet)out.frameSheet=np.frameSheet;
+ var out={};
+ Object.keys(p||{}).forEach(function(k){
+  if(['src','cat','chars','videoLocal','deleted'].indexOf(k)<0)out[k]=p[k]});
+ out.id=np.id;out.title=np.title;out.text=np.text;out.textEn=np.textEn||'';out.kind=np.kind;
+ out.cover=np.cover||'';out.refCover=np.refCover||'';out.aspect=np.aspect||'';out.date=np.date||'';
+ out.time=cpTime(np);out.author=CP_AUTHOR;out.ref=!!np.ref;
+ if(np.frameSheet)out.frameSheet=np.frameSheet;else delete out.frameSheet;
+ if(np.video)out.video=np.video;else delete out.video;
+ /* text/textEn分开:正文混排英文段且textEn为空时拆开存,不混在一个字段 */
+ if(!out.textEn&&window.__splitPromptLang){try{
+  var sp=__splitPromptLang({text:out.text,textEn:''});
+  if(sp&&sp.en&&sp.zh&&sp.zh!==out.text){out.text=sp.zh;out.textEn=sp.en}
+ }catch(e){}}
+ /* media原样:原描述符字段全保留,只剔除还没传完的pending角色;本机合并补进来的角色再补上 */
+ var media={},hasMedia=false;
+ if(p&&p.media&&typeof p.media==='object'){
+  Object.keys(p.media).forEach(function(role){var d=p.media[role];
+   if(d&&typeof d==='object'&&!mediaIsPendingDesc(d)){media[role]=d;hasMedia=true}});
+ }
+ var _m=mediaForSync(np.media);
+ Object.keys(_m).forEach(function(role){if(!media[role]){media[role]=_m[role];hasMedia=true}});
+ if(hasMedia)out.media=media;else delete out.media;
  return out;
 }
 function cpDedupeItems(items){
@@ -3743,11 +3829,70 @@ function cpDedupeItems(items){
  });
  return out;
 }
+function cpBinItems(items){
+ /* 每片UTF8<=49500;bin0预留shards/routes/total/updatedAt开销(routes随片数增长,2500够约100片) */
+ var bins=[[]],sizes=[2500];
+ (items||[]).forEach(function(it){
+  var n=cpUtf8Len(JSON.stringify(it))+1;
+  if(sizes[sizes.length-1]+n>CP_BIN_MAX&&bins[bins.length-1].length){bins.push([]);sizes.push(16)}
+  bins[bins.length-1].push(it);sizes[sizes.length-1]+=n;
+ });
+ return bins;
+}
+function cpWriteBin(i,bodyObj,routes){
+ /* bin0主包恒vp-cp01;分片bin i默认routes[i%16],失败逐条换线(16条轮一圈),成功记routes[i] */
+ var body=JSON.stringify(bodyObj);
+ if(cpUtf8Len(body)>CP_BIN_MAX)return Promise.reject(new Error('bin '+i+' too large '+cpUtf8Len(body)));
+ var key=i===0?'custom-prompts':'custom-prompts-'+(i+1);
+ var order=[];
+ if(i===0)order=[CP_ROUTES[0]];
+ else for(var k=0;k<16;k++)order.push(CP_ROUTES[(i+k)%16]);
+ var idx=0;
+ function attempt(){
+  var route=order[idx];
+  return syncFetch8('https://mantledb.sh/v2/'+route+'/'+key,
+   {method:'POST',headers:{'Content-Type':'application/json'},body:body})
+   .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);routes[i]=route;return true})
+   .catch(function(e){idx++;if(idx<order.length)return attempt();throw e});
+ }
+ return attempt();
+}
+function cpCleanupOldShards(prev,routes){
+ /* 清理旧分片:上一包分片位置与本次不同/已超出本次片数的,逐个DELETE腾空间;
+    本次刚写的位置绝不删;旧包(vp-visits)永不写,连清理也不碰 */
+ var targets={},jobs=[];
+ var prevShards=(prev&&prev.shards)||0,prevRoutes=(prev&&prev.routes)||[];
+ for(var i=1;i<prevShards;i++){
+  var cands=[cpRouteOk(prevRoutes[i])?prevRoutes[i]:CP_ROUTES[i%16],CP_ROUTES[i%16],CP_ROUTES[0]];
+  cands.forEach(function(route){
+   if(i<routes.length&&routes[i]===route)return;
+   targets[route+'/custom-prompts-'+(i+1)]=1;
+  });
+ }
+ Object.keys(targets).forEach(function(path){
+  jobs.push(syncFetch8('https://mantledb.sh/v2/'+path,{method:'DELETE'})
+   .then(function(){return true},function(){return false}));
+ });
+ return Promise.all(jobs);
+}
+function cpCanon(v){
+ if(Array.isArray(v))return '['+v.map(cpCanon).join(',')+']';
+ if(v&&typeof v==='object')return '{'+Object.keys(v).sort().map(function(k){
+  return JSON.stringify(k)+':'+cpCanon(v[k])}).join(',')+'}';
+ return JSON.stringify(v);
+}
 function cpPushCloud(){
  if(_cpPushP){_cpPushQueued=true;return _cpPushP}
  if(!window.fetch){cpSetPending(true);return Promise.resolve(false)}
  _cpPushP=(window.__syncDeleteRefresh?__syncDeleteRefresh():Promise.resolve(false)).then(function(){return cpFetchCloud()}).then(function(cloudItems){
-  var markers=(cloudItems||[]).filter(function(p){return p&&p.deleted});
+  /* 新主包还没被空间补写出来(404)时不抢写:13条只在用户手机空间,先写主包会挡住空间补写;
+     记待重试,空间打开补写后下次同步自动合并写回。分片没读全也不写,防覆盖丢条目。 */
+  if(cloudItems.__cpNewMissing)throw new Error('new cloud main not written yet');
+  if(cloudItems.__cpNewFail)throw new Error('new cloud main fetch failed');
+  if(cloudItems.__cpShardFail)throw new Error('cloud shard fetch incomplete');
+  var prev=cloudItems.__cpPrev||{shards:0,routes:[]};
+  var pendingTombs=cpPendingTombs();
+  var markers=cpMergeTombs((cloudItems||[]).filter(function(p){return p&&p.deleted}).concat(pendingTombs));
   var cloud=cpDedupeItems(cloudItems);
   var local=cpDedupeItems(load());
   var fresh=[];
@@ -3756,30 +3901,47 @@ function cpPushCloud(){
    for(var k=0;k<cloud.length;k++){if(cloud[k].id===it.id){dup=cloud[k];sameId=true;break}if(cpSimDup(cloud[k],it.text)){dup=cloud[k];break}}
    if(!dup){fresh.push(it);return}
    cpFillMissing(dup,it);
-   if(sameId){dup.kind=it.kind;if(it.title)dup.title=it.title;if(it.text)dup.text=it.text;if(it.cover)dup.cover=it.cover;if(it.refCover)dup.refCover=it.refCover;mergeMedia(dup,it);if(it.time>dup.time)dup.time=it.time}
+   if(sameId){dup.kind=it.kind;if(it.title)dup.title=it.title;if(it.text)dup.text=it.text;
+    if(it.textEn)dup.textEn=it.textEn;if(it.cover)dup.cover=it.cover;if(it.refCover)dup.refCover=it.refCover;
+    mergeMedia(dup,it);if(it.media&&!dup.media)dup.media=it.media;if(it.time>dup.time)dup.time=it.time}
   });
-  /* 顺云端现有顺序插新条目:云端旧到新就追加新条目(旧到新),新到旧/无time就新条目在前 */
   var ascending=cloud.length>1&&cpTime(cloud[0])>0&&cpTime(cloud[cloud.length-1])>cpTime(cloud[0]);
-  var merged=ascending?cloud.concat(fresh.slice().reverse()):fresh.concat(cloud);
-  merged=merged.concat(markers); /* 云端墓碑标记原样保留,不因写回丢失 */
-  /* 分片写:每片JSON<50KB(云端单包约64KB上限),主键带shards总数,写后读回核实条数 */
-  var chunks=[[]],sizes=[64];
-  merged.forEach(function(it){
-   var n=JSON.stringify(it).length+1;
-   try{n=unescape(encodeURIComponent(JSON.stringify(it))).length+1}catch(e){}
-   if(sizes[sizes.length-1]+n>50000&&chunks[chunks.length-1].length){chunks.push([]);sizes.push(64)}
-   chunks[chunks.length-1].push(it);sizes[sizes.length-1]+=n;
+  var mergedLive=ascending?cloud.concat(fresh.slice().reverse()):fresh.concat(cloud);
+  mergedLive=cpDedupeItems(mergedLive);
+  var allItems=mergedLive.concat(markers); /* 墓碑同包,最多200 */
+  var bins=cpBinItems(allItems);
+  var routes=new Array(bins.length);routes[0]=CP_ROUTES[0];
+  var chain=Promise.resolve();
+  bins.forEach(function(chunk,idx){
+   if(idx===0)return;
+   chain=chain.then(function(){return cpWriteBin(idx,{items:chunk},routes)});
   });
-  var chain=Promise.resolve();chunks.forEach(function(chunk,idx){chain=chain.then(function(){
-   var shardNames=[];for(var si=2;si<=chunks.length;si++)shardNames.push('custom-prompts-'+si);
-   var body=idx===0?{shards:shardNames,total:merged.length,updatedAt:Date.now(),items:chunk}:{items:chunk};
-   return syncFetch8(cpCloudUrl(idx+1),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
-    .then(function(r){return r.ok},function(){return false});
-  })});
-  return chain.then(function(){return cpFetchCloud()}).then(function(back){
-   var backItems=cpDedupeItems(back);
-   var want=cpDedupeItems(merged);
-   if(backItems.length<want.length)throw new Error('readback '+backItems.length+'<'+want.length);
+  return chain.then(function(){
+   for(var i=0;i<bins.length;i++)if(!routes[i])routes[i]=CP_ROUTES[i%16];
+   routes[0]=CP_ROUTES[0];
+   /* 分片先写、主包最后写:主包{shards:N,routes:长度N,items,total:活条目数,updatedAt:ms} */
+   return cpWriteBin(0,{shards:bins.length,routes:routes,total:mergedLive.length,
+    updatedAt:Date.now(),items:bins[0]},routes);
+  }).then(function(){
+   return cpCleanupOldShards(prev,routes);
+  }).then(function(){
+   /* 读回核实:活条目id全在、media原样、墓碑全在,才算写成功 */
+   return cpFetchPkg(CLOUD_CP_URL,CP_ROUTES[0]);
+  }).then(function(back){
+   if(back.missing||back.shardFail)throw new Error('readback incomplete');
+   var backLive={},backTomb={};
+   back.items.forEach(function(x){if(!x)return;
+    if(x.deleted){if(x.id)backTomb[x.id]=x}else if(x.id)backLive[x.id]=x});
+   mergedLive.forEach(function(it){
+    var b=backLive[it.id];
+    if(!b)throw new Error('readback missing '+it.id);
+    if(it.media&&cpCanon(b.media||null)!==cpCanon(it.media))
+     throw new Error('readback media mismatch '+it.id);
+   });
+   markers.forEach(function(m){if(m.id&&!backTomb[m.id])throw new Error('readback tomb missing '+m.id)});
+   var remain=cpPendingTombs().filter(function(m){
+    return !pendingTombs.some(function(q){return q.id===m.id&&+(q.t||0)===+(m.t||0)})});
+   cpSavePendingTombs(remain);
    return true;
   });
  }).then(function(ok){cpSetPending(false);window.__cpRetry8=0;return ok})
@@ -5895,7 +6057,10 @@ function renderPromptsAdmin(){
   $('admPList').querySelectorAll('[data-del]').forEach(function(b){b.onclick=function(){
    var p=list.filter(function(x){return x.id===b.dataset.del})[0];if(!p)return;
    if(!confirm('删除「'+(p.title||'未命名')+'」？空间、公版、软件版会同步删除。'))return;
-   writeTombstone(tombFor(p.id,p.text,p.kind||'')).then(function(){
+   var _marker=tombFor(p.id,p.text,p.kind||'');
+   writeTombstone(_marker).then(function(){
+    try{if(window.__cpQueueTombstone)__cpQueueTombstone(_marker);
+     if(window.__pushPublicPromptsCloud)__pushPublicPromptsCloud()}catch(e){}
     var local=lsGet('lib_custom_v1',[]).filter(function(x){return x.id!==p.id});lsSet('lib_custom_v1',local);
     if(window.PROMPTS){var i=PROMPTS.indexOf(p);if(i>=0)PROMPTS.splice(i,1)}
     try{renderPrompts()}catch(e){}toastA('已删除并同步');render();
@@ -6812,7 +6977,7 @@ function renderSyncAdmin(){
   });
  };
  Promise.all([
-  getJson(BASE+'custom-prompts').catch(function(){return null}),
+  (window.__cpFetchCloudItems?__cpFetchCloudItems():getJson('https://mantledb.sh/v2/vp-cp01-9c227b9d/custom-prompts')).catch(function(){return null}),
   getJson(BASE+'douyin-examples').catch(function(){return null}),
   getJson(QUOTES_URL).catch(function(){return null}),
   getJson(BASE+'feedback').catch(function(){return null}),
