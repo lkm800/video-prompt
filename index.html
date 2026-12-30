@@ -3228,7 +3228,8 @@ function save(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){toast(
    已传分片进度存本机,失败重试只补没传完的分片(断点续传,不整包重来);下载按分片所在线路优先、其余线路逐条找,
    仓库原文件另有 Pages/raw/jsDelivr 三条下载线路。旧描述符无 routes 时仍走原线路下载兼容。 */
 var MEDIA_BASE='https://mantledb.sh/v2/vp-visits-211686c5f9b3/';
-var MEDIA_ROUTES=['vp-m01-fac3d6ee','vp-m02-14046735','vp-m03-b025969d','vp-m04-f4755817','vp-m05-e933e469','vp-m06-769d1e89','vp-m07-75e165e7','vp-m08-3d957bda','vp-m09-38f4a28e','vp-m10-c56b4f4c','vp-m11-ff46a5d3','vp-m12-2ebc29ec','vp-m13-2796ac61','vp-m14-c96e80d9','vp-m15-d3c8822b','vp-m16-5c5e94b2'];
+var MEDIA_ROUTES=['vp-n01-175f0ebe', 'vp-n02-e95a3934', 'vp-n03-0a68e907', 'vp-n04-5b9c569c', 'vp-n05-662b749a', 'vp-n06-2a7c6c17', 'vp-n07-7f217ace', 'vp-n08-f42512ea', 'vp-n09-395c2f41', 'vp-n10-c89f3f60', 'vp-n11-960a5ae0', 'vp-n12-d4b0fffc', 'vp-n13-3c8a30c0', 'vp-n14-6152c75a', 'vp-n15-54d2ca6f', 'vp-n16-a642dfcd', 'vp-n17-a60e2131', 'vp-n18-81f21efa', 'vp-n19-fa352167', 'vp-n20-83224b57', 'vp-n21-40f845cf', 'vp-n22-fa19bf37', 'vp-n23-232bba36', 'vp-n24-eb68bc0d', 'vp-n25-17c3b5c6', 'vp-n26-737b63e8', 'vp-n27-601252d1', 'vp-n28-54430a2e', 'vp-n29-97cbf281', 'vp-n30-08331f26', 'vp-n31-418a58a0', 'vp-n32-690f258a', 'vp-m01-fac3d6ee', 'vp-m02-14046735', 'vp-m03-b025969d', 'vp-m04-f4755817', 'vp-m05-e933e469', 'vp-m06-769d1e89', 'vp-m07-75e165e7', 'vp-m08-3d957bda', 'vp-m09-38f4a28e', 'vp-m10-c56b4f4c', 'vp-m11-ff46a5d3', 'vp-m12-2ebc29ec', 'vp-m13-2796ac61', 'vp-m14-c96e80d9', 'vp-m15-d3c8822b', 'vp-m16-5c5e94b2'];
+var MEDIA_NEW_ROUTES=['vp-n01-175f0ebe', 'vp-n02-e95a3934', 'vp-n03-0a68e907', 'vp-n04-5b9c569c', 'vp-n05-662b749a', 'vp-n06-2a7c6c17', 'vp-n07-7f217ace', 'vp-n08-f42512ea', 'vp-n09-395c2f41', 'vp-n10-c89f3f60', 'vp-n11-960a5ae0', 'vp-n12-d4b0fffc', 'vp-n13-3c8a30c0', 'vp-n14-6152c75a', 'vp-n15-54d2ca6f', 'vp-n16-a642dfcd', 'vp-n17-a60e2131', 'vp-n18-81f21efa', 'vp-n19-fa352167', 'vp-n20-83224b57', 'vp-n21-40f845cf', 'vp-n22-fa19bf37', 'vp-n23-232bba36', 'vp-n24-eb68bc0d', 'vp-n25-17c3b5c6', 'vp-n26-737b63e8', 'vp-n27-601252d1', 'vp-n28-54430a2e', 'vp-n29-97cbf281', 'vp-n30-08331f26', 'vp-n31-418a58a0', 'vp-n32-690f258a'];
 function mediaRouteBase(name){return 'https://mantledb.sh/v2/'+name+'/'}
 function mediaDescRoutes(desc){
  var r=(desc&&Array.isArray(desc.routes))?desc.routes.filter(function(n){return /^[A-Za-z0-9_-]{3,64}$/.test(String(n))}):[];
@@ -3237,8 +3238,8 @@ function mediaDescRoutes(desc){
 function mediaChunkOrder(desc,i){
  var routes=mediaDescRoutes(desc);
  if(!routes)return [MEDIA_BASE];
- var seed=Math.abs(+desc.seed||0),start=(seed+i)%routes.length,out=[];
- for(var k=0;k<routes.length;k++)out.push(mediaRouteBase(routes[(start+k)%routes.length]));
+ var seed=Math.abs(+desc.seed||0),fresh=routes.filter(function(n){return MEDIA_NEW_ROUTES.indexOf(n)>=0}),rest=routes.filter(function(n){return MEDIA_NEW_ROUTES.indexOf(n)<0}),ordered=fresh.concat(rest),start=ordered.length?(seed+i)%Math.max(1,fresh.length||ordered.length):0,out=[];
+ for(var k=0;k<ordered.length;k++)out.push(mediaRouteBase(ordered[(start+k)%ordered.length]));
  out.push(MEDIA_BASE);
  return out;
 }
@@ -3250,7 +3251,7 @@ function mediaMetaOrder(desc){
  return out;
 }
 function mediaUpgradeDesc(desc){
- if(desc&&!mediaDescRoutes(desc)){desc.v=2;desc.chunkSize=+desc.chunkSize||30000;desc.routes=MEDIA_ROUTES.slice();desc.seed=Math.floor(Math.random()*MEDIA_ROUTES.length)}
+ if(desc){var r=mediaDescRoutes(desc)||[];var missing=MEDIA_NEW_ROUTES.filter(function(n){return r.indexOf(n)<0});if(missing.length){desc.v=2;desc.chunkSize=+desc.chunkSize||30000;desc.routes=missing.concat(r);if(!desc.seed)desc.seed=Math.floor(Math.random()*MEDIA_NEW_ROUTES.length)}}
  return desc;
 }
 var MEDIA_ROLES=['cover','ref','video','sheet']; /* sheet=整张帧率参考图(2026-12-30用户定):与原图/原视频同一分片/多线路/8秒切线路通道同步,描述符随条目 media.sheet 走 */
@@ -3365,13 +3366,14 @@ function mediaGetChunk(desc,i){
    return mediaB64ToBytes(j.d)})})});
  return chain;
 }
+var _mediaBad={};
 function mediaPutChunk(desc,i,d){
- var bases=mediaChunkOrder(desc,i),chain=Promise.reject(new Error('chunk')),lastErr=null;
+ var bases=mediaChunkOrder(desc,i).filter(function(b){return !(_mediaBad[b]>Date.now())});if(!bases.length)bases=mediaChunkOrder(desc,i);chain=Promise.reject(new Error('chunk')),lastErr=null;
  bases.forEach(function(base){chain=chain.catch(function(e){
   if(e&&e.__mediaOk)throw e;
   return mediaFetchRetry(base+desc.key+'-'+i,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({d:d})},2)
    .then(function(){var ok=new Error('ok');ok.__mediaOk=true;throw ok},
-         function(err){lastErr=err;throw err})})});
+         function(err){lastErr=err;if(err&&(err.status===403||err.status===413||err.status===429))_mediaBad[base]=Date.now()+600000;throw err})})});
  return chain.then(function(){throw lastErr||new Error('分片写入失败')},
   function(e){if(e&&e.__mediaOk)return true;throw lastErr||e});
 }
@@ -3491,9 +3493,9 @@ function persistMediaLocal(p){
 function queueMedia(entry,role,file){
  if(!entry||!file||!file.size)return Promise.resolve(false);
  return mediaSha256(file).then(function(hash){
-  var desc={v:2,key:mediaKey(entry.id,role),chunks:Math.ceil(file.size/45000),size:file.size,
-   type:file.type||'',name:file.name||'',hash:hash||'',url:'',chunkSize:45000,
-   routes:MEDIA_ROUTES.slice(),seed:Math.floor(Math.random()*MEDIA_ROUTES.length)};
+  var desc={v:2,key:mediaKey(entry.id,role),chunks:Math.ceil(file.size/30000),size:file.size,
+   type:file.type||'',name:file.name||'',hash:hash||'',url:'',chunkSize:30000,
+   routes:MEDIA_NEW_ROUTES.slice(),seed:Math.floor(Math.random()*MEDIA_NEW_ROUTES.length)};
   if(!entry.media||typeof entry.media!=='object')entry.media={};
   entry.media[role]=desc;
   var q=mediaQueue().filter(function(x){return x.key!==desc.key});
@@ -3538,7 +3540,7 @@ function processMediaQueue(){
     }).catch(function(e){
      anyFail=true;
      var doneN=mediaDoneLoad(desc.key,desc).length;
-     mediaStatus(MEDIA_LABEL[item.role]+'同步还没完成（'+((e&&e.message)||'网络')+'），已传 '+doneN+'/'+desc.chunks+' 分片保留不重来，8秒后自动换下一个继续同步（不用确认）');
+     mediaStatus(MEDIA_LABEL[item.role]+'同步还没完成（'+(((e&&e.status===403)?'线路已满，已自动换新线路':(e&&e.message))||'网络')+'），已传 '+doneN+'/'+desc.chunks+' 分片保留不重来，8秒后自动换下一个继续同步（不用确认）');
     });
    });
   });
