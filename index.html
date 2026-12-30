@@ -13,7 +13,7 @@ textarea{min-height:90px}.row{display:flex;gap:6px;flex-wrap:wrap}.row button{fl
 .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:8px}@media(max-width:380px){.pgrid{gap:7px}}
 .pcard{background:#fffdf4;border:1px solid #e3c87e;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
 .pthumb{position:relative;aspect-ratio:4/5;background:linear-gradient(150deg,#f7e3ac,#e9c877);overflow:hidden}
-.pthumb img{width:100%;height:100%;object-fit:cover;display:block}
+.pthumb{cursor:pointer}.pthumb img{width:100%;height:100%;object-fit:contain;background:#f7e8c3;display:block;position:relative}
 .pthumb .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#9a6414;font-size:34px}
 .pthumb .ph small{font-size:12px}
 .pbadge{position:absolute;background:rgba(30,20,8,.78);color:#fff;border-radius:99px;padding:3px 9px;font-size:12px;line-height:1.4}
@@ -1705,6 +1705,96 @@ document.querySelectorAll('.src').forEach(b=>b.onclick=()=>{document.querySelect
 function esc(s){return (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 /* 图片卡片照空间(2026-12-28):成图/原帖/分类/作者统一口径;图片条目的 video 字段存的是成图图片URL,不是视频 */
 window.__chengtuSrc=function(p){if(!p||p.kind!=='image')return '';var v=p.video||'';if(/\.(mp4|mov|webm|m4v)(\?|#|$)/i.test(v))v='';return p.cover||v||p.thumb||''};
+/* 卡片封面(2026-12-30修):优先 thumb/cover 直接图;无直接图用 media.cover 描述符走 mediaDownload 分片下载异步填充(缓存复用/失败保留占位重试);contain 完整显示不裁头,奶黄底;点封面图片看原图/视频进详情 */
+window.__cardCoverCache=window.__cardCoverCache||{};
+window.__cardCoverFail=window.__cardCoverFail||{};
+window.__cardCoverQueued=window.__cardCoverQueued||{};
+window.__cardCoverQueue=window.__cardCoverQueue||[];
+window.__cardCoverActive=window.__cardCoverActive||0;
+window.__cardCoverDirect=function(p){if(!p)return '';var v=p.thumb||p.cover||'';if(typeof v!=='string')v='';if(!v&&p.kind==='image')v=window.__chengtuSrc(p)||'';return v};
+window.__cardThumbHtml=function(p,i){
+ var desc=(p&&p.media&&p.media.cover&&p.media.cover.key)?p.media.cover:null;
+ var src=window.__cardCoverDirect(p)||(desc?window.__cardCoverCache[desc.key]||'':'');
+ var ph='<div class="ph">'+iconSvg(p.kind==='image'?'image':'rev','')+'<small>'+(desc&&!src?'封面加载中…':(p.kind==='image'?'图片提示词':'视频提示词'))+'</small></div>';
+ if(src)return ph+'<img class="cardcover" loading="lazy" src="'+esc(src)+'" alt="'+esc(p.title)+'" data-cover-idx="'+i+'"'+(desc?' data-cover-key="'+esc(desc.key)+'"':'')+' onerror="window.__cardCoverImgError&&__cardCoverImgError(this,'+i+')">';
+ if(desc)return ph+'<img class="cardcover" alt="'+esc(p.title)+'" data-cover-idx="'+i+'" data-cover-key="'+esc(desc.key)+'" style="display:none" onerror="window.__cardCoverImgError&&__cardCoverImgError(this,'+i+')">';
+ return ph;
+};
+window.__cardCoverApply=function(key,url){
+ window.__cardCoverCache[key]=url;delete window.__cardCoverFail[key];
+ document.querySelectorAll('#pList .pthumb img.cardcover[data-cover-key]').forEach(function(img){
+  if(img.getAttribute('data-cover-key')!==key)return;
+  img.src=url;img.style.display='block';
+ });
+};
+window.__cardCoverPump=function(){
+ while(window.__cardCoverActive<3&&window.__cardCoverQueue.length){
+  var item=window.__cardCoverQueue.shift();delete window.__cardCoverQueued[item.key];
+  if(window.__cardCoverCache[item.key]){window.__cardCoverApply(item.key,window.__cardCoverCache[item.key]);continue}
+  if(!(window.__media&&window.__media.objectUrl)){window.__cardCoverQueue.unshift(item);window.__cardCoverQueued[item.key]=1;setTimeout(function(){window.__cardCoverPump()},800);return}
+  window.__cardCoverActive++;
+  (function(it){
+   window.__media.objectUrl(it.desc).then(function(url){
+    window.__cardCoverActive--;window.__cardCoverApply(it.key,url);window.__cardCoverPump();
+   }).catch(function(){
+    window.__cardCoverActive--;window.__cardCoverFail[it.key]=Date.now();
+    document.querySelectorAll('#pList .pthumb img.cardcover[data-cover-key]').forEach(function(img){
+     if(img.getAttribute('data-cover-key')!==it.key)return;
+     img.removeAttribute('src');img.style.display='none';
+     var sm=img.parentElement&&img.parentElement.querySelector('.ph small');
+     var pp=PROMPTS[+img.getAttribute('data-cover-idx')];
+     if(sm)sm.textContent=(pp&&pp.kind==='image')?'图片提示词':'视频提示词';
+    });
+    setTimeout(function(){if(window.__hydrateCardCovers)window.__hydrateCardCovers()},15000);
+    window.__cardCoverPump();
+   });
+  })(item);
+ }
+};
+window.__cardCoverLoad=function(img){
+ var key=img.getAttribute('data-cover-key');if(!key)return;
+ if(window.__cardCoverCache[key]){img.src=window.__cardCoverCache[key];img.style.display='block';return}
+ var failedAt=window.__cardCoverFail[key]||0;
+ if(failedAt&&Date.now()-failedAt<15000){setTimeout(function(){if(window.__hydrateCardCovers)window.__hydrateCardCovers()},15000-(Date.now()-failedAt)+100);return}
+ if(window.__cardCoverQueued[key])return;
+ var p=PROMPTS[+img.getAttribute('data-cover-idx')];
+ var desc=p&&p.media&&p.media.cover;
+ if(!desc||desc.key!==key){
+  desc=null;
+  for(var j=0;j<PROMPTS.length;j++){var d=PROMPTS[j]&&PROMPTS[j].media&&PROMPTS[j].media.cover;if(d&&d.key===key){desc=d;break}}
+ }
+ if(!desc)return;
+ window.__cardCoverQueued[key]=1;window.__cardCoverQueue.push({key:key,desc:desc});
+ window.__cardCoverPump();
+};
+window.__hydrateCardCovers=function(){
+ var imgs=[].slice.call(document.querySelectorAll('#pList .pthumb img.cardcover[data-cover-key]')).filter(function(img){return !img.getAttribute('src')});
+ if(!imgs.length)return;
+ if(window.IntersectionObserver){
+  if(!window.__cardCoverObserver){
+   window.__cardCoverObserver=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){if(en.isIntersecting){window.__cardCoverObserver.unobserve(en.target);window.__cardCoverLoad(en.target)}});
+   },{rootMargin:'400px 0px'});
+  }
+  window.__cardCoverObserver.disconnect();
+  imgs.forEach(function(img){window.__cardCoverObserver.observe(img)});
+ }else{
+  imgs.forEach(function(img){window.__cardCoverLoad(img)});
+ }
+};
+window.__cardCoverImgError=function(img,i){
+ var failedSrc=img.getAttribute('src')||'';
+ var key=img.getAttribute('data-cover-key')||'';
+ img.removeAttribute('src');img.style.display='none';
+ if(key&&window.__cardCoverCache[key]===failedSrc){delete window.__cardCoverCache[key];window.__cardCoverFail[key]=Date.now();setTimeout(function(){if(window.__hydrateCardCovers)window.__hydrateCardCovers()},15000);return}
+ var p=PROMPTS[i];var desc=p&&p.media&&p.media.cover;
+ if(desc&&desc.key){img.setAttribute('data-cover-key',desc.key);var sm=img.parentElement&&img.parentElement.querySelector('.ph small');if(sm)sm.textContent='封面加载中…';window.__cardCoverLoad(img)}
+};
+window.__cardCoverClick=function(ev,i){
+ var p=PROMPTS[i];if(!p)return;
+ if(p.kind==='image'&&((p.media&&p.media.cover)||window.__chengtuSrc(p))){window.openChengtu(i);return}
+ if(window.showFull)window.showFull(i);
+};
 window.__realPostUrl=function(p){var u=(p&&p.url)||'';if(!u||/custom-prompts\.json/.test(u))return '';if((p.src==='lkm800'||p.src==='我的添加')&&/github\.com\/lkm800\/video-prompt/.test(u))return '';return u};
 window.__catLabel=function(p){if(p&&(p.src==='lkm800'||p.src==='我的添加')&&p.kind==='image')return '公开提示词 · 图片写真';return (p&&p.cat)||''};
 window.__authorName=function(a){a=(a||'').trim();if(!a||a==='奶盖超萌'||a==='@奶盖超萌'||a==='lkm800/video-prompt'||a==='@lkm800/video-prompt')return '@lkm800/video-prompt';return a.charAt(0)==='@'?a:'@'+a};
@@ -1714,9 +1804,9 @@ function renderPrompts(){let k=$('pSearch').value.toLowerCase();let list=PROMPTS
 $('libCount').textContent='全部提示词 显示 '+list.length+' / '+PROMPTS.length+' 条';
 $('pList').innerHTML='<div class="pgrid">'+list.slice(0,80).map(p=>{let i=PROMPTS.indexOf(p);
 let top=[p.seconds?p.seconds+' 秒':'',p.aspect||''].filter(Boolean).join(' · ');
-let thumb=p.thumb?`<img loading="lazy" src="${p.thumb}" alt="${esc(p.title)}">`:`<div class="ph">${iconSvg(p.kind==='image'?'image':'rev','')}<small>${p.kind==='image'?'图片提示词':'视频提示词'}</small></div>`;
+let thumb=window.__cardThumbHtml(p,i);
 let prev=esc((p.text||'').replace(/\*\*/g,'').replace(/\s+/g,' ').slice(0,110));
-return `<div class="pcard"><div class="pthumb">${thumb}${top?`<span class="pbadge tl">${esc(top)}</span>`:''}${p.kind==='image'?'<span class="pbadge img">图片</span>':((p.video||p.videoLocal||(p.media&&p.media.video))?'<span class="pplay">▶</span>':'')}${p.ref?'<span class="pbadge ref">需参考图</span>':''}</div><div class="pbody"><span class="badge src-${p.src}">${(p.src==='lkm800'||p.src==='我的添加')?'lkm800/video-prompt':p.src}</span><div class="muted">${esc(__catLabel(p))}${(p.id&&p.src!=='lkm800'&&p.src!=='我的添加')?' · '+esc(p.id):''}</div><b class="ptitle">${esc(p.title)}</b>${(p.author||p.date)?`<div class="muted">${esc(__authorLabel(p))}</div>`:''}<div class="muted">${(p.textEn||'').trim()?'中英双语':'中文'} ${p.chars||(p.text||'').length} 字</div><p class="pprev">${prev}…</p><button class="on copybtn" onclick="copyText(PROMPTS[${i}].text)">⧉ 复制提示词</button><div class="row"><button onclick="showFull(${i})">看全文</button>${__realPostUrl(p)?`<button onclick="window.open(__realPostUrl(PROMPTS[${i}]),'_blank')">原帖 ↗</button>`:''}${p.kind==='image'?(__chengtuSrc(p)?`<button onclick="openChengtu(${i})">成图 ↗</button>`:''):((p.video||p.videoLocal||(p.media&&p.media.video))?`<button onclick="showFull(${i})">播放视频</button>`:'')}</div></div></div>`}).join('')+'</div>'+(list.length>80?'<p class="muted">只显示前80条，搜索缩小范围</p>':'')}
+return `<div class="pcard"><div class="pthumb" onclick="window.__cardCoverClick&&__cardCoverClick(event,${i})" title="点封面看原图/详情">${thumb}${top?`<span class="pbadge tl">${esc(top)}</span>`:''}${p.kind==='image'?'<span class="pbadge img">图片</span>':((p.video||p.videoLocal||(p.media&&p.media.video))?'<span class="pplay">▶</span>':'')}${p.ref?'<span class="pbadge ref">需参考图</span>':''}</div><div class="pbody"><span class="badge src-${p.src}">${(p.src==='lkm800'||p.src==='我的添加')?'lkm800/video-prompt':p.src}</span><div class="muted">${esc(__catLabel(p))}${(p.id&&p.src!=='lkm800'&&p.src!=='我的添加')?' · '+esc(p.id):''}</div><b class="ptitle">${esc(p.title)}</b>${(p.author||p.date)?`<div class="muted">${esc(__authorLabel(p))}</div>`:''}<div class="muted">${(p.textEn||'').trim()?'中英双语':'中文'} ${p.chars||(p.text||'').length} 字</div><p class="pprev">${prev}…</p><button class="on copybtn" onclick="copyText(PROMPTS[${i}].text)">⧉ 复制提示词</button><div class="row"><button onclick="showFull(${i})">看全文</button>${__realPostUrl(p)?`<button onclick="window.open(__realPostUrl(PROMPTS[${i}]),'_blank')">原帖 ↗</button>`:''}${p.kind==='image'?((__chengtuSrc(p)||(p.media&&p.media.cover))?`<button onclick="openChengtu(${i})">成图 ↗</button>`:''):((p.video||p.videoLocal||(p.media&&p.media.video))?`<button onclick="showFull(${i})">播放视频</button>`:'')}</div></div></div>`}).join('')+'</div>'+(list.length>80?'<p class="muted">只显示前80条，搜索缩小范围</p>':'');if(window.__hydrateCardCovers)window.__hydrateCardCovers()}
 function showFull(i){let p=PROMPTS[i];$('pmTitle').textContent=p.title;$('pmMeta').textContent=[p.src,p.cat,p.id,p.author,p.date,p.aspect].filter(Boolean).join(' · ');window.__pmLangData=window.__splitPromptLang?window.__splitPromptLang(p):{zh:p.text||'',en:p.textEn||''};if(window.__pmSetLang)window.__pmSetLang(window.__pmLangData.zh?'zh':'en');else $('pmText').value=window.__pmLangData.zh;$('pmLangZh').onclick=()=>window.__pmSetLang&&window.__pmSetLang('zh');$('pmLangEn').onclick=()=>window.__pmSetLang&&window.__pmSetLang('en');$('pmCopy').onclick=()=>copyText(window.__pmLangData.zh);let en=$('pmCopyEn');en.classList.toggle('hide',!window.__pmLangData.en);en.onclick=()=>copyText(window.__pmLangData.en);$('pModal').classList.remove('hide')}
 function closeFull(){$('pModal').classList.add('hide')}
 function randPrompt(){let p=PROMPTS[Math.floor(Math.random()*PROMPTS.length)];$('pSearch').value=p.title;renderPrompts()}
@@ -2452,10 +2542,11 @@ window.renderPrompts=function(){
  document.getElementById('pList').innerHTML='<div class="pgrid">'+list.slice(0,80).map(function(pair){
   var p=pair[0],i=pair[1];
   var top=[p.seconds?p.seconds+' 秒':'',p.aspect||''].filter(Boolean).join(' · ');
-  var thumb=p.thumb?('<img loading="lazy" src="'+p.thumb+'" alt="'+esc(p.title)+'">'):('<div class="ph">'+iconSvg(p.kind==='image'?'image':'rev','')+'<small>'+(p.kind==='image'?'图片提示词':'视频提示词')+'</small></div>');
+  var thumb=window.__cardThumbHtml(p,i);
   var prev=esc((p.text||'').replace(/\*\*/g,'').replace(/\s+/g,' ').slice(0,110));
-  return '<div class="pcard"><div class="pthumb">'+thumb+(top?'<span class="pbadge tl">'+esc(top)+'</span>':'')+(p.kind==='image'?'<span class="pbadge img">图片</span>':((p.video||p.videoLocal||(p.media&&p.media.video))?'<span class="pplay">▶</span>':''))+(p.ref?'<span class="pbadge ref">需参考图</span>':'')+'</div><div class="pbody"><button type="button" class="favbtn" onclick="toggleFav('+i+',this)">'+(favs.includes(i)?'♥ 已收藏':'♡ 收藏')+'</button><span class="badge src-'+p.src+'">'+((p.src==='lkm800'||p.src==='我的添加')?'lkm800/video-prompt':p.src)+'</span><div class="muted">'+esc(__catLabel(p))+((p.id&&p.src!=='lkm800'&&p.src!=='我的添加')?' · '+esc(p.id):'')+'</div><b class="ptitle">'+esc(p.title)+'</b>'+((p.author||p.date)?'<div class="muted">'+esc(__authorLabel(p))+'</div>':'')+'<div class="muted">'+((p.textEn||'').trim()?'中英双语 ':'中文 ')+(p.chars||(p.text||'').length)+' 字</div><p class="pprev">'+prev+'…</p><button class="on copybtn" onclick="copyText(PROMPTS['+i+'].text)">⧉ 复制提示词</button><div class="row"><button onclick="showFull('+i+')">看全文</button>'+(__realPostUrl(p)?'<button onclick="window.open(__realPostUrl(PROMPTS['+i+']),\'_blank\')">原帖 ↗</button>':'')+(p.kind==='image'?(__chengtuSrc(p)?'<button onclick="openChengtu('+i+')">成图 ↗</button>':''):((p.video||p.videoLocal||(p.media&&p.media.video))?'<button onclick="showFull('+i+')">播放视频</button>':''))+'</div></div></div>';
+  return '<div class="pcard"><div class="pthumb" onclick="window.__cardCoverClick&&__cardCoverClick(event,'+i+')" title="点封面看原图/详情">'+thumb+(top?'<span class="pbadge tl">'+esc(top)+'</span>':'')+(p.kind==='image'?'<span class="pbadge img">图片</span>':((p.video||p.videoLocal||(p.media&&p.media.video))?'<span class="pplay">▶</span>':''))+(p.ref?'<span class="pbadge ref">需参考图</span>':'')+'</div><div class="pbody"><button type="button" class="favbtn" onclick="toggleFav('+i+',this)">'+(favs.includes(i)?'♥ 已收藏':'♡ 收藏')+'</button><span class="badge src-'+p.src+'">'+((p.src==='lkm800'||p.src==='我的添加')?'lkm800/video-prompt':p.src)+'</span><div class="muted">'+esc(__catLabel(p))+((p.id&&p.src!=='lkm800'&&p.src!=='我的添加')?' · '+esc(p.id):'')+'</div><b class="ptitle">'+esc(p.title)+'</b>'+((p.author||p.date)?'<div class="muted">'+esc(__authorLabel(p))+'</div>':'')+'<div class="muted">'+((p.textEn||'').trim()?'中英双语 ':'中文 ')+(p.chars||(p.text||'').length)+' 字</div><p class="pprev">'+prev+'…</p><button class="on copybtn" onclick="copyText(PROMPTS['+i+'].text)">⧉ 复制提示词</button><div class="row"><button onclick="showFull('+i+')">看全文</button>'+(__realPostUrl(p)?'<button onclick="window.open(__realPostUrl(PROMPTS['+i+']),\'_blank\')">原帖 ↗</button>':'')+(p.kind==='image'?((__chengtuSrc(p)||(p.media&&p.media.cover))?'<button onclick="openChengtu('+i+')">成图 ↗</button>':''):((p.video||p.videoLocal||(p.media&&p.media.video))?'<button onclick="showFull('+i+')">播放视频</button>':''))+'</div></div></div>';
  }).join('')+'</div>'+(list.length>80?'<p class="muted">只显示前80条，搜索缩小范围</p>':'');
+ if(window.__hydrateCardCovers)window.__hydrateCardCovers();
  refreshChips();
 };
 function search(q){activeCat='all';kindFilter=null;favOnly=false;window.__kindFilter=null;
@@ -4358,7 +4449,7 @@ if(_rp){window.renderPrompts=function(){_rp();
     row.querySelectorAll('button').forEach(function(x){
      if(/播放视频/.test(x.textContent))x.remove();
      else if(/成图/.test(x.textContent))hasChengtu=true});
-    if(__chengtuSrc(p)&&!hasChengtu){var cb=document.createElement('button');cb.textContent='成图 ↗';
+    if((__chengtuSrc(p)||(p.media&&p.media.cover))&&!hasChengtu){var cb=document.createElement('button');cb.textContent='成图 ↗';
      cb.onclick=function(){window.openChengtu(PROMPTS.indexOf(p))};row.appendChild(cb)}}
    return;
   }
@@ -5696,7 +5787,7 @@ window.__zmZeroOnline={editCount:EDIT.length,expandCount:10};
    页面每60秒+回到前台+联网恢复查version.json(相对+公版绝对地址,cache no-store),发现新构建先保存当前状态再自动刷新到最新版,不用手动点同步更新;
    同一build只刷一次(sessionStorage记已尝试,防刷新循环),查不到不刷。软件WebView(loadDataWithBaseURL)里走AndroidBridge.syncUpdate原生拉远程最新页并更新缓存,
    不靠location.reload;公版浏览器同源刷新保本机数据,file://才跳公版绝对地址。 */
-window.__PAGE_BUILD='8ad99eafaf2785a1';
+window.__PAGE_BUILD='4cb63b5a5ef69659';
 (function(){
  var checking=false;
  function saveState(){
