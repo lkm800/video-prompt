@@ -475,7 +475,7 @@ window.zmApiToggle=function(k,el){var d=document.getElementById('zmApiDetail');v
 </ul></div>
 <div class="upd-day"><button type="button" class="upd-head" aria-expanded="false" aria-label="2026-12-28 更新，共 38 条，展开" onclick="updToggle(this)">2026-12-28<span class="upd-cnt">共 38 条</span><span class="upd-arrow" aria-hidden="true">▸</span></button>
 <ul class="hide">
-<li>封面与原图原视频自动加载提速：提示词库卡片封面自动加载（仓库单独地址三线路优先、失败轮换，无仓库地址走多线路分片并发），缩放完整显示不裁头；详情原图/原视频自动加载优先，仓库单独地址图片直接看、视频直接播放，失败自动回退分片下载。</li><li>原画质同步持续上传到100%：修分片并发互相串扰与单分片失败整包停住的问题，现失败分片自动换线路多轮重试、其余分片继续传、已传分片断点续传，45秒无进度自动恢复续传，不用退出重开，打开后持续同步到完成。</li><li>同步上传失败8秒换下一个接口：原图/原视频、公开提示词、示范、语录同步时单个接口最多等8秒，失败或超时自动切下一个接口继续同步、8秒后自动重试续传，不用确认；管理端/公版/空间/软件APP都一样，直接推送不用打包，点「同步更新内容」拉新版。</li><li>原视频/原图同步添加多条线路：原单线路免费空间已满导致视频同步老是失败，现分片分散到多条媒体线路轮换写入，某条满、限流或网络失败自动换下一条，已传分片保留断点续传、不整包重来；下载多线路逐条找，仓库原文件另有三条下载线路。管理端点「同步更新内容」拉新版即可，不用打包。</li><li>原图/原视频原画质同步：给的图/视频是什么样就同步多清晰，原始文件不缩放不重编码，封面、图片、视频都清晰（列表封面小图只作快速预览，详情成图/封面/主图与全屏、原视频播放用原文件，换设备自动下载不用补传，失败自动重试明说状态；旧条目封面已压缩无法变清晰，明说不冒充原图）。</li><li>同步图片/视频封面预览清晰：列表封面小图自适应高清生成保证同步成功，视频抽帧封面预览更清晰；详情与全屏看原文件原画质。</li><li>示范提示词不用确认自动三方同步：空间/公版/APP 任意一处新增示范，自动同步到另外两处（打开、回前台、每60秒、生成前自动对账，失败自动重试），计数与生成调用的示范原文立即更新，不用点确认、不用刷新打包。</li><li>公开提示词空间/公版/APP三方实时同步：空间新增的公开提示词，公版/APP打开、回到前台、进提示词库页签自动同步显示；公版/APP反推或手动新增的公开提示词也自动同步回空间，不用点确认。同步改云端+仓库多来源并行、哪个先到先显示，单个来源网络挂起/旧缓存空数据不再挡住其他来源，提示词库更新小字行显示同步状态与条数。</li>
+<li>封面缩略图自动加载、详情原图原视频优先：提示词库卡片封面改缩放缩略图自动显示在上面不用点不用等（仓库生成宽480缩放小图、多条线路同时竞速哪条先到先显示，视频条目用原视频抽帧缩略图），点进详情自动加载原图/原视频优先显示播放（多线路轮换、失败回退分片多路并发下载），仓库里每个原图/原视频有单独地址作备用，详情点「仓库地址看原图/播放原视频」直接打开看图播放。空间/公版/APP三版同步这样显示，直接推送不用打包，软件点同步更新内容就能用。</li><li>封面与原图原视频自动加载提速：提示词库卡片封面自动加载（仓库单独地址三线路优先、失败轮换，无仓库地址走多线路分片并发），缩放完整显示不裁头；详情原图/原视频自动加载优先，仓库单独地址图片直接看、视频直接播放，失败自动回退分片下载。</li><li>原画质同步持续上传到100%：修分片并发互相串扰与单分片失败整包停住的问题，现失败分片自动换线路多轮重试、其余分片继续传、已传分片断点续传，45秒无进度自动恢复续传，不用退出重开，打开后持续同步到完成。</li><li>同步上传失败8秒换下一个接口：原图/原视频、公开提示词、示范、语录同步时单个接口最多等8秒，失败或超时自动切下一个接口继续同步、8秒后自动重试续传，不用确认；管理端/公版/空间/软件APP都一样，直接推送不用打包，点「同步更新内容」拉新版。</li><li>原视频/原图同步添加多条线路：原单线路免费空间已满导致视频同步老是失败，现分片分散到多条媒体线路轮换写入，某条满、限流或网络失败自动换下一条，已传分片保留断点续传、不整包重来；下载多线路逐条找，仓库原文件另有三条下载线路。管理端点「同步更新内容」拉新版即可，不用打包。</li><li>原图/原视频原画质同步：给的图/视频是什么样就同步多清晰，原始文件不缩放不重编码，封面、图片、视频都清晰（列表封面小图只作快速预览，详情成图/封面/主图与全屏、原视频播放用原文件，换设备自动下载不用补传，失败自动重试明说状态；旧条目封面已压缩无法变清晰，明说不冒充原图）。</li><li>同步图片/视频封面预览清晰：列表封面小图自适应高清生成保证同步成功，视频抽帧封面预览更清晰；详情与全屏看原文件原画质。</li><li>示范提示词不用确认自动三方同步：空间/公版/APP 任意一处新增示范，自动同步到另外两处（打开、回前台、每60秒、生成前自动对账，失败自动重试），计数与生成调用的示范原文立即更新，不用点确认、不用刷新打包。</li><li>公开提示词空间/公版/APP三方实时同步：空间新增的公开提示词，公版/APP打开、回到前台、进提示词库页签自动同步显示；公版/APP反推或手动新增的公开提示词也自动同步回空间，不用点确认。同步改云端+仓库多来源并行、哪个先到先显示，单个来源网络挂起/旧缓存空数据不再挡住其他来源，提示词库更新小字行显示同步状态与条数。</li>
 <li>关于页接口统计补离线数据，与空间版一样显示：顶部在线接口总共69个、离线总共59个模型/方法，五大板块每格同时显示在线与离线，点开详情也含离线，图片处理十七板块逐项显示在线与离线。</li>
 <li>语录文案所有按钮排全部一整排完整显示：今日上新/语录库/复制记录分段、随机语录/复制、同步语录/复制分享网址、每条语录的复制行（时间/复制次数/复制）、添加文案，同一行不换行、不重叠、不溢出，文字在各自框内居中；背景与最下面一排主导航不改。</li>
 <li>语录文案改第三种紧凑列表版（只改软件/公版）：今日上新/语录库/复制记录分段在上，搜索框在分段按钮下面，今日一句大卡带淡猫咪水印可保存图片，随机/复制一排，下方列表带复制次数；最下面一排主导航按钮不改。语录正文居中显示（今日一句大卡与列表正文居中，按钮与复制次数小字行不变）；编辑/删除等按钮文字在各自框内居中连排显示。</li>
@@ -1712,10 +1712,14 @@ window.__cardCoverQueued=window.__cardCoverQueued||{};
 window.__cardCoverQueue=window.__cardCoverQueue||[];
 window.__cardCoverActive=window.__cardCoverActive||0;
 window.__cardCoverDirect=function(p){if(!p)return '';var v=p.thumb||p.cover||'';if(typeof v!=='string')v='';if(!v&&p.kind==='image')v=window.__chengtuSrc(p)||'';return v};
-window.__repoMediaUrls=function(desc){if(!desc||!desc.url)return[];if(/^https?:\/\//.test(desc.url))return[desc.url];return['https://lkm800.github.io/video-prompt/'+desc.url,'https://raw.githubusercontent.com/lkm800/video-prompt/main/'+desc.url,'https://cdn.jsdelivr.net/gh/lkm800/video-prompt@main/'+desc.url]};
+/* 仓库单独文件多线路(2026-12-30用户定:自动加载多接口多线路要快,仓库单独地址备用图片可看视频可播放):jsDelivr三节点在前(国内不挂梯子相对稳),再statically/Pages/raw兜底;封面缩略图多线路竞速先到先显示,详情原图原视频自动加载优先,失败回退分片多路并发 */
+window.__repoMediaUrls=function(desc){if(!desc||!desc.url)return[];if(/^https?:\/\//.test(desc.url))return[desc.url];var rel=String(desc.url).replace(/^\//,'');return['https://cdn.jsdelivr.net/gh/lkm800/video-prompt@main/'+rel,'https://fastly.jsdelivr.net/gh/lkm800/video-prompt@main/'+rel,'https://gcore.jsdelivr.net/gh/lkm800/video-prompt@main/'+rel,'https://cdn.statically.io/gh/lkm800/video-prompt/main/'+rel,'https://lkm800.github.io/video-prompt/'+rel,'https://raw.githubusercontent.com/lkm800/video-prompt/main/'+rel]};
+/* 仓库原图对应的缩放封面缩略图:推送/自动同步还原原图时同目录生成<原名>-thumb.jpg(宽480缩放小图,视频条目抽帧缩略图),卡片先自动加载缩略图快出图,点进详情看原图 */
+window.__repoThumbUrls=function(desc){if(!desc||!desc.url||/^https?:\/\//.test(desc.url))return window.__repoMediaUrls(desc);var rel=String(desc.url).replace(/^\//,'');if(rel.indexOf('media/')!==0||rel.indexOf('..')>=0)return window.__repoMediaUrls(desc);var thumb=/-thumb\.jpg$/i.test(rel)?rel:rel.replace(/\.[A-Za-z0-9]{1,5}$/,'-thumb.jpg');return window.__repoMediaUrls({url:thumb}).concat(window.__repoMediaUrls(desc))};
+window.__raceMediaImage=function(urls){return new Promise(function(resolve){var list=[];(urls||[]).forEach(function(u){if(u&&list.indexOf(u)<0)list.push(u)});if(!list.length){resolve('');return}var settled=false,failed=0;list.forEach(function(u){var im=new Image();im.decoding='async';im.onload=function(){if(!settled){settled=true;resolve(u)}};im.onerror=function(){failed++;if(!settled&&failed>=list.length){settled=true;resolve('')}};im.src=u})})};
 window.__cardThumbHtml=function(p,i){
- var desc=(p&&p.media&&p.media.cover&&p.media.cover.key)?p.media.cover:null;
- var src=window.__cardCoverDirect(p)||(desc?window.__cardCoverCache[desc.key]||window.__repoMediaUrls(desc)[0]||'':'');
+ var desc=(p&&p.media&&((p.media.cover&&p.media.cover.key)?p.media.cover:((p.media.ref&&p.media.ref.key)?p.media.ref:((p.media.video&&p.media.video.key)?p.media.video:null))))||null;
+ var src=window.__cardCoverDirect(p)||(desc?window.__cardCoverCache[desc.key]||window.__repoThumbUrls(desc)[0]||'':'');
  var ph='<div class="ph">'+iconSvg(p.kind==='image'?'image':'rev','')+'<small>'+(desc&&!src?'封面加载中…':(p.kind==='image'?'图片提示词':'视频提示词'))+'</small></div>';
  if(src)return ph+'<img class="cardcover" loading="lazy" src="'+esc(src)+'" alt="'+esc(p.title)+'" data-cover-idx="'+i+'"'+(desc?' data-cover-key="'+esc(desc.key)+'"':'')+' onerror="window.__cardCoverImgError&&__cardCoverImgError(this,'+i+')">';
  if(desc)return ph+'<img class="cardcover" alt="'+esc(p.title)+'" data-cover-idx="'+i+'" data-cover-key="'+esc(desc.key)+'" style="display:none" onerror="window.__cardCoverImgError&&__cardCoverImgError(this,'+i+')">';
@@ -1769,6 +1773,13 @@ window.__cardCoverLoad=function(img){
  window.__cardCoverPump();
 };
 window.__hydrateCardCovers=function(){
+ /* 封面缩放缩略图自动加载多线路竞速:已设src的也竞速换最快线路先显示,不用点不用等原图 */
+ document.querySelectorAll('#pList .pthumb img.cardcover[data-cover-key]').forEach(function(img){
+  if(img.__raceDone)return;img.__raceDone=1;
+  var pp=PROMPTS[+img.getAttribute('data-cover-idx')];var dd=pp&&pp.media&&(pp.media.cover||pp.media.ref||pp.media.video);
+  if(!dd||!dd.url)return;
+  window.__raceMediaImage(window.__repoThumbUrls(dd)).then(function(u){if(u){window.__cardCoverCache[dd.key]=u;img.src=u;img.style.display='block'}});
+ });
  var imgs=[].slice.call(document.querySelectorAll('#pList .pthumb img.cardcover[data-cover-key]')).filter(function(img){return !img.getAttribute('src')});
  if(!imgs.length)return;
  if(window.IntersectionObserver){
@@ -1785,12 +1796,12 @@ window.__hydrateCardCovers=function(){
 };
 window.__cardCoverImgError=function(img,i){
  var failedSrc=img.getAttribute('src')||'';
- var pp0=PROMPTS[i];var dd0=pp0&&pp0.media&&pp0.media.cover;var ru=window.__repoMediaUrls(dd0);var ri=ru.indexOf(failedSrc);
+ var pp0=PROMPTS[i];var dd0=pp0&&pp0.media&&(pp0.media.cover||pp0.media.ref||pp0.media.video);var ru=window.__repoThumbUrls(dd0);var ri=ru.indexOf(failedSrc);
  if(ri>=0&&ri+1<ru.length){img.src=ru[ri+1];img.style.display='block';return}
  var key=img.getAttribute('data-cover-key')||'';
  img.removeAttribute('src');img.style.display='none';
  if(key&&window.__cardCoverCache[key]===failedSrc){delete window.__cardCoverCache[key];window.__cardCoverFail[key]=Date.now();setTimeout(function(){if(window.__hydrateCardCovers)window.__hydrateCardCovers()},15000);return}
- var p=PROMPTS[i];var desc=p&&p.media&&p.media.cover;
+ var p=PROMPTS[i];var desc=p&&p.media&&(p.media.cover||p.media.ref);
  if(desc&&desc.key){img.setAttribute('data-cover-key',desc.key);var sm=img.parentElement&&img.parentElement.querySelector('.ph small');if(sm)sm.textContent='封面加载中…';window.__cardCoverLoad(img)}
 };
 window.__cardCoverClick=function(ev,i){
@@ -3577,10 +3588,7 @@ function mediaDownload(desc,onProg){
   if(cached&&cached.size===desc.size){if(onProg)onProg(100);return cached}
   var tryUrl=function(){
    if(!desc.url)return Promise.reject(new Error('no url'));
-   var urls=/^https?:\/\//.test(desc.url)?[desc.url]:[
-    'https://lkm800.github.io/video-prompt/'+desc.url,
-    'https://raw.githubusercontent.com/lkm800/video-prompt/main/'+desc.url,
-    'https://cdn.jsdelivr.net/gh/lkm800/video-prompt@main/'+desc.url];
+   var urls=window.__repoMediaUrls?window.__repoMediaUrls(desc):[desc.url]; /* 多线路竞速下载原文件,先到先用 */
    var jobs=urls.map(function(u){return mediaFetchRetry(u,{},2).then(function(r){return r.blob()}).then(function(b){return mediaVerifyBlob(desc,b)})});
    if(Promise.any)return Promise.any(jobs);
    var chain=Promise.reject(new Error('url'));
@@ -3592,7 +3600,7 @@ function mediaDownload(desc,onProg){
    return tryUrl().catch(function(){
    var idx=[];for(var i=0;i<desc.chunks;i++)idx.push(i);
    var done=0;
-   return mediaMapLimit(idx,8,function(i){
+   return mediaMapLimit(idx,12,function(i){
     return mediaGetChunk(desc,i).then(function(bytes){
      done++;if(onProg)onProg(Math.round(done/desc.chunks*100),done,desc.chunks);
      return bytes});
@@ -4332,8 +4340,9 @@ window.showFull=function(i){
    if(src&&window.openFullImage)window.openFullImage(src)};
   media.appendChild(im);media.appendChild(nt);
   var repoUrls=window.__repoMediaUrls?window.__repoMediaUrls(desc):[];
-  if(desc&&repoUrls.length){var ridx=0;origUrl=repoUrls[0];im.src=repoUrls[0];nt.textContent=label+'（原图原画质·仓库单独地址，点开全屏查看）';
-   im.onerror=function(){ridx++;if(ridx<repoUrls.length){origUrl=repoUrls[ridx];im.src=repoUrls[ridx]}else{im.onerror=null;origUrl='';loadOrig(false)}}}
+  if(desc&&repoUrls.length){nt.textContent=label+'（原图自动加载中·多线路竞速，点开全屏查看）';
+   window.__raceMediaImage(repoUrls).then(function(u){if(seq!==pmSeq)return;if(u){origUrl=u;im.src=u;nt.textContent=label+'（原图原画质·自动加载优先，点开全屏查看；加载不出来点下面仓库地址看原图）'}else{origUrl='';loadOrig(false)}});
+   var _ra=document.createElement('a');_ra.href=repoUrls[0];_ra.target='_blank';_ra.rel='noreferrer';_ra.textContent='仓库地址看原图 ↗';_ra.style.cssText='display:inline-flex;align-items:center;height:40px;padding:0 16px;margin:0 0 8px;border:1.5px solid #a35c00;border-radius:99px;color:#a35c00;font-weight:700;font-size:13.5px;text-decoration:none';media.appendChild(_ra)}
   else if(desc)loadOrig(false);
   else if(isOwn(p))nt.textContent=label+'（旧条目封面已压缩、无原图，点开全屏查看；新同步为原画质）';
   else nt.textContent=label+'（点开全屏查看）';
@@ -4373,6 +4382,7 @@ window.showFull=function(i){
   media.appendChild(_sb);
  }
  var hasMediaVideo=!!(p.media&&p.media.video);
+ if(hasMediaVideo&&p.media.video.url&&window.__repoMediaUrls){var _vu=window.__repoMediaUrls(p.media.video);if(_vu.length){var _va=document.createElement('a');_va.href=_vu[0];_va.target='_blank';_va.rel='noreferrer';_va.textContent='仓库地址播放原视频 ↗';_va.style.cssText='display:inline-flex;align-items:center;height:40px;padding:0 16px;margin:0 0 8px;border:1.5px solid #a35c00;border-radius:99px;color:#a35c00;font-weight:700;font-size:13.5px;text-decoration:none';media.appendChild(_va)}}
  function playBlob(blob,noteTxt){
   pmObjUrl=URL.createObjectURL(blob);
   slot.appendChild(addVideoEl(pmObjUrl,cover));slot.appendChild(note(noteTxt));
@@ -5799,7 +5809,7 @@ window.__zmZeroOnline={editCount:EDIT.length,expandCount:10};
    页面每60秒+回到前台+联网恢复查version.json(相对+公版绝对地址,cache no-store),发现新构建先保存当前状态再自动刷新到最新版,不用手动点同步更新;
    同一build只刷一次(sessionStorage记已尝试,防刷新循环),查不到不刷。软件WebView(loadDataWithBaseURL)里走AndroidBridge.syncUpdate原生拉远程最新页并更新缓存,
    不靠location.reload;公版浏览器同源刷新保本机数据,file://才跳公版绝对地址。 */
-window.__PAGE_BUILD='b9545b97134733df';
+window.__PAGE_BUILD='1bcca768dc39fd79';
 (function(){
  var checking=false;
  function saveState(){
