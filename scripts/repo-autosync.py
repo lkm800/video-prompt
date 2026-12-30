@@ -102,6 +102,36 @@ def fetch_json_url(url):
         out = subprocess.run(['curl', '-sS', '-m', '30', url], capture_output=True, text=True, timeout=40)
         return json.loads(out.stdout)
 
+def make_media_thumb(rel, role):
+    """封面缩放缩略图(2026-12-30用户定:封面搞缩放的、缩略图自动显示在上面、点进去看原图):
+    原图/原视频还原进仓库 media/ 时,同目录生成 <原名>-thumb.jpg 宽480缩放小图
+    (视频抽0.5秒帧),卡片多线路竞速先加载小图快出图,详情看原图原视频。
+    生成失败只明说不挡原文件推送。返回缩略图相对路径或 None。"""
+    if role not in ('cover', 'ref', 'video'):
+        return None
+    if not str(rel).startswith('media/') or '..' in str(rel) or str(rel).endswith('-thumb.jpg'):
+        return None
+    src = os.path.join(PAGES, rel)
+    if not os.path.exists(src):
+        return None
+    thumb_rel = re.sub(r'\.[A-Za-z0-9]{1,5}$', '-thumb.jpg', rel)
+    thumb_dest = os.path.join(PAGES, thumb_rel)
+    if os.path.exists(thumb_dest) and os.path.getsize(thumb_dest) > 0 and os.path.getmtime(thumb_dest) >= os.path.getmtime(src):
+        return thumb_rel
+    try:
+        cmd = ['ffmpeg', '-y', '-v', 'error']
+        if role == 'video':
+            cmd += ['-ss', '0.5']
+        cmd += ['-i', src, '-frames:v', '1', '-vf', "scale='min(480,iw)':-2", '-q:v', '4', thumb_dest]
+        r = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
+        if r.returncode == 0 and os.path.exists(thumb_dest) and os.path.getsize(thumb_dest) > 0:
+            print(f"封面缩放缩略图已生成: {thumb_rel} ({os.path.getsize(thumb_dest)} 字节)")
+            return thumb_rel
+        print(f"封面缩略图生成失败(不挡原文件): {rel} {r.stderr[-200:]}")
+    except Exception as e:
+        print(f"封面缩略图生成失败(不挡原文件): {rel} {e}")
+    return None
+
 def restore_media(items):
     """原图/原视频还原(2026-12-28原画质同步):条目 media 描述符无 url 时从云端分片
     还原原始文件到仓库 media/<id清洗>-<role>.<扩展名>,核 size/hash 后填 url=media/...;
@@ -128,6 +158,8 @@ def restore_media(items):
             if local_ok():
                 if not desc.get('url'): desc['url'] = rel
                 if rel not in paths: paths.append(rel)
+                _th = make_media_thumb(rel, role)
+                if _th and _th not in paths: paths.append(_th)
                 if desc not in MEDIA_CLEANUP: MEDIA_CLEANUP.append(desc)
                 continue
             try:
@@ -155,6 +187,8 @@ def restore_media(items):
                 with open(dest, 'wb') as f: f.write(data)
                 desc['url'] = rel
                 if rel not in paths: paths.append(rel)
+                _th = make_media_thumb(rel, role)
+                if _th and _th not in paths: paths.append(_th)
                 if desc not in MEDIA_CLEANUP: MEDIA_CLEANUP.append(desc)
                 print(f"原文件已还原到仓库: {rel} ({size} 字节, {role})")
             except Exception as e:
