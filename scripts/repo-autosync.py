@@ -16,12 +16,12 @@ from concurrent.futures import ThreadPoolExecutor
 
 PAGES = '.'
 YULU_QUOTES_URL = 'https://mantledb.sh/v2/yulu-8c0f6d7c228f/quotes'
-CUSTOM_PROMPTS_URL = 'https://mantledb.sh/v2/vp-visits-211686c5f9b3/custom-prompts'
+CUSTOM_PROMPTS_URL = 'https://mantledb.sh/v2/vp-cp01-9c227b9d/custom-prompts'
 SYNC_DELETED_URL = 'https://mantledb.sh/v2/vp-visits-211686c5f9b3/sync-deleted'
 VP_DELETED_URL = 'https://mantledb.sh/v2/vp-deleted-768261837e22/ids'
 DOUYIN_EXAMPLES_URL = 'https://mantledb.sh/v2/vp-visits-211686c5f9b3/douyin-examples'
 MEDIA_BASE = 'https://mantledb.sh/v2/vp-visits-211686c5f9b3/'
-MEDIA_ROUTES = ['vp-m01-fac3d6ee','vp-m02-14046735','vp-m03-b025969d','vp-m04-f4755817',
+MEDIA_ROUTES = ['vp-n01-175f0ebe', 'vp-n02-e95a3934', 'vp-n03-0a68e907', 'vp-n04-5b9c569c', 'vp-n05-662b749a', 'vp-n06-2a7c6c17', 'vp-n07-7f217ace', 'vp-n08-f42512ea', 'vp-n09-395c2f41', 'vp-n10-c89f3f60', 'vp-n11-960a5ae0', 'vp-n12-d4b0fffc', 'vp-n13-3c8a30c0', 'vp-n14-6152c75a', 'vp-n15-54d2ca6f', 'vp-n16-a642dfcd', 'vp-n17-a60e2131', 'vp-n18-81f21efa', 'vp-n19-fa352167', 'vp-n20-83224b57', 'vp-n21-40f845cf', 'vp-n22-fa19bf37', 'vp-n23-232bba36', 'vp-n24-eb68bc0d', 'vp-n25-17c3b5c6', 'vp-n26-737b63e8', 'vp-n27-601252d1', 'vp-n28-54430a2e', 'vp-n29-97cbf281', 'vp-n30-08331f26', 'vp-n31-418a58a0', 'vp-n32-690f258a'] + ['vp-m01-fac3d6ee','vp-m02-14046735','vp-m03-b025969d','vp-m04-f4755817',
  'vp-m05-e933e469','vp-m06-769d1e89','vp-m07-75e165e7','vp-m08-3d957bda',
  'vp-m09-38f4a28e','vp-m10-c56b4f4c','vp-m11-ff46a5d3','vp-m12-2ebc29ec',
  'vp-m13-2796ac61','vp-m14-c96e80d9','vp-m15-d3c8822b','vp-m16-5c5e94b2']
@@ -265,6 +265,14 @@ def write_deleted_ids(markers):
     return path
 
 
+def cap_tombs(tombs, limit=200):
+    """墓碑同包最多 200:留 t 最新的 200 条,保持原顺序。"""
+    if len(tombs) <= limit:
+        return tombs
+    keep = sorted(tombs, key=lambda x: x.get('t') or 0, reverse=True)[:limit]
+    keep_ids = {id(x) for x in keep}
+    return [x for x in tombs if id(x) in keep_ids]
+
 def apply_deleted(existing, cloud_items, markers, keep_cloud=True):
     """从 existing+cloud 中移除被删条目,返回 (保留条目, 墓碑条目)。
     墓碑只为实际移除/已有墓碑的条目留 {id,deleted:true,fp,fp0,board,t},公版合并时识别。"""
@@ -277,7 +285,8 @@ def apply_deleted(existing, cloud_items, markers, keep_cloud=True):
         return {'id': eid, 'deleted': True,
                 'fp': (m or {}).get('fp') or (_fp(text, board) if text else ''),
                 'fp0': (m or {}).get('fp0') or (_fp(text, '') if text else ''),
-                'board': board, 't': (m or {}).get('t') or 0}
+                'board': board, 'kind': (m or {}).get('kind') or board,
+                't': (m or {}).get('t') or 0}
     tagged = [(e, False) for e in existing] + [(e, True) for e in cloud_items]
     for entry, from_cloud in tagged:
         if not isinstance(entry, dict):
@@ -298,6 +307,78 @@ def apply_deleted(existing, cloud_items, markers, keep_cloud=True):
         kept.append(entry)
     return kept, tombs
 
+CP_ROUTES = ['vp-cp01-9c227b9d', 'vp-cp02-1fe930b5', 'vp-cp03-48db676f', 'vp-cp04-0d32a842', 'vp-cp05-96e3c761', 'vp-cp06-9f69cce6', 'vp-cp07-c4d53a03', 'vp-cp08-7741fa29', 'vp-cp09-2bc73ebd', 'vp-cp10-013416cd', 'vp-cp11-397034d7', 'vp-cp12-260ea274', 'vp-cp13-291b84cb', 'vp-cp14-dc5ad868', 'vp-cp15-8c5a6a14', 'vp-cp16-1f4abdf3']
+CUSTOM_PROMPTS_OLD_URL = 'https://mantledb.sh/v2/vp-visits-211686c5f9b3/custom-prompts'  # 旧包只读合并,永不写
+
+def _fetch_cp_pkg(main_url, base_route):
+    """读一个公开提示词包:主包 items + 按 shards 生成的分片(custom-prompts-2..N)。
+    分片 bin i 走 routes[i],缺失默认 i%16(旧包无 routes 走旧命名空间);
+    兼容 shards 数组(旧格式分片键名)/旧 {items}。主包 404 返回 []。"""
+    try:
+        data = fetch_json_url(main_url)
+    except Exception as e:
+        if '404' in str(e):
+            return []
+        raise
+    if isinstance(data, dict) and 'items' not in data and 'not found' in str(data.get('error') or '').lower():
+        return []  # 主包还没写出来(curl 回退拿到 404 的 error JSON)
+    items = data.get('items') if isinstance(data, dict) else data
+    assert isinstance(items, list), '云端公开提示词格式不对'
+    items = list(items)
+    routes = data.get('routes') if isinstance(data, dict) else None
+    shards = data.get('shards') if isinstance(data, dict) else None
+    def route_ok(r):
+        return bool(re.fullmatch(r'[A-Za-z0-9_-]{3,64}', str(r or '')))
+    urls = []
+    if isinstance(shards, list):
+        for idx, k in enumerate(shards):
+            i = idx + 1
+            key = str(k)
+            if key.startswith('http'):
+                urls.append(key); continue
+            if not re.fullmatch(r'[A-Za-z0-9_-]+', key):
+                key = f'custom-prompts-{i + 1}'
+            route = routes[i] if routes and i < len(routes) and route_ok(routes[i]) else base_route
+            urls.append(f'https://mantledb.sh/v2/{route}/{key}')
+    else:
+        try:
+            n = int(shards or 1)
+        except Exception:
+            n = 1
+        for i in range(1, n):
+            if routes and i < len(routes) and route_ok(routes[i]):
+                route = routes[i]
+            elif base_route == CP_ROUTES[0]:
+                route = CP_ROUTES[i % 16]
+            else:
+                route = base_route
+            urls.append(f'https://mantledb.sh/v2/{route}/custom-prompts-{i + 1}')
+    for u in urls:
+        try:
+            d2 = fetch_json_url(u)
+            items += (d2.get('items') or []) if isinstance(d2, dict) else (d2 or [])
+        except Exception as e:
+            print(f'公开提示词云端分片拉取失败，跳过: {u} {e}')
+    return items
+
+def fetch_custom_prompts_cloud():
+    """公开提示词新协议读:新包 16 线路(vp-cp01 主包) + 旧包只读合并,永不写旧包。
+    旧在前新在后,同 id 合并时新包字段覆盖旧包;两边主包都拉失败才抛。"""
+    old_items = new_items = None
+    errs = []
+    try:
+        old_items = _fetch_cp_pkg(CUSTOM_PROMPTS_OLD_URL, 'vp-visits-211686c5f9b3')
+    except Exception as e:
+        errs.append(e); print(f'公开提示词旧包只读拉取失败，保留新包: {e}')
+    try:
+        new_items = _fetch_cp_pkg(CUSTOM_PROMPTS_URL, CP_ROUTES[0])
+    except Exception as e:
+        errs.append(e); print(f'公开提示词新包拉取失败，保留旧包: {e}')
+    if old_items is None and new_items is None:
+        raise errs[-1]
+    print(f'公开提示词云端: 新包 {len(new_items or [])} 条, 旧包只读 {len(old_items or [])} 条')
+    return (old_items or []) + (new_items or [])
+
 def sync_custom_prompts():
     """公开提示词三方同步(2026-12-28):空间/公版/APP把公开提示词写云端存档,
     合并推送时把云端条目合并进仓库 custom-prompts.json(按id及>=98%文本相似去重,
@@ -312,24 +393,12 @@ def sync_custom_prompts():
     # 删除同步(2026-12-28用户定不用确认):先拉云端删除标记,仓库/云端旧条目命中即移除并留墓碑
     markers, marker_ok = fetch_deleted_markers(existing)
     print(f'删除标记: 共 {len(markers)} 条(云端来源成功 {marker_ok}/2),id={[m.get("id") for m in markers]}')
-    fetch_json = fetch_json_url
     try:
-        data = fetch_json(CUSTOM_PROMPTS_URL)
-        items = data.get('items') if isinstance(data, dict) else data
-        assert isinstance(items, list), '云端公开提示词格式不对'
-        shard_names = []
-        if isinstance(data, dict) and isinstance(data.get('shards'), list):
-            shard_names = [str(k) for k in data['shards']]
-        elif isinstance(data, dict):
-            shard_names = [f'custom-prompts-{i}' for i in range(2, int(data.get('shards') or 1) + 1)]
-        for name in shard_names:
-            try:
-                items += fetch_json(f'https://mantledb.sh/v2/vp-visits-211686c5f9b3/{name}').get('items') or []
-            except Exception as e:
-                print(f'公开提示词云端分片{name}拉取失败，跳过: {e}')
+        items = fetch_custom_prompts_cloud()
     except Exception as e:
         print(f'公开提示词云端拉取失败，保留仓库现有 {len(existing)} 条: {e}')
         kept, tombs = apply_deleted(existing, [], markers)
+        tombs = cap_tombs(tombs)
         media_paths = restore_media(kept)
         with open(path, 'w', encoding='utf-8') as f:
             json.dump(kept + tombs, f, ensure_ascii=False)
@@ -367,7 +436,7 @@ def sync_custom_prompts():
     # 合并后再应用一次标记(云端合并进来的旧条目/同文条目也不能复活),墓碑随文件一起推送
     merged, tombs = apply_deleted(merged, items, markers, keep_cloud=False)
     _seen = {t['id'] for t in tombs}
-    tombs = tombs + [t for t in _tombs0 if t['id'] not in _seen]
+    tombs = cap_tombs(tombs + [t for t in _tombs0 if t['id'] not in _seen])
     media_paths = restore_media(merged)
     with open(path, 'w', encoding='utf-8') as f:
         json.dump(merged + tombs, f, ensure_ascii=False)
