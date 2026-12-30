@@ -3374,7 +3374,16 @@ function mediaPutChunk(desc,i,d){
   return mediaFetchRetry(base+desc.key+'-'+i,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({d:d})},2)
    .then(function(){var ok=new Error('ok');ok.__mediaOk=true;throw ok},
          function(err){lastErr=err;if(err&&(err.status===403||err.status===413||err.status===429))_mediaBad[base]=Date.now()+600000;throw err})})});
- return chain.then(function(){throw lastErr||new Error('分片写入失败')},
+ return chain.catch(function(){
+  var freshChain=Promise.reject(lastErr||new Error('分片写入失败'));
+  for(var t=0;t<4;t++)(function(){
+   freshChain=freshChain.catch(function(){
+    var name='vp-f'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+    return mediaFetchRetry(mediaRouteBase(name)+desc.key+'-'+i,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({d:d})},2)
+     .then(function(){if(desc.routes.indexOf(name)<0)desc.routes.unshift(name);var ok=new Error('ok');ok.__mediaOk=true;throw ok},
+           function(err){lastErr=err;throw err})})})();
+  return freshChain;
+ }).then(function(){throw lastErr||new Error('分片写入失败')},
   function(e){if(e&&e.__mediaOk)return true;throw lastErr||e});
 }
 function mediaMapLimit(items,limit,fn){
