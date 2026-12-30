@@ -471,7 +471,7 @@ window.zmApiToggle=function(k,el){var d=document.getElementById('zmApiDetail');v
 </ul></div>
 <div class="upd-day"><button type="button" class="upd-head" aria-expanded="false" aria-label="2026-12-28 更新，共 38 条，展开" onclick="updToggle(this)">2026-12-28<span class="upd-cnt">共 38 条</span><span class="upd-arrow" aria-hidden="true">▸</span></button>
 <ul class="hide">
-<li>同步上传失败8秒换下一个接口：原图/原视频、公开提示词、示范、语录同步时单个接口最多等8秒，失败或超时自动切下一个接口继续同步、8秒后自动重试续传，不用确认；管理端/公版/空间/软件APP都一样，直接推送不用打包，点「同步更新内容」拉新版。</li><li>原视频/原图同步添加多条线路：原单线路免费空间已满导致视频同步老是失败，现分片分散到多条媒体线路轮换写入，某条满、限流或网络失败自动换下一条，已传分片保留断点续传、不整包重来；下载多线路逐条找，仓库原文件另有三条下载线路。管理端点「同步更新内容」拉新版即可，不用打包。</li><li>原图/原视频原画质同步：给的图/视频是什么样就同步多清晰，原始文件不缩放不重编码，封面、图片、视频都清晰（列表封面小图只作快速预览，详情成图/封面/主图与全屏、原视频播放用原文件，换设备自动下载不用补传，失败自动重试明说状态；旧条目封面已压缩无法变清晰，明说不冒充原图）。</li><li>同步图片/视频封面预览清晰：列表封面小图自适应高清生成保证同步成功，视频抽帧封面预览更清晰；详情与全屏看原文件原画质。</li><li>示范提示词不用确认自动三方同步：空间/公版/APP 任意一处新增示范，自动同步到另外两处（打开、回前台、每60秒、生成前自动对账，失败自动重试），计数与生成调用的示范原文立即更新，不用点确认、不用刷新打包。</li><li>公开提示词空间/公版/APP三方实时同步：空间新增的公开提示词，公版/APP打开、回到前台、进提示词库页签自动同步显示；公版/APP反推或手动新增的公开提示词也自动同步回空间，不用点确认。同步改云端+仓库多来源并行、哪个先到先显示，单个来源网络挂起/旧缓存空数据不再挡住其他来源，提示词库更新小字行显示同步状态与条数。</li>
+<li>原画质同步持续上传到100%：修分片并发互相串扰与单分片失败整包停住的问题，现失败分片自动换线路多轮重试、其余分片继续传、已传分片断点续传，45秒无进度自动恢复续传，不用退出重开，打开后持续同步到完成。</li><li>同步上传失败8秒换下一个接口：原图/原视频、公开提示词、示范、语录同步时单个接口最多等8秒，失败或超时自动切下一个接口继续同步、8秒后自动重试续传，不用确认；管理端/公版/空间/软件APP都一样，直接推送不用打包，点「同步更新内容」拉新版。</li><li>原视频/原图同步添加多条线路：原单线路免费空间已满导致视频同步老是失败，现分片分散到多条媒体线路轮换写入，某条满、限流或网络失败自动换下一条，已传分片保留断点续传、不整包重来；下载多线路逐条找，仓库原文件另有三条下载线路。管理端点「同步更新内容」拉新版即可，不用打包。</li><li>原图/原视频原画质同步：给的图/视频是什么样就同步多清晰，原始文件不缩放不重编码，封面、图片、视频都清晰（列表封面小图只作快速预览，详情成图/封面/主图与全屏、原视频播放用原文件，换设备自动下载不用补传，失败自动重试明说状态；旧条目封面已压缩无法变清晰，明说不冒充原图）。</li><li>同步图片/视频封面预览清晰：列表封面小图自适应高清生成保证同步成功，视频抽帧封面预览更清晰；详情与全屏看原文件原画质。</li><li>示范提示词不用确认自动三方同步：空间/公版/APP 任意一处新增示范，自动同步到另外两处（打开、回前台、每60秒、生成前自动对账，失败自动重试），计数与生成调用的示范原文立即更新，不用点确认、不用刷新打包。</li><li>公开提示词空间/公版/APP三方实时同步：空间新增的公开提示词，公版/APP打开、回到前台、进提示词库页签自动同步显示；公版/APP反推或手动新增的公开提示词也自动同步回空间，不用点确认。同步改云端+仓库多来源并行、哪个先到先显示，单个来源网络挂起/旧缓存空数据不再挡住其他来源，提示词库更新小字行显示同步状态与条数。</li>
 <li>关于页接口统计补离线数据，与空间版一样显示：顶部在线接口总共69个、离线总共59个模型/方法，五大板块每格同时显示在线与离线，点开详情也含离线，图片处理十七板块逐项显示在线与离线。</li>
 <li>语录文案所有按钮排全部一整排完整显示：今日上新/语录库/复制记录分段、随机语录/复制、同步语录/复制分享网址、每条语录的复制行（时间/复制次数/复制）、添加文案，同一行不换行、不重叠、不溢出，文字在各自框内居中；背景与最下面一排主导航不改。</li>
 <li>语录文案改第三种紧凑列表版（只改软件/公版）：今日上新/语录库/复制记录分段在上，搜索框在分段按钮下面，今日一句大卡带淡猫咪水印可保存图片，随机/复制一排，下方列表带复制次数；最下面一排主导航按钮不改。语录正文居中显示（今日一句大卡与列表正文居中，按钮与复制次数小字行不变）；编辑/删除等按钮文字在各自框内居中连排显示。</li>
@@ -3369,16 +3369,20 @@ function mediaGetChunk(desc,i){
 }
 var _mediaBad={};
 function mediaPutChunk(desc,i,d){
- var bases=mediaChunkOrder(desc,i).filter(function(b){return !(_mediaBad[b]>Date.now())});if(!bases.length)bases=mediaChunkOrder(desc,i);chain=Promise.reject(new Error('chunk')),lastErr=null;
+ /* 2026-12-30修卡死:原chain未声明成全局变量,3个并发分片互相覆盖链导致随机失败/停住;现每分片独立链。
+    每分片最多试6条线路就开新线路,不再逐条试33条(每条最长8秒)把上传拖停;失败线路冷却后下一轮自动轮到后面的线路 */
+ var bases=mediaChunkOrder(desc,i).filter(function(b){return !(_mediaBad[b]>Date.now())});if(!bases.length)bases=mediaChunkOrder(desc,i);bases=bases.slice(0,6);var chain=Promise.reject(new Error('chunk')),lastErr=null;
  bases.forEach(function(base){chain=chain.catch(function(e){
   if(e&&e.__mediaOk)throw e;
   return mediaFetchRetry(base+desc.key+'-'+i,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({d:d})},2)
    .then(function(){var ok=new Error('ok');ok.__mediaOk=true;throw ok},
-         function(err){lastErr=err;if(err&&(err.status===403||err.status===413||err.status===429))_mediaBad[base]=Date.now()+600000;throw err})})});
- return chain.catch(function(){
+         function(err){lastErr=err;if(err&&(err.status===403||err.status===413))_mediaBad[base]=Date.now()+600000;else if(err&&err.status===429)_mediaBad[base]=Date.now()+60000;else _mediaBad[base]=Date.now()+20000;throw err})})});
+ return chain.catch(function(e){
+  if(e&&e.__mediaOk)throw e; /* 已写成功不再开新线路重复写(原每分片多写4遍填满线路拖慢同步) */
   var freshChain=Promise.reject(lastErr||new Error('分片写入失败'));
   for(var t=0;t<4;t++)(function(){
-   freshChain=freshChain.catch(function(){
+   freshChain=freshChain.catch(function(e2){
+    if(e2&&e2.__mediaOk)throw e2;
     var name='vp-f'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
     return mediaFetchRetry(mediaRouteBase(name)+desc.key+'-'+i,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({d:d})},2)
      .then(function(){if(desc.routes.indexOf(name)<0)desc.routes.unshift(name);var ok=new Error('ok');ok.__mediaOk=true;throw ok},
@@ -3414,19 +3418,34 @@ function mediaUpload(desc,blob,onProg){
  var doneSet={},doneArr=mediaDoneLoad(desc.key,desc);
  doneArr.forEach(function(i){doneSet[i]=1});
  var doneCount=doneArr.length;
- function prog(){if(onProg)onProg(desc.chunks?Math.round(doneCount/desc.chunks*100):100,doneCount,desc.chunks)}
+ function prog(){window.__mediaLastProg=Date.now();if(onProg)onProg(desc.chunks?Math.round(doneCount/desc.chunks*100):100,doneCount,desc.chunks)}
  prog();
  var idx=[];for(var i=0;i<desc.chunks;i++)if(!doneSet[i])idx.push(i);
- return mediaMapLimit(idx,3,function(i){
-  var start=i*cs,end=Math.min(desc.size,start+cs);
-  return blob.slice(start,end).arrayBuffer().then(function(buf){
-   return mediaPutChunk(desc,i,mediaBytesToB64(new Uint8Array(buf)));
-  }).then(function(){
-   doneSet[i]=1;doneCount++;
-   mediaDoneSave(desc.key,desc,Object.keys(doneSet).map(Number));
+ /* 2026-12-30修卡死:原任一分片失败整包中止(传26/380就停,重开又停);现单分片失败只记下,
+    其余分片继续传,失败分片在本轮后自动多轮重试(换线路/开新线路/退避),已传分片断点续传,持续到100% */
+ function uploadRound(list){
+  var failed=[],lastErr=null;
+  return mediaMapLimit(list,3,function(i){
+   var start=i*cs,end=Math.min(desc.size,start+cs);
+   return blob.slice(start,end).arrayBuffer().then(function(buf){
+    return mediaPutChunk(desc,i,mediaBytesToB64(new Uint8Array(buf)));
+   }).then(function(){
+    if(!doneSet[i]){doneSet[i]=1;doneCount++}
+    mediaDoneSave(desc.key,desc,Object.keys(doneSet).map(Number));
+    prog();
+   }).catch(function(e){failed.push(i);lastErr=e});
+  }).then(function(){return {failed:failed,err:lastErr}});
+ }
+ function uploadRounds(list,round){
+  if(!list.length)return Promise.resolve();
+  return uploadRound(list).then(function(r){
+   if(!r.failed.length)return;
+   if(round>=10)throw r.err||new Error('分片写入失败');
    prog();
+   return mediaSleep(Math.min(8000,1000*round)).then(function(){return uploadRounds(r.failed,round+1)});
   });
- }).then(function(){
+ }
+ return uploadRounds(idx,1).then(function(){
   var meta={};Object.keys(desc).forEach(function(k){meta[k]=desc[k]});
   meta.done=true;meta.updatedAt=Date.now();
   var bases=mediaMetaOrder(desc),ok=0,chain=Promise.resolve();
@@ -3558,11 +3577,10 @@ function processMediaQueue(){
  return chain.then(function(){
   _mediaProcessing=false;
   if(_mediaQueued){_mediaQueued=false;return processMediaQueue()}
-  /* 上传失败8秒后自动再同步(换接口续传,已传分片保留);连续失败最多5轮8秒重试,之后靠打开/回前台/每60秒/联网恢复,防离线时一直空转耗电耗流量 */
+  /* 上传失败8秒后自动再同步持续续传到100%(2026-12-30用户定:不要传几秒就停);已传分片保留不重来 */
   if(anyFail&&mediaQueue().length){
-   window.__mediaRetry8=(window.__mediaRetry8||0)+1;
-   if(window.__mediaRetry8<=5)setTimeout(function(){if(mediaQueue().length)processMediaQueue()},8000);
-  }else window.__mediaRetry8=0;
+   setTimeout(function(){if(mediaQueue().length)processMediaQueue()},8000);
+  }
   return !anyFail;
  });
 }
@@ -3581,6 +3599,12 @@ window.openChengtu=function(i){var p=PROMPTS[i];if(!p)return;
  if(window.openFullImage)window.openFullImage(src);else window.open(src,'_blank')};
 setTimeout(function(){if(mediaQueue().length)processMediaQueue()},800);
 setInterval(function(){if(mediaQueue().length)processMediaQueue()},60000);
+/* 看门狗(2026-12-30):队列处理中但45秒无进度(请求/本地读取挂死)就重置并断点续传,不用退出重开;分片同key同数据重复写无害 */
+setInterval(function(){
+ if(_mediaProcessing&&mediaQueue().length&&window.__mediaLastProg&&Date.now()-window.__mediaLastProg>45000){
+  _mediaProcessing=false;_mediaQueued=false;window.__mediaLastProg=Date.now();processMediaQueue();
+ }
+},15000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&mediaQueue().length)processMediaQueue()});
 window.addEventListener('online',function(){if(mediaQueue().length)processMediaQueue()});
 
