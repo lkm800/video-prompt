@@ -365,8 +365,10 @@ window.zmApiToggle=function(k,el){var d=document.getElementById('zmApiDetail');v
 <style>.upd-day{border:1px solid #e3c87e;border-radius:12px;background:#fffdf8;margin:8px 0;overflow:hidden}.upd-head{width:100%;display:flex;align-items:center;gap:8px;padding:11px 12px;font-size:15px;font-weight:700;color:#6b4d1f;background:#f7e8c3;border:none;border-radius:0;text-align:left;min-height:44px}.upd-head .upd-cnt{font-size:12px;font-weight:400;color:#8a5a10;background:#fffdf4;border:1px solid #d9b96a;border-radius:99px;padding:2px 9px}.upd-head .upd-arrow{margin-left:auto;color:#9a6414;font-size:15px}.upd-day ul{margin:0;padding:8px 14px 10px 30px}.upd-day li{font-size:14px;line-height:1.65;color:#6b4d1f;margin:6px 0}</style>
 <div class="card" id="updHistory"><div class="secttl">最近更新</div>
 <p class="muted" style="margin:4px 2px 6px">按日期分组，最新在前；点日期可折叠/展开，默认只展开最新一天。</p>
-<div class="upd-day"><button type="button" class="upd-head" aria-expanded="true" aria-label="2026-12-30 更新，共 13 条，收起" onclick="updToggle(this)">2026-12-30<span class="upd-cnt">共 13 条</span><span class="upd-arrow" aria-hidden="true">▾</span></button>
+<div class="upd-day"><button type="button" class="upd-head" aria-expanded="true" aria-label="2026-12-30 更新，共 14 条，收起" onclick="updToggle(this)">2026-12-30<span class="upd-cnt">共 14 条</span><span class="upd-arrow" aria-hidden="true">▾</span></button>
 <ul>
+<li>所有板块同步删除全部实时打通仓库不用再确认：反推、提示词库、语录、技能、图片处理、关于等所有板块，空间版、公版、软件版一样，新增或删除云端直接三方实时同步，仓库后台自动实时推送，不用等统一推送、不用再经过确认。</li>
+
 
 <li>抖音AI图片专区正常版/酒窝版固定反推词按最新全文固定：六段原文逐字固定（新增摄影设备/镜头/焦距/光圈/机位/景深/白平衡反推段与8K超高清直出质感段），在线、离线、复制指令都按这份反推词识别，结果范文格式跟原来一样只增加摄影细节，不套图片反推六段格式。</li>
 <li>反推识别可以压缩、同步入库用超清原版：抖音专区、图片反推、视频版、视频图片版识别发送压缩图/压缩帧提速（接口成功率高），同步到提示词库的原图、人物参考图、原视频按原始文件超清原版同步，整张帧率参考图按原视频原始分辨率拼图超清同步，历史记录里的帧率参考图也保存原版；本地预处理缓存、接口先1个6秒再开第2个最多2个错峰、进度实时显示保留。</li>
