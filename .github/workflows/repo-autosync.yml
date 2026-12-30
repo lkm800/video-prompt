@@ -1,0 +1,35 @@
+# 仓库自动同步（2026-12-30 用户定：全部板块实时打通仓库、不用确认）
+name: repo-autosync
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: repo-autosync
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 同步云端数据到仓库文件
+        run: python3 scripts/repo-autosync.py
+      - name: 有变化才提交推送
+        run: |
+          git config user.name "repo-autosync"
+          git config user.email "repo-autosync@users.noreply.github.com"
+          git add custom-prompts.json deleted-ids.json reverse-examples.json image-examples.json yulu-quotes.json image-data.json media 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "仓库已与云端一致，无变化不提交"
+          else
+            git commit -m "自动同步：云端数据实时同步仓库（新增/删除）"
+            git push
+          fi
+      - name: 推送成功后清云端媒体分片
+        if: success()
+        run: python3 scripts/repo-autosync.py --cleanup
