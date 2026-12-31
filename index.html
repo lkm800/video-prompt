@@ -461,7 +461,7 @@ window.zmApiToggle=function(k,el){var d=document.getElementById('zmApiDetail');v
 <li>同步全部打通加备用线路：软件与公版新增编辑删除自动上传云端读回核实，仓库每5分钟自动同步进仓库不经确认；内容同步加8条备用镜像线路共9条，单接口8秒失败切下一条整轮自动重试，管理中心同步发布区显示各板块状态、最近同步、线路数量和手动立即同步。软件点「同步更新内容」拉新版即可，不用打包。</li>
 <li>管理中心加软件维护入口：同步发布区可看当前版本、检查软件更新、下载最新软件安装包、打开仓库云端打包页、导出导入全部数据备份，并写清恢复与电脑重新打包步骤和签名文件注意事项；手机不能直接打包、仓库暂无云端打包工作流都已明说。软件点「同步更新内容」拉新版即可，不用打包。</li>
 <li>管理中心防封号补齐：空间能管理的内容全部移到软件与公版管理中心，输密码直接管理公开提示词、提示词库、语录、示范池、留言、访问记录、反推模板、反推历史、技能内容、图片处理设置、关于内容、同步对账；备份可一键下载全部数据文件到手机并选文件导入恢复，没有 Muse 也能管理内容。只有新增板块、新技能程序、接口增删这类写代码功能依赖 Muse，已在加功能区明说。软件点「同步更新内容」拉新版即可，不用打包。</li>
-<li>软件原生底部栏顺序修复：图片处理移到技能入口前面，底部顺序为反推提示词、提示词库、语录文案、图片处理、技能入口、关于、管理中心；需覆盖安装1.0.6新版软件，点同步更新内容改不了原生底部栏。</li><li>底部页签顺序调整：图片处理移到技能入口前面，空间版、公版、软件版顺序都是反推提示词、提示词库、语录文案、图片处理、技能入口、关于（管理中心仍在第七格），只换顺序、功能不变；软件点「同步更新内容」拉新版即可，不用打包。</li>
+<li>深蓝黑动态轨道新UI：顶部动态发光轨道光点环绕、紫色渐变标签、深色发光边框卡片、彩色编号01-06、底部深色导航，图片处理在技能入口前面；轨道轻量动画不卡顿、切后台停动画，功能不变，软件点同步更新内容拉取新UI。</li><li>软件原生底部栏顺序修复：图片处理移到技能入口前面，底部顺序为反推提示词、提示词库、语录文案、图片处理、技能入口、关于、管理中心；需覆盖安装1.0.6新版软件，点同步更新内容改不了原生底部栏。</li><li>底部页签顺序调整：图片处理移到技能入口前面，空间版、公版、软件版顺序都是反推提示词、提示词库、语录文案、图片处理、技能入口、关于（管理中心仍在第七格），只换顺序、功能不变；软件点「同步更新内容」拉新版即可，不用打包。</li>
 <li>语录文案添加入口改空间同款：公版与软件版语录页「添加文案」不再放在页面最底下，改成随机语录下方虚线框「+ 添加文案」按钮，点开才展开输入框添加，字数不限、保存在本机、添加后同步不变；下拉刷新公版与软件版保留，软件点「同步更新内容」拉新版即可，不用打包。</li>
 <li>提示词库更新到396条、火柴人新增五种风格：提示词库新增12条视频提示词共396条；技能入口火柴人故事新增B11心理博弈、B12视差动画、B13冷面讲史、B14逐日生存、B15绘本经济学五种风格，风格共25种，空间版、公版、软件版三版同步，直接推送不用打包，软件点「同步更新内容」拉新版即可。</li>
 </ul></div>
@@ -5851,7 +5851,7 @@ window.__zmZeroOnline={editCount:EDIT.length,expandCount:10};
    页面每60秒+回到前台+联网恢复查version.json(相对+公版绝对地址,cache no-store),发现新构建先保存当前状态再自动刷新到最新版,不用手动点同步更新;
    同一build只刷一次(sessionStorage记已尝试,防刷新循环),查不到不刷。软件WebView(loadDataWithBaseURL)里走AndroidBridge.syncUpdate原生拉远程最新页并更新缓存,
    不靠location.reload;公版浏览器同源刷新保本机数据,file://才跳公版绝对地址。 */
-window.__PAGE_BUILD='24ae4893437c976e';
+window.__PAGE_BUILD='556b924301d2d6d2';
 (function(){
  var checking=false;
  function saveState(){
@@ -7538,4 +7538,74 @@ document.addEventListener('touchcancel',end,{passive:true});
 window.__zmPtrRefresh=refreshCurrent; /* 自检/后续调用入口 */
 })();
 </script>
-<script id="zm-offline-extra">/* 图片十七板块各新增1种离线方法(2026-12-31与空间对齐):本地画布锐化增强,不联网 */(function(){var ids=['clear','expand','edit','paint','crop','adjust','beauty','filter','cutout','collage','textsticker','frame','mosaic','idphoto','oldphoto','compress','batch'];function add(){ids.forEach(function(id){var panel=document.getElementById('panel-'+id)||document.getElementById(id);if(!panel||panel.querySelector('.zm-off-extra'))return;var b=document.createElement('button');b.className='zm-off-extra';b.type='button';b.textContent='离线备用方法·本地锐化增强';b.style.cssText='width:100%;padding:10px;margin:8px 0;border:1px solid #e8dcc2;border-radius:12px;background:#fffdf8;color:#6b4d1f';b.onclick=function(){var img=panel.querySelector('img');if(!img||!img.src){alert('先选图再用离线备用方法');return}var im=new Image();im.crossOrigin='anonymous';im.onload=function(){var c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;var x=c.getContext('2d');x.filter='contrast(1.08) saturate(1.06) brightness(1.02)';x.drawImage(im,0,0);try{img.src=c.toDataURL('image/jpeg',0.92)}catch(e){}var m=document.getElementById('msg9-'+id)||document.getElementById('msg-'+id);if(m)m.textContent='离线备用方法本地锐化增强已应用（不联网）'};im.onerror=function(){alert('图片读不出来，换一张试试')};im.src=img.src};panel.appendChild(b)})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add);else add();setTimeout(add,1500)})();</script></body></html>
+<script id="zm-offline-extra">/* 图片十七板块各新增1种离线方法(2026-12-31与空间对齐):本地画布锐化增强,不联网 */(function(){var ids=['clear','expand','edit','paint','crop','adjust','beauty','filter','cutout','collage','textsticker','frame','mosaic','idphoto','oldphoto','compress','batch'];function add(){ids.forEach(function(id){var panel=document.getElementById('panel-'+id)||document.getElementById(id);if(!panel||panel.querySelector('.zm-off-extra'))return;var b=document.createElement('button');b.className='zm-off-extra';b.type='button';b.textContent='离线备用方法·本地锐化增强';b.style.cssText='width:100%;padding:10px;margin:8px 0;border:1px solid #e8dcc2;border-radius:12px;background:#fffdf8;color:#6b4d1f';b.onclick=function(){var img=panel.querySelector('img');if(!img||!img.src){alert('先选图再用离线备用方法');return}var im=new Image();im.crossOrigin='anonymous';im.onload=function(){var c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;var x=c.getContext('2d');x.filter='contrast(1.08) saturate(1.06) brightness(1.02)';x.drawImage(im,0,0);try{img.src=c.toDataURL('image/jpeg',0.92)}catch(e){}var m=document.getElementById('msg9-'+id)||document.getElementById('msg-'+id);if(m)m.textContent='离线备用方法本地锐化增强已应用（不联网）'};im.onerror=function(){alert('图片读不出来，换一张试试')};im.src=img.src};panel.appendChild(b)})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add);else add();setTimeout(add,1500)})();</script><style id="zm-orbit-theme">/* 深蓝黑动态轨道UI(2027-01-01用户确认效果图,三版同款):深色发光卡片+紫渐变标签+彩色编号+底部深色导航,功能不变 */
+html{background:#02041a}body{background:radial-gradient(900px 520px at 50% -80px,#1b1464 0%,#070b33 42%,#02041a 78%)!important;color:#eef2ff!important;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(1.5px 1.5px at 12% 22%,#9fd8ff 50%,transparent 51%),radial-gradient(1px 1px at 82% 14%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 68% 38%,#c4b5fd 50%,transparent 51%),radial-gradient(1px 1px at 28% 64%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 90% 72%,#7dd3fc 50%,transparent 51%),radial-gradient(1px 1px at 45% 86%,#fda4af 50%,transparent 51%);opacity:.75}
+.wrap{position:relative;z-index:1;padding-bottom:92px!important}
+h1{color:#fff!important;text-shadow:0 0 18px rgba(124,93,250,.85)}h1 small{color:#a5b4fc!important}
+.zm-clock,.zm-clock b{color:#a5b4fc!important}
+.card,.mode,#tplCard,.libbar,.qcard,.pcard,.skillcard,.upd-day,.adm-card,.adm-login-box,.adm-item{background:linear-gradient(145deg,rgba(23,27,82,.92),rgba(7,10,42,.94))!important;border:1px solid rgba(129,140,248,.55)!important;border-radius:18px!important;color:#eef2ff!important;box-shadow:0 0 0 1px rgba(59,130,246,.12),0 10px 28px rgba(0,0,20,.5),0 0 18px rgba(99,102,241,.22)!important}
+button{background:linear-gradient(145deg,#171c52,#0a0f38)!important;border:1px solid rgba(129,140,248,.6)!important;color:#e0e7ff!important;border-radius:14px!important;box-shadow:0 0 12px rgba(99,102,241,.25)}
+button.on,.mode.on{background:linear-gradient(90deg,#6d28d9,#4f46e5,#2563eb)!important;border-color:#a78bfa!important;color:#fff!important;box-shadow:0 0 18px rgba(139,92,246,.65)}
+input,textarea,select{background:rgba(5,8,36,.92)!important;border:1px solid rgba(129,140,248,.55)!important;color:#f1f5ff!important}
+input::placeholder,textarea::placeholder{color:#8b93c9!important}
+p,small,.muted,.intro,.intro2,li,td,th,label{color:#c7cdf5!important}
+b,strong,h2,h3{color:#fff!important}
+a{color:#93c5fd!important}
+.share{background:rgba(23,27,82,.9)!important;color:#c4b5fd!important;border-color:rgba(167,139,250,.7)!important}
+.tabs{position:fixed!important;left:8px;right:8px;bottom:8px;top:auto!important;z-index:60;background:rgba(5,8,36,.94)!important;border:1px solid rgba(129,140,248,.55)!important;border-radius:22px!important;padding:6px!important;box-shadow:0 -6px 30px rgba(0,0,30,.65),0 0 20px rgba(99,102,241,.35);backdrop-filter:blur(10px)}
+.tabs button{background:transparent!important;border:none!important;color:#aab3e8!important;border-radius:16px!important;box-shadow:none!important;padding:9px 0!important}
+.tabs button.on{background:linear-gradient(160deg,#6d28d9,#3730a3)!important;color:#fff!important;box-shadow:0 0 16px rgba(139,92,246,.8)!important}
+.subtabs button,.seg button{background:rgba(23,27,82,.85)!important;color:#c7cdf5!important}
+.upload{border:2px dashed rgba(167,139,250,.8)!important;background:rgba(23,27,82,.55)!important;color:#e0e7ff!important;border-radius:20px!important}
+.zm-sync-line{color:#a5b4fc!important}
+.toast{background:#1e1b4b!important;color:#fff!important;border:1px solid #818cf8}
+.adm-panel,.adm-wrap,.adm-body{background:radial-gradient(800px 480px at 50% -60px,#1b1464,#02041a 75%)!important;color:#eef2ff!important}
+.adm-btn{background:linear-gradient(145deg,#171c52,#0a0f38)!important;color:#e0e7ff!important;border-color:rgba(129,140,248,.6)!important}
+.adm-btn.on{background:linear-gradient(90deg,#6d28d9,#2563eb)!important;color:#fff!important}
+.adm-ta,.adm-input{background:rgba(5,8,36,.92)!important;color:#f1f5ff!important;border-color:rgba(129,140,248,.55)!important}
+.adm-muted{color:#aab3e8!important}
+/* 顶部动态发光轨道 */
+.zm-hero{text-align:center;padding:6px 4px 2px;overflow:hidden}
+.zm-orbit{position:relative;height:118px;margin:2px auto 0;max-width:520px}
+.zm-orbit .ring{position:absolute;left:50%;top:50%;border:1.5px solid rgba(129,140,248,.75);border-radius:50%;transform:translate(-50%,-50%) rotate(-14deg);box-shadow:0 0 14px rgba(99,102,241,.55),inset 0 0 14px rgba(99,102,241,.25)}
+.zm-orbit .r1{width:88%;height:64px}.zm-orbit .r2{width:68%;height:48px;border-color:rgba(217,70,239,.7)}.zm-orbit .r3{width:46%;height:34px;border-color:rgba(56,189,248,.8)}
+.zm-orbit .core{position:absolute;left:50%;top:50%;width:34px;height:34px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#fff 0%,#93c5fd 28%,#6366f1 62%,transparent 72%);box-shadow:0 0 26px #818cf8,0 0 54px rgba(99,102,241,.8)}
+.zm-orbit .dot{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;background:#7dd3fc;box-shadow:0 0 12px #38bdf8,0 0 22px #38bdf8;animation:zmOrbit 9s linear infinite}
+.zm-orbit .d2{background:#e879f9;box-shadow:0 0 12px #d946ef,0 0 22px #d946ef;animation-duration:13s;animation-delay:-4s}
+.zm-orbit .d3{background:#fbbf24;box-shadow:0 0 12px #f59e0b,0 0 22px #f59e0b;animation-duration:17s;animation-delay:-9s}
+.zm-orbit .d4{background:#34d399;box-shadow:0 0 12px #10b981,0 0 22px #10b981;animation-duration:11s;animation-delay:-7s}
+@keyframes zmOrbit{from{transform:rotate(-14deg) translateX(min(44vw,228px)) rotate(14deg) scaleY(.42)}to{transform:rotate(346deg) translateX(min(44vw,228px)) rotate(-346deg) scaleY(.42)}}
+.zm-hero-title{font-size:34px;font-weight:900;letter-spacing:2px;color:#fff;text-shadow:0 0 22px rgba(124,93,250,.9);margin-top:-8px}
+.zm-hero-title em{font-style:normal;background:linear-gradient(90deg,#60a5fa,#a78bfa,#e879f9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.zm-hero-tag{display:inline-block;margin:8px 0 10px;padding:7px 20px;border-radius:99px;background:linear-gradient(90deg,#6d28d9,#4f46e5,#7c3aed);color:#fff;font-weight:700;box-shadow:0 0 20px rgba(139,92,246,.75)}
+.zm-hero-pills{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+.zm-hero-pills span{padding:8px 16px;border-radius:14px;background:rgba(10,14,52,.9);border:1px solid rgba(129,140,248,.6);color:#e0e7ff;font-weight:700}
+.zm-hero-pills b.g{color:#34d399!important}.zm-hero-pills b.p{color:#a78bfa!important}
+.zm-navcards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 16px}
+.zm-navcard{position:relative;text-align:left;padding:16px 14px 14px 16px;border-radius:18px;cursor:pointer;overflow:hidden;background:linear-gradient(145deg,rgba(23,27,82,.92),rgba(7,10,42,.94));border:1px solid var(--zc);box-shadow:0 0 16px color-mix(in srgb,var(--zc) 45%,transparent)}
+.zm-navcard .num{position:absolute;left:0;top:0;padding:3px 14px 3px 10px;border-radius:0 0 14px 0;background:var(--zc);color:#fff;font-weight:900}
+.zm-navcard .nt{font-size:19px;font-weight:900;color:#fff;margin-top:14px}
+.zm-navcard .ns{font-size:12px;color:#aab3e8;margin-top:4px}
+@media(prefers-reduced-motion:reduce){.zm-orbit .dot{animation:none}}
+body.zm-page-hidden .zm-orbit .dot{animation-play-state:paused}
+</style>
+<script id="zm-orbit-hero">(function(){function build(){try{
+if(document.getElementById('zmHero'))return;
+var tabs=document.getElementById('mainTabs');if(!tabs)return;
+var hero=document.createElement('div');hero.className='zm-hero';hero.id='zmHero';
+hero.innerHTML='<div class="zm-orbit" aria-hidden="true"><div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div><div class="core"></div><div class="dot"></div><div class="dot d2"></div><div class="dot d3"></div><div class="dot d4"></div></div>'
++'<div class="zm-hero-title">奶盖<em>AI</em>工坊</div>'
++'<div class="zm-hero-tag">✦ 灵感 · 创作 · 一触即达</div>'
++'<div class="zm-hero-pills"><span>● 在线 <b class="g">79</b> 个接口</span><span>● 离线 <b class="p">80</b> 个模型</span></div>'
++'<div class="zm-navcards">'
++[['01','rev','反推提示词','上传图片 · 一键解析','#0ea5e9'],['02','lib','提示词库','海量精选 · 灵感直达','#a855f7'],['03','quote','语录文案','治愈语录 · 创意文案','#ec4899'],['04','img','图片处理','高清修复 · 一键增强','#10b981'],['05','skill','技能入口','发现更多 · 专业能力','#f59e0b'],['06','about','关于','版本信息 · 使用说明','#3b82f6']].map(function(c){return '<button type="button" class="zm-navcard" style="--zc:'+c[4]+'" data-go="'+c[1]+'"><span class="num">'+c[0]+'</span><div class="nt">'+c[2]+'</div><div class="ns">'+c[3]+'</div></button>'}).join('')
++'</div>';
+tabs.parentNode.insertBefore(hero,tabs);
+hero.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){var t=document.querySelector('.tabs button[data-t="'+b.dataset.go+'"]');if(t)t.click();window.scrollTo({top:0,behavior:'smooth'});};});
+document.addEventListener('visibilitychange',function(){document.body.classList.toggle('zm-page-hidden',document.hidden);});
+}catch(e){}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
+setTimeout(build,600);setTimeout(build,1800);
+})();</script>
+</body></html>
