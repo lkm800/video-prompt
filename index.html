@@ -5851,7 +5851,7 @@ window.__zmZeroOnline={editCount:EDIT.length,expandCount:10};
    页面每60秒+回到前台+联网恢复查version.json(相对+公版绝对地址,cache no-store),发现新构建先保存当前状态再自动刷新到最新版,不用手动点同步更新;
    同一build只刷一次(sessionStorage记已尝试,防刷新循环),查不到不刷。软件WebView(loadDataWithBaseURL)里走AndroidBridge.syncUpdate原生拉远程最新页并更新缓存,
    不靠location.reload;公版浏览器同源刷新保本机数据,file://才跳公版绝对地址。 */
-window.__PAGE_BUILD='2dcc997540c3dc18';
+window.__PAGE_BUILD='__PAGE_BUILD__';
 (function(){
  var checking=false;
  function saveState(){
@@ -7708,9 +7708,9 @@ function add(){
  b.innerHTML='<span class="num">08</span><div class="nt">DashBeam 文件传输</div><div class="ns">手机电脑直传 · 不用账号不用云盘 · v0.7.4</div>';
  cards.appendChild(b);
  var sec=document.createElement('section');sec.id='zmDash';
- sec.innerHTML=`<div class="db-card"><span class="db-tag">最新版 v0.7.4 · 2026-12-18</span><h3 style="font-size:24px;margin-top:10px">DashBeam 文件传输</h3><p>开源点对点文件传输，文件直接在设备之间传，不存云盘、不用注册账号、端到端加密。任意文件和文件夹、不限大小，断了可以续传。</p>
+ sec.innerHTML=`<div class="db-card" id="zmDashWeb"><h3>网页版（页面内直接操作，不跳转）</h3><iframe src="https://app.dashbeam.net/" title="DashBeam 网页版" style="width:100%;height:72vh;min-height:520px;border:1px solid rgba(129,140,248,.6);border-radius:14px;background:#fff" allow="clipboard-read; clipboard-write; camera; microphone" loading="lazy"></iframe><p>直接在上面操作发送和接收，不用跳转到别的地方。</p></div><div class="db-card"><span class="db-tag">最新版 v0.7.4 · 2026-12-18</span><h3 style="font-size:24px;margin-top:10px">DashBeam 文件传输</h3><p>开源点对点文件传输，文件直接在设备之间传，不存云盘、不用注册账号、端到端加密。任意文件和文件夹、不限大小，断了可以续传。</p>
  <a class="db-big" href="https://github.com/tonyantony300/dashbeam/releases/download/v0.7.4/DashBeam-v0.7.4-arm64.apk" target="_blank" rel="noopener">安卓一键下载（arm64，约54MB）</a>
- <div class="db-grid"><a class="db-dl" href="https://github.com/tonyantony300/dashbeam/releases/download/v0.7.4/DashBeam-v0.7.4-armv7.apk" target="_blank" rel="noopener">安卓 armv7</a><a class="db-dl" href="https://github.com/tonyantony300/dashbeam/releases/download/v0.7.4/DashBeam-v0.7.4-universal.apk" target="_blank" rel="noopener">安卓通用包</a><a class="db-dl" href="https://github.com/tonyantony300/dashbeam/releases/download/v0.7.4/DashBeam_0.7.4_x64-setup.exe" target="_blank" rel="noopener">Windows 安装包</a><a class="db-dl" href="https://github.com/tonyantony300/dashbeam/releases/download/v0.7.4/DashBeam_0.7.4_x64-portable.zip" target="_blank" rel="noopener">Windows 便携版</a><a class="db-dl" href="https://github.com/tonyantony300/dashbeam/releases/download/v0.7.4/DashBeam_0.7.4_universal.dmg" target="_blank" rel="noopener">macOS 通用版</a><a class="db-dl" href="https://github.com/tonyantony300/dashbeam/releases/download/v0.7.4/DashBeam_0.7.4_amd64.deb" target="_blank" rel="noopener">Linux deb</a><a class="db-dl" href="https://github.com/tonyantony300/dashbeam/releases/download/v0.7.4/DashBeam_0.7.4_amd64.AppImage" target="_blank" rel="noopener">Linux AppImage</a><a class="db-dl" href="https://app.dashbeam.net" target="_blank" rel="noopener">网页版免安装</a></div>
+ <div class="db-grid"><a class="db-dl" href="https://github.com/tonyantony300/dashbeam/releases/download/v0.7.4/DashBeam-v0.7.4-armv7.apk" target="_blank" rel="noopener">安卓 armv7</a><a class="db-dl" href="https://github.com/tonyantony300/dashbeam/releases/download/v0.7.4/DashBeam-v0.7.4-universal.apk" target="_blank" rel="noopener">安卓通用包</a><a class="db-dl" href="https://github.com/tonyantony300/dashbeam/releases/download/v0.7.4/DashBeam_0.7.4_x64-setup.exe" target="_blank" rel="noopener">Windows 安装包</a><a class="db-dl" href="https://github.com/tonyantony300/dashbeam/releases/download/v0.7.4/DashBeam_0.7.4_x64-portable.zip" target="_blank" rel="noopener">Windows 便携版</a><a class="db-dl" href="https://github.com/tonyantony300/dashbeam/releases/download/v0.7.4/DashBeam_0.7.4_universal.dmg" target="_blank" rel="noopener">macOS 通用版</a><a class="db-dl" href="https://github.com/tonyantony300/dashbeam/releases/download/v0.7.4/DashBeam_0.7.4_amd64.deb" target="_blank" rel="noopener">Linux deb</a><a class="db-dl" href="https://github.com/tonyantony300/dashbeam/releases/download/v0.7.4/DashBeam_0.7.4_amd64.AppImage" target="_blank" rel="noopener">Linux AppImage</a></div>
  <p><a href="https://github.com/tonyantony300/dashbeam/releases/tag/v0.7.4" target="_blank" rel="noopener">查看全部下载包和官方发布页</a> · <a href="https://github.com/tonyantony300/dashbeam" target="_blank" rel="noopener">GitHub 仓库</a></p></div>
  <div class="db-card"><h3>功能介绍</h3><ul><li>跨平台：安卓、Windows、macOS、Linux、命令行和网页版</li><li>附近设备自动发现，配对一次以后直接发送</li><li>二维码、链接或票据分享，对方不装软件也能用网页接收</li><li>断点续传、文件夹传输、传输中切换网络不断开</li><li>无账号、无广告、端到端加密，可自建中继</li></ul></div>
  <div class="db-card"><h3>三种传法</h3><p><b>1. 附近设备：</b>同一网络打开 DashBeam，在附近列表选对方设备，配对并发送。</p><p><b>2. 已配对设备：</b>先用配对码配对一次，以后选设备直接发，不用复制票据。</p><p><b>3. 二维码或链接：</b>分享时出示二维码或发送链接，对方扫码或打开链接接收。</p></div>
@@ -7786,5 +7786,55 @@ document.addEventListener('touchend',function(e){if(y0===null)return;var y1=e.ch
 <style id="zm-navgrid-equal">/* 首页卡片两列等宽等高网格 */
 .zm-navcards{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important;align-items:stretch!important}
 .zm-navcard{grid-column:auto!important;width:100%!important;height:100%!important;min-height:104px!important;box-sizing:border-box!important}
+</style>
+<script id="zm-remember-section">/* 记住最后板块:切后台回来原板块,下次启动恢复最后板块或首页 */
+(function(){
+var KEY='zmLastSection';
+function save(v){try{localStorage.setItem(KEY,v)}catch(e){}}
+function current(){
+ if(document.body.classList.contains('zm-home'))return 'home';
+ if(document.body.classList.contains('zm-dash'))return 'dash';
+ var b=document.querySelector('.tabs button.on');return b?b.dataset.t:'home';
+}
+window.__zmSaveState=function(){save(current());try{sessionStorage.setItem('zmScrollY',String(window.scrollY||0))}catch(e){}};
+document.addEventListener('click',function(e){
+ var t=e.target&&e.target.closest?e.target.closest('.zm-navcard,#zmBackHome,.tabs button'):null;if(!t)return;
+ setTimeout(function(){
+  if(t.id==='zmBackHome')save('home');
+  else if(t.id==='zmDashCard')save('dash');
+  else if(t.id==='zmAdminCard')save('admin');
+  else if(t.dataset&&t.dataset.go)save(t.dataset.go);
+  else if(t.dataset&&t.dataset.t)save(t.dataset.t);
+ },60);
+},true);
+document.addEventListener('visibilitychange',function(){if(document.hidden)window.__zmSaveState();});
+window.addEventListener('pagehide',function(){window.__zmSaveState();});
+var restored=false;
+function restore(){
+ if(restored)return;var v=null;try{v=localStorage.getItem(KEY)}catch(e){}
+ if(!v||v==='home'){restored=true;return;}
+ var el=null;
+ if(v==='dash')el=document.getElementById('zmDashCard');
+ else if(v==='admin')el=document.getElementById('zmAdminCard');
+ else el=document.querySelector('.zm-navcard[data-go="'+v+'"]');
+ if(!el)return; /* 卡片还没建好,等下一轮 */
+ restored=true;el.click();
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(restore,500)});
+else setTimeout(restore,500);
+[1200,2500,4500].forEach(function(t){setTimeout(restore,t)});
+})();
+</script>
+<style id="zm-topbar-final">/* 首页/板块顶部:左同步更新 中日期时间并排同色 右分享网页;标题图标缩小同高 */
+.wrap{padding-top:52px!important}
+body.zm-home .wrap>*:not(#zmHero):not(.tabs):not(#zmClock):not(.share){display:none!important}
+#syncBtn{position:absolute!important;left:14px;top:10px;z-index:1000;margin:0!important;padding:7px 12px!important;font-size:13px!important;border-radius:99px!important}
+.wrap>.share:not(#syncBtn){position:absolute!important;right:14px;top:10px;z-index:1000;margin:0!important;padding:7px 12px!important;font-size:13px!important;border-radius:99px!important;float:none!important}
+.wrap>.zm-clock{position:absolute!important;left:50%!important;top:14px!important;transform:translateX(-50%);z-index:999;text-align:center!important;white-space:nowrap!important;font-size:12px!important;line-height:1.2!important;color:#c4b5fd!important;pointer-events:none}
+.zm-clock br{display:none!important}
+.zm-clock b{display:inline!important;margin-left:6px;font-size:12px!important;color:#c4b5fd!important;font-weight:600}
+h1#pageTitle{font-size:18px!important;line-height:18px!important;margin:4px 6px 8px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:6px}
+h1#pageTitle .ticon,h1#pageTitle svg{width:18px!important;height:18px!important;flex:0 0 18px!important}
+h1#pageTitle small{font-size:12px!important}
 </style>
 <!-- zm-about-icon-v9 --></body></html>
