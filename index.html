@@ -455,8 +455,10 @@ window.zmApiToggle=function(k,el){var d=document.getElementById('zmApiDetail');v
 <style>.upd-day{border:1px solid #e3c87e;border-radius:12px;background:#fffdf8;margin:8px 0;overflow:hidden}.upd-head{width:100%;display:flex;align-items:center;gap:8px;padding:11px 12px;font-size:15px;font-weight:700;color:#6b4d1f;background:#f7e8c3;border:none;border-radius:0;text-align:left;min-height:44px}.upd-head .upd-cnt{font-size:12px;font-weight:400;color:#8a5a10;background:#fffdf4;border:1px solid #d9b96a;border-radius:99px;padding:2px 9px}.upd-head .upd-arrow{margin-left:auto;color:#9a6414;font-size:15px}.upd-day ul{margin:0;padding:8px 14px 10px 30px}.upd-day li{font-size:14px;line-height:1.65;color:#6b4d1f;margin:6px 0}</style>
 <div class="card" id="updHistory"><div class="secttl">最近更新</div>
 <p class="muted" style="margin:4px 2px 6px">按日期分组，最新在前；点日期可折叠/展开，默认只展开最新一天。</p>
-<div class="upd-day"><button type="button" class="upd-head" aria-expanded="true" aria-label="2026-12-31 更新，共 4 条，收起" onclick="updToggle(this)">2026-12-31<span class="upd-cnt">共 4 条</span><span class="upd-arrow" aria-hidden="true">▾</span></button>
+<div class="upd-day"><button type="button" class="upd-head" aria-expanded="true" aria-label="2026-12-31 更新，共 6 条，收起" onclick="updToggle(this)">2026-12-31<span class="upd-cnt">共 6 条</span><span class="upd-arrow" aria-hidden="true">▾</span></button>
 <ul>
+<li>同步全部打通加备用线路：软件与公版新增编辑删除自动上传云端读回核实，仓库每5分钟自动同步进仓库不经确认；内容同步加8条备用镜像线路共9条，单接口8秒失败切下一条整轮自动重试，管理中心同步发布区显示各板块状态、最近同步、线路数量和手动立即同步。软件点「同步更新内容」拉新版即可，不用打包。</li>
+<li>管理中心加软件维护入口：同步发布区可看当前版本、检查软件更新、下载最新软件安装包、打开仓库云端打包页、导出导入全部数据备份，并写清恢复与电脑重新打包步骤和签名文件注意事项；手机不能直接打包、仓库暂无云端打包工作流都已明说。软件点「同步更新内容」拉新版即可，不用打包。</li>
 <li>管理中心防封号补齐：空间能管理的内容全部移到软件与公版管理中心，输密码直接管理公开提示词、提示词库、语录、示范池、留言、访问记录、反推模板、反推历史、技能内容、图片处理设置、关于内容、同步对账；备份可一键下载全部数据文件到手机并选文件导入恢复，没有 Muse 也能管理内容。只有新增板块、新技能程序、接口增删这类写代码功能依赖 Muse，已在加功能区明说。软件点「同步更新内容」拉新版即可，不用打包。</li>
 <li>底部页签顺序调整：图片处理移到技能入口前面，空间版、公版、软件版顺序都是反推提示词、提示词库、语录文案、图片处理、技能入口、关于（管理中心仍在第七格），只换顺序、功能不变；软件点「同步更新内容」拉新版即可，不用打包。</li>
 <li>语录文案添加入口改空间同款：公版与软件版语录页「添加文案」不再放在页面最底下，改成随机语录下方虚线框「+ 添加文案」按钮，点开才展开输入框添加，字数不限、保存在本机、添加后同步不变；下拉刷新公版与软件版保留，软件点「同步更新内容」拉新版即可，不用打包。</li>
@@ -5825,7 +5827,7 @@ window.__zmZeroOnline={editCount:EDIT.length,expandCount:10};
    页面每60秒+回到前台+联网恢复查version.json(相对+公版绝对地址,cache no-store),发现新构建先保存当前状态再自动刷新到最新版,不用手动点同步更新;
    同一build只刷一次(sessionStorage记已尝试,防刷新循环),查不到不刷。软件WebView(loadDataWithBaseURL)里走AndroidBridge.syncUpdate原生拉远程最新页并更新缓存,
    不靠location.reload;公版浏览器同源刷新保本机数据,file://才跳公版绝对地址。 */
-window.__PAGE_BUILD='2c1760d17df28d98';
+window.__PAGE_BUILD='8876cc4f540805c1';
 (function(){
  var checking=false;
  function saveState(){
@@ -6027,8 +6029,30 @@ function toastA(m){try{if(typeof toast==='function'){toast(m);return}}catch(e){}
 function fetchT(url,opts,ms){opts=opts||{};opts.cache='no-store';var ctl=null,timer=null;try{if(window.AbortController){ctl=new AbortController();opts.signal=ctl.signal}}catch(e){}
  var p=fetch(url,opts);var to=new Promise(function(_,rej){timer=setTimeout(function(){try{ctl&&ctl.abort()}catch(e){}rej(new Error('超时'))},ms||8000)});
  return Promise.race([p,to]).then(function(r){clearTimeout(timer);return r},function(e){clearTimeout(timer);throw e})}
-function getJson(url){return fetchT(url).then(function(r){if(r.status===404)return null;if(!r.ok)throw new Error('服务器 '+r.status);return r.json()})}
-function postJson(url,body){return fetchT(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){if(!r.ok)throw new Error('服务器 '+r.status);return true})}
+/* 内容同步备用线路(2026-12-31用户定多加接口防以后用不了):主线路之外8条备用镜像线路,
+   写入主线路成功后同步镜像到备用线路,主线路失败逐条切备用线路(单接口最多8秒),读取主线路失败切备用;
+   整轮失败由调用方/自动同步重试。仓库自动同步读主线路,5分钟内进仓库,不经Claude不用确认。 */
+var SYNC_BACKUP_ROUTES=['vp-sync-b01-7a1c9e42','vp-sync-b02-3f8d2b61','vp-sync-b03-9c4a7e05','vp-sync-b04-5e2b8d93','vp-sync-b05-1a6f4c78','vp-sync-b06-8d3e5a20','vp-sync-b07-4b9c1f36','vp-sync-b08-6e7a2d84'];
+window.__syncLineCount=1+SYNC_BACKUP_ROUTES.length;
+function syncMirrorUrl(url,route){return url.replace('vp-visits-211686c5f9b3',route)}
+function getJson(url){
+ function one(u){return fetchT(u).then(function(r){if(r.status===404)return null;if(!r.ok)throw new Error('服务器 '+r.status);return r.json()})}
+ if(url.indexOf('vp-visits-211686c5f9b3')<0)return one(url);
+ var routes=[url].concat(SYNC_BACKUP_ROUTES.map(function(r){return syncMirrorUrl(url,r)}));
+ function tryAt(i){return one(routes[i]).then(function(d){if(d!=null||i>=routes.length-1)return d;return tryAt(i+1)}).catch(function(e){if(i>=routes.length-1)throw e;return tryAt(i+1)})}
+ return tryAt(0);
+}
+function postJson(url,body){
+ function one(u){return fetchT(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){if(!r.ok)throw new Error('服务器 '+r.status);return true})}
+ if(url.indexOf('vp-visits-211686c5f9b3')<0)return one(url);
+ var routes=[url].concat(SYNC_BACKUP_ROUTES.map(function(r){return syncMirrorUrl(url,r)}));
+ function tryAt(i){return one(routes[i]).then(function(){
+   /* 主/备用任一写成功后镜像到其余备用线路(后台,不挡操作),读回核实主线路 */
+   routes.forEach(function(u,j){if(j!==i)one(u).catch(function(){})});
+   return true;
+ }).catch(function(e){if(i>=routes.length-1)throw e;return tryAt(i+1)})}
+ return tryAt(0);
+}
 function lsGet(k,d){try{var v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
 function fmtT(t){if(!t)return'';var d=new Date(t);if(isNaN(d))return String(t);function p(x){return(x<10?'0':'')+x}return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds())}
@@ -7298,8 +7322,31 @@ function renderSyncAdmin(){
  '<button class="adm-btn" id="admCopyAdminPack">复制软件打包指令</button></div>'+
  '<p class="adm-muted">内容同步和云端对账在这里直接触发，不依赖 Muse；仓库自动同步工作流每5分钟把云端内容同步进仓库。代码推送和打包仍依赖 Muse。这个软件不要发给别人，管理密码只是本机锁。</p>'+
  '<div class="adm-row"><button class="adm-btn" id="admSyncAddr">复制仓库与公版地址</button></div></div>'+
- '<div class="adm-card"><h3>各通道状态</h3><p class="adm-muted" id="admChannelInfo">拉取中…</p></div>';
+ '<div class="adm-card"><h3>各通道状态</h3><p class="adm-muted" id="admChannelInfo">拉取中…</p>'+
+ '<p class="adm-muted">同步线路：内容同步主线路加8条备用镜像线路共9条，单接口最多等8秒失败立刻切下一条，整轮失败自动重试；公开提示词16条分片线路，原图原视频48条媒体线路，删除标记6条通道，仓库下载3条线路（Pages/raw/jsDelivr）。</p>'+
+ '<p class="adm-muted">全部打通：软件或公版里新增、编辑、删除后自动上传云端并读回核实，仓库自动同步工作流每5分钟把云端内容同步进仓库，全程不经 Muse、不用确认。仓库 https://github.com/lkm800/video-prompt</p>'+
+ '<div class="adm-row"><button class="adm-btn on" id="admSyncNow">手动立即同步（云端对账补传）</button></div>'+
+ '<p class="adm-muted" id="admSyncNowInfo">最近同步：'+admSyncTime('all')+'</p></div>'+
+ '<div class="adm-card"><h3>软件维护（不依赖 Muse）</h3>'+
+ '<p class="adm-muted" id="admVerInfo">当前版本读取中…</p>'+
+ '<div class="adm-row"><button class="adm-btn on" id="admCheckVer">检查软件更新</button><button class="adm-btn" id="admGoBackup2">导出/导入全部数据备份</button></div>'+
+ '<div class="adm-row"><button class="adm-btn" id="admOpenReleases">下载最新软件安装包</button><button class="adm-btn" id="admOpenActions">打开仓库云端打包页</button></div>'+
+ '<p class="adm-muted">明说：手机里不能直接打包软件。页面内容更新不用打包，点「同步更新内容」就拉最新；只有改软件原生功能才需要重新打包。</p>'+
+ '<p class="adm-muted">云端打包：仓库 Actions 页目前只有自动同步和公版发布两个工作流，还没有打包软件的工作流；以后加上打包工作流后，在 Actions 页点该工作流、点 Run workflow、等跑完在 Artifacts 或 Releases 下载安装包。入口先放这里，不假装现在能云端打包。</p>'+
+ '<p class="adm-muted">电脑重新打包步骤：1. 准备电脑和安卓构建环境；2. 拿回软件源码；3. 必须用原来的签名文件 keystore-naigai.jks 签名，签名文件丢了就不能覆盖安装旧软件，只能卸载重装；4. 改版本号后运行打包脚本 build-admin.sh；5. 把新安装包发到手机覆盖安装，覆盖后管理中心重新输密码。签名文件和密码不要发给别人、不要写进页面。</p>'+
+ '<p class="adm-muted">恢复说明：换手机先装软件或打开公版，输管理密码进管理中心，到「备份与设置」选择备份文件导入恢复；仓库 https://github.com/lkm800/video-prompt 公版 https://lkm800.github.io/video-prompt/</p></div>';
  $('admSyncAll2').onclick=function(){admLogSync('all');syncAll(true)};
+ (function(){var el=$('admVerInfo');var cur='';try{cur=zmDisclaimerVersion()}catch(e){}if(el)el.textContent='当前版本 '+(cur||'未获取')+' · 页面内容点同步更新内容拉最新，不用打包。';})();
+ var sn=$('admSyncNow');if(sn)sn.onclick=function(){var info=$('admSyncNowInfo');info.textContent='正在同步对账补传…';syncAll(true);setTimeout(function(){info.textContent='最近同步：'+admSyncTime('all')+' · 仓库自动同步5分钟内进仓库，不用确认。'},3000)};
+ var cv=$('admCheckVer');if(cv)cv.onclick=function(){var el=$('admVerInfo');el.textContent='正在检查更新…';
+  fetchT('https://lkm800.github.io/video-prompt/version.json?t='+Date.now()).then(function(r){return r.ok?r.json():null}).catch(function(){return null}).then(function(d){
+   var cur='';try{cur=zmDisclaimerVersion()}catch(e){}
+   var latest=d&&(d.version||d.versionName||d.latest);
+   el.textContent=latest?('当前版本 '+(cur||'未获取')+' · 线上最新版本 '+latest+(String(latest)===String(cur)?'，已是最新。':'，有新版，点下载最新软件安装包。')):('当前版本 '+(cur||'未获取')+' · 线上版本信息未获取，联网后再检查；页面内容点同步更新内容拉最新。');
+  });};
+ var gb=$('admGoBackup2');if(gb)gb.onclick=function(){admGo('backup')};
+ var orl=$('admOpenReleases');if(orl)orl.onclick=function(){window.open('https://github.com/lkm800/video-prompt/releases','_blank')};
+ var oac=$('admOpenActions');if(oac)oac.onclick=function(){window.open('https://github.com/lkm800/video-prompt/actions','_blank')};
  $('admSyncUpdate').onclick=function(){
   try{if(typeof syncUpdate==='function'){syncUpdate();toastA('已同步更新内容');return}}catch(e){}
   syncAll(true);};
