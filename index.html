@@ -1,19 +1,19 @@
 <!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>奶盖AI工坊</title><link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22><rect x=%221.6%22 y=%221.6%22 width=%2220.8%22 height=%2220.8%22 rx=%226%22 fill=%22%23FFFDF8%22 stroke=%22%23B9975B%22 stroke-width=%222%22/><path d=%22M10 8.2v7.6L16.8 12z%22 fill=%22%23B9975B%22/></svg>"><style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#050824;color:#3d2c14}
-.wrap{position:relative;max-width:900px;margin:0 auto;padding:12px 14px}h1{clear:both;text-align:center;font-size:24px;line-height:24px;margin:8px 6px 10px;white-space:nowrap;color:#3d2c14}h1 small{font-size:13px;color:#8a6d3b;font-weight:400}.wrap>.zm-clock{position:absolute;left:14px;top:12px;float:none;background:transparent!important;border:none!important;padding:0;margin:0;font-size:11px;line-height:1.4;color:#8a6d3b!important;text-align:center;white-space:nowrap;pointer-events:none}.zm-clock b{font-size:12px;color:#6b4d1f;font-weight:600}
-.tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;position:sticky;top:0;background:#12165c;border:1px solid #eadfc6;border-radius:99px;padding:4px;z-index:5;margin-bottom:14px}.tabs button{background:#12165c;border:none;border-radius:99px;color:#8a7350;display:flex;align-items:center;justify-content:center;gap:1px;padding:8px 0;font-size:9px;letter-spacing:-1px;white-space:nowrap;min-width:0;overflow:hidden}.tabs button svg{width:11px;height:11px;flex:0 0 11px}.tabs button.on{background:linear-gradient(90deg,#c4b5fd,#8b5cf6);color:#fff}
-button{border:1px solid #c4b5fd;background:#fffdf4;color:#4a3319;border-radius:11px;padding:8px 6px;font-size:14px;cursor:pointer}
-button.on{background:#8b5cf6;color:#fff;border-color:#8b5cf6}.mode{padding:14px;border-radius:16px;background:#12165c}.mode.on{background:#f7e8c3;border-color:#8b5cf6;color:#8a5a10}.mode b{font-size:17px}.mode small{font-size:12px;color:#8a6d3b}.mode.on small{color:#8a6d3b}.card{background:#fffdf4;border:1px solid #c4b5fd;border-radius:14px;padding:10px;margin:8px 0}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}@media(max-width:560px){.tabs button{font-size:9px;letter-spacing:-1px;padding:7px 0}.tabs button svg{width:11px;height:11px;flex-basis:11px}}@media(max-width:380px){.tabs button{font-size:8px}.tabs button svg{width:10px;height:10px;flex-basis:10px}}@media(max-width:350px){.tabs button{font-size:7px}.tabs button svg{width:9px;height:9px;flex-basis:9px}} .mode{text-align:left;padding:7px 9px}.mode b{font-size:14px}.mode small{font-size:11px}.intro{line-height:1.6;color:#6b4d1f;margin:8px 2px}.share{float:right;border-radius:99px;padding:6px 12px;font-size:13px}
-input,textarea,select{width:100%;padding:8px;border:1px solid #c4b5fd;border-radius:10px;background:#fff;font-size:14px;margin:5px 0}
-textarea{min-height:90px}.row{display:flex;gap:6px;flex-wrap:wrap}.row button{flex:1}.onerow{flex-wrap:nowrap}.onerow button{font-size:13px;padding:7px 2px;white-space:nowrap;min-width:0}.muted{color:#8a6d3b;font-size:12px;line-height:1.5}
-.badge{display:inline-block;padding:2px 8px;border-radius:99px;background:#f3dfae;font-size:12px;margin-right:6px}.demo-badge{display:inline-block;vertical-align:2px;margin-left:8px;padding:2px 10px;border-radius:99px;background:#8b5cf6;border:1px solid #8b5cf6;color:#fff;font-size:12.5px;font-weight:700;line-height:1.5;white-space:nowrap;letter-spacing:.5px}.demo-badge b{font-size:14px}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#050824;color:#c4b5fd}
+.wrap{position:relative;max-width:900px;margin:0 auto;padding:12px 14px}h1{clear:both;text-align:center;font-size:24px;line-height:24px;margin:8px 6px 10px;white-space:nowrap;color:#c4b5fd}h1 small{font-size:13px;color:#c4b5fd;font-weight:400}.wrap>.zm-clock{position:absolute;left:14px;top:12px;float:none;background:transparent!important;border:none!important;padding:0;margin:0;font-size:11px;line-height:1.4;color:#c4b5fd!important;text-align:center;white-space:nowrap;pointer-events:none}.zm-clock b{font-size:12px;color:#c4b5fd;font-weight:600}
+.tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;position:sticky;top:0;background:#12165c;border:1px solid #171c52;border-radius:99px;padding:4px;z-index:5;margin-bottom:14px}.tabs button{background:#12165c;border:none;border-radius:99px;color:#c4b5fd;display:flex;align-items:center;justify-content:center;gap:1px;padding:8px 0;font-size:9px;letter-spacing:-1px;white-space:nowrap;min-width:0;overflow:hidden}.tabs button svg{width:11px;height:11px;flex:0 0 11px}.tabs button.on{background:linear-gradient(90deg,#c4b5fd,#8b5cf6);color:#fff}
+button{border:1px solid #c4b5fd;background:#171c52;color:#c4b5fd;border-radius:11px;padding:8px 6px;font-size:14px;cursor:pointer}
+button.on{background:#8b5cf6;color:#fff;border-color:#8b5cf6}.mode{padding:14px;border-radius:16px;background:#12165c}.mode.on{background:#171c52;border-color:#8b5cf6;color:#c4b5fd}.mode b{font-size:17px}.mode small{font-size:12px;color:#c4b5fd}.mode.on small{color:#c4b5fd}.card{background:#171c52;border:1px solid #c4b5fd;border-radius:14px;padding:10px;margin:8px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}@media(max-width:560px){.tabs button{font-size:9px;letter-spacing:-1px;padding:7px 0}.tabs button svg{width:11px;height:11px;flex-basis:11px}}@media(max-width:380px){.tabs button{font-size:8px}.tabs button svg{width:10px;height:10px;flex-basis:10px}}@media(max-width:350px){.tabs button{font-size:7px}.tabs button svg{width:9px;height:9px;flex-basis:9px}} .mode{text-align:left;padding:7px 9px}.mode b{font-size:14px}.mode small{font-size:11px}.intro{line-height:1.6;color:#c4b5fd;margin:8px 2px}.share{float:right;border-radius:99px;padding:6px 12px;font-size:13px}
+input,textarea,select{width:100%;padding:8px;border:1px solid #c4b5fd;border-radius:10px;background:#0a0f38;font-size:14px;margin:5px 0}
+textarea{min-height:90px}.row{display:flex;gap:6px;flex-wrap:wrap}.row button{flex:1}.onerow{flex-wrap:nowrap}.onerow button{font-size:13px;padding:7px 2px;white-space:nowrap;min-width:0}.muted{color:#c4b5fd;font-size:12px;line-height:1.5}
+.badge{display:inline-block;padding:2px 8px;border-radius:99px;background:#171c52;font-size:12px;margin-right:6px}.demo-badge{display:inline-block;vertical-align:2px;margin-left:8px;padding:2px 10px;border-radius:99px;background:#8b5cf6;border:1px solid #8b5cf6;color:#fff;font-size:12.5px;font-weight:700;line-height:1.5;white-space:nowrap;letter-spacing:.5px}.demo-badge b{font-size:14px}
 .hide{display:none!important}#tplCard{padding:8px 9px;margin:8px 0}#tplCard .grid{gap:6px}#tplCard button{padding:5px 4px;font-size:13px;border-radius:9px}#tplCard small{font-size:10px}#tplCard .muted{margin:2px 0 6px}.quote{font-size:16px;line-height:1.7;font-weight:600}/* 同步/提示弹窗重排版(2026-12-28):顶部长条,文字两三行,2.5秒消失 */.toast{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 10px);background:linear-gradient(135deg,rgba(74,51,25,.97),rgba(122,84,32,.97));color:#e0e7ff;padding:12px 18px;border:1px solid rgba(212,175,105,.65);border-radius:16px;display:none;z-index:9998;box-sizing:border-box;text-align:center;font-size:14.5px;line-height:1.55;letter-spacing:.02em;box-shadow:0 10px 30px rgba(61,44,20,.32);pointer-events:none;white-space:normal;word-break:break-word;max-height:calc(14.5px * 1.55 * 3 + 24px);overflow:hidden;animation:toastTopIn .28s ease-out}@keyframes toastTopIn{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:translateY(0)}}
 .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:8px}@media(max-width:380px){.pgrid{gap:7px}}
-.pcard{background:#fffdf4;border:1px solid #c4b5fd;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
-.pthumb{position:relative;aspect-ratio:4/5;background:linear-gradient(150deg,#f7e3ac,#c4b5fd);overflow:hidden}
-.pthumb{cursor:pointer}.pthumb img{width:100%;height:100%;object-fit:contain;background:#f7e8c3;display:block;position:relative}
+.pcard{background:#171c52;border:1px solid #c4b5fd;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.pthumb{position:relative;aspect-ratio:4/5;background:linear-gradient(150deg,#171c52,#c4b5fd);overflow:hidden}
+.pthumb{cursor:pointer}.pthumb img{width:100%;height:100%;object-fit:contain;background:#171c52;display:block;position:relative}
 .pthumb .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#8b5cf6;font-size:34px}
 .pthumb .ph small{font-size:12px}
 .pbadge{position:absolute;background:rgba(30,20,8,.78);color:#fff;border-radius:99px;padding:3px 9px;font-size:12px;line-height:1.4}
@@ -21,78 +21,78 @@ textarea{min-height:90px}.row{display:flex;gap:6px;flex-wrap:wrap}.row button{fl
 .pplay{position:absolute;top:8px;right:8px;width:38px;height:38px;border-radius:50%;background:rgba(30,20,8,.72);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;padding-left:3px}
 .pbody{padding:9px 10px 10px;display:flex;flex-direction:column;gap:4px;flex:1}
 .pbody .badge{align-self:flex-start;margin:0}
-.badge.src-apimodels{background:#f9dcd8;color:#a33}.badge.src-museaigen{background:#d3ece7;color:#0d6e63}.badge.src-bo-anh{background:#fbe3c2;color:#8b5cf6}.badge.src-lkm800{background:#f3dfae;color:#8a5a10}
+.badge.src-apimodels{background:#171c52;color:#a33}.badge.src-museaigen{background:#171c52;color:#0d6e63}.badge.src-bo-anh{background:#171c52;color:#8b5cf6}.badge.src-lkm800{background:#171c52;color:#c4b5fd}
 .ptitle{font-size:16px;line-height:1.35}
-.pprev{margin:2px 0 6px;color:#8a6d3b;font-size:12px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pprev{margin:2px 0 6px;color:#c4b5fd;font-size:12px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .pbody .copybtn{width:100%;padding:9px 4px;font-weight:600}
 .pbody .row{margin-top:auto}.pbody .row button{font-size:13px;padding:7px 2px;white-space:nowrap}
 .pmodal{position:fixed;inset:0;background:rgba(40,26,6,.55);z-index:9990;display:flex;align-items:flex-end;justify-content:center}
-.pmodal .box{background:#fffdf4;border-radius:16px 16px 0 0;max-width:900px;width:100%;max-height:92dvh;overflow:auto;padding:0 14px 14px;box-sizing:border-box}
-.pm-head{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;background:#fffdf4;padding:12px 0 10px;margin:0 -2px 4px;border-bottom:1px solid #ecd9a8}
+.pmodal .box{background:#171c52;border-radius:16px 16px 0 0;max-width:900px;width:100%;max-height:92dvh;overflow:auto;padding:0 14px 14px;box-sizing:border-box}
+.pm-head{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;background:#171c52;padding:12px 0 10px;margin:0 -2px 4px;border-bottom:1px solid #171c52}
 .pm-head b{flex:1;min-width:0;font-size:17px;line-height:1.35;word-break:break-word}
 #pmCloseTop{flex:0 0 auto;padding:9px 18px;font-size:15px;font-weight:700;border-radius:999px;background:#8b5cf6;color:#fff;border:0;box-shadow:0 2px 8px rgba(122,82,10,.35)}
 .pmodal textarea{min-height:300px}
-.frames{display:flex;gap:6px;overflow-x:auto;padding:6px 0}.frame{flex:0 0 86px;text-align:center}.frame img{width:86px;height:120px;object-fit:cover;border-radius:8px;display:block;cursor:pointer}.frame small{display:block;font-size:11px;color:#8a6d3b;margin:2px 0}.frame button{width:100%;font-size:12px;padding:4px 2px}
+.frames{display:flex;gap:6px;overflow-x:auto;padding:6px 0}.frame{flex:0 0 86px;text-align:center}.frame img{width:86px;height:120px;object-fit:cover;border-radius:8px;display:block;cursor:pointer}.frame small{display:block;font-size:11px;color:#c4b5fd;margin:2px 0}.frame button{width:100%;font-size:12px;padding:4px 2px}
 .fviewer{position:fixed;inset:0;background:#000;z-index:9998;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;touch-action:none;overscroll-behavior:none}.fviewer img{width:100vw;height:calc(100dvh - 118px);object-fit:contain;display:block;touch-action:none}.fviewer .row{width:min(96vw,520px)}
-.upload{border:2px dashed #c4b5fd;border-radius:20px;padding:28px 16px;text-align:center;background:#12165c;cursor:pointer}.upload b{font-size:20px}img.prev,video.prev{display:block;margin:8px auto 0;max-width:min(220px,72%);max-height:260px;width:auto;height:auto;object-fit:contain;border-radius:10px;background:#000}.prevName{font-size:12px;color:#8a6d3b;margin-top:5px;word-break:break-all}
+.upload{border:2px dashed #c4b5fd;border-radius:20px;padding:28px 16px;text-align:center;background:#12165c;cursor:pointer}.upload b{font-size:20px}img.prev,video.prev{display:block;margin:8px auto 0;max-width:min(220px,72%);max-height:260px;width:auto;height:auto;object-fit:contain;border-radius:10px;background:#000}.prevName{font-size:12px;color:#c4b5fd;margin-top:5px;word-break:break-all}
 h1 .ticon{width:28px!important;height:28px!important;vertical-align:-6px;margin-right:6px}.ticon{width:28px;height:28px;vertical-align:-6px;margin-right:6px}.micon{width:24px;height:24px;vertical-align:-6px;margin-right:6px}.uicon{width:64px;height:64px;display:block;margin:0 auto 10px}.ph svg{width:46px;height:46px}
-.intro2{font-size:16px;line-height:1.75;color:#6b4d1f;margin:4px 2px 12px}.intro2 b{color:#8b5cf6}
+.intro2{font-size:16px;line-height:1.75;color:#c4b5fd;margin:4px 2px 12px}.intro2 b{color:#8b5cf6}
 .secttl{font-size:18px;font-weight:700;margin:16px 2px 4px}.secttl .micon{width:22px;height:22px}
 .skillgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}@media(max-width:560px){.skillgrid{grid-template-columns:repeat(2,1fr)}}
-.skillgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.skillcard{text-align:left;padding:10px 12px;border-radius:14px;background:#12165c;line-height:1.4;min-height:93px;box-sizing:border-box;display:flex;flex-direction:column}.skillcard b{font-size:15px;display:inline}.skillcard small{display:block;color:#8a6d3b;font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.skillcard em{display:inline;float:right;font-style:normal;color:#8b5cf6;font-size:12px;margin:0}.skillcard.on{background:#f7e8c3;border-color:#8b5cf6}.skillcard .upd{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;height:28px;padding:0 12px;border:1px solid #c4b5fd;border-radius:99px;font-size:12px;color:#6b4d1f;background:#fffdf4}#skill select,#skill input{height:40px;box-sizing:border-box;margin:4px 0}#skill .row button{height:40px}#skill .card{padding:10px 12px}
-.subtabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;background:#12165c;border:1px solid #eadfc6;border-radius:99px;padding:4px;margin-bottom:12px}.subtabs button{background:#12165c;border:none;border-radius:99px;color:#8a7350;display:flex;align-items:center;justify-content:center;gap:2px;padding:9px 0;font-size:12px;letter-spacing:-.5px;white-space:nowrap;min-width:0;overflow:hidden}.subtabs button svg{width:14px;height:14px;flex:0 0 14px}.subtabs button.on{background:linear-gradient(90deg,#c4b5fd,#8b5cf6);color:#fff}
+.skillgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.skillcard{text-align:left;padding:10px 12px;border-radius:14px;background:#12165c;line-height:1.4;min-height:93px;box-sizing:border-box;display:flex;flex-direction:column}.skillcard b{font-size:15px;display:inline}.skillcard small{display:block;color:#c4b5fd;font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.skillcard em{display:inline;float:right;font-style:normal;color:#8b5cf6;font-size:12px;margin:0}.skillcard.on{background:#171c52;border-color:#8b5cf6}.skillcard .upd{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;height:28px;padding:0 12px;border:1px solid #c4b5fd;border-radius:99px;font-size:12px;color:#c4b5fd;background:#171c52}#skill select,#skill input{height:40px;box-sizing:border-box;margin:4px 0}#skill .row button{height:40px}#skill .card{padding:10px 12px}
+.subtabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;background:#12165c;border:1px solid #171c52;border-radius:99px;padding:4px;margin-bottom:12px}.subtabs button{background:#12165c;border:none;border-radius:99px;color:#c4b5fd;display:flex;align-items:center;justify-content:center;gap:2px;padding:9px 0;font-size:12px;letter-spacing:-.5px;white-space:nowrap;min-width:0;overflow:hidden}.subtabs button svg{width:14px;height:14px;flex:0 0 14px}.subtabs button.on{background:linear-gradient(90deg,#c4b5fd,#8b5cf6);color:#fff}
 .bigbtn{flex:2;background:linear-gradient(90deg,#c4b5fd,#8b5cf6)!important;border:none!important;color:#fff!important;border-radius:99px!important;padding:14px!important;font-size:16px!important}
 .savebtn{flex:1;border-radius:99px!important;padding:14px!important;background:#12165c!important}
 .chiprow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.chip{border-radius:99px!important;padding:9px 16px!important}.chip.on{background:#8b5cf6!important;color:#fff!important;border-color:#8b5cf6!important}
 .imgprev{max-width:100%;border-radius:14px;display:block;margin:8px auto}
-.tabs{position:fixed!important;top:auto!important;bottom:0;left:0;right:0;height:54px;z-index:999;background:#12165c;border-top:1px solid #E3D2AC;display:grid;grid-template-columns:repeat(6,1fr);gap:2px;padding:3px 4px;margin:0!important}.tabs button{font-size:10px!important;padding:2px 0!important;white-space:nowrap;overflow:hidden}body{padding-bottom:64px}
+.tabs{position:fixed!important;top:auto!important;bottom:0;left:0;right:0;height:54px;z-index:999;background:#12165c;border-top:1px solid #171c52;display:grid;grid-template-columns:repeat(6,1fr);gap:2px;padding:3px 4px;margin:0!important}.tabs button{font-size:10px!important;padding:2px 0!important;white-space:nowrap;overflow:hidden}body{padding-bottom:64px}
 </style><style>
 /* 提示词库紧凑版（照空间，2026-12-28）：删大hero/统计大卡 */
 .libbar{display:flex;align-items:center;gap:6px;margin:2px 0 4px}
-#libCount{font-size:14.5px;font-weight:700;color:#3d2c14;margin-right:auto;white-space:nowrap}
-.libbar button{height:32px;padding:0 10px;font-size:12.5px;font-weight:700;border-radius:99px;white-space:nowrap;display:inline-flex;align-items:center;gap:4px}.libbar button svg{width:13px;height:13px;flex:0 0 13px}.libbar .libupd-btn{background:#12165c;border:1.5px solid #e6cf94;color:#3d2c14}.libbar .librand-btn{background:#8b5cf6;border:1.5px solid #8b5cf6;color:#fff8e6}
-#updMsg{font-size:11.5px;color:#8a6d3b;margin:0 0 8px;line-height:1.5}
-#cpSyncMsg{font-size:11.5px;color:#8a6d3b;margin:-4px 0 8px;line-height:1.5}
-.libsearch{display:flex;align-items:center;background:#12165c;border:1px solid #e3cf9f;border-radius:99px;height:52px;padding:5px;box-sizing:border-box}
+#libCount{font-size:14.5px;font-weight:700;color:#c4b5fd;margin-right:auto;white-space:nowrap}
+.libbar button{height:32px;padding:0 10px;font-size:12.5px;font-weight:700;border-radius:99px;white-space:nowrap;display:inline-flex;align-items:center;gap:4px}.libbar button svg{width:13px;height:13px;flex:0 0 13px}.libbar .libupd-btn{background:#12165c;border:1.5px solid #171c52;color:#c4b5fd}.libbar .librand-btn{background:#8b5cf6;border:1.5px solid #8b5cf6;color:#171c52}
+#updMsg{font-size:11.5px;color:#c4b5fd;margin:0 0 8px;line-height:1.5}
+#cpSyncMsg{font-size:11.5px;color:#c4b5fd;margin:-4px 0 8px;line-height:1.5}
+.libsearch{display:flex;align-items:center;background:#12165c;border:1px solid #171c52;border-radius:99px;height:52px;padding:5px;box-sizing:border-box}
 .libsearch input{flex:1;min-width:0;border:0;background:transparent;padding:0 12px;font-size:15px;outline:none;height:40px;margin:0}
 .libsearch button{flex:0 0 40px;width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#c4b5fd,#8b5cf6);color:#fff;border:0;font-size:18px;padding:0}
 .hotrow{display:flex;align-items:center;gap:6px;margin:8px 0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .hotrow::-webkit-scrollbar{display:none}
-.hotrow>span{font-size:12.5px;color:#6b4d1f;white-space:nowrap;flex:0 0 auto}
+.hotrow>span{font-size:12.5px;color:#c4b5fd;white-space:nowrap;flex:0 0 auto}
 .hotwords{display:flex;flex-wrap:nowrap;gap:5px;flex:1;min-width:0}
 .hotwords button{height:38px;padding:0 4px;border-radius:99px;font-size:12.5px;white-space:nowrap;flex:1 1 0;min-width:0;background:#12165c}
 #catChips{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:2px 0 8px}
-#catChips button{height:34px;padding:0 4px;font-size:12.5px;border-radius:99px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#12165c;border:1px solid #e3cf9f;color:#6b4d1f}
+#catChips button{height:34px;padding:0 4px;font-size:12.5px;border-radius:99px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#12165c;border:1px solid #171c52;color:#c4b5fd}
 #catChips button.on{background:linear-gradient(135deg,#c4b5fd,#8b5cf6);color:#fff;border-color:#8b5cf6;font-weight:700}
 .libselrow{display:flex;gap:8px;margin:0 0 4px}
-.libselrow select{flex:1;min-width:0;height:38px;border-radius:99px;border:1px solid #e3cf9f;background:#12165c;padding:0 12px;font-size:13px;color:#6b4d1f;margin:0}
+.libselrow select{flex:1;min-width:0;height:38px;border-radius:99px;border:1px solid #171c52;background:#12165c;padding:0 12px;font-size:13px;color:#c4b5fd;margin:0}
 #libSrcInfo{margin:0 0 8px}
 .favbtn{float:right}
-</style></head><body><div class="wrap"><div class="zm-clock" id="zmClock" aria-label="当前时间"></div><button class="share" onclick="copyText('https://lkm800.github.io/video-prompt/');toast('已复制分享网址，粘贴发给别人即可')">分享网址</button><button class="share" id="syncBtn" style="margin-right:6px;background:#8b5cf6;color:#fff;border-color:#8b5cf6" onclick="syncUpdate()">同步更新内容</button><h1 id="pageTitle"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.6" y="1.6" width="20.8" height="20.8" rx="6" fill="#12165c" stroke="#8b5cf6" stroke-width="2"/><path d="M10 8.2v7.6L16.8 12z" fill="#8b5cf6"/></svg>抖音AI图片专区·正常版</h1>
+</style></head><body><div class="wrap"><div class="zm-clock" id="zmClock" aria-label="当前时间"></div><button class="share" onclick="copyText('https://lkm800.github.io/video-prompt/');toast('已复制分享网址，粘贴发给别人即可')">分享网址</button><button class="share" id="syncBtn" style="margin-right:6px;background:#8b5cf6;color:#fff;border-color:#8b5cf6" onclick="syncUpdate()">同步更新</button><h1 id="pageTitle"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 8.2v7.6L16.8 12z" fill="#8b5cf6"/></svg>抖音AI图片专区·正常版</h1>
 <div class="tabs" id="mainTabs"></div>
-<style id="zm-sync-gate">/* 同步状态行门控(2026-12-30用户定):公版直接隐藏不给访客看,后台自动实时同步照常;软件版输入管理密码登录后才显示,未输密码/未登录直接隐藏,同步自动照常。公版与软件版都带管理中心,区分靠管理密码登录状态__naigaiAdminAuth,未输密码/未登录隐藏,登录后显示,默认隐藏防闪现 */.zm-sync-line{display:none!important;font-size:11.5px;color:#8a6d3b;line-height:1.55;margin:6px 2px 8px;word-break:break-word}body.zm-admin-authed .zm-sync-line{display:block!important}.zm-admin-ops{display:none!important;flex-wrap:wrap;gap:6px;margin:0 2px 10px}body.zm-admin-authed .zm-admin-ops{display:flex!important}.zm-admin-ops button{flex:1 1 auto;min-width:0;padding:7px 8px;border-radius:99px;border:1px solid #c4b5fd;background:#12165c;color:#8a5a10;font-size:12px;font-weight:700;white-space:nowrap}.zm-admin-ops button.zm-ops-danger{color:#b3261e;border-color:#e5b4b0}</style>
+<style id="zm-sync-gate">/* 同步状态行门控(2026-12-30用户定):公版直接隐藏不给访客看,后台自动实时同步照常;软件版输入管理密码登录后才显示,未输密码/未登录直接隐藏,同步自动照常。公版与软件版都带管理中心,区分靠管理密码登录状态__naigaiAdminAuth,未输密码/未登录隐藏,登录后显示,默认隐藏防闪现 */.zm-sync-line{display:none!important;font-size:11.5px;color:#c4b5fd;line-height:1.55;margin:6px 2px 8px;word-break:break-word}body.zm-admin-authed .zm-sync-line{display:block!important}.zm-admin-ops{display:none!important;flex-wrap:wrap;gap:6px;margin:0 2px 10px}body.zm-admin-authed .zm-admin-ops{display:flex!important}.zm-admin-ops button{flex:1 1 auto;min-width:0;padding:7px 8px;border-radius:99px;border:1px solid #c4b5fd;background:#12165c;color:#c4b5fd;font-size:12px;font-weight:700;white-space:nowrap}.zm-admin-ops button.zm-ops-danger{color:#b3261e;border-color:#e5b4b0}</style>
 
 <section id="rev">
 <style>/* 反推页照空间版式(2026-12-28用户定:软件/公版跟空间一模一样):三入口卡一排等宽等高紧凑,标题不换行;视频两卡在三卡正下方、在线行上面;说明一行截断+详情;用途六个一排完整;在线/离线/待上传一排;上传框虚线奶白+上箭头+上传图片/视频+小字 */
 #revModes{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0}
 #revModes .mode{height:74px;min-height:74px;box-sizing:border-box;padding:7px 6px;border-radius:12px;background:#12165c;border:1px solid #c4b5fd;text-align:left;overflow:hidden}
-#revModes .mode.on{background:#f7e8c3;border-color:#8b5cf6;color:#8a5a10}
+#revModes .mode.on{background:#171c52;border-color:#8b5cf6;color:#c4b5fd}
 #revModes .mode b{font-size:12.5px;line-height:1.25;letter-spacing:-.3px;white-space:nowrap}
 #revModes .mode .micon{width:15px;height:15px;vertical-align:-3px;margin-right:2px}
-#revModes .mode small{display:block;font-size:10.5px;line-height:1.35;color:#8a6d3b;margin-top:2px}
-#revModes .demo-badge{display:inline-block;margin:3px 0 0;padding:1px 7px;background:#ecd3a0;border:none;color:#6b4d1f;font-size:10px;font-weight:600;letter-spacing:0;line-height:1.5}
+#revModes .mode small{display:block;font-size:10.5px;line-height:1.35;color:#c4b5fd;margin-top:2px}
+#revModes .demo-badge{display:inline-block;margin:3px 0 0;padding:1px 7px;background:#171c52;border:none;color:#c4b5fd;font-size:10px;font-weight:600;letter-spacing:0;line-height:1.5}
 #revModes .demo-badge b{font-size:10.5px;letter-spacing:0}
-#tplCard{padding:8px;margin:8px 0;background:#fffdf4}
+#tplCard{padding:8px;margin:8px 0;background:#171c52}
 #tplCard .grid{grid-template-columns:1fr 1fr;gap:6px}
 #tplCard .grid button{padding:7px 10px;border-radius:10px;text-align:left;line-height:1.3}
 #tplCard .grid button b{font-size:15px}
-#tplCard .grid button small{display:block;font-size:11px;color:#8a6d3b;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#tplCard .grid button.on small{color:#f3dfae}
+#tplCard .grid button small{display:block;font-size:11px;color:#c4b5fd;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tplCard .grid button.on small{color:#171c52}
 #tplCard .tplrow{display:flex;align-items:center;gap:6px;margin-top:8px;flex-wrap:nowrap}
-#tplVerLabel{font-size:13px;color:#4a3319;white-space:nowrap}
+#tplVerLabel{font-size:13px;color:#c4b5fd;white-space:nowrap}
 #tplToggle{flex:0 0 auto;padding:5px 12px;border-radius:99px;font-size:13px;white-space:nowrap}
 #tplAddBtn{flex:0 0 auto;padding:5px 12px;border-radius:99px;font-size:13px;white-space:nowrap;border-style:dashed;background:#12165c}
-.zm-foldline{display:flex;align-items:baseline;gap:6px;margin:7px 2px 0;font-size:12.5px;color:#8a6d3b;line-height:1.5;cursor:pointer}
+.zm-foldline{display:flex;align-items:baseline;gap:6px;margin:7px 2px 0;font-size:12.5px;color:#c4b5fd;line-height:1.5;cursor:pointer}
 .zm-foldline .zm-fold-txt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .zm-foldline.open .zm-fold-txt{white-space:normal;overflow:visible}
 .zm-foldline .zm-fold-btn{flex:0 0 auto;color:#8b5cf6;font-weight:700;white-space:nowrap}
@@ -100,12 +100,12 @@ h1 .ticon{width:28px!important;height:28px!important;vertical-align:-6px;margin-
 #vidSub .grid{grid-template-columns:1fr 1fr;gap:6px}
 #vidSub .mode{height:auto;min-height:56px;box-sizing:border-box;padding:7px 10px;border-radius:12px;background:#12165c;border:1px solid #c4b5fd;text-align:left}
 #vidSub .mode b{font-size:15px;line-height:1.3}
-#vidSub .mode small{display:block;font-size:11px;line-height:1.35;color:#8a6d3b;margin-top:1px}
+#vidSub .mode small{display:block;font-size:11px;line-height:1.35;color:#c4b5fd;margin-top:1px}
 #vidSub .mode.on{background:#8b5cf6;border-color:#8b5cf6;color:#fff}
-#vidSub .mode.on small{color:#f3dfae}
+#vidSub .mode.on small{color:#171c52}
 #revModeRow{margin:8px 0!important}
 #revBtn{font-size:14px;font-weight:600}
-#offlineRevBtn{font-size:14px;font-weight:600;color:#4a3319}
+#offlineRevBtn{font-size:14px;font-weight:600;color:#c4b5fd}
 #offlineRevBtn .micon{width:16px;height:16px;vertical-align:-3px;margin-right:2px}
 #upRow{display:flex;gap:8px;margin-top:8px}
 #upRow>.upload{flex:1;min-width:0}
@@ -155,8 +155,8 @@ h1 .ticon{width:28px!important;height:28px!important;vertical-align:-6px;margin-
 <button type="button" id="copyFullBtn" class="on" disabled style="width:100%;margin:4px 0;padding:13px;font-size:16px;opacity:.45" onclick="copyFullPrompt()">一键复制完整提示词（中文版·可配套帧率参考图）</button>
 <button type="button" id="saveAllFramesBtn" class="on" disabled style="width:100%;margin:4px 0;padding:13px;font-size:16px;opacity:.45" onclick="saveAllFrames()">一键保存全部帧率图（0张+帧率参考图）</button>
 </div>
-<div id="upRow"><div class="upload" onclick="document.getElementById('file').click()"><svg class="uicon" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.6" y="1.6" width="20.8" height="20.8" rx="6" fill="#12165c" stroke="#8b5cf6" stroke-width="2"/><path d="M12 16.5V7.8M8.6 11l3.4-3.4L15.4 11" fill="none" stroke="#8b5cf6" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 17.8h12" stroke="#8b5cf6" stroke-width="1.9" stroke-linecap="round"/></svg><b id="upTitle">上传图片</b><div class="muted" id="upHint">点这里选图 · 抖音AI图片专区单独选图，和其他板块分开</div><input id="file" type="file" accept="image/*" class="hide"><div id="prev"></div></div>
-<div id="refWrap" class="hide"><div class="upload" onclick="document.getElementById('refFile').click()"><svg class="uicon" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.6" y="1.6" width="20.8" height="20.8" rx="6" fill="#12165c" stroke="#8b5cf6" stroke-width="2"/><path d="M12 16.5V7.8M8.6 11l3.4-3.4L15.4 11" fill="none" stroke="#8b5cf6" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 17.8h12" stroke="#8b5cf6" stroke-width="1.9" stroke-linecap="round"/></svg><b>② 上传人物参考图</b><div class="muted">点这里选图 · 人物/服装/背景以它为准</div><input id="refFile" type="file" accept="image/*" class="hide"><div id="prevRef"></div></div><button id="refClear" class="hide" style="width:100%;margin-top:6px" onclick="clearRef()">去掉人物参考图</button></div></div>
+<div id="upRow"><div class="upload" onclick="document.getElementById('file').click()"><svg class="uicon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16.5V7.8M8.6 11l3.4-3.4L15.4 11" fill="none" stroke="#8b5cf6" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 17.8h12" stroke="#8b5cf6" stroke-width="1.9" stroke-linecap="round"/></svg><b id="upTitle">上传图片</b><div class="muted" id="upHint">点这里选图 · 抖音AI图片专区单独选图，和其他板块分开</div><input id="file" type="file" accept="image/*" class="hide"><div id="prev"></div></div>
+<div id="refWrap" class="hide"><div class="upload" onclick="document.getElementById('refFile').click()"><svg class="uicon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16.5V7.8M8.6 11l3.4-3.4L15.4 11" fill="none" stroke="#8b5cf6" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 17.8h12" stroke="#8b5cf6" stroke-width="1.9" stroke-linecap="round"/></svg><b>② 上传人物参考图</b><div class="muted">点这里选图 · 人物/服装/背景以它为准</div><input id="refFile" type="file" accept="image/*" class="hide"><div id="prevRef"></div></div><button id="refClear" class="hide" style="width:100%;margin-top:6px" onclick="clearRef()">去掉人物参考图</button></div></div>
 <button id="copyRevCmdBtn" onclick="copyReverse()">识别不了？复制指令发聊天（附上原文件，我在聊天里反推）</button>
 <div id="purposeWrap" class="hide"><label class="muted">用途</label><div id="purposeRow"></div></div>
 <div id="frameWrap" class="hide"><div class="row" style="align-items:center"><b id="frameTitle">帧率图</b></div><div id="frameStrip" class="frames"></div><p class="muted">点缩略图全屏查看，可左右翻帧；每张帧率图可单独保存，也可点上面「一键保存全部帧率图」一次全部保存。保存的图顶部烧入帧号和秒数，配套帧率参考图生成时按图上编号排序，不按上传先后。</p></div>
@@ -169,15 +169,15 @@ h1 .ticon{width:28px!important;height:28px!important;vertical-align:-6px;margin-
 <style>/* 反推历史按板块分开(2026-12-28):点哪个板块只显示哪个板块,每条标注来源;无删除按钮;主结果复制后消失进历史保留,历史卡片复制仍保留 */
 .revhist-card{border:1px solid #c4b5fd;border-radius:12px;background:#12165c;padding:9px 10px;margin:8px 0}
 .revhist-src{display:inline-block;padding:3px 10px;border-radius:99px;background:#8b5cf6;color:#fff;font-size:12.5px;font-weight:700;line-height:1.5}
-.revhist-time{font-size:11.5px;color:#8a6d3b;margin-left:6px;white-space:nowrap}
-.revhist-title{font-weight:700;font-size:14px;margin:6px 0 2px;color:#3d2c14;word-break:break-word}
-.revhist-prev{font-size:12.5px;color:#6b4d1f;line-height:1.55;margin:0 0 7px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.revhist-time{font-size:11.5px;color:#c4b5fd;margin-left:6px;white-space:nowrap}
+.revhist-title{font-weight:700;font-size:14px;margin:6px 0 2px;color:#c4b5fd;word-break:break-word}
+.revhist-prev{font-size:12.5px;color:#c4b5fd;line-height:1.55;margin:0 0 7px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
 .revhist-card .row button{font-size:13px;padding:7px 2px;white-space:nowrap}
-.revhist-date{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;box-sizing:border-box;margin:10px 0 4px;padding:8px 10px;border:1px solid #c4b5fd;border-radius:10px;background:#fff8e6;color:#8a6d3b;font-weight:700;font-size:14px;text-align:left;cursor:pointer}
+.revhist-date{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;box-sizing:border-box;margin:10px 0 4px;padding:8px 10px;border:1px solid #c4b5fd;border-radius:10px;background:#171c52;color:#c4b5fd;font-weight:700;font-size:14px;text-align:left;cursor:pointer}
 .revhist-date .revhist-arrow{flex:0 0 auto;font-size:13px;color:#8b5cf6}
 .revhist-group.hide{display:none}
 .revhist-find{margin:6px 0 2px}
-.revhist-find input,.revhist-find select{width:100%;box-sizing:border-box;margin:4px 0;padding:9px 10px;border:1px solid #c4b5fd;border-radius:10px;background:#12165c;color:#3d2c14;font-size:14px}
+.revhist-find input,.revhist-find select{width:100%;box-sizing:border-box;margin:4px 0;padding:9px 10px;border:1px solid #c4b5fd;border-radius:10px;background:#12165c;color:#c4b5fd;font-size:14px}
 .revhist-find .row button{font-size:13px;padding:7px 2px;white-space:nowrap}
 .revhist-date.revhist-flash{outline:3px solid #8b5cf6;outline-offset:1px;background:#ffefc4}
 .revhist-date.revhist-jumped{background:#8b5cf6;color:#fff;border-color:#8b5cf6}
@@ -186,36 +186,36 @@ h1 .ticon{width:28px!important;height:28px!important;vertical-align:-6px;margin-
 .revhist-cal-head{background:#8b5cf6;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:9px 12px;font-weight:700}
 .revhist-cal-head button{background:transparent;border:0;color:#fff;font-size:18px;cursor:pointer;padding:2px 10px}
 .revhist-cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;padding:8px}
-.revhist-cal-grid span{text-align:center;font-size:12px;color:#8a6d3b;padding:4px 0}
-.revhist-cal-day{position:relative;border:0;background:transparent;border-radius:50%;width:38px;height:38px;margin:0 auto;font-size:14px;color:#3d2c14;cursor:pointer}
+.revhist-cal-grid span{text-align:center;font-size:12px;color:#c4b5fd;padding:4px 0}
+.revhist-cal-day{position:relative;border:0;background:transparent;border-radius:50%;width:38px;height:38px;margin:0 auto;font-size:14px;color:#c4b5fd;cursor:pointer}
 .revhist-cal-day.sel{background:#8b5cf6;color:#fff;font-weight:700}
 .revhist-cal-day i{position:absolute;left:50%;bottom:3px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#8b5cf6}
-.revhist-cal-day.sel i{background:#fff}
+.revhist-cal-day.sel i{background:#0a0f38}
 .revhist-cal-foot{display:flex;gap:8px;padding:0 10px 10px}
-.revhist-cal-foot button{flex:1;padding:8px;border-radius:99px;border:1px solid #c4b5fd;background:#fff8e6;color:#8a6d3b;font-weight:700;cursor:pointer}
+.revhist-cal-foot button{flex:1;padding:8px;border-radius:99px;border:1px solid #c4b5fd;background:#171c52;color:#c4b5fd;font-weight:700;cursor:pointer}
 .revhist-cal-foot button.go{background:#8b5cf6;color:#fff;border-color:#8b5cf6}
-#revHistFindMsg{margin:4px 2px 0;font-size:12.5px;color:#8a6d3b}
+#revHistFindMsg{margin:4px 2px 0;font-size:12.5px;color:#c4b5fd}
 .revhist-modal{position:fixed;inset:0;background:rgba(40,26,6,.55);z-index:9000;display:flex;align-items:flex-end;justify-content:center}
-.revhist-modal-box{background:#fffdf4;border-radius:16px 16px 0 0;max-width:900px;width:100%;max-height:88dvh;display:flex;flex-direction:column;padding:14px;box-sizing:border-box}
+.revhist-modal-box{background:#171c52;border-radius:16px 16px 0 0;max-width:900px;width:100%;max-height:88dvh;display:flex;flex-direction:column;padding:14px;box-sizing:border-box}
 .revhist-modal-text{white-space:pre-wrap;word-break:break-word;overflow-y:auto;-webkit-overflow-scrolling:touch;font-size:14px;line-height:1.65;margin:8px 0;padding:10px;border:1px solid #c4b5fd;border-radius:12px;background:#12165c;min-height:120px;font-family:inherit}
 .revhist-langrow button.on{background:#8b5cf6;color:#fff;border-color:#8b5cf6}
 .revhist-card pre{white-space:pre-wrap;word-break:break-word;font-size:12.5px;margin:6px 0;font-family:inherit}
 /* 视频历史帧率参考图(2026-12-30用户定):整张顺序拼图随历史存本机,卡片小预览点开看大图,查看弹层整图+保存;旧记录无图如实标注不用封面冒充 */
-.revhist-sheetprev{display:block;width:100%;box-sizing:border-box;margin:6px 0;padding:6px;border:1px solid #c4b5fd;border-radius:10px;background:#fff8e6;cursor:pointer;text-align:center}
+.revhist-sheetprev{display:block;width:100%;box-sizing:border-box;margin:6px 0;padding:6px;border:1px solid #c4b5fd;border-radius:10px;background:#171c52;cursor:pointer;text-align:center}
 .revhist-sheetprev img{display:block;width:100%;max-height:220px;object-fit:contain;border-radius:6px;background:#111}
 .revhist-sheetprev span{display:block;font-size:12.5px;font-weight:700;color:#8b5cf6;margin-top:5px}
-.revhist-nosheet{font-size:12.5px;color:#8a6d3b;margin:6px 2px}
+.revhist-nosheet{font-size:12.5px;color:#c4b5fd;margin:6px 2px}
 .revhist-modal-sheet{margin:6px 0}
 .revhist-modal-sheet .revhist-sheet-scroll{max-height:38dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;border:1px solid #c4b5fd;border-radius:10px;background:#111}
 .revhist-modal-sheet img{display:block;width:100%;height:auto;cursor:zoom-in}
 .revhist-sheet-light{position:fixed;inset:0;background:rgba(20,12,2,.92);z-index:9500;display:flex;flex-direction:column}
 .revhist-sheet-light .revhist-sheet-scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .revhist-sheet-light img{display:block;width:100%;height:auto}
-.revhist-sheet-light .row{padding:10px;background:#fffdf4}
+.revhist-sheet-light .row{padding:10px;background:#171c52}
 </style>
 <div class="card" id="revHistCard"><div class="row" style="align-items:center"><b id="revHistTitle">反推历史 · 抖音AI图片专区（0条）</b></div>
 <p class="muted" style="margin:4px 2px 6px">点上面哪个板块，只显示那个板块的反推历史，板块内按日期分组（今天/昨天/具体日期，最新在前），点日期可展开/收缩，默认只展开最新一天，不混在一起；超过一星期（7天）的更早历史先隐藏，填日期跳过去就把那天跳出来；也可搜关键词、选日期直达，或点「最早一天」一下跳到最后面那天；每条都标注是从哪里反推的。没复制30秒后结果自动消失进历史；图片反推和抖音专区点复制立刻消失；视频反推复制文案或保存图片后20秒消失；换图或换视频上一条立刻消失；历史里复制仍保留；点「查看」在当前屏弹层打开完整内容，可切中文版/英文版（默认中文版），查看不消失、不删历史；一键复制默认复制中文版，视频历史一键复制只复制一份完整提示词（旧历史也组装成一份，可配套帧率参考图也可只靠文字生成），细节拆解与逐秒时间轴只查看不进复制，视频没有精简版。视频反推每条历史还会把整张帧率参考图（顺序拼图）一起保存在本机，历史卡片可看小预览、点「查看」看整图并保存，点「恢复到结果区」后上方「保存帧率参考图」也能保存这张历史图；旧记录当时没保存帧率图的会如实标注，不拿封面冒充。帧率参考图只存本机、不上传云端，删历史时连图一起删。</p>
-<div class="revhist-find"><input id="revHistSearch" type="search" placeholder="搜历史：关键词或日期，如 黄格 / 2026-12-26"><div class="row" style="align-items:center"><button type="button" id="revHistDatePick" style="flex:2;padding:9px;border:1px solid #c4b5fd;border-radius:10px;background:#12165c;color:#3d2c14">选择日期</button><button type="button" id="revHistDateGo" style="flex:1;padding:9px">填日期跳过去</button></div><input id="revHistDateInput" type="hidden"><div id="revHistCal" class="revhist-cal hide"></div><select id="revHistDateSel"><option value="">选日期直达…（不用滑）</option></select><div class="row"><button type="button" id="revHistLatest">最新一天</button><button type="button" id="revHistEarliest">最早一天</button><button type="button" id="revHistCollapse">全部收起</button><button type="button" id="revHistClear">清除</button></div><p id="revHistFindMsg"></p></div>
+<div class="revhist-find"><input id="revHistSearch" type="search" placeholder="搜历史：关键词或日期，如 黄格 / 2026-12-26"><div class="row" style="align-items:center"><button type="button" id="revHistDatePick" style="flex:2;padding:9px;border:1px solid #c4b5fd;border-radius:10px;background:#12165c;color:#c4b5fd">选择日期</button><button type="button" id="revHistDateGo" style="flex:1;padding:9px">填日期跳过去</button></div><input id="revHistDateInput" type="hidden"><div id="revHistCal" class="revhist-cal hide"></div><select id="revHistDateSel"><option value="">选日期直达…（不用滑）</option></select><div class="row"><button type="button" id="revHistLatest">最新一天</button><button type="button" id="revHistEarliest">最早一天</button><button type="button" id="revHistCollapse">全部收起</button><button type="button" id="revHistClear">清除</button></div><p id="revHistFindMsg"></p></div>
 <div id="revHistList"></div></div>
 <div id="revHistModal" class="revhist-modal hide" role="dialog" aria-modal="true" aria-label="反推历史查看"><div class="revhist-modal-box"><div class="row" style="align-items:center"><b id="revHistModalTitle" style="flex:3;word-break:break-word">反推历史</b><button type="button" id="revHistModalClose" style="flex:0 0 auto;padding:7px 14px">关闭</button></div><p class="muted" id="revHistModalMeta" style="margin:4px 2px"></p><div id="revHistModalSheetWrap" class="revhist-modal-sheet hide"><div class="revhist-sheet-scroll"><img id="revHistModalSheetImg" alt="帧率参考图（整张顺序拼图）"></div><p class="muted" id="revHistModalSheetCap" style="margin:4px 2px">帧率参考图（整张顺序拼图，点图全屏看大图）</p><div class="row"><button type="button" class="on" id="revHistModalSaveSheet">保存帧率参考图</button></div></div><p class="revhist-nosheet hide" id="revHistModalNoSheet">无帧率参考图（旧记录未保存）</p><div class="row revhist-langrow" style="align-items:center"><b style="flex:2;font-size:13px">完整提示词语言（默认中文版）</b><button type="button" id="revHistModalZh" class="on">中文版</button><button type="button" id="revHistModalEn">英文版</button></div><div class="row revhist-langrow hide" id="revHistModalVerRow" style="align-items:center"><b style="flex:2;font-size:13px">提示词版本（默认完整版）</b><button type="button" id="revHistModalFull" class="on">完整版</button><button type="button" id="revHistModalShort">精简版</button></div><pre class="revhist-modal-text" id="revHistModalText"></pre><details id="revHistModalDetailWrap" class="hide" style="margin:0 0 6px"><summary style="font-size:13px;font-weight:700;color:#8b5cf6">细节拆解与逐秒时间轴（只查看，不进一键复制）</summary><pre id="revHistModalDetailText" style="white-space:pre-wrap;word-break:break-word;max-height:30dvh;overflow-y:auto;font-size:13px;line-height:1.6;margin:6px 0;padding:9px;border:1px solid #c4b5fd;border-radius:10px;background:#12165c;font-family:inherit"></pre></details><div class="row"><button type="button" class="on" id="revHistModalCopyZh">一键复制中文</button><button type="button" id="revHistModalCopyEn">一键复制英文</button><button type="button" id="revHistModalRestore" class="hide">恢复到结果区</button><button type="button" id="revHistModalClose2">关闭</button></div></div></div>
 </section>
@@ -227,36 +227,36 @@ h1 .ticon{width:28px!important;height:28px!important;vertical-align:-6px;margin-
 /* 语录所有按钮排全部一整排(2026-12-28用户定):分段/随机复制/同步分享/每条复制行/添加文案全部同一行完整显示,不换行不重叠不溢出,文字框内居中;背景与最下面六主导航不改 */
 #quote .qseg,#quote .qactions,#quote .qtools,#quote .qitem-foot,#quote .qtoday-head{display:flex;flex-wrap:nowrap;width:100%;max-width:100%;box-sizing:border-box}
 #quote button{white-space:nowrap;text-align:center;letter-spacing:normal}
-#quote .qsearch{display:flex;align-items:center;gap:8px;background:#12165c;border:1px solid #e3cf9f;border-radius:99px;height:44px;padding:0 18px;box-sizing:border-box;margin:0 0 12px}
+#quote .qsearch{display:flex;align-items:center;gap:8px;background:#12165c;border:1px solid #171c52;border-radius:99px;height:44px;padding:0 18px;box-sizing:border-box;margin:0 0 12px}
 #quote .qsearch svg{flex:0 0 20px;width:20px;height:20px}
-#quote .qsearch input{flex:1;min-width:0;border:0;background:transparent;outline:none;font-size:15.5px;color:#3d2c14;height:40px;margin:0;padding:0}
+#quote .qsearch input{flex:1;min-width:0;border:0;background:transparent;outline:none;font-size:15.5px;color:#c4b5fd;height:40px;margin:0;padding:0}
 #quote .qsearch input::placeholder{color:#8b5cf6}
-#quote .qseg{background:#12165c;border:1px solid #e3cf9f;border-radius:99px;padding:4px;gap:4px;margin:2px 0 10px}
-#quote .qseg button{flex:1 1 0;min-width:0;height:36px;border:0;border-radius:99px;background:transparent;color:#6b4d1f;font-size:clamp(13.5px,4.3vw,15.5px);padding:0 2px;display:flex;align-items:center;justify-content:center}
-#quote .qseg button.on{background:linear-gradient(135deg,#e8cf96,#c4b5fd);color:#5a3d10;font-weight:700;box-shadow:inset 0 1px 0 rgba(255,255,255,.65)}
-#quote .qtoday{position:relative;overflow:hidden;background:linear-gradient(150deg,#fffdf4 0%,#fdf6de 62%,#f9ecc6 100%);border:1px solid #c4b5fd;border-radius:22px;padding:18px 18px 40px;min-height:212px;box-sizing:border-box;margin:0 0 12px}
+#quote .qseg{background:#12165c;border:1px solid #171c52;border-radius:99px;padding:4px;gap:4px;margin:2px 0 10px}
+#quote .qseg button{flex:1 1 0;min-width:0;height:36px;border:0;border-radius:99px;background:transparent;color:#c4b5fd;font-size:clamp(13.5px,4.3vw,15.5px);padding:0 2px;display:flex;align-items:center;justify-content:center}
+#quote .qseg button.on{background:linear-gradient(135deg,#e8cf96,#c4b5fd);color:#c4b5fd;font-weight:700;box-shadow:inset 0 1px 0 rgba(255,255,255,.65)}
+#quote .qtoday{position:relative;overflow:hidden;background:linear-gradient(150deg,#171c52 0%,#171c52 62%,#171c52 100%);border:1px solid #c4b5fd;border-radius:22px;padding:18px 18px 40px;min-height:212px;box-sizing:border-box;margin:0 0 12px}
 #quote .qcat{position:absolute;right:-6px;bottom:24px;width:47%;max-width:215px;opacity:.42;pointer-events:none}
 #quote .qtoday-head{position:relative;z-index:1;align-items:center;gap:10px;margin:0 0 16px}
-#quote .qtoday-head span{flex:0 0 auto;border:1px solid #c4b5fd;background:rgba(255,253,244,.85);color:#8a5a10;border-radius:99px;padding:4px 14px;font-size:13.5px;font-weight:700;white-space:nowrap;text-align:center}
+#quote .qtoday-head span{flex:0 0 auto;border:1px solid #c4b5fd;background:rgba(255,253,244,.85);color:#c4b5fd;border-radius:99px;padding:4px 14px;font-size:13.5px;font-weight:700;white-space:nowrap;text-align:center}
 #quote .qtoday-head i{flex:1 1 auto;min-width:0;border-top:2px dotted #c4b5fd}
-#quote .qmain{position:relative;z-index:1;max-width:92%;margin:0 auto;text-align:center;font-size:clamp(19px,5.4vw,24px);line-height:1.6;font-weight:700;color:#5a3d10;word-break:break-word;overflow-wrap:anywhere;white-space:pre-wrap}
-#quote .qsave{position:absolute;right:14px;bottom:10px;z-index:2;border:0;background:transparent;color:#8a5a10;font-size:13.5px;padding:6px 4px;display:inline-flex;align-items:center;justify-content:center}
+#quote .qmain{position:relative;z-index:1;max-width:92%;margin:0 auto;text-align:center;font-size:clamp(19px,5.4vw,24px);line-height:1.6;font-weight:700;color:#c4b5fd;word-break:break-word;overflow-wrap:anywhere;white-space:pre-wrap}
+#quote .qsave{position:absolute;right:14px;bottom:10px;z-index:2;border:0;background:transparent;color:#c4b5fd;font-size:13.5px;padding:6px 4px;display:inline-flex;align-items:center;justify-content:center}
 #quote .qactions{gap:10px;margin:0 0 8px}
 #quote .qactions button{flex:1 1 0;min-width:0;height:44px;border-radius:16px;font-size:clamp(15px,4.7vw,17px);font-weight:700;padding:0 2px;display:flex;align-items:center;justify-content:center}
-#quote .qrand{background:linear-gradient(135deg,#8b5cf6,#8a5a10);color:#fff;border-color:#8a5a10}
-#quote .qcopy{background:#12165c;color:#5a3d10;border:1px solid #c4b5fd}
+#quote .qrand{background:linear-gradient(135deg,#8b5cf6,#c4b5fd);color:#fff;border-color:#c4b5fd}
+#quote .qcopy{background:#12165c;color:#c4b5fd;border:1px solid #c4b5fd}
 #quote .qtools{gap:8px;margin:0 0 12px}
-#quote .qtools button{flex:1 1 0;min-width:0;height:36px;border-radius:99px;font-size:clamp(12px,3.6vw,13px);background:rgba(255,253,248,.75);color:#8a6d3b;border:1px solid #ead9ae;padding:0 2px;display:flex;align-items:center;justify-content:center}
-#quote .qitem{display:flex;gap:12px;align-items:flex-start;background:#fffdf4;border:1px solid #e8d29a;border-radius:18px;padding:14px 16px;margin:0 0 10px;box-sizing:border-box}
-#quote .qmark{flex:0 0 42px;width:42px;height:42px;border-radius:50%;background:#f7e8c3;color:#8b5cf6;font-size:27px;line-height:50px;text-align:center;font-family:Georgia,serif}
+#quote .qtools button{flex:1 1 0;min-width:0;height:36px;border-radius:99px;font-size:clamp(12px,3.6vw,13px);background:rgba(255,253,248,.75);color:#c4b5fd;border:1px solid #171c52;padding:0 2px;display:flex;align-items:center;justify-content:center}
+#quote .qitem{display:flex;gap:12px;align-items:flex-start;background:#171c52;border:1px solid #171c52;border-radius:18px;padding:14px 16px;margin:0 0 10px;box-sizing:border-box}
+#quote .qmark{flex:0 0 42px;width:42px;height:42px;border-radius:50%;background:#171c52;color:#8b5cf6;font-size:27px;line-height:50px;text-align:center;font-family:Georgia,serif}
 #quote .qitem-main{flex:1;min-width:0}
-#quote .qitem-main p{margin:5px 0 4px;font-size:16.5px;line-height:1.6;color:#3d2c14;word-break:break-word;overflow-wrap:anywhere;white-space:pre-wrap;text-align:center}
+#quote .qitem-main p{margin:5px 0 4px;font-size:16.5px;line-height:1.6;color:#c4b5fd;word-break:break-word;overflow-wrap:anywhere;white-space:pre-wrap;text-align:center}
 #quote .qitem-foot{align-items:center;justify-content:flex-end;gap:clamp(5px,2.4vw,10px);margin-top:2px;min-width:0}
 #quote .qitem-foot span{flex:0 0 auto;font-size:clamp(10.5px,3.4vw,12.5px);color:#8b5cf6;white-space:nowrap;text-align:center;letter-spacing:-.2px}
 #quote .qitem-foot button{flex:0 0 auto;height:36px;padding:0 clamp(10px,4vw,16px);border-radius:99px;font-size:clamp(12px,3.6vw,13px);background:#12165c;display:inline-flex;align-items:center;justify-content:center}
-#quote .qempty{background:#fffdf4;border:1px dashed #c4b5fd;border-radius:18px;padding:22px 16px;text-align:center;color:#8a6d3b;font-size:14.5px;line-height:1.7;margin:0 0 10px}
-#quote .qadd-toggle{width:100%;max-width:100%;box-sizing:border-box;height:48px;border:1.5px dashed #c4b5fd;border-radius:16px;background:rgba(255,253,244,.6);color:#8a5a10;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 0 12px;cursor:pointer}
-#quote .qadd{background:#fffdf4;border:1px solid #c4b5fd;border-radius:18px;padding:12px;margin:0 0 12px}
+#quote .qempty{background:#171c52;border:1px dashed #c4b5fd;border-radius:18px;padding:22px 16px;text-align:center;color:#c4b5fd;font-size:14.5px;line-height:1.7;margin:0 0 10px}
+#quote .qadd-toggle{width:100%;max-width:100%;box-sizing:border-box;height:48px;border:1.5px dashed #c4b5fd;border-radius:16px;background:rgba(255,253,244,.6);color:#c4b5fd;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 0 12px;cursor:pointer}
+#quote .qadd{background:#171c52;border:1px solid #c4b5fd;border-radius:18px;padding:12px;margin:0 0 12px}
 #quote .qadd textarea{min-height:64px;margin:0 0 8px;border-radius:12px;line-height:1.6;resize:vertical}
 #quote .qadd button{width:100%;max-width:100%;box-sizing:border-box;height:42px;border-radius:12px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 4px}
 @media(max-width:380px){#quote .qmain{max-width:94%;font-size:19px}#quote .qcat{width:52%}#quote .qitem{padding:12px 13px;gap:10px}#quote .qmark{flex-basis:36px;width:36px;height:36px;line-height:43px;font-size:23px}#quote .qactions{gap:8px}#quote .qtools{gap:6px}}
@@ -264,14 +264,13 @@ h1 .ticon{width:28px!important;height:28px!important;vertical-align:-6px;margin-
 </style>
 <p class="zm-sync-line" id="quoteSyncMsg">语录同步：共 … 条 · 复制记录 … 条</p>
 <div class="zm-admin-ops" data-ops="quote"><button type="button" onclick="zmAdminGo('quotes')">语录管理（添加/编辑/删除）</button><button type="button" onclick="zmAdminSync('quotes')">同步语录</button><button type="button" onclick="zmAdminGo('quotes')">复制/保存记录</button></div>
-<div class="qseg" role="tablist" aria-label="语录分类"><button type="button" data-qview="today" onclick="setQuoteView('today',this)">今日上新</button><button type="button" class="on" data-qview="lib" onclick="setQuoteView('lib',this)">语录库</button><button type="button" data-qview="record" onclick="setQuoteView('record',this)">复制记录</button></div>
 <div class="qsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="#8b5cf6" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="#8b5cf6" stroke-width="2.2" stroke-linecap="round"/></svg><input id="qSearch" type="search" placeholder="搜索语录" oninput="renderQuotes()"></div>
-<div class="qtoday"><svg class="qcat" viewBox="0 0 230 220" aria-hidden="true"><g fill="#f3dfae" fill-opacity=".45" stroke="#c4b5fd" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M118 52l-6-30 28 18M188 52l6-30-28 18"/><circle cx="153" cy="76" r="43"/><ellipse cx="153" cy="164" rx="54" ry="48"/><path d="M205 196c26-4 24-34 6-44" fill="none"/><path d="M128 76c5-5 11-5 16 0M163 76c5-5 11-5 16 0" fill="none"/><path d="M149 90h8l-4 5z"/><path d="M108 92H84M112 101l-22 6M198 92h24M194 101l22 6" fill="none" stroke-width="1.8"/><path d="M52 150l-4-20 19 12M96 150l4-20-19 12"/><circle cx="74" cy="166" r="28"/><ellipse cx="74" cy="202" rx="30" ry="17"/><path d="M58 166c3-3 8-3 11 0M80 166c3-3 8-3 11 0" fill="none" stroke-width="2"/></g></svg>
-<div class="qtoday-head"><span>✦ 今日一句</span><i></i></div>
+<div class="qtoday"><div class="qtoday-head"><span>✦ 今日一句</span><i></i></div>
 <div class="quote qmain" id="qText"></div>
 <button type="button" class="qsave" onclick="saveQuoteImage()">↓ 保存图片</button></div>
 <div class="qactions"><button type="button" class="qrand" onclick="randQuote()">⇄ 随机语录</button><button type="button" class="qcopy" onclick="copyQuoteText(document.getElementById('qText').textContent)">▣ 复制</button></div>
 <div class="qtools"><button type="button" onclick="syncQuotes(true)">同步语录</button><button type="button" onclick="copyText('https://lkm800.github.io/video-prompt/yulu.html');toast('已复制语录分享网址，粘贴发给别人即可')">复制分享网址</button></div>
+<div class="qseg" role="tablist" aria-label="语录分类"><button type="button" data-qview="today" onclick="setQuoteView('today',this)">今日上新</button><button type="button" class="on" data-qview="lib" onclick="setQuoteView('lib',this)">语录库</button><button type="button" data-qview="record" onclick="setQuoteView('record',this)">复制记录</button></div>
 <button type="button" class="qadd-toggle" id="qAddToggle" onclick="toggleQuoteAdd()">+ 添加文案</button>
 <div class="qadd hide" id="qAddBox"><textarea id="qNew" placeholder="添加我的文案（字数不限，保存在本机）"></textarea><button type="button" onclick="addQuote()">添加文案</button></div>
 <div id="qList"></div>
@@ -281,66 +280,66 @@ h1 .ticon{width:28px!important;height:28px!important;vertical-align:-6px;margin-
 <style>/* 技能入口重新排版(2026-12-28用户定,三处一致):说明一行+详情,五卡等宽等高紧凑,奶白卡香槟金边选中浅金,标题/说明/标签更新对齐 */
 #skillIntro{margin:2px 2px 8px}
 #skill .skhead{display:flex;align-items:center;gap:8px;margin:0 0 8px}
-#skill .skhead b{flex:1;font-size:15px;color:#3d2c14}
+#skill .skhead b{flex:1;font-size:15px;color:#c4b5fd}
 #skill .skhead button{flex:0 0 auto;padding:6px 14px;border-radius:99px;font-size:13px}
-#skill .skhead b{font-size:14px;color:#6f5f3e;font-weight:500}
-#skill .skhead button{height:40px;padding:0 12px;border-radius:99px;font-size:14px;background:#fffaf0;border:1px solid #e6cf94;color:#3d2f14}
+#skill .skhead b{font-size:14px;color:#c4b5fd;font-weight:500}
+#skill .skhead button{height:40px;padding:0 12px;border-radius:99px;font-size:14px;background:#171c52;border:1px solid #171c52;color:#c4b5fd}
 #skill .skillgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 8px}
-#skill .skillcard{min-height:96px;box-sizing:border-box;padding:10px 12px;border-radius:14px;background:#fffaf0;border:1px solid #e6cf94;text-align:left;display:flex;flex-direction:column;overflow:hidden}
-#skill .skillcard.on{background:#fbeec3;border-color:#8b5cf6}
+#skill .skillcard{min-height:96px;box-sizing:border-box;padding:10px 12px;border-radius:14px;background:#171c52;border:1px solid #171c52;text-align:left;display:flex;flex-direction:column;overflow:hidden}
+#skill .skillcard.on{background:#171c52;border-color:#8b5cf6}
 #skill .skillcard .sktitle{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
-#skill .skillcard b{font-size:15px;line-height:18px;color:#3d2f14;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#skill .skillcard b{font-size:15px;line-height:18px;color:#c4b5fd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #skill .skillcard.on b{color:#8b5cf6}
 #skill .skillcard em{font-style:normal;font-size:12px;line-height:16px;font-weight:600;color:#8b5cf6;white-space:nowrap;flex:0 0 auto}
-#skill .skillcard small{display:block;font-size:12px;line-height:16px;color:#6f5f3e;margin-top:2px}
-#skill .skillcard .upd{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;height:28px;padding:0 12px;border:1px solid #e6cf94;border-radius:99px;font-size:12px;color:#6f5f3e;background:#fffaf0;white-space:nowrap}
-#skill .sklabel{display:block;margin:0 0 4px;font-size:13px;font-weight:500;color:#6f5f3e}
+#skill .skillcard small{display:block;font-size:12px;line-height:16px;color:#c4b5fd;margin-top:2px}
+#skill .skillcard .upd{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;height:28px;padding:0 12px;border:1px solid #171c52;border-radius:99px;font-size:12px;color:#c4b5fd;background:#171c52;white-space:nowrap}
+#skill .sklabel{display:block;margin:0 0 4px;font-size:13px;font-weight:500;color:#c4b5fd}
 #skill .sklabel .req{color:#c92a2a}
-#skill .skinput{width:100%;height:40px;box-sizing:border-box;margin:0;padding:7px 12px;border:1px solid #e6cf94;border-radius:12px;background:#fffaf0;font-size:16px;line-height:24px;color:#3d2f14;outline:none}
+#skill .skinput{width:100%;height:40px;box-sizing:border-box;margin:0;padding:7px 12px;border:1px solid #171c52;border-radius:12px;background:#171c52;font-size:16px;line-height:24px;color:#c4b5fd;outline:none}
 #skill textarea.skinput{height:auto;resize:none;line-height:1.5}
 #skill .skinput:focus{border-color:#8b5cf6}
 #skill .skfield{margin-top:8px}
 #skill .skchips{display:flex;flex-wrap:wrap;gap:8px}
-#skill .skchip{height:40px;padding:0 12px;border-radius:99px;border:1px solid #e6cf94;background:#fffaf0;font-size:14px;color:#3d2f14;white-space:nowrap}
-#skill .skchip.on{border-color:#8b5cf6;background:#8b5cf6;color:#fff8e6;font-weight:700}
+#skill .skchip{height:40px;padding:0 12px;border-radius:99px;border:1px solid #171c52;background:#171c52;font-size:14px;color:#c4b5fd;white-space:nowrap}
+#skill .skchip.on{border-color:#8b5cf6;background:#8b5cf6;color:#171c52;font-weight:700}
 #skill .sksugg{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-#skill .sksugg button{height:32px;padding:0 10px;border-radius:99px;border:1px solid #e6cf94;background:transparent;font-size:12px;color:#6f5f3e}
+#skill .sksugg button{height:32px;padding:0 10px;border-radius:99px;border:1px solid #171c52;background:transparent;font-size:12px;color:#c4b5fd}
 #skill .sksugg button.on{border-color:#8b5cf6;color:#8b5cf6}
 #skill .film-strip{margin-top:12px;border-radius:16px;padding:12px;background:radial-gradient(circle at 8px 7px,#fdf2cf 3.5px,transparent 4px) 0 0/22px 14px repeat-x,radial-gradient(circle at 8px 7px,#fdf2cf 3.5px,transparent 4px) 0 100%/22px 14px repeat-x,#f0d894}
 #skill .film-strip .segs{display:flex;gap:8px}
-#skill .film-strip .seg{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid #e6cf94;background:#fbeec3;border-radius:6px;padding:8px 4px}
+#skill .film-strip .seg{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid #171c52;background:#171c52;border-radius:6px;padding:8px 4px}
 #skill .film-strip .seg b{font-size:14px;font-weight:600;color:#8b5cf6}
-#skill .film-strip .seg span{font-size:12px;color:#6f5f3e;margin-top:2px}
+#skill .film-strip .seg span{font-size:12px;color:#c4b5fd;margin-top:2px}
 #skill .skdur{display:flex;gap:8px}
-#skill .skdur button{flex:1;height:40px;border-radius:12px;border:1px solid #e6cf94;background:#fffaf0;font-size:16px;font-weight:600;color:#3d2f14}
-#skill .skdur button.on{border-color:#8b5cf6;background:#8b5cf6;color:#fff8e6}
-#skill .skcheck{display:flex;align-items:center;gap:12px;border:1px solid #e6cf94;background:#fffaf0;border-radius:12px;padding:8px 12px;margin-top:8px;font-size:14px;line-height:1.35;cursor:pointer}
+#skill .skdur button{flex:1;height:40px;border-radius:12px;border:1px solid #171c52;background:#171c52;font-size:16px;font-weight:600;color:#c4b5fd}
+#skill .skdur button.on{border-color:#8b5cf6;background:#8b5cf6;color:#171c52}
+#skill .skcheck{display:flex;align-items:center;gap:12px;border:1px solid #171c52;background:#171c52;border-radius:12px;padding:8px 12px;margin-top:8px;font-size:14px;line-height:1.35;cursor:pointer}
 #skill .skcheck input{width:20px;height:20px;accent-color:#8b5cf6;flex:0 0 20px}
-#skill .skcheck small{display:block;font-size:12px;color:#6f5f3e}
-#skill .skfixed{border:1px solid #e6cf94;background:#fffaf0;border-radius:12px;padding:8px 12px;margin-top:8px;font-size:14px;line-height:1.35}
-#skill .skfixed small{display:block;font-size:12px;color:#6f5f3e}
-#skill .skcmd{border:1px solid #e6cf94;background:#fbeec3;border-radius:12px;padding:10px 12px;font-family:monospace;font-size:14px;line-height:1.6;color:#3d2f14;word-break:break-word;user-select:all;margin:0}
+#skill .skcheck small{display:block;font-size:12px;color:#c4b5fd}
+#skill .skfixed{border:1px solid #171c52;background:#171c52;border-radius:12px;padding:8px 12px;margin-top:8px;font-size:14px;line-height:1.35}
+#skill .skfixed small{display:block;font-size:12px;color:#c4b5fd}
+#skill .skcmd{border:1px solid #171c52;background:#171c52;border-radius:12px;padding:10px 12px;font-family:monospace;font-size:14px;line-height:1.6;color:#c4b5fd;word-break:break-word;user-select:all;margin:0}
 #skill .skcmdrow{display:flex;gap:8px;margin-top:8px}
 #skill .skcmdrow button{height:40px;border-radius:12px;font-size:16px;padding:0 16px}
-#skill .skcmdrow .copy{flex:1;background:#8b5cf6;border:1px solid #8b5cf6;color:#fff8e6;font-weight:700}
-#skill .skcmdrow .save{background:#fffaf0;border:1px solid #e6cf94;color:#3d2f14}
-#skill .sknote{display:flex;gap:8px;margin-top:12px;font-size:14px;line-height:1.6;color:#6f5f3e}
+#skill .skcmdrow .copy{flex:1;background:#8b5cf6;border:1px solid #8b5cf6;color:#171c52;font-weight:700}
+#skill .skcmdrow .save{background:#171c52;border:1px solid #171c52;color:#c4b5fd}
+#skill .sknote{display:flex;gap:8px;margin-top:12px;font-size:14px;line-height:1.6;color:#c4b5fd}
 #skill .sknote i{width:8px;height:8px;border-radius:50%;background:#c92a2a;flex:0 0 8px;margin-top:7px}
-#skill .skflow-title{font-size:18px;font-weight:700;margin:24px 0 8px;color:#3d2f14}
+#skill .skflow-title{font-size:18px;font-weight:700;margin:24px 0 8px;color:#c4b5fd}
 #skill .skflow{display:grid;grid-template-columns:1fr 1fr;gap:10px;list-style:none;margin:0;padding:0}
-#skill .skflow li{border:1px solid #e6cf94;background:#fffaf0;border-radius:12px;padding:8px 12px}
-#skill .skflow b{font-size:14px;color:#3d2f14}
+#skill .skflow li{border:1px solid #171c52;background:#171c52;border-radius:12px;padding:8px 12px}
+#skill .skflow b{font-size:14px;color:#c4b5fd}
 #skill .skflow b span{color:#8b5cf6;margin-right:6px}
-#skill .skflow p{font-size:12px;line-height:1.5;color:#6f5f3e;margin:4px 0 0}
-#skill .skhist{border:1px solid #e6cf94;background:#fffaf0;border-radius:12px;padding:10px 12px;margin-top:8px}
-#skill .skhist b{font-size:16px;color:#3d2f14}
+#skill .skflow p{font-size:12px;line-height:1.5;color:#c4b5fd;margin:4px 0 0}
+#skill .skhist{border:1px solid #171c52;background:#171c52;border-radius:12px;padding:10px 12px;margin-top:8px}
+#skill .skhist b{font-size:16px;color:#c4b5fd}
 #skill .skhist .tag{border:1px solid #8b5cf6;color:#8b5cf6;border-radius:6px;padding:1px 6px;font-size:12px;font-weight:600;margin-right:8px;vertical-align:2px}
-#skill .skhist .meta{font-size:12px;color:#6f5f3e;margin-top:4px}
-#skill .skhist .sub{font-size:14px;color:#6f5f3e;margin-top:4px}
+#skill .skhist .meta{font-size:12px;color:#c4b5fd;margin-top:4px}
+#skill .skhist .sub{font-size:14px;color:#c4b5fd;margin-top:4px}
 #skill .skhist .row{display:flex;gap:8px;margin-top:8px}
-#skill .skhist .row button{border-radius:8px;padding:6px 14px;font-size:14px;background:transparent;border:1px solid #e6cf94;color:#3d2f14}
+#skill .skhist .row button{border-radius:8px;padding:6px 14px;font-size:14px;background:transparent;border:1px solid #171c52;color:#c4b5fd}
 #skill .skhist .row .fill{border-color:#8b5cf6;color:#8b5cf6;font-weight:600}
-#skill .skhist .row .del{margin-left:auto;border:none;color:#6f5f3e}
+#skill .skhist .row .del{margin-left:auto;border:none;color:#c4b5fd}
 #skill .skerr{color:#c92a2a;font-size:14px;margin:6px 0 0}
 </style>
 <p class="zm-sync-line" id="skillSyncMsg">技能同步：共 … 个技能</p>
@@ -360,7 +359,7 @@ h1 .ticon{width:28px!important;height:28px!important;vertical-align:-6px;margin-
 <div class="libsearch"><input id="libHeroSearch" placeholder="搜索提示词，例如：雪山、自拍"><button id="libHeroGo" type="button" aria-label="搜索">→</button></div>
 <div class="hotrow"><span>热门搜索：</span><div class="hotwords" id="hotWords"></div></div>
 <div id="libCats"><div id="catChips"></div></div>
-<div id="libSrcInfo" class="hide card" style="padding:10px 14px"><b style="font-size:14px">下载与来源</b><div style="display:flex;align-items:center;gap:6px;padding:6px 0;border-bottom:1px solid #f0e4c8"><div style="flex:1;min-width:0"><b style="font-size:13px">lkm800/video-prompt</b> <span class="muted" id="lkmRepoCount" style="font-size:12px">0 条 · 公开提示词 · custom-prompts.json</span></div><button style="padding:4px 10px;font-size:12px;border-radius:99px" onclick="window.open('https://github.com/lkm800/video-prompt/blob/main/custom-prompts.json','_blank')">打开</button><button style="padding:4px 10px;font-size:12px;border-radius:99px" onclick="copyText('https://github.com/lkm800/video-prompt/blob/main/custom-prompts.json')">复制</button></div><div style="display:flex;align-items:center;gap:6px;padding:6px 0;border-bottom:1px solid #f0e4c8"><div style="flex:1;min-width:0"><b style="font-size:13px">apimodels/muse-video-prompts</b> <span class="muted" id="srcCountApimodels" style="font-size:12px">205条 · CC BY 4.0</span></div><button style="padding:4px 10px;font-size:12px;border-radius:99px" onclick="window.open('https://github.com/apimodels/muse-video-prompts','_blank')">打开</button><button style="padding:4px 10px;font-size:12px;border-radius:99px" onclick="copyText('https://github.com/apimodels/muse-video-prompts')">复制</button></div><div style="display:flex;align-items:center;gap:6px;padding:6px 0;border-bottom:1px solid #f0e4c8"><div style="flex:1;min-width:0"><b style="font-size:13px">museaigen/awesome-muse-prompts</b> <span class="muted" id="srcCountMuseaigen" style="font-size:12px">139条 · MIT</span></div><button style="padding:4px 10px;font-size:12px;border-radius:99px" onclick="window.open('https://github.com/museaigen/awesome-muse-prompts','_blank')">打开</button><button style="padding:4px 10px;font-size:12px;border-radius:99px" onclick="copyText('https://github.com/museaigen/awesome-muse-prompts')">复制</button></div><div style="display:flex;align-items:center;gap:6px;padding:6px 0;border-bottom:1px solid #f0e4c8"><div style="flex:1;min-width:0"><b style="font-size:13px">hungphamwp/bo-anh-dien-anh-ai</b> <span class="muted" id="srcCountBoanh" style="font-size:12px">40条 · MIT</span></div><button style="padding:4px 10px;font-size:12px;border-radius:99px" onclick="window.open('https://github.com/hungphamwp/bo-anh-dien-anh-ai','_blank')">打开</button><button style="padding:4px 10px;font-size:12px;border-radius:99px" onclick="copyText('https://github.com/hungphamwp/bo-anh-dien-anh-ai')">复制</button></div><p id="libStatLine" style="font-size:12.5px;color:#6b4d1f;margin:8px 0 0;line-height:1.6">共 … 条</p><p class="muted" style="font-size:12px;margin:4px 0 0">逐条保留作者与来源链接，点卡片「原帖」查看。</p></div>
+<div id="libSrcInfo" class="hide card" style="padding:10px 14px"><b style="font-size:14px">下载与来源</b><div style="display:flex;align-items:center;gap:6px;padding:6px 0;border-bottom:1px solid #f0e4c8"><div style="flex:1;min-width:0"><b style="font-size:13px">lkm800/video-prompt</b> <span class="muted" id="lkmRepoCount" style="font-size:12px">0 条 · 公开提示词 · custom-prompts.json</span></div><button style="padding:4px 10px;font-size:12px;border-radius:99px" onclick="window.open('https://github.com/lkm800/video-prompt/blob/main/custom-prompts.json','_blank')">打开</button><button style="padding:4px 10px;font-size:12px;border-radius:99px" onclick="copyText('https://github.com/lkm800/video-prompt/blob/main/custom-prompts.json')">复制</button></div><div style="display:flex;align-items:center;gap:6px;padding:6px 0;border-bottom:1px solid #f0e4c8"><div style="flex:1;min-width:0"><b style="font-size:13px">apimodels/muse-video-prompts</b> <span class="muted" id="srcCountApimodels" style="font-size:12px">205条 · CC BY 4.0</span></div><button style="padding:4px 10px;font-size:12px;border-radius:99px" onclick="window.open('https://github.com/apimodels/muse-video-prompts','_blank')">打开</button><button style="padding:4px 10px;font-size:12px;border-radius:99px" onclick="copyText('https://github.com/apimodels/muse-video-prompts')">复制</button></div><div style="display:flex;align-items:center;gap:6px;padding:6px 0;border-bottom:1px solid #f0e4c8"><div style="flex:1;min-width:0"><b style="font-size:13px">museaigen/awesome-muse-prompts</b> <span class="muted" id="srcCountMuseaigen" style="font-size:12px">139条 · MIT</span></div><button style="padding:4px 10px;font-size:12px;border-radius:99px" onclick="window.open('https://github.com/museaigen/awesome-muse-prompts','_blank')">打开</button><button style="padding:4px 10px;font-size:12px;border-radius:99px" onclick="copyText('https://github.com/museaigen/awesome-muse-prompts')">复制</button></div><div style="display:flex;align-items:center;gap:6px;padding:6px 0;border-bottom:1px solid #f0e4c8"><div style="flex:1;min-width:0"><b style="font-size:13px">hungphamwp/bo-anh-dien-anh-ai</b> <span class="muted" id="srcCountBoanh" style="font-size:12px">40条 · MIT</span></div><button style="padding:4px 10px;font-size:12px;border-radius:99px" onclick="window.open('https://github.com/hungphamwp/bo-anh-dien-anh-ai','_blank')">打开</button><button style="padding:4px 10px;font-size:12px;border-radius:99px" onclick="copyText('https://github.com/hungphamwp/bo-anh-dien-anh-ai')">复制</button></div><p id="libStatLine" style="font-size:12.5px;color:#c4b5fd;margin:8px 0 0;line-height:1.6">共 … 条</p><p class="muted" style="font-size:12px;margin:4px 0 0">逐条保留作者与来源链接，点卡片「原帖」查看。</p></div>
 <div class="libselrow"><select id="libLang" aria-label="语言筛选"><option value="">语言：全部</option><option value="zh">中文</option><option value="en">有英文</option></select><select id="libSort" aria-label="排序"><option value="">排序：库内顺序</option><option value="date">最新日期</option><option value="title">标题</option></select></div>
 <input id="pSearch" class="hide" placeholder="搜索提示词" oninput="renderPrompts()">
 <div id="pList"></div></section>
@@ -374,9 +373,9 @@ h1 .ticon{width:28px!important;height:28px!important;vertical-align:-6px;margin-
 </section>
 <section id="about" class="hide">
 <div class="card" style="text-align:center;padding:20px 14px">
-<div class="secttl" style="margin:0;display:flex;align-items:center;justify-content:center"><img id="zmAboutIcon" src="data:image/webp;base64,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" alt="奶盖AI工坊图标" style="width:56px;height:56px;border-radius:14px;margin-right:10px;flex:0 0 auto">奶盖AI工坊<button type="button" id="disclaimerBtn" onclick="zmDisclaimerOpen()" style="margin-left:8px;padding:2px 9px;border-radius:99px;border:1px solid #e6cf94;background:#fffaf0;color:#8a6d3b;font-size:11px;font-weight:400;line-height:1.6;vertical-align:middle">免责声明</button></div>
+<div class="secttl" style="margin:0;display:flex;align-items:center;justify-content:center"><img id="zmAboutIcon" src="data:image/webp;base64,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" alt="奶盖AI工坊图标" style="width:56px;height:56px;border-radius:14px;margin-right:10px;flex:0 0 auto">奶盖AI工坊<button type="button" id="disclaimerBtn" onclick="zmDisclaimerOpen()" style="margin-left:8px;padding:2px 9px;border-radius:99px;border:1px solid #171c52;background:#171c52;color:#c4b5fd;font-size:11px;font-weight:400;line-height:1.6;vertical-align:middle">免责声明</button></div>
 <p class="muted" style="font-size:14px;margin:8px 0 2px">版本 <span id="zmVersion">1.0.8</span> · 作者 奶盖超萌</p>
-<div id="disclaimerBox" class="hide" role="dialog" aria-modal="true" aria-label="免责声明" style="position:fixed;inset:0;z-index:9999;background:#12165c;overflow-y:auto;-webkit-overflow-scrolling:touch"><div style="max-width:640px;margin:0 auto;padding:28px 20px 110px"><div style="text-align:center;font-size:20px;font-weight:700;color:#3d2c14;margin-bottom:6px">免责声明</div><p style="text-align:center;font-size:12px;color:#8a6d3b;margin:0 0 14px">奶盖AI工坊 · 请完整阅读以下条款</p><div style="font-size:13.5px;line-height:1.75;color:#6b4d1f">
+<div id="disclaimerBox" class="hide" role="dialog" aria-modal="true" aria-label="免责声明" style="position:fixed;inset:0;z-index:9999;background:#12165c;overflow-y:auto;-webkit-overflow-scrolling:touch"><div style="max-width:640px;margin:0 auto;padding:28px 20px 110px"><div style="text-align:center;font-size:20px;font-weight:700;color:#c4b5fd;margin-bottom:6px">免责声明</div><p style="text-align:center;font-size:12px;color:#c4b5fd;margin:0 0 14px">奶盖AI工坊 · 请完整阅读以下条款</p><div style="font-size:13.5px;line-height:1.75;color:#c4b5fd">
 <p style="margin:6px 0">1. 本工具是免费的个人小工具，按「现状」提供，不作任何明示或默示担保，不保证功能一直可用、结果一定准确，也不保证不中断、不出错。</p>
 <p style="margin:6px 0">2. AI 生成和反推的内容（提示词、语录、图片处理结果等）仅供参考，可能有错漏、与原图不一致或不符合预期，使用前请自己核对；因使用这些内容产生的后果由使用者自己承担。</p>
 <p style="margin:6px 0">3. 请只上传你自己有权使用的图片、视频和文字，不得用本工具做违法违规的事，不得侵犯他人的肖像、版权、隐私等合法权益；涉及他人照片或作品的，请先取得对方同意。因违规使用产生的责任由使用者自己承担。</p>
@@ -405,35 +404,35 @@ function zmDisclaimerClose(){var b=document.getElementById("disclaimerConfirm");
  if(confirmed!==zmDisclaimerVersion()){zmDisclaimerForced=true;
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",zmDisclaimerOpen);else zmDisclaimerOpen()}
 })();</script>
-<details id="zm-author" style="margin:2px auto 6px;max-width:520px;font-size:14px;color:#6b4d1f">
-<summary style="cursor:pointer;text-align:center;color:#6b4d1f;font-size:14px;padding:4px;list-style:none">抖音号 NT2025 · 酷安 Lineslet <span style="color:#8b5cf6;font-weight:700">▾</span></summary>
+<details id="zm-author" style="margin:2px auto 6px;max-width:520px;font-size:14px;color:#c4b5fd">
+<summary style="cursor:pointer;text-align:center;color:#c4b5fd;font-size:14px;padding:4px;list-style:none">抖音号 NT2025 · 酷安 Lineslet <span style="color:#8b5cf6;font-weight:700">▾</span></summary>
 <div style="border:1px solid #818cf8;border-radius:12px;background:#12165c;padding:10px 14px;line-height:2;text-align:center">
 作者：奶盖超萌<br>抖音号：NT2025 · 酷安：Lineslet<br>
 <button style="padding:6px 14px;border-radius:99px" onclick="copyText('NT2025')">复制抖音号</button>
 <button style="padding:6px 14px;border-radius:99px" onclick="copyText('Lineslet')">复制酷安账号</button>
 <button style="padding:6px 14px;border-radius:99px" onclick="copyText('https://github.com/lkm800/video-prompt')">复制仓库地址</button>
 </div></details>
-<p style="margin:10px 0 6px;display:flex;gap:8px;width:100%;box-sizing:border-box"><span class="demo-badge" style="flex:1 1 0;min-width:0;margin-left:0;border-radius:10px;padding:5px 2px;text-align:center;white-space:nowrap;font-size:13px;box-sizing:border-box">在线接口总共 <b>79</b> 个</span><span class="demo-badge" style="flex:1 1 0;min-width:0;margin-left:0;border-radius:10px;padding:5px 2px;background:#12165c;color:#8a5a10;text-align:center;white-space:nowrap;font-size:13px;box-sizing:border-box">离线总共 <b>80</b> 个模型/方法</span></p>
+<p style="margin:10px 0 6px;display:flex;gap:8px;width:100%;box-sizing:border-box"><span class="demo-badge" style="flex:1 1 0;min-width:0;margin-left:0;border-radius:10px;padding:5px 2px;text-align:center;white-space:nowrap;font-size:13px;box-sizing:border-box">在线接口总共 <b>79</b> 个</span><span class="demo-badge" style="flex:1 1 0;min-width:0;margin-left:0;border-radius:10px;padding:5px 2px;background:#12165c;color:#c4b5fd;text-align:center;white-space:nowrap;font-size:13px;box-sizing:border-box">离线总共 <b>80</b> 个模型/方法</span></p>
 <style>#zmApiBlocks button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:66px;white-space:nowrap;font-size:11.5px!important;line-height:1.55!important;letter-spacing:0;box-sizing:border-box}#zmApiDetail{word-break:break-word}</style>
 <div id="zmApiBlocks" style="display:flex;border:1px solid #818cf8;border-radius:12px;overflow:hidden;background:#12165c">
-<button type="button" data-api-block="reverse" onclick="zmApiToggle('reverse',this)" style="flex:1;padding:8px 2px;border:0;border-right:1px solid #e8dcc2;background:transparent;color:#6b4d1f;font-size:12px;line-height:1.5;cursor:pointer"><b>反推</b><br>在线39接口<br>离线10模型</button>
-<button type="button" data-api-block="quality" onclick="zmApiToggle('quality',this)" style="flex:1;padding:8px 2px;border:0;border-right:1px solid #e8dcc2;background:transparent;color:#6b4d1f;font-size:12px;line-height:1.5;cursor:pointer"><b>画质修复</b><br>在线2接口6路<br>离线5方法</button>
-<button type="button" data-api-block="expand" onclick="zmApiToggle('expand',this)" style="flex:1;padding:8px 2px;border:0;border-right:1px solid #e8dcc2;background:transparent;color:#6b4d1f;font-size:12px;line-height:1.5;cursor:pointer"><b>扩图</b><br>联网10接口<br>离线4方法</button>
-<button type="button" data-api-block="inpaint" onclick="zmApiToggle('inpaint',this)" style="flex:1;padding:8px 2px;border:0;border-right:1px solid #e8dcc2;background:transparent;color:#6b4d1f;font-size:12px;line-height:1.5;cursor:pointer"><b>涂抹修复</b><br>联网1接口3路<br>离线5方法</button>
-<button type="button" data-api-block="image" onclick="zmApiToggle('image',this)" style="flex:1;padding:8px 2px;border:0;background:transparent;color:#6b4d1f;font-size:12px;line-height:1.5;cursor:pointer"><b>图片处理</b><br>联网26接口<br>离线各4方法</button>
+<button type="button" data-api-block="reverse" onclick="zmApiToggle('reverse',this)" style="flex:1;padding:8px 2px;border:0;border-right:1px solid #171c52;background:transparent;color:#c4b5fd;font-size:12px;line-height:1.5;cursor:pointer"><b>反推</b><br>在线39接口<br>离线10模型</button>
+<button type="button" data-api-block="quality" onclick="zmApiToggle('quality',this)" style="flex:1;padding:8px 2px;border:0;border-right:1px solid #171c52;background:transparent;color:#c4b5fd;font-size:12px;line-height:1.5;cursor:pointer"><b>画质修复</b><br>在线2接口6路<br>离线5方法</button>
+<button type="button" data-api-block="expand" onclick="zmApiToggle('expand',this)" style="flex:1;padding:8px 2px;border:0;border-right:1px solid #171c52;background:transparent;color:#c4b5fd;font-size:12px;line-height:1.5;cursor:pointer"><b>扩图</b><br>联网10接口<br>离线4方法</button>
+<button type="button" data-api-block="inpaint" onclick="zmApiToggle('inpaint',this)" style="flex:1;padding:8px 2px;border:0;border-right:1px solid #171c52;background:transparent;color:#c4b5fd;font-size:12px;line-height:1.5;cursor:pointer"><b>涂抹修复</b><br>联网1接口3路<br>离线5方法</button>
+<button type="button" data-api-block="image" onclick="zmApiToggle('image',this)" style="flex:1;padding:8px 2px;border:0;background:transparent;color:#c4b5fd;font-size:12px;line-height:1.5;cursor:pointer"><b>图片处理</b><br>联网26接口<br>离线各4方法</button>
 </div>
-<div id="zmApiDetail" hidden style="border:1px solid #818cf8;border-radius:12px;background:#12165c;padding:10px 14px;margin-top:8px;line-height:1.9;text-align:left;font-size:13px;color:#6b4d1f"></div>
+<div id="zmApiDetail" hidden style="border:1px solid #818cf8;border-radius:12px;background:#12165c;padding:10px 14px;margin-top:8px;line-height:1.9;text-align:left;font-size:13px;color:#c4b5fd"></div>
 <script>
-window.zmApiToggle=function(k,el){var d=document.getElementById('zmApiDetail');var t={reverse:'<b>反推提示词</b>：在线 39 个接口轮换 · 离线 10 个模型',quality:'<b>AI智能画质修复</b>：在线 2 个接口 6 路轮换 · 离线 5 个方法',expand:'<b>扩图</b>：联网 10 个接口轮换 · 离线 4 个方法',inpaint:'<b>涂抹修复</b>：联网 1 个接口 3 路轮换 · 离线 5 个方法',image:'<b>图片处理</b>（十七板块逐项在线 · 离线）：<br>AI智能画质修复 在线2接口6路 · 离线5方法<br>扩图 联网10接口 · 离线4方法<br>AI改图 联网26接口 · 离线4方法<br>涂抹修复 联网1接口3路 · 离线5方法<br>裁剪 联网26接口 · 离线4方法<br>调整 联网26接口 · 离线4方法<br>美颜 联网1接口3路 · 离线4方法（25项）<br>滤镜 联网26接口 · 离线4方法（185款）<br>抠图换背景 联网26接口 · 离线4方法<br>拼图 联网26接口 · 离线4方法<br>加文字贴纸 联网26接口 · 离线4方法<br>边框 联网26接口 · 离线4方法<br>马赛克 联网26接口 · 离线4方法<br>证件照 联网26接口 · 离线4方法<br>老照片修复 联网26接口 · 离线4方法<br>压缩转格式 联网26接口 · 离线4方法<br>批量处理 联网26接口 · 离线4方法<br><span style="font-size:12px;color:#8a6d3b">在线接口免费免登录免绑卡、自动轮换，失败换下一个，全部失败弹窗可改离线版；在线总共79个，共用26个改图接口只算一次；离线总共80个模型/方法（反推10个 + 图片处理十七板块70个方法）。</span>'};var cur=d.getAttribute('data-open');document.querySelectorAll('#zmApiBlocks button').forEach(function(b){b.style.background='transparent'});if(cur===k&&!d.hidden){d.hidden=true;d.removeAttribute('data-open');return}d.innerHTML=t[k]||'';d.hidden=false;d.setAttribute('data-open',k);if(el)el.style.background='#f7e8c3'};
+window.zmApiToggle=function(k,el){var d=document.getElementById('zmApiDetail');var t={reverse:'<b>反推提示词</b>：在线 39 个接口轮换 · 离线 10 个模型',quality:'<b>AI智能画质修复</b>：在线 2 个接口 6 路轮换 · 离线 5 个方法',expand:'<b>扩图</b>：联网 10 个接口轮换 · 离线 4 个方法',inpaint:'<b>涂抹修复</b>：联网 1 个接口 3 路轮换 · 离线 5 个方法',image:'<b>图片处理</b>（十七板块逐项在线 · 离线）：<br>AI智能画质修复 在线2接口6路 · 离线5方法<br>扩图 联网10接口 · 离线4方法<br>AI改图 联网26接口 · 离线4方法<br>涂抹修复 联网1接口3路 · 离线5方法<br>裁剪 联网26接口 · 离线4方法<br>调整 联网26接口 · 离线4方法<br>美颜 联网1接口3路 · 离线4方法（25项）<br>滤镜 联网26接口 · 离线4方法（185款）<br>抠图换背景 联网26接口 · 离线4方法<br>拼图 联网26接口 · 离线4方法<br>加文字贴纸 联网26接口 · 离线4方法<br>边框 联网26接口 · 离线4方法<br>马赛克 联网26接口 · 离线4方法<br>证件照 联网26接口 · 离线4方法<br>老照片修复 联网26接口 · 离线4方法<br>压缩转格式 联网26接口 · 离线4方法<br>批量处理 联网26接口 · 离线4方法<br><span style="font-size:12px;color:#c4b5fd">在线接口免费免登录免绑卡、自动轮换，失败换下一个，全部失败弹窗可改离线版；在线总共79个，共用26个改图接口只算一次；离线总共80个模型/方法（反推10个 + 图片处理十七板块70个方法）。</span>'};var cur=d.getAttribute('data-open');document.querySelectorAll('#zmApiBlocks button').forEach(function(b){b.style.background='transparent'});if(cur===k&&!d.hidden){d.hidden=true;d.removeAttribute('data-open');return}d.innerHTML=t[k]||'';d.hidden=false;d.setAttribute('data-open',k);if(el)el.style.background='#171c52'};
 </script>
-<p style="margin:6px 0 0;font-size:13px;color:#6b4d1f">已收录抖音示范 <b data-demo-count>67</b> 条 · 图片示范 <b data-image-demo-count>1</b> 条</p><p class="zm-sync-line" id="demoSyncMsg" style="margin:2px 0 0;text-align:center">示范不用确认自动三方同步（空间/公版/APP）</p>
+<p style="margin:6px 0 0;font-size:13px;color:#c4b5fd">已收录抖音示范 <b data-demo-count>67</b> 条 · 图片示范 <b data-image-demo-count>1</b> 条</p><p class="zm-sync-line" id="demoSyncMsg" style="margin:2px 0 0;text-align:center">示范不用确认自动三方同步（空间/公版/APP）</p>
 <p class="zm-sync-line" id="aboutSyncMsg" style="margin:6px 0 2px;text-align:center">关于同步：版本 … · 在线接口 … 个 · 离线 … 个模型/方法</p><p class="zm-sync-line" id="aboutLibStat" style="margin:6px 0 2px;text-align:center">提示词库：共 … 条</p>
 <div class="zm-admin-ops" data-ops="about"><button type="button" onclick="zmAdminGo('feedback')">留言管理</button><button type="button" onclick="zmAdminGo('visits')">访问记录</button><button type="button" onclick="zmAdminGo('about')">关于内容管理</button><button type="button" onclick="zmAdminSync('all')">全部同步</button><button type="button" onclick="zmAdminGo('backup')">备份/锁定</button></div>
-<details id="aboutAuthors" style="margin:4px auto 2px;max-width:520px;font-size:13px;color:#6b4d1f;text-align:left"><summary style="cursor:pointer;text-align:center;color:#8b5cf6;font-weight:700;padding:5px;list-style:none">作者名单（<span id="aboutAuthorCnt">70</span> 位）· 点开看 ▾</summary><div id="aboutAuthorList" style="border:1px solid #818cf8;border-radius:12px;background:#12165c;padding:10px 14px;line-height:1.9;word-break:break-all">加载中…</div></details>
+<details id="aboutAuthors" style="margin:4px auto 2px;max-width:520px;font-size:13px;color:#c4b5fd;text-align:left"><summary style="cursor:pointer;text-align:center;color:#8b5cf6;font-weight:700;padding:5px;list-style:none">作者名单（<span id="aboutAuthorCnt">70</span> 位）· 点开看 ▾</summary><div id="aboutAuthorList" style="border:1px solid #818cf8;border-radius:12px;background:#12165c;padding:10px 14px;line-height:1.9;word-break:break-all">加载中…</div></details><div id="zmAboutOpenSource" style="margin:8px auto;max-width:520px;font-size:13px;text-align:left;line-height:1.9"><b>开源项目</b><br>DashBeam 文件传输 · 作者 tonyantony300 · 仓库 github.com/tonyantony300/dashbeam <button style="padding:4px 12px;border-radius:99px" onclick="window.open('https://github.com/tonyantony300/dashbeam','_blank')">打开</button> <button style="padding:4px 12px;border-radius:99px" onclick="copyText('https://github.com/tonyantony300/dashbeam')">复制</button> <button id="zmOpenSyncBtn" style="padding:4px 12px;border-radius:99px" onclick="window.__zmDashUpdate&&window.__zmDashUpdate();toast('正在同步开源项目最新版')">同步更新</button></div>
 <div class="row" style="align-items:center;flex-wrap:nowrap;margin:8px 0"><span style="flex:1;min-width:0;text-align:left;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">仓库：github.com/lkm800/video-prompt</span><button style="flex:0 0 auto;padding:7px 14px" onclick="window.open('https://github.com/lkm800/video-prompt','_blank')">打开</button><button style="flex:0 0 auto;padding:7px 14px" onclick="copyText('https://github.com/lkm800/video-prompt')">复制</button></div>
 <div class="row" style="align-items:center;flex-wrap:nowrap;margin:8px 0"><span style="flex:1;min-width:0;text-align:left;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">网址：lkm800.github.io/video-prompt</span><button style="flex:0 0 auto;padding:7px 14px" onclick="window.open('https://lkm800.github.io/video-prompt/','_blank')">打开</button><button style="flex:0 0 auto;padding:7px 14px" onclick="copyText('https://lkm800.github.io/video-prompt/')">复制</button></div>
-<div class="row"><button class="on" onclick="syncUpdate()">同步更新内容</button></div>
-<p class="muted">更新：这边同步了新内容，点「同步更新内容」就更新到最新，不用重新打包；软件里面的功能改动才需要重新打包覆盖安装。</p>
+<div class="row"><button class="on" onclick="syncUpdate()">同步更新</button></div>
+<p class="muted">更新：这边同步了新内容，点「同步更新」就更新到最新，不用重新打包；软件里面的功能改动才需要重新打包覆盖安装。</p>
 </div>
 <div class="card" id="feedbackCard"><div class="secttl">留言建议</div>
 <p class="muted" style="margin:4px 2px 8px">有什么想法、哪里不好用，写在这里提交，站长会在空间里查看。请不要填写密码等敏感信息。</p>
@@ -447,29 +446,29 @@ window.zmApiToggle=function(k,el){var d=document.getElementById('zmApiDetail');v
 <p class="intro2" style="font-size:14px"><b>语录文案</b>：今日上新/语录库/复制记录分段在上，搜索框在分段按钮下面，今日一句大卡与列表语录正文居中显示，今日一句大卡可保存图片，随机/复制一排，下方紧凑列表带复制次数；语录所有按钮排（分段、随机/复制、同步语录/复制分享网址、每条复制行、添加文案）全部一整排完整显示，不换行不重叠不溢出，文字在框内居中；可同步仓库最新语录、复制分享网址、添加自己的文案。</p>
 <p class="intro2" style="font-size:14px"><b>技能入口</b>：长视频拼接、火柴人故事（25种风格，含B11心理博弈、B12视差动画、B13冷面讲史、B14逐日生存、B15绘本经济学）、电影级视频、热舞导演、电影写真五技能，填好复制指令发聊天就开工。</p>
 <p class="intro2" style="font-size:14px"><b>图片处理</b>：AI智能画质修复、扩图、AI改图、涂抹修复、裁剪、调整、美颜、滤镜、抠图换背景、拼图、加文字贴纸、边框、马赛克、证件照、老照片修复、压缩转格式、批量处理十七个板块，各自独立选图互不干扰；APP 里是离线模型本地处理，网页版是轻量画布处理。</p>
-<p class="intro2" style="font-size:14px"><b>同步更新内容</b>：顶部按钮，点一下同步到最新内容，保留当前页签和已填内容。</p>
+<p class="intro2" style="font-size:14px"><b>同步更新</b>：顶部按钮，点一下同步到最新内容，保留当前页签和已填内容。</p>
 <p class="intro2" style="font-size:14px"><b>保活不掉后台</b>（APP）：通知栏常驻保活，切到别的软件再切回不掉、回到原位置。</p>
 <p class="intro2" style="font-size:14px"><b>权限引导</b>（APP）：第一次打开提示打开必要权限，右上角「权限检查」随时查看。</p>
 <p class="intro2" style="font-size:14px"><b>状态保存</b>：页签、滚动位置、已填内容、识别结果都会保存，重新打开回到上次离开的位置。</p>
 </div>
-<style>.upd-day{border:1px solid #c4b5fd;border-radius:12px;background:#12165c;margin:8px 0;overflow:hidden}.upd-head{width:100%;display:flex;align-items:center;gap:8px;padding:11px 12px;font-size:15px;font-weight:700;color:#6b4d1f;background:#f7e8c3;border:none;border-radius:0;text-align:left;min-height:44px}.upd-head .upd-cnt{font-size:12px;font-weight:400;color:#8a5a10;background:#fffdf4;border:1px solid #c4b5fd;border-radius:99px;padding:2px 9px}.upd-head .upd-arrow{margin-left:auto;color:#8b5cf6;font-size:15px}.upd-day ul{margin:0;padding:8px 14px 10px 30px}.upd-day li{font-size:14px;line-height:1.65;color:#6b4d1f;margin:6px 0}</style>
+<style>.upd-day{border:1px solid #c4b5fd;border-radius:12px;background:#12165c;margin:8px 0;overflow:hidden}.upd-head{width:100%;display:flex;align-items:center;gap:8px;padding:11px 12px;font-size:15px;font-weight:700;color:#c4b5fd;background:#171c52;border:none;border-radius:0;text-align:left;min-height:44px}.upd-head .upd-cnt{font-size:12px;font-weight:400;color:#c4b5fd;background:#171c52;border:1px solid #c4b5fd;border-radius:99px;padding:2px 9px}.upd-head .upd-arrow{margin-left:auto;color:#8b5cf6;font-size:15px}.upd-day ul{margin:0;padding:8px 14px 10px 30px}.upd-day li{font-size:14px;line-height:1.65;color:#c4b5fd;margin:6px 0}</style>
 <div class="card" id="updHistory"><div class="secttl">最近更新</div>
 <p class="muted" style="margin:4px 2px 6px">按日期分组，最新在前；点日期可折叠/展开，默认只展开最新一天。</p>
 <div class="upd-day"><button type="button" class="upd-head" aria-expanded="true" aria-label="2026-12-31 更新，共 7 条，收起" onclick="updToggle(this)">2026-12-31<span class="upd-cnt">共 7 条</span><span class="upd-arrow" aria-hidden="true">▾</span></button>
 <ul>
-<li>接口数量与空间版对齐：反推在线39个、图片改图池26个、在线总79个；反推离线10个、图片十七板块各新增1种离线备用方法共70种、离线总80个；公开提示词云端32条线路、原媒体48条、语录归属地8个接口竞速。软件点「同步更新内容」拉新版即可，不用打包。</li><li>接口与离线模型再加满：反推在线接口新增5个实测支持视觉的免费接口共38个轮换，离线新增明暗分布、边缘密度、运动方向、色彩聚类4个本地分析模型共10个；内容同步备用镜像线路从8条扩到16条共17条，语录与示范仓库下载多加fastly、gcore、statically、raw备用节点，失败自动切下一个，在线失败弹窗不静默转离线。关于页统计在线79个、离线80个。软件点「同步更新内容」拉新版即可，不用打包。</li>
-<li>同步全部打通加备用线路：软件与公版新增编辑删除自动上传云端读回核实，仓库每5分钟自动同步进仓库不经确认；内容同步加8条备用镜像线路共9条，单接口8秒失败切下一条整轮自动重试，管理中心同步发布区显示各板块状态、最近同步、线路数量和手动立即同步。软件点「同步更新内容」拉新版即可，不用打包。</li>
-<li>管理中心加软件维护入口：同步发布区可看当前版本、检查软件更新、下载最新软件安装包、打开仓库云端打包页、导出导入全部数据备份，并写清恢复与电脑重新打包步骤和签名文件注意事项；手机不能直接打包、仓库暂无云端打包工作流都已明说。软件点「同步更新内容」拉新版即可，不用打包。</li>
-<li>管理中心防封号补齐：空间能管理的内容全部移到软件与公版管理中心，输密码直接管理公开提示词、提示词库、语录、示范池、留言、访问记录、反推模板、反推历史、技能内容、图片处理设置、关于内容、同步对账；备份可一键下载全部数据文件到手机并选文件导入恢复，没有 Muse 也能管理内容。只有新增板块、新技能程序、接口增删这类写代码功能依赖 Muse，已在加功能区明说。软件点「同步更新内容」拉新版即可，不用打包。</li>
-<li>深蓝黑动态轨道新UI：顶部动态发光轨道光点环绕、紫色渐变标签、深色发光边框卡片、彩色编号01-06、底部深色导航，图片处理在技能入口前面；轨道轻量动画不卡顿、切后台停动画，功能不变，软件点同步更新内容拉取新UI。</li><li>软件原生底部栏顺序修复：图片处理移到技能入口前面，底部顺序为反推提示词、提示词库、语录文案、图片处理、技能入口、关于、管理中心；需覆盖安装1.0.6新版软件，点同步更新内容改不了原生底部栏。</li><li>底部页签顺序调整：图片处理移到技能入口前面，空间版、公版、软件版顺序都是反推提示词、提示词库、语录文案、图片处理、技能入口、关于（管理中心仍在第七格），只换顺序、功能不变；软件点「同步更新内容」拉新版即可，不用打包。</li>
-<li>语录文案添加入口改空间同款：公版与软件版语录页「添加文案」不再放在页面最底下，改成随机语录下方虚线框「+ 添加文案」按钮，点开才展开输入框添加，字数不限、保存在本机、添加后同步不变；下拉刷新公版与软件版保留，软件点「同步更新内容」拉新版即可，不用打包。</li>
-<li>提示词库更新到396条、火柴人新增五种风格：提示词库新增12条视频提示词共396条；技能入口火柴人故事新增B11心理博弈、B12视差动画、B13冷面讲史、B14逐日生存、B15绘本经济学五种风格，风格共25种，空间版、公版、软件版三版同步，直接推送不用打包，软件点「同步更新内容」拉新版即可。</li>
+<li>接口数量与空间版对齐：反推在线39个、图片改图池26个、在线总79个；反推离线10个、图片十七板块各新增1种离线备用方法共70种、离线总80个；公开提示词云端32条线路、原媒体48条、语录归属地8个接口竞速。软件点「同步更新」拉新版即可，不用打包。</li><li>接口与离线模型再加满：反推在线接口新增5个实测支持视觉的免费接口共38个轮换，离线新增明暗分布、边缘密度、运动方向、色彩聚类4个本地分析模型共10个；内容同步备用镜像线路从8条扩到16条共17条，语录与示范仓库下载多加fastly、gcore、statically、raw备用节点，失败自动切下一个，在线失败弹窗不静默转离线。关于页统计在线79个、离线80个。软件点「同步更新」拉新版即可，不用打包。</li>
+<li>同步全部打通加备用线路：软件与公版新增编辑删除自动上传云端读回核实，仓库每5分钟自动同步进仓库不经确认；内容同步加8条备用镜像线路共9条，单接口8秒失败切下一条整轮自动重试，管理中心同步发布区显示各板块状态、最近同步、线路数量和手动立即同步。软件点「同步更新」拉新版即可，不用打包。</li>
+<li>管理中心加软件维护入口：同步发布区可看当前版本、检查软件更新、下载最新软件安装包、打开仓库云端打包页、导出导入全部数据备份，并写清恢复与电脑重新打包步骤和签名文件注意事项；手机不能直接打包、仓库暂无云端打包工作流都已明说。软件点「同步更新」拉新版即可，不用打包。</li>
+<li>管理中心防封号补齐：空间能管理的内容全部移到软件与公版管理中心，输密码直接管理公开提示词、提示词库、语录、示范池、留言、访问记录、反推模板、反推历史、技能内容、图片处理设置、关于内容、同步对账；备份可一键下载全部数据文件到手机并选文件导入恢复，没有 Muse 也能管理内容。只有新增板块、新技能程序、接口增删这类写代码功能依赖 Muse，已在加功能区明说。软件点「同步更新」拉新版即可，不用打包。</li>
+<li>深蓝黑动态轨道新UI：顶部动态发光轨道光点环绕、紫色渐变标签、深色发光边框卡片、彩色编号01-06、底部深色导航，图片处理在技能入口前面；轨道轻量动画不卡顿、切后台停动画，功能不变，软件点同步更新拉取新UI。</li><li>软件原生底部栏顺序修复：图片处理移到技能入口前面，底部顺序为反推提示词、提示词库、语录文案、图片处理、技能入口、关于、管理中心；需覆盖安装1.0.6新版软件，点同步更新改不了原生底部栏。</li><li>底部页签顺序调整：图片处理移到技能入口前面，空间版、公版、软件版顺序都是反推提示词、提示词库、语录文案、图片处理、技能入口、关于（管理中心仍在第七格），只换顺序、功能不变；软件点「同步更新」拉新版即可，不用打包。</li>
+<li>语录文案添加入口改空间同款：公版与软件版语录页「添加文案」不再放在页面最底下，改成随机语录下方虚线框「+ 添加文案」按钮，点开才展开输入框添加，字数不限、保存在本机、添加后同步不变；下拉刷新公版与软件版保留，软件点「同步更新」拉新版即可，不用打包。</li>
+<li>提示词库更新到396条、火柴人新增五种风格：提示词库新增12条视频提示词共396条；技能入口火柴人故事新增B11心理博弈、B12视差动画、B13冷面讲史、B14逐日生存、B15绘本经济学五种风格，风格共25种，空间版、公版、软件版三版同步，直接推送不用打包，软件点「同步更新」拉新版即可。</li>
 </ul></div>
 <div class="upd-day"><button type="button" class="upd-head" aria-expanded="false" aria-label="2026-12-30 更新，共 18 条，展开" onclick="updToggle(this)">2026-12-30<span class="upd-cnt">共 18 条</span><span class="upd-arrow" aria-hidden="true">▸</span></button>
 <ul class="hide">
-<li>语录文案添加/编辑字数不限：语录页添加文案、管理中心添加与编辑语录都不限字数，长文案完整换行显示、完整复制，保存与同步不截断，保存图片按长文案自动加高完整显示；公版与软件版同步，直接推送不用打包，软件点「同步更新内容」拉新版即可。</li>
-<li>公开提示词三方实时互通自动补传与页面自动更新：软件/公版打开、每15秒、回到前台、联网恢复、进提示词库时自动对账，本机有而云端没有的公开提示词不用点同步、不用确认就自动补传到空间/公版/软件三方一致；单条太大的提示词单独隔离保留待同步并明说状态，不再挡住其余条目同步。页面有新版时每60秒自动检查并刷新到最新版，不用手动点「同步更新内容」。</li>
-<li>添加向下拉刷新：空间版、公版、软件版三版同款，在页面最顶部向下拉、松开就刷新当前板块数据同步，顶部有下拉/松开/正在刷新提示；横滑、输入、全屏看图时不误触，刷新不整页重载、不丢当前板块和已填内容，软件点「同步更新内容」拉新版即可，不用打包。</li>
+<li>语录文案添加/编辑字数不限：语录页添加文案、管理中心添加与编辑语录都不限字数，长文案完整换行显示、完整复制，保存与同步不截断，保存图片按长文案自动加高完整显示；公版与软件版同步，直接推送不用打包，软件点「同步更新」拉新版即可。</li>
+<li>公开提示词三方实时互通自动补传与页面自动更新：软件/公版打开、每15秒、回到前台、联网恢复、进提示词库时自动对账，本机有而云端没有的公开提示词不用点同步、不用确认就自动补传到空间/公版/软件三方一致；单条太大的提示词单独隔离保留待同步并明说状态，不再挡住其余条目同步。页面有新版时每60秒自动检查并刷新到最新版，不用手动点「同步更新」。</li>
+<li>添加向下拉刷新：空间版、公版、软件版三版同款，在页面最顶部向下拉、松开就刷新当前板块数据同步，顶部有下拉/松开/正在刷新提示；横滑、输入、全屏看图时不误触，刷新不整页重载、不丢当前板块和已填内容，软件点「同步更新」拉新版即可，不用打包。</li>
 <li>公版也加入管理中心，与软件版一模一样：底部第七格管理中心、密码登录、十五区功能一致，未输密码隐藏各板块同步状态与管理操作、后台自动同步照常；各板块同步状态按板块内容显示（示范/历史、提示词条数与公开同步、语录与复制、技能、图片处理接口模型、关于版本接口统计）。提示词库标题与关于计数改动态真实条数（384条），示范与语录计数按真实同步数据统一，图片处理接口模型计数口径与空间一致（画质修复离线5种方法、在线2个接口6路），技能表单补齐分段、时长、画幅与五技能完整填写项，提示词库文案与按钮照空间统一。关于版本号三版统一来源（仓库version.json），打包升版同步显示同一版本；关于页新增免责声明。</li>
 <li>所有板块同步删除全部实时打通仓库不用再确认：反推、提示词库、语录、技能、图片处理、关于等所有板块，空间版、公版、软件版一样，新增或删除云端直接三方实时同步，仓库后台自动实时推送，不用等统一推送、不用再经过确认。</li>
 
@@ -488,7 +487,7 @@ window.zmApiToggle=function(k,el){var d=document.getElementById('zmApiDetail');v
 </ul></div>
 <div class="upd-day"><button type="button" class="upd-head" aria-expanded="false" aria-label="2026-12-28 更新，共 38 条，展开" onclick="updToggle(this)">2026-12-28<span class="upd-cnt">共 38 条</span><span class="upd-arrow" aria-hidden="true">▸</span></button>
 <ul class="hide">
-<li>封面缩略图自动加载、详情原图原视频优先：提示词库卡片封面改缩放缩略图自动显示在上面不用点不用等（仓库生成宽480缩放小图、多条线路同时竞速哪条先到先显示，视频条目用原视频抽帧缩略图），点进详情自动加载原图/原视频优先显示播放（多线路轮换、失败回退分片多路并发下载），仓库里每个原图/原视频有单独地址作备用，详情点「仓库地址看原图/播放原视频」直接打开看图播放。空间/公版/APP三版同步这样显示，直接推送不用打包，软件点同步更新内容就能用。</li><li>封面与原图原视频自动加载提速：提示词库卡片封面自动加载（仓库单独地址三线路优先、失败轮换，无仓库地址走多线路分片并发），缩放完整显示不裁头；详情原图/原视频自动加载优先，仓库单独地址图片直接看、视频直接播放，失败自动回退分片下载。</li><li>原画质同步持续上传到100%：修分片并发互相串扰与单分片失败整包停住的问题，现失败分片自动换线路多轮重试、其余分片继续传、已传分片断点续传，45秒无进度自动恢复续传，不用退出重开，打开后持续同步到完成。</li><li>同步上传失败8秒换下一个接口：原图/原视频、公开提示词、示范、语录同步时单个接口最多等8秒，失败或超时自动切下一个接口继续同步、8秒后自动重试续传，不用确认；管理端/公版/空间/软件APP都一样，直接推送不用打包，点「同步更新内容」拉新版。</li><li>原视频/原图同步添加多条线路：原单线路免费空间已满导致视频同步老是失败，现分片分散到多条媒体线路轮换写入，某条满、限流或网络失败自动换下一条，已传分片保留断点续传、不整包重来；下载多线路逐条找，仓库原文件另有三条下载线路。管理端点「同步更新内容」拉新版即可，不用打包。</li><li>原图/原视频原画质同步：给的图/视频是什么样就同步多清晰，原始文件不缩放不重编码，封面、图片、视频都清晰（列表封面小图只作快速预览，详情成图/封面/主图与全屏、原视频播放用原文件，换设备自动下载不用补传，失败自动重试明说状态；旧条目封面已压缩无法变清晰，明说不冒充原图）。</li><li>同步图片/视频封面预览清晰：列表封面小图自适应高清生成保证同步成功，视频抽帧封面预览更清晰；详情与全屏看原文件原画质。</li><li>示范提示词不用确认自动三方同步：空间/公版/APP 任意一处新增示范，自动同步到另外两处（打开、回前台、每60秒、生成前自动对账，失败自动重试），计数与生成调用的示范原文立即更新，不用点确认、不用刷新打包。</li><li>公开提示词空间/公版/APP三方实时同步：空间新增的公开提示词，公版/APP打开、回到前台、进提示词库页签自动同步显示；公版/APP反推或手动新增的公开提示词也自动同步回空间，不用点确认。同步改云端+仓库多来源并行、哪个先到先显示，单个来源网络挂起/旧缓存空数据不再挡住其他来源，提示词库更新小字行显示同步状态与条数。</li>
+<li>封面缩略图自动加载、详情原图原视频优先：提示词库卡片封面改缩放缩略图自动显示在上面不用点不用等（仓库生成宽480缩放小图、多条线路同时竞速哪条先到先显示，视频条目用原视频抽帧缩略图），点进详情自动加载原图/原视频优先显示播放（多线路轮换、失败回退分片多路并发下载），仓库里每个原图/原视频有单独地址作备用，详情点「仓库地址看原图/播放原视频」直接打开看图播放。空间/公版/APP三版同步这样显示，直接推送不用打包，软件点同步更新就能用。</li><li>封面与原图原视频自动加载提速：提示词库卡片封面自动加载（仓库单独地址三线路优先、失败轮换，无仓库地址走多线路分片并发），缩放完整显示不裁头；详情原图/原视频自动加载优先，仓库单独地址图片直接看、视频直接播放，失败自动回退分片下载。</li><li>原画质同步持续上传到100%：修分片并发互相串扰与单分片失败整包停住的问题，现失败分片自动换线路多轮重试、其余分片继续传、已传分片断点续传，45秒无进度自动恢复续传，不用退出重开，打开后持续同步到完成。</li><li>同步上传失败8秒换下一个接口：原图/原视频、公开提示词、示范、语录同步时单个接口最多等8秒，失败或超时自动切下一个接口继续同步、8秒后自动重试续传，不用确认；管理端/公版/空间/软件APP都一样，直接推送不用打包，点「同步更新」拉新版。</li><li>原视频/原图同步添加多条线路：原单线路免费空间已满导致视频同步老是失败，现分片分散到多条媒体线路轮换写入，某条满、限流或网络失败自动换下一条，已传分片保留断点续传、不整包重来；下载多线路逐条找，仓库原文件另有三条下载线路。管理端点「同步更新」拉新版即可，不用打包。</li><li>原图/原视频原画质同步：给的图/视频是什么样就同步多清晰，原始文件不缩放不重编码，封面、图片、视频都清晰（列表封面小图只作快速预览，详情成图/封面/主图与全屏、原视频播放用原文件，换设备自动下载不用补传，失败自动重试明说状态；旧条目封面已压缩无法变清晰，明说不冒充原图）。</li><li>同步图片/视频封面预览清晰：列表封面小图自适应高清生成保证同步成功，视频抽帧封面预览更清晰；详情与全屏看原文件原画质。</li><li>示范提示词不用确认自动三方同步：空间/公版/APP 任意一处新增示范，自动同步到另外两处（打开、回前台、每60秒、生成前自动对账，失败自动重试），计数与生成调用的示范原文立即更新，不用点确认、不用刷新打包。</li><li>公开提示词空间/公版/APP三方实时同步：空间新增的公开提示词，公版/APP打开、回到前台、进提示词库页签自动同步显示；公版/APP反推或手动新增的公开提示词也自动同步回空间，不用点确认。同步改云端+仓库多来源并行、哪个先到先显示，单个来源网络挂起/旧缓存空数据不再挡住其他来源，提示词库更新小字行显示同步状态与条数。</li>
 <li>关于页接口统计补离线数据，与空间版一样显示：顶部在线接口总共69个、离线总共59个模型/方法，五大板块每格同时显示在线与离线，点开详情也含离线，图片处理十七板块逐项显示在线与离线。</li>
 <li>语录文案所有按钮排全部一整排完整显示：今日上新/语录库/复制记录分段、随机语录/复制、同步语录/复制分享网址、每条语录的复制行（时间/复制次数/复制）、添加文案，同一行不换行、不重叠、不溢出，文字在各自框内居中；背景与最下面一排主导航不改。</li>
 <li>语录文案改第三种紧凑列表版（只改软件/公版）：今日上新/语录库/复制记录分段在上，搜索框在分段按钮下面，今日一句大卡带淡猫咪水印可保存图片，随机/复制一排，下方列表带复制次数；最下面一排主导航按钮不改。语录正文居中显示（今日一句大卡与列表正文居中，按钮与复制次数小字行不变）；编辑/删除等按钮文字在各自框内居中连排显示。</li>
@@ -531,7 +530,7 @@ window.zmApiToggle=function(k,el){var d=document.getElementById('zmApiDetail');v
 <li>抖音AI图片专区新增离线版识别，与在线识别上下对照。</li>
 <li>新增「关于」板块：版本、作者、抖音号、酷安、链接与功能介绍。</li>
 <li>状态保存恢复，重新打开回到上次位置；访问记录逐条记录、底部保留提示。</li>
-<li>APP/公版新增「同步更新内容」，推送改为全部内容一次合并推送。</li>
+<li>APP/公版新增「同步更新」，推送改为全部内容一次合并推送。</li>
 </ul></div>
 <div class="upd-day"><button type="button" class="upd-head" aria-expanded="false" aria-label="2026-12-26 更新，共 5 条，展开" onclick="updToggle(this)">2026-12-26<span class="upd-cnt">共 5 条</span><span class="upd-arrow" aria-hidden="true">▸</span></button>
 <ul class="hide">
@@ -987,7 +986,7 @@ window.addEventListener('online',function(){__refreshImageDemoPool()});
 document.addEventListener('visibilitychange',function(){if(!document.hidden)__refreshImageDemoPool()});
 
 let curTab='rev',srcLabel='',skillLabel='';
-const ICON_G={rev:'<path d="M10 8.2v7.6L16.8 12z" fill="#8b5cf6"/>',lib:'<path d="M7.2 5.8h9.6v12.4H7.2zM10.2 5.8v12.4" fill="none" stroke="#8b5cf6" stroke-width="1.9" stroke-linejoin="round"/>',quote:'<path d="M6.2 6.8h11.6v8.6H10l-3.2 3v-3H6.2z" fill="none" stroke="#8b5cf6" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="11.1" r="1.15" fill="#8b5cf6"/><circle cx="12.6" cy="11.1" r="1.15" fill="#8b5cf6"/><circle cx="15.8" cy="11.1" r="1.15" fill="#8b5cf6"/>',skill:'<path d="M12 4.8l1.9 5.3 5.3 1.9-5.3 1.9L12 19.2l-1.9-5.3L4.8 12l5.3-1.9z" fill="#8b5cf6"/>',image:'<circle cx="15.6" cy="8.8" r="1.5" fill="#8b5cf6"/><path d="M5.8 18.2l4.6-5.4 3 3.4 2.4-2.8 2.4 4.8z" fill="none" stroke="#8b5cf6" stroke-width="1.9" stroke-linejoin="round"/>',upload:'<path d="M12 16.5V7.8M8.6 11l3.4-3.4L15.4 11" fill="none" stroke="#8b5cf6" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 17.8h12" stroke="#8b5cf6" stroke-width="1.9" stroke-linecap="round"/>',about:'<circle cx="12" cy="8" r="1.6" fill="#8b5cf6"/><path d="M12 11v6" stroke="#8b5cf6" stroke-width="2.2" stroke-linecap="round"/>',person:'<path d="M12 16.5V7.8M8.6 11l3.4-3.4L15.4 11" fill="none" stroke="#8b5cf6" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 17.8h12" stroke="#8b5cf6" stroke-width="1.9" stroke-linecap="round"/>'};function iconSvg(k,cls){return '<svg class="'+(cls||'ticon')+'" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.6" y="1.6" width="20.8" height="20.8" rx="6" fill="#12165c" stroke="#8b5cf6" stroke-width="2"/>'+(ICON_G[k]||ICON_G.rev)+'</svg>'}
+const ICON_G={rev:'<path d="M10 8.2v7.6L16.8 12z" fill="#8b5cf6"/>',lib:'<path d="M7.2 5.8h9.6v12.4H7.2zM10.2 5.8v12.4" fill="none" stroke="#8b5cf6" stroke-width="1.9" stroke-linejoin="round"/>',quote:'<path d="M6.2 6.8h11.6v8.6H10l-3.2 3v-3H6.2z" fill="none" stroke="#8b5cf6" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="11.1" r="1.15" fill="#8b5cf6"/><circle cx="12.6" cy="11.1" r="1.15" fill="#8b5cf6"/><circle cx="15.8" cy="11.1" r="1.15" fill="#8b5cf6"/>',skill:'<path d="M12 4.8l1.9 5.3 5.3 1.9-5.3 1.9L12 19.2l-1.9-5.3L4.8 12l5.3-1.9z" fill="#8b5cf6"/>',image:'<circle cx="15.6" cy="8.8" r="1.5" fill="#8b5cf6"/><path d="M5.8 18.2l4.6-5.4 3 3.4 2.4-2.8 2.4 4.8z" fill="none" stroke="#8b5cf6" stroke-width="1.9" stroke-linejoin="round"/>',upload:'<path d="M12 16.5V7.8M8.6 11l3.4-3.4L15.4 11" fill="none" stroke="#8b5cf6" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 17.8h12" stroke="#8b5cf6" stroke-width="1.9" stroke-linecap="round"/>',about:'<circle cx="12" cy="8" r="1.6" fill="#8b5cf6"/><path d="M12 11v6" stroke="#8b5cf6" stroke-width="2.2" stroke-linecap="round"/>',person:'<path d="M12 16.5V7.8M8.6 11l3.4-3.4L15.4 11" fill="none" stroke="#8b5cf6" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 17.8h12" stroke="#8b5cf6" stroke-width="1.9" stroke-linecap="round"/>'};function iconSvg(k,cls){return '<svg class="'+(cls||'ticon')+'" viewBox="0 0 24 24" aria-hidden="true">'+(ICON_G[k]||ICON_G.rev)+'</svg>'}
 function updateTitle(){let t='',k='rev';if(curTab==='rev'){t='反推提示词'}else if(curTab==='quote'){t='语录文案 <small style="color:#c0392b">共 '+(typeof quotes!=='undefined'?quotes.length:24)+' 条</small>';k='quote'}else if(curTab==='skill'){t='技能入口';k='skill'}else if(curTab==='img'){t='图片处理';k='image'}else if(curTab==='about'){t='关于';k='about'}else{t='提示词库 <small>'+(typeof PROMPTS!=='undefined'?PROMPTS.length:0)+' 条</small>';k='lib'}$('pageTitle').innerHTML=iconSvg(k)+t;document.title=t.replace(/<[^>]+>/g,'')}
 let toastTimer=null;function toast(s){let t=$('toast');t.textContent=s;t.style.display='block';if(toastTimer)clearTimeout(toastTimer);toastTimer=setTimeout(()=>{t.style.display='none';toastTimer=null},2500)}
 async function copyText(s,msg){let ok=false;try{await navigator.clipboard.writeText(s);ok=true}catch(e){let a=document.createElement('textarea');a.value=s;document.body.appendChild(a);a.select();try{ok=document.execCommand('copy')}catch(e2){ok=false}a.remove()}toast(ok?(msg||'已复制，粘贴就能用'):'复制失败，请长按选中文字手动复制');return ok}
@@ -1678,10 +1677,10 @@ function renderQuotes(){var k=($('qSearch').value||'').trim(),counts=qStore('quo
 if(quoteView==='record'){items=qStore('quoteCopyHistory',[]).map(function(h,i){return{text:h.text,time:h.time||'',hist:i}}).filter(function(x){return!k||x.text.includes(k)})}
 else{var added=qStore('quoteAddedDates',{}),today=qTodayStr();items=quotes.map(function(q,i){return{text:q,idx:i}}).filter(function(x){return(quoteView!=='today'||added[x.text]===today)&&(!k||x.text.includes(k))})}
 if(!items.length){$('qList').innerHTML='<div class="qempty">'+(k?'没有搜到这句语录，换个关键词试试。':quoteView==='today'?'今日暂无上新，在下面添加自己的文案后会显示在这里。':quoteView==='record'?'暂无复制记录，点语录的「复制」后会记录在这里。':'暂无语录，点「同步语录」拉取最新。')+'</div>';return}
-$('qList').innerHTML=items.map(function(x){var btn=x.hist!==undefined?'copyQuoteHistory('+x.hist+')':'copyQuoteByIndex('+x.idx+')';return '<div class="qitem"><span class="qmark">“</span><div class="qitem-main"><p>'+esc(x.text)+'</p><div class="qitem-foot">'+(x.time?'<span>'+esc(x.time)+'</span>':'')+'<span>复制'+(counts[x.text]||0)+'次</span><button type="button" onclick="'+btn+'">复制</button></div></div></div>'}).join('')}
+$('qList').innerHTML=items.map(function(x){var btn=x.hist!==undefined?'copyQuoteHistory('+x.hist+')':'copyQuoteByIndex('+x.idx+')';return '<div class="qitem"><div class="qitem-main"><p>'+esc(x.text)+'</p><div class="qitem-foot">'+(x.time?'<span>'+esc(x.time)+'</span>':'')+'<span>复制'+(counts[x.text]||0)+'次</span><button type="button" onclick="'+btn+'">复制</button></div></div></div>'}).join('')}
 function toggleQuoteAdd(){var b=$('qAddBox');if(!b)return;b.classList.toggle('hide');if(!b.classList.contains('hide')){var t=$('qNew');if(t)t.focus()}}
 function addQuote(){var v=$('qNew').value.trim();if(!v)return;if(quotes.indexOf(v)<0)quotes.unshift(v);try{var _po=quotePendingOwn();if(_po.indexOf(v)<0){_po.unshift(v);localStorage.setItem('quotePendingOwn',JSON.stringify(_po))}}catch(e){}pushQuoteCloud(v);var added=qStore('quoteAddedDates',{});added[v]=qTodayStr();try{localStorage.setItem('quotes',JSON.stringify(quotes));localStorage.setItem('quoteAddedDates',JSON.stringify(added))}catch(e){}$('qNew').value='';var _qb=$('qAddBox');if(_qb)_qb.classList.add('hide');$('qText').textContent=v;setQuoteView('today');if(typeof curTab!=='undefined'&&curTab==='quote')updateTitle();toast('已添加')}
-function saveQuoteImage(){var text=$('qText').textContent.trim();if(!text){toast('先随机一条语录再保存图片');return}/* 语录字数不限(2026-12-30用户定):保存图片按全文自动加高画布完整显示不截断,短文案仍900x1200原样 */var meas=document.createElement('canvas').getContext('2d');function wrapQuote(fs){meas.font='700 '+fs+'px sans-serif';var out=[];text.split('\n').forEach(function(para){var line='';Array.from(para).forEach(function(ch){var t=line+ch;if(meas.measureText(t).width>720&&line){out.push(line);line=ch}else line=t});out.push(line)});return out}var fs=52,lines=wrapQuote(fs);while(300+lines.length*Math.round(fs*1.58)+180>15000&&fs>20){fs-=4;lines=wrapQuote(fs)}var lh=Math.round(fs*1.58),H=Math.max(1200,300+lines.length*lh+180);var c=document.createElement('canvas');c.width=900;c.height=H;var x=c.getContext('2d');x.fillStyle='#fdf6de';x.fillRect(0,0,900,H);x.strokeStyle='#c4b5fd';x.lineWidth=3;x.strokeRect(36,36,828,H-72);x.fillStyle='#8a5a10';x.font='700 34px sans-serif';x.fillText('✦ 今日一句',80,130);x.strokeStyle='#c4b5fd';x.setLineDash([2,8]);x.beginPath();x.moveTo(330,118);x.lineTo(820,118);x.stroke();x.setLineDash([]);x.fillStyle='#5a3d10';x.font='700 '+fs+'px sans-serif';var y=300;lines.forEach(function(l){if(l)x.fillText(l,80,y);y+=lh});x.font='400 30px sans-serif';x.fillStyle='#8a6d3b';var d=new Date(),ds=d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日';x.fillText(ds,80,H-110);x.textAlign='right';x.fillText('奶盖超萌',820,H-110);x.textAlign='left';var a=document.createElement('a');a.download='语录-'+qTodayStr()+'.png';a.href=c.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove();toast('图片已生成，没自动保存就长按页面截图保存')}
+function saveQuoteImage(){var text=$('qText').textContent.trim();if(!text){toast('先随机一条语录再保存图片');return}/* 语录字数不限(2026-12-30用户定):保存图片按全文自动加高画布完整显示不截断,短文案仍900x1200原样 */var meas=document.createElement('canvas').getContext('2d');function wrapQuote(fs){meas.font='700 '+fs+'px sans-serif';var out=[];text.split('\n').forEach(function(para){var line='';Array.from(para).forEach(function(ch){var t=line+ch;if(meas.measureText(t).width>720&&line){out.push(line);line=ch}else line=t});out.push(line)});return out}var fs=52,lines=wrapQuote(fs);while(300+lines.length*Math.round(fs*1.58)+180>15000&&fs>20){fs-=4;lines=wrapQuote(fs)}var lh=Math.round(fs*1.58),H=Math.max(1200,300+lines.length*lh+180);var c=document.createElement('canvas');c.width=900;c.height=H;var x=c.getContext('2d');x.fillStyle='#171c52';x.fillRect(0,0,900,H);x.strokeStyle='#c4b5fd';x.lineWidth=3;x.strokeRect(36,36,828,H-72);x.fillStyle='#c4b5fd';x.font='700 34px sans-serif';x.fillText('✦ 今日一句',80,130);x.strokeStyle='#c4b5fd';x.setLineDash([2,8]);x.beginPath();x.moveTo(330,118);x.lineTo(820,118);x.stroke();x.setLineDash([]);x.fillStyle='#c4b5fd';x.font='700 '+fs+'px sans-serif';var y=300;lines.forEach(function(l){if(l)x.fillText(l,80,y);y+=lh});x.font='400 30px sans-serif';x.fillStyle='#c4b5fd';var d=new Date(),ds=d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日';x.fillText(ds,80,H-110);x.textAlign='right';x.fillText('奶盖超萌',820,H-110);x.textAlign='left';var a=document.createElement('a');a.download='语录-'+qTodayStr()+'.png';a.href=c.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove();toast('图片已生成，没自动保存就长按页面截图保存')}
 /* 语录同步仓库(2026-12-28用户定):公版/APP打开自动拉仓库 yulu-quotes.json 最新语录,
    自己添加的保留,主库删掉的同步删掉;拉不到用内置24条兜底不清空。分享版地址同仓库 yulu.html */
 function quotePendingOwn(){try{var a=JSON.parse(localStorage.getItem('quotePendingOwn')||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
@@ -1950,7 +1949,7 @@ function renderSkillForm(){
   h+='<div class="skfield"><label class="sklabel" for="stick-theme">故事梗概 <span class="req">必填</span></label><textarea class="skinput" id="stick-theme" data-skfield="stick-theme" rows="3" placeholder="比如：小明每天给楼下流浪猫留饭，一天猫叼来一张彩票，中了大奖">'+skEsc(f.theme)+'</textarea></div>';
   h+=skChips('类型',['故事号','知识号','搞笑日常','情感故事'].map(function(v){return[v,v]}),f.kind,'stick.kind');
   h+=skChips('风格（共25个）',SK_STICK_STYLES,f.style||'A1','stick.style');
-  if(SK_STICK_STYLE_DESC[f.style||'A1'])h+='<p class="skfixed" style="color:#6f5f3e">'+skEsc(SK_STICK_STYLE_DESC[f.style||'A1'])+'</p>';
+  if(SK_STICK_STYLE_DESC[f.style||'A1'])h+='<p class="skfixed" style="color:#c4b5fd">'+skEsc(SK_STICK_STYLE_DESC[f.style||'A1'])+'</p>';
   h+=skChips('时长',[[30,'约30秒'],[60,'约60秒'],[90,'约90秒']],f.durationSec,'stick.durationSec');
   h+=skChips('旁白',[['女声','女声'],['男声','男声']],f.voice,'stick.voice');
   h+=skChips('BGM',['治愈','欢快','悬疑','燃','伤感'].map(function(v){return[v,v]}),f.bgm,'stick.bgm');
@@ -1971,7 +1970,7 @@ function renderSkillForm(){
   h+='<p class="skfixed">固定规格：10秒 · 9:16竖屏 · 一镜到底<small>发送指令时附参考图，人物服装机位按图锁定</small></p>';
  }else{f=skState.boanh;
   h+=skChips('套系（每套8个场景）',Object.keys(SK_BOANH).map(function(k){return[k,SK_BOANH[k][0]]}),f.setKey,'boanh.setKey');
-  h+='<p class="skfixed" style="color:#6f5f3e">「'+SK_BOANH[f.setKey][0]+'」8景：'+SK_BOANH[f.setKey][1]+'</p>';
+  h+='<p class="skfixed" style="color:#c4b5fd">「'+SK_BOANH[f.setKey][0]+'」8景：'+SK_BOANH[f.setKey][1]+'</p>';
   h+=skChips('做多少',[['trial','先试脸1张'],['full','整套8张']],f.count,'boanh.count');
   h+='<p class="skfixed">固定规格：3:4竖版 · 同一张脸<small>发送指令时附一张本人照片，先试脸确认再批量</small></p>';
  }
@@ -1983,7 +1982,7 @@ function renderSkillForm(){
    return '<li><b><span>'+(i+1)+'</span>'+st[0]+(i<3?' →':'')+'</b><p>'+st[1]+'</p></li>'}).join('')+'</ol>';
  var hist=skHist();
  h+='<h2 class="skflow-title">历史填写</h2>';
- if(!hist.length)h+='<p style="font-size:14px;line-height:1.6;color:#6f5f3e;margin-top:8px">还没有保存过。复制一次指令或点「保存填写」，这次的填写就会留在这里，下次点「填回」直接复用。</p>';
+ if(!hist.length)h+='<p style="font-size:14px;line-height:1.6;color:#c4b5fd;margin-top:8px">还没有保存过。复制一次指令或点「保存填写」，这次的填写就会留在这里，下次点「填回」直接复用。</p>';
  else h+=hist.map(function(it){
    var d=new Date(it.time),pad=function(n){return(n<10?'0':'')+n};
    return '<div class="skhist"><b><span class="tag">'+skEsc(it.name)+'</span>'+skEsc(it.theme)+'</b>'
@@ -2052,7 +2051,7 @@ $('imgPanels').innerHTML=panels.map(function(p,i){
  if(p.id==='edit')extra='<label class="muted">改图提示词（可不填，填了按关键词选效果）</label><input id="editPrompt" placeholder="比如：夕阳暖阳感 / 冷调清透 / 胶片复古 / 黑白"><div class="chiprow" id="editChips">'+['暖阳','冷调清透','胶片复古','黑白','柔光','鲜艳'].map(function(c,j){return '<button class="chip'+(j===0?' on':'')+'" data-f="'+c+'">'+c+'</button>'}).join('')+'</div>';
  if(p.id==='paint')extra='<div class="row"><button id="paintToggle">开始涂抹</button><button class="on" id="paintRepair">修复涂抹处</button><button id="paintClear">清除涂抹</button></div><div class="row" style="margin-top:6px"><button id="paintUndo">撤回</button><button id="paintRedo">重做</button></div><label class="muted">笔刷大小：<span id="brushVal">36</span></label><input type="range" id="brushSize" min="5" max="100" value="36">';
  var mainBtn=p.id==='paint'?'':'<button class="bigbtn" id="go-'+p.id+'">'+p.btn+'</button>';
- return '<div id="panel-'+p.id+'"'+(i?' class="hide"':'')+'><div class="secttl">'+iconSvg(p.id,'micon')+p.name+' <small style="color:#8a6d3b;font-weight:400;font-size:14px">'+p.sub+'</small></div><p class="intro2" style="font-size:14px">'+p.desc+'</p>'
+ return '<div id="panel-'+p.id+'"'+(i?' class="hide"':'')+'><div class="secttl">'+iconSvg(p.id,'micon')+p.name+' <small style="color:#c4b5fd;font-weight:400;font-size:14px">'+p.sub+'</small></div><p class="intro2" style="font-size:14px">'+p.desc+'</p>'
  +'<div class="upload" id="up-'+p.id+'">'+iconSvg('upload','uicon')+'<b>上传图片</b><div class="muted">点这里选图 · '+p.name+'单独选图，和其他板块分开</div><input type="file" accept="image/*" class="hide" id="file-'+p.id+'"><div id="prev-'+p.id+'"></div></div>'
  +extra+'<p class="muted" id="msg-'+p.id+'"></p><div class="row" style="margin-top:8px">'+mainBtn+'<button class="savebtn" id="save-'+p.id+'">保存结果</button></div></div>'}).join('');
 document.querySelectorAll('#imgSubTabs button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#imgSubTabs button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');panels.forEach(function(p){$('panel-'+p.id).classList.toggle('hide',p.id!==b.dataset.p)})}});
@@ -2130,14 +2129,14 @@ return fetch(LOG).then(function(r){return r.ok?r.json():{items:[]}}).catch(funct
 var items=Array.isArray(old.items)?old.items:[];items.push(rec);
 return fetch(LOG,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:items.slice(-500)})})})}).catch(function(){});
 }catch(e){}})();</script><style id="zm-bottom-space">/*底部两排与空间一模一样: 子板块横滑排+六主页签排*/
-.tabs{position:fixed!important;top:auto!important;bottom:0;left:0;right:0;height:calc(60px + env(safe-area-inset-bottom,0px));z-index:999;background:#12165c;border-top:1px solid #EADFC6;display:grid;grid-template-columns:repeat(6,1fr);gap:2px;padding:4px 6px calc(4px + env(safe-area-inset-bottom,0px));margin:0!important;box-sizing:border-box}
+.tabs{position:fixed!important;top:auto!important;bottom:0;left:0;right:0;height:calc(60px + env(safe-area-inset-bottom,0px));z-index:999;background:#12165c;border-top:1px solid #171c52;display:grid;grid-template-columns:repeat(6,1fr);gap:2px;padding:4px 6px calc(4px + env(safe-area-inset-bottom,0px));margin:0!important;box-sizing:border-box}
 .tabs button{background:transparent;border:none;border-radius:16px;color:#6F5B3E;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:2px 0;font-size:10px;letter-spacing:0;white-space:nowrap;min-width:0;overflow:hidden;cursor:pointer}
 .tabs button svg{width:18px;height:18px;flex:0 0 18px;display:block}
 .tabs button svg rect{display:none}
 .tabs button.on{background:linear-gradient(90deg,#c4b5fd,#8b5cf6);color:#fff}
 .tabs button.on svg *{stroke:#fff!important}
 .tabs button.on svg [fill="#8b5cf6"]{fill:#fff!important}
-#imgSubTabs{position:fixed;bottom:calc(60px + env(safe-area-inset-bottom,0px));height:40px;left:10px;right:10px;z-index:998;display:none;background:#12165c;border:1px solid #EADFC6;border-radius:24px;padding:4px;margin:0;gap:6px;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;box-sizing:border-box}
+#imgSubTabs{position:fixed;bottom:calc(60px + env(safe-area-inset-bottom,0px));height:40px;left:10px;right:10px;z-index:998;display:none;background:#12165c;border:1px solid #171c52;border-radius:24px;padding:4px;margin:0;gap:6px;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;box-sizing:border-box}
 #imgSubTabs::-webkit-scrollbar{display:none}
 body.zm-img #imgSubTabs{display:flex!important}
 #imgSubTabs button{flex:0 0 auto;height:30px;box-sizing:border-box;background:#12165c;border:none;border-radius:99px;color:#6F5B3E;display:flex;align-items:center;justify-content:center;gap:3px;padding:0 10px;font-size:11px;white-space:nowrap;cursor:pointer}
@@ -2446,7 +2445,7 @@ function addButton(){
   rev.style.cssText='flex:0.75;padding:8px 2px;line-height:1.35';
   row.appendChild(rev);
   var box=document.createElement('div');box.id='offlineBox';
-  box.style.cssText='flex:1.65;display:flex;align-items:stretch;gap:4px;border:1px solid #e3cf9f;border-radius:11px;background:#12165c;padding:4px;box-sizing:border-box;min-height:58px';
+  box.style.cssText='flex:1.65;display:flex;align-items:stretch;gap:4px;border:1px solid #171c52;border-radius:11px;background:#12165c;padding:4px;box-sizing:border-box;min-height:58px';
   row.appendChild(box);
   var b=document.createElement('button');
   b.id='offlineRevBtn';b.type='button';
@@ -2454,7 +2453,7 @@ function addButton(){
   b.style.cssText='flex:1.2;min-width:0;padding:6px 2px;line-height:1.35;border:0;background:transparent';
   box.appendChild(b);
   var sel=document.createElement('select');sel.id='offlineModelSel';sel.setAttribute('aria-label','离线模型选择');
-  sel.style.cssText='flex:0.44;min-width:55px;align-self:center;height:34px;margin:0;border-radius:7px;border:1px solid #e3cf9f;background:#fff8e6;padding:2px 0 2px 2px;font-size:10px;letter-spacing:-0.4px;color:#6b4d1f;box-sizing:border-box';
+  sel.style.cssText='flex:0.44;min-width:55px;align-self:center;height:34px;margin:0;border-radius:7px;border:1px solid #171c52;background:#171c52;padding:2px 0 2px 2px;font-size:10px;letter-spacing:-0.4px;color:#c4b5fd;box-sizing:border-box';
   sel.innerHTML='<option value="">自动轮换</option>'+OFFLINE_MODELS.map(function(m){return '<option value="'+m+'">'+m+'</option>'}).join('');
   try{sel.value=localStorage.getItem('offlineModelSel')||'';}catch(e){}
   window.__offlineModelSel=sel.value;
@@ -2645,7 +2644,7 @@ css.textContent=
 +'.img9 .row button,.img9 .bigbtn{height:44px}'
 +'.img9 .chip{height:40px}'
 +'.img9 canvas.prev{max-width:100%;max-height:200px;border-radius:14px;display:block;margin:8px auto;touch-action:none}'
-+'.progwrap{display:none;margin:8px 0 2px}.progbar{height:8px;border-radius:99px;background:#12165c;overflow:hidden}'+'.progbar i{display:block;height:100%;width:35%;border-radius:99px;background:linear-gradient(90deg,#c4b5fd,#8b5cf6);transition:width .3s}'+'.progbar.indet i{animation:progSlide 1.1s ease-in-out infinite alternate}'+'@keyframes progSlide{from{margin-left:0}to{margin-left:65%}}'+'.img9 input[type=text]{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #818cf8;border-radius:14px;font-size:15px;background:#fff;margin:6px 0}';
++'.progwrap{display:none;margin:8px 0 2px}.progbar{height:8px;border-radius:99px;background:#12165c;overflow:hidden}'+'.progbar i{display:block;height:100%;width:35%;border-radius:99px;background:linear-gradient(90deg,#c4b5fd,#8b5cf6);transition:width .3s}'+'.progbar.indet i{animation:progSlide 1.1s ease-in-out infinite alternate}'+'@keyframes progSlide{from{margin-left:0}to{margin-left:65%}}'+'.img9 input[type=text]{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #818cf8;border-radius:14px;font-size:15px;background:#0a0f38;margin:6px 0}';
 document.head.appendChild(css);
 function $(id){return document.getElementById(id)}
 function toast2(m){if(window.toast)toast(m)}
@@ -2707,7 +2706,7 @@ PANELS.forEach(function(p){
  b.onclick=function(){selectPanel(p.id)};
  tabsEl.appendChild(b);
  var d=document.createElement('div');d.id='panel-'+p.id;d.className='hide img9';
- d.innerHTML='<div class="secttl">'+p.name+' <small style="color:#8a6d3b;font-weight:400;font-size:14px">'+p.sub+'</small></div>'
+ d.innerHTML='<div class="secttl">'+p.name+' <small style="color:#c4b5fd;font-weight:400;font-size:14px">'+p.sub+'</small></div>'
   +'<div class="modestrip"><button class="on">'+p.mode[0]+'</button><button>'+p.mode[1]+'</button></div>'
   +'<p class="intro2" style="font-size:14px">'+p.desc+'</p>'
   +'<div class="upload" id="up9-'+p.id+'"><b>上传图片</b><div class="muted">点这里选图 · '+p.name+'单独选图，和其他板块分开</div>'
@@ -2894,7 +2893,7 @@ function cutoutCanvas(img,tol){
   var cols=[null,'#ffffff','#d92323','#2e6fd8','#12165c'];
   if(st.opt.bg===6&&st.bgImg){var s=Math.max(w/st.bgImg.naturalWidth,h/st.bgImg.naturalHeight);
    x.drawImage(st.bgImg,(w-st.bgImg.naturalWidth*s)/2,(h-st.bgImg.naturalHeight*s)/2,st.bgImg.naturalWidth*s,st.bgImg.naturalHeight*s);}
-  else if(st.opt.bg===5){var g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#fff3dc');g.addColorStop(1,'#8b5cf6');x.fillStyle=g;x.fillRect(0,0,w,h);}
+  else if(st.opt.bg===5){var g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#171c52');g.addColorStop(1,'#8b5cf6');x.fillStyle=g;x.fillRect(0,0,w,h);}
   else if(cols[st.opt.bg]){x.fillStyle=cols[st.opt.bg];x.fillRect(0,0,w,h);}
   x.drawImage(person,0,0);
   setResult(id,out,'抠好了，满意点保存结果；边缘不干净调容差再抠。复杂背景请用APP离线人物抠图');
@@ -2909,7 +2908,7 @@ function cutoutCanvas(img,tol){
  bigBtn(id,'生成拼图',function(){
   if(!st.files.length){toast2('先多选图片');return}
   Promise.all(st.files.map(loadFile)).then(function(imgs){
-   var gap=st.opt.gap,bg=['#ffffff','#fff9f0','#c4b5fd','#f6d9e0','#d9e4f2'][st.opt.bg];
+   var gap=st.opt.gap,bg=['#ffffff','#171c52','#c4b5fd','#f6d9e0','#d9e4f2'][st.opt.bg];
    var cells=[],W,H;
    if(st.opt.layout===5){W=1200;var y=gap;imgs.forEach(function(im){var hh=(W-gap*2)*im.naturalHeight/im.naturalWidth;cells.push([gap,y,W-gap*2,hh]);y+=hh+gap});H=Math.min(10000,y);}
    else if(st.opt.layout===6){H=1200;var xx=gap;imgs.forEach(function(im){var ww=(H-gap*2)*im.naturalWidth/im.naturalHeight;cells.push([xx,gap,ww,H-gap*2]);xx+=ww+gap});W=Math.min(10000,xx);}
@@ -2977,7 +2976,7 @@ function cutoutCanvas(img,tol){
   var bottom=st.opt.style===2?bw*4:bw;
   var out=document.createElement('canvas');out.width=w+bw*2;out.height=h+bw+bottom;
   var x=out.getContext('2d');
-  var fills=['#12165c','#ffffff','#ffffff','#12165c','#3a2e22','#fff3dc',null,'#12165c'];
+  var fills=['#12165c','#ffffff','#ffffff','#12165c','#3a2e22','#171c52',null,'#12165c'];
   if(st.opt.style===6){var g=x.createLinearGradient(0,0,out.width,out.height);
    g.addColorStop(0,'#e7c88f');g.addColorStop(.5,'#f2a7c3');g.addColorStop(1,'#8b5cf6');x.fillStyle=g;}
   else x.fillStyle=fills[st.opt.style];
@@ -2990,7 +2989,7 @@ function cutoutCanvas(img,tol){
   if(st.opt.style===0)x.strokeRect(bw*.45,bw*.45,out.width-bw*.9,out.height-bw*.9);
   if(st.opt.style===1){x.strokeRect(bw*.3,bw*.3,out.width-bw*.6,out.height-bw*.6);
    x.lineWidth=Math.max(1,bw*0.07);x.strokeRect(bw*.68,bw*.68,out.width-bw*1.36,out.height-bw*1.36);}
-  if(st.opt.style===4){x.fillStyle='#fff9f0';var hw=bw*.42,hh=bw*.3;
+  if(st.opt.style===4){x.fillStyle='#171c52';var hw=bw*.42,hh=bw*.3;
    for(var hx=bw*.4;hx+hw<out.width;hx+=hw*1.9){x.fillRect(hx,bw*.32,hw,hh);x.fillRect(hx,out.height-bw*.32-hh,hw,hh);}}
   if(st.opt.style===5){var cols=['#c4b5fd','#f2a7c3','#8b5cf6'],r=Math.max(3,bw*.16),ci=0;
    for(var dx=bw*.5;dx<out.width;dx+=r*3.4){x.fillStyle=cols[ci++%3];x.beginPath();x.arc(dx,bw*.5,r,0,7);x.fill();
@@ -2998,7 +2997,7 @@ function cutoutCanvas(img,tol){
    for(var dy=bw*.5;dy<out.height;dy+=r*3.4){x.fillStyle=cols[ci++%3];x.beginPath();x.arc(bw*.5,dy,r,0,7);x.fill();
     x.fillStyle=cols[ci++%3];x.beginPath();x.arc(out.width-bw*.5,dy,r,0,7);x.fill();}}
   if(st.opt.style===7){x.fillStyle='#d9c7a5';x.fillRect(bw*.75,bw*.75,out.width-bw,bw*.2);
-   x.strokeStyle='#e8dcc2';x.strokeRect(bw*.45,bw*.45,out.width-bw*.9,out.height-bw*.9);}
+   x.strokeStyle='#171c52';x.strokeRect(bw*.45,bw*.45,out.width-bw*.9,out.height-bw*.9);}
   setResult(id,out,'边框加上了，换样式再点应用从原图重新加，满意点保存结果');
  }));
 })();
@@ -3444,7 +3443,7 @@ function mediaStatus(txt){
  try{var el=document.getElementById('mediaSyncMsg');
   if(!el){var cp=document.getElementById('cpSyncMsg');if(!cp)return;
    el=document.createElement('p');el.id='mediaSyncMsg';
-   el.style.cssText='font-size:11.5px;color:#8a6d3b;margin:-4px 0 8px;line-height:1.5';
+   el.style.cssText='font-size:11.5px;color:#c4b5fd;margin:-4px 0 8px;line-height:1.5';
    cp.parentNode.insertBefore(el,cp.nextSibling)}
   el.textContent=txt}catch(e){}
 }
@@ -4622,7 +4621,7 @@ setInterval(function(){
 #fsWrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;-webkit-user-drag:none;user-select:none}
 #fsTop{clip-path:inset(0 50% 0 0)}
 #fsDiv{position:absolute;top:0;bottom:0;left:50%;width:0;border-left:2px solid #fff;box-shadow:0 0 6px rgba(0,0,0,.7);pointer-events:none}
-#fsDiv i{position:absolute;top:50%;left:0;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:rgba(255,253,248,.95);border:2px solid #8b5cf6;color:#8a5a10;font-style:normal;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(0,0,0,.45)}
+#fsDiv i{position:absolute;top:50%;left:0;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:rgba(255,253,248,.95);border:2px solid #8b5cf6;color:#c4b5fd;font-style:normal;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(0,0,0,.45)}
 .fsLab{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));background:rgba(0,0,0,.55);color:#fff;font-size:13px;padding:4px 12px;border-radius:99px;pointer-events:none}
 #fsLabL{left:12px}#fsLabR{right:64px}
 #fsClose{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:12px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.6);background:rgba(0,0,0,.55);color:#fff;font-size:20px;line-height:1;z-index:2}
@@ -4783,7 +4782,7 @@ img.addEventListener('pointerup',end);img.addEventListener('pointercancel',end);
 <style id="zm-top-prog-style">/* 顶部固定进度:跑模型/处理时显示,没跑 display:none 完全隐藏不占位 */
 #zmTopProg{position:fixed;top:0;left:0;right:0;z-index:1000;display:none;background:rgba(255,253,248,.97);border-bottom:1px solid #c4b5fd;box-shadow:0 2px 10px rgba(122,90,30,.18);padding:calc(6px + env(safe-area-inset-top,0px)) 14px 8px}
 #zmTopProg .ztp-in{max-width:900px;margin:0 auto}
-#zmTopProg .ztp-txt{font-size:12.5px;font-weight:600;color:#6b4d1f;line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:5px}
+#zmTopProg .ztp-txt{font-size:12.5px;font-weight:600;color:#c4b5fd;line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:5px}
 #zmTopProg .ztp-bar{height:8px;border-radius:99px;background:#12165c;overflow:hidden}
 #zmTopProg .ztp-bar i{display:block;height:100%;width:35%;border-radius:99px;background:linear-gradient(90deg,#c4b5fd,#8b5cf6);transition:width .3s}
 #zmTopProg .ztp-bar.indet i{animation:ztpSlide 1.1s ease-in-out infinite alternate}
@@ -5851,7 +5850,7 @@ window.__zmZeroOnline={editCount:EDIT.length,expandCount:10};
    页面每60秒+回到前台+联网恢复查version.json(相对+公版绝对地址,cache no-store),发现新构建先保存当前状态再自动刷新到最新版,不用手动点同步更新;
    同一build只刷一次(sessionStorage记已尝试,防刷新循环),查不到不刷。软件WebView(loadDataWithBaseURL)里走AndroidBridge.syncUpdate原生拉远程最新页并更新缓存,
    不靠location.reload;公版浏览器同源刷新保本机数据,file://才跳公版绝对地址。 */
-window.__PAGE_BUILD='__PAGE_BUILD__';
+window.__PAGE_BUILD='6a196005a4c31087';
 (function(){
  var checking=false;
  function saveState(){
@@ -5897,7 +5896,7 @@ window.__PAGE_BUILD='__PAGE_BUILD__';
 .upload.zm-has>div[id^="prev"]{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
 .upload.zm-has img.prev,.upload.zm-has video.prev,.upload.zm-has img.imgprev,.upload.zm-has canvas{order:1;display:block;width:auto!important;height:auto!important;max-width:min(240px,80%)!important;max-height:240px!important;object-fit:contain;margin:0!important;border-radius:12px}
 .upload.zm-has .prevName{order:3;flex:1 1 100%;text-align:center;margin-top:2px}
-.zm-change-btn{flex:0 0 76px;width:76px;min-width:76px;max-width:76px;box-sizing:border-box;align-self:stretch;padding:4px 2px;font-size:13px;line-height:1.25;border-radius:11px;border:1px solid #c4b5fd;background:#12165c;color:#8a5a10;white-space:normal;word-break:break-all;cursor:pointer;pointer-events:auto!important;position:relative;z-index:5}
+.zm-change-btn{flex:0 0 76px;width:76px;min-width:76px;max-width:76px;box-sizing:border-box;align-self:stretch;padding:4px 2px;font-size:13px;line-height:1.25;border-radius:11px;border:1px solid #c4b5fd;background:#12165c;color:#c4b5fd;white-space:normal;word-break:break-all;cursor:pointer;pointer-events:auto!important;position:relative;z-index:5}
 #revModeRow>.zm-change-btn{flex:0 0 76px;width:76px;align-self:stretch}
 #revModeRow>*{min-width:0}
 #revBtn{flex:0.85!important;padding:6px 2px!important;overflow:hidden}
@@ -6160,22 +6159,22 @@ window.__naigaiAdminAuth={valid:admSessionValid,digest:admPwDigest,version:admAp
 /* ---------- 样式与面板 ---------- */
 var css=document.createElement('style');css.textContent=
 '.tabs{grid-template-columns:repeat(7,minmax(0,1fr))!important}'+
-'#admLogin{position:fixed;inset:0;z-index:100002!important;background:linear-gradient(160deg,#F7EBCB,#FBF3DC 55%,#F3E3BC);display:none;align-items:center;justify-content:center;padding:22px;box-sizing:border-box;font-family:sans-serif;color:#4A3517}'+
+'#admLogin{position:fixed;inset:0;z-index:100002!important;background:linear-gradient(160deg,#F7EBCB,#171c52 55%,#171c52);display:none;align-items:center;justify-content:center;padding:22px;box-sizing:border-box;font-family:sans-serif;color:#4A3517}'+
 '#admLogin.open{display:flex}.adm-login-box{width:100%;max-width:340px;background:linear-gradient(180deg,#12165c,#FFF8E8);border:1px solid #E7D3A4;border-radius:24px;padding:26px 20px;box-shadow:0 18px 44px rgba(122,90,28,.28)}'+
 '.adm-login-ttl{font-size:21px;font-weight:800;text-align:center;margin-bottom:8px;letter-spacing:1px}'+
-'#admLoginPw{width:100%;box-sizing:border-box;border:1px solid #E0CFA3;border-radius:14px;padding:13px;font-size:16px;background:#fff;color:#4A3517;margin-top:10px;text-align:center;outline:none}#admLoginPw:focus{border-color:#8b5cf6;box-shadow:0 0 0 3px rgba(195,161,95,.22)}'+
+'#admLoginPw{width:100%;box-sizing:border-box;border:1px solid #E0CFA3;border-radius:14px;padding:13px;font-size:16px;background:#0a0f38;color:#4A3517;margin-top:10px;text-align:center;outline:none}#admLoginPw:focus{border-color:#8b5cf6;box-shadow:0 0 0 3px rgba(195,161,95,.22)}'+
 '.adm-login-err{color:#B3261E;font-size:13px;min-height:18px;text-align:center;margin:8px 0 0}'+
 '#admLoginGo{width:100%;margin-top:12px;background:linear-gradient(90deg,#8b5cf6,#8b5cf6);color:#fff;border:none;border-radius:99px;padding:13px;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 6px 16px rgba(154,123,63,.35)}'+
-'#admLoginCancel{width:100%;margin-top:10px;background:#12165c;border:1px solid #c4b5fd;color:#8A6414;border-radius:99px;padding:11px;font-size:14px;cursor:pointer}'+
-'#admPanel{position:fixed;inset:0;z-index:100000!important;pointer-events:auto!important;background:linear-gradient(180deg,#F6E9C8 0,#FBF3DC 180px,#FBF3DC 100%);display:none;flex-direction:column;font-family:sans-serif;color:#4A3517}'+
+'#admLoginCancel{width:100%;margin-top:10px;background:#12165c;border:1px solid #c4b5fd;color:#c4b5fd;border-radius:99px;padding:11px;font-size:14px;cursor:pointer}'+
+'#admPanel{position:fixed;inset:0;z-index:100000!important;pointer-events:auto!important;background:linear-gradient(180deg,#F6E9C8 0,#171c52 180px,#171c52 100%);display:none;flex-direction:column;font-family:sans-serif;color:#4A3517}'+
 '#admPanel.open{display:flex}'+
 '.adm-head{display:flex;align-items:center;gap:8px;padding:14px 14px 10px}'+
 '.adm-head .adm-ttl{flex:1;min-width:0}.adm-head .adm-ttl b{font-size:19px;letter-spacing:.5px;display:block}'+
-'.adm-head .adm-ttl small{display:block;color:#8A6414;font-size:11px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+
-'.adm-head button,.adm-btn{background:#12165c;border:1px solid #c4b5fd;color:#8A6414;border-radius:99px;padding:7px 13px;font-size:13px;cursor:pointer;box-shadow:0 2px 6px rgba(122,90,28,.10)}'+
+'.adm-head .adm-ttl small{display:block;color:#c4b5fd;font-size:11px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+
+'.adm-head button,.adm-btn{background:#12165c;border:1px solid #c4b5fd;color:#c4b5fd;border-radius:99px;padding:7px 13px;font-size:13px;cursor:pointer;box-shadow:0 2px 6px rgba(122,90,28,.10)}'+
 '.adm-btn.on{background:linear-gradient(90deg,#c4b5fd,#8b5cf6);color:#fff;border-color:transparent;font-weight:700;box-shadow:0 5px 14px rgba(154,123,63,.35)}'+
 '.adm-btn.danger{color:#B3261E;border-color:#E5B4B0}'+
-'.adm-nav{margin:2px 12px 4px;background:rgba(255,253,248,.82);border:1px solid #EADFC6;border-radius:18px;padding:9px;box-shadow:0 8px 22px rgba(122,90,28,.13)}'+
+'.adm-nav{margin:2px 12px 4px;background:rgba(255,253,248,.82);border:1px solid #171c52;border-radius:18px;padding:9px;box-shadow:0 8px 22px rgba(122,90,28,.13)}'+
 '.adm-nav-group{font-size:10px;color:#8b5cf6;letter-spacing:2px;margin:5px 2px 5px;font-weight:700}'+
 '.adm-nav-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}'+
 '.adm-nav-grid button{background:#12165c;border:1px solid #EFE2C4;border-radius:13px;padding:6px 1px 5px;font-size:11px;color:#6F5B3E;cursor:pointer;line-height:1.25;min-width:0}'+
@@ -6183,18 +6182,18 @@ var css=document.createElement('style');css.textContent=
 '.adm-nav-grid button.on{background:linear-gradient(150deg,#c4b5fd,#8b5cf6);color:#fff;font-weight:700;border-color:transparent;box-shadow:0 6px 15px rgba(154,123,63,.38)}'+
 '.adm-nav-grid button.on i{color:#FFF3D6}'+
 '.adm-body{flex:1;overflow-y:auto;padding:4px 12px calc(22px + env(safe-area-inset-bottom,0px))}'+
-'.adm-card{background:linear-gradient(180deg,#12165c,#FFF9EC);border:1px solid #EADFC6;border-radius:19px;padding:15px;margin:11px 0;box-shadow:0 8px 22px rgba(122,90,28,.10)}'+
+'.adm-card{background:linear-gradient(180deg,#12165c,#FFF9EC);border:1px solid #171c52;border-radius:19px;padding:15px;margin:11px 0;box-shadow:0 8px 22px rgba(122,90,28,.10)}'+
 '.adm-card h3{margin:0 0 9px;font-size:15px;padding-left:10px;border-left:4px solid #8b5cf6;line-height:1.35}'+
 '.adm-muted{color:#8A7A5C;font-size:12px;line-height:1.65}'+
 '.adm-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}'+
-'.adm-item{border-top:1px dashed #EADFC6;padding:10px 0}.adm-item:first-of-type{border-top:none}'+
+'.adm-item{border-top:1px dashed #171c52;padding:10px 0}.adm-item:first-of-type{border-top:none}'+
 '.adm-item b{font-size:14px}.adm-item p{margin:4px 0;font-size:13px;line-height:1.6;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere}'+
-'.adm-input,.adm-ta,.adm-sel{width:100%;box-sizing:border-box;border:1px solid #E0CFA3;border-radius:13px;padding:10px;font-size:14px;background:#fff;color:#4A3517;margin-top:8px;outline:none}'+
+'.adm-input,.adm-ta,.adm-sel{width:100%;box-sizing:border-box;border:1px solid #E0CFA3;border-radius:13px;padding:10px;font-size:14px;background:#0a0f38;color:#4A3517;margin-top:8px;outline:none}'+
 '.adm-input:focus,.adm-ta:focus,.adm-sel:focus{border-color:#8b5cf6;box-shadow:0 0 0 3px rgba(195,161,95,.20)}'+
 '.adm-ta{min-height:90px;line-height:1.6;resize:vertical}'+
 '.adm-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}'+
 '.adm-stat{background:linear-gradient(160deg,#FBF0D2,#F7E7BE);border:1px solid #EBD9AC;border-radius:15px;padding:11px 6px;text-align:center;font-size:11px;color:#7A6234}'+
-'.adm-stat b{font-size:21px;display:block;color:#8A6414;line-height:1.25}'+
+'.adm-stat b{font-size:21px;display:block;color:#c4b5fd;line-height:1.25}'+
 '.adm-hero{background:linear-gradient(135deg,#8b5cf6,#8b5cf6 70%);border:none;color:#FFF9EA;box-shadow:0 14px 30px rgba(122,90,28,.35)}'+
 '.adm-hero h3{border-left-color:#FFE9B8;color:#fff}.adm-hero .adm-muted{color:#F7E7BE}'+
 '.adm-hero .adm-stat{background:rgba(255,253,248,.16);border-color:rgba(255,240,205,.45);color:#FFF3D6}'+
@@ -6203,8 +6202,8 @@ var css=document.createElement('style');css.textContent=
 '.adm-map button{text-align:left;background:#12165c;border:1px solid #EFE2C4;border-radius:15px;padding:11px;cursor:pointer;color:#4A3517;box-shadow:0 3px 9px rgba(122,90,28,.08);min-width:0}'+
 '.adm-map button b{font-size:13.5px;display:block}.adm-map button b i{font-style:normal;color:#8b5cf6;margin-right:5px}'+
 '.adm-map button small{display:block;color:#8A7A5C;font-size:11px;line-height:1.5;margin-top:3px}'+
-'.adm-map button em{font-style:normal;float:right;background:#F3E3BC;color:#8A6414;border-radius:99px;padding:1px 8px;font-size:11px;font-weight:700}'+
-'.adm-badge{display:inline-block;background:#F3E3BC;color:#8A6414;border-radius:99px;padding:1px 8px;font-size:11px;font-weight:700;margin-left:5px}'+
+'.adm-map button em{font-style:normal;float:right;background:#171c52;color:#c4b5fd;border-radius:99px;padding:1px 8px;font-size:11px;font-weight:700}'+
+'.adm-badge{display:inline-block;background:#171c52;color:#c4b5fd;border-radius:99px;padding:1px 8px;font-size:11px;font-weight:700;margin-left:5px}'+
 '#admToast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(160px + env(safe-area-inset-bottom,0px));z-index:100001!important;pointer-events:none;background:rgba(60,45,20,.92);color:#fff;border-radius:99px;padding:9px 18px;font-size:13px;display:none;max-width:88vw;text-align:center}';
 document.head.appendChild(css);
 /* 管理中心入口在最下面一排第七格(2026-12-30用户定:右下悬浮按钮不要了) */
@@ -6220,7 +6219,7 @@ function addAdminTab(){
  var tabs=document.querySelector('.tabs');if(!tabs)return false;
  var b=$('admTabBtn');
  if(!b){
-  b=document.createElement('button');b.id='admTabBtn';b.type='button';b.dataset.t='admin';b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.6" y="1.6" width="20.8" height="20.8" rx="6" fill="#12165c" stroke="#8b5cf6" stroke-width="2"/><rect x="7" y="10.5" width="10" height="8" rx="1.6" fill="none" stroke="#8b5cf6" stroke-width="1.9"/><path d="M9.2 10.5V8a2.8 2.8 0 0 1 5.6 0v2.5" fill="none" stroke="#8b5cf6" stroke-width="1.9"/></svg>管理中心';
+  b=document.createElement('button');b.id='admTabBtn';b.type='button';b.dataset.t='admin';b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="10.5" width="10" height="8" rx="1.6" fill="none" stroke="#8b5cf6" stroke-width="1.9"/><path d="M9.2 10.5V8a2.8 2.8 0 0 1 5.6 0v2.5" fill="none" stroke="#8b5cf6" stroke-width="1.9"/></svg>管理中心';
   b.addEventListener('click',admTap);tabs.appendChild(b);
  }
  tabs.style.gridTemplateColumns='repeat(7,minmax(0,1fr))';
@@ -7337,7 +7336,7 @@ function renderSyncAdmin(){
  body().innerHTML='<div class="adm-card"><h3>同步与发布管理</h3>'+
  '<p class="adm-muted">上次全部同步：'+admSyncTime('all')+' · 模板上传：'+admSyncTime('templates')+' · 对账：'+admSyncTime('reconcile')+'</p>'+
  '<div class="adm-row"><button class="adm-btn on" id="admSyncAll2">全部同步一遍</button>'+
- '<button class="adm-btn" id="admSyncUpdate">同步更新内容</button>'+
+ '<button class="adm-btn" id="admSyncUpdate">同步更新</button>'+
  '<button class="adm-btn" id="admReconcile">删除标记对账</button></div>'+
  '<p class="adm-muted" id="admReconcileInfo">点「删除标记对账」拉云端与仓库标记并应用到本机。</p></div>'+
  '<div class="adm-card"><h3>发布指令（复制发聊天）</h3>'+
@@ -7355,24 +7354,24 @@ function renderSyncAdmin(){
  '<p class="adm-muted" id="admVerInfo">当前版本读取中…</p>'+
  '<div class="adm-row"><button class="adm-btn on" id="admCheckVer">检查软件更新</button><button class="adm-btn" id="admGoBackup2">导出/导入全部数据备份</button></div>'+
  '<div class="adm-row"><button class="adm-btn" id="admOpenReleases">下载最新软件安装包</button><button class="adm-btn" id="admOpenActions">打开仓库云端打包页</button></div>'+
- '<p class="adm-muted">明说：手机里不能直接打包软件。页面内容更新不用打包，点「同步更新内容」就拉最新；只有改软件原生功能才需要重新打包。</p>'+
+ '<p class="adm-muted">明说：手机里不能直接打包软件。页面内容更新不用打包，点「同步更新」就拉最新；只有改软件原生功能才需要重新打包。</p>'+
  '<p class="adm-muted">云端打包：仓库 Actions 页目前只有自动同步和公版发布两个工作流，还没有打包软件的工作流；以后加上打包工作流后，在 Actions 页点该工作流、点 Run workflow、等跑完在 Artifacts 或 Releases 下载安装包。入口先放这里，不假装现在能云端打包。</p>'+
  '<p class="adm-muted">电脑重新打包步骤：1. 准备电脑和安卓构建环境；2. 拿回软件源码；3. 必须用原来的签名文件 keystore-naigai.jks 签名，签名文件丢了就不能覆盖安装旧软件，只能卸载重装；4. 改版本号后运行打包脚本 build-admin.sh；5. 把新安装包发到手机覆盖安装，覆盖后管理中心重新输密码。签名文件和密码不要发给别人、不要写进页面。</p>'+
  '<p class="adm-muted">恢复说明：换手机先装软件或打开公版，输管理密码进管理中心，到「备份与设置」选择备份文件导入恢复；仓库 https://github.com/lkm800/video-prompt 公版 https://lkm800.github.io/video-prompt/</p></div>';
  $('admSyncAll2').onclick=function(){admLogSync('all');syncAll(true)};
- (function(){var el=$('admVerInfo');var cur='';try{cur=zmDisclaimerVersion()}catch(e){}if(el)el.textContent='当前版本 '+(cur||'未获取')+' · 页面内容点同步更新内容拉最新，不用打包。';})();
+ (function(){var el=$('admVerInfo');var cur='';try{cur=zmDisclaimerVersion()}catch(e){}if(el)el.textContent='当前版本 '+(cur||'未获取')+' · 页面内容点同步更新拉最新，不用打包。';})();
  var sn=$('admSyncNow');if(sn)sn.onclick=function(){var info=$('admSyncNowInfo');info.textContent='正在同步对账补传…';syncAll(true);setTimeout(function(){info.textContent='最近同步：'+admSyncTime('all')+' · 仓库自动同步5分钟内进仓库，不用确认。'},3000)};
  var cv=$('admCheckVer');if(cv)cv.onclick=function(){var el=$('admVerInfo');el.textContent='正在检查更新…';
   fetchT('https://lkm800.github.io/video-prompt/version.json?t='+Date.now()).then(function(r){return r.ok?r.json():null}).catch(function(){return null}).then(function(d){
    var cur='';try{cur=zmDisclaimerVersion()}catch(e){}
    var latest=d&&(d.version||d.versionName||d.latest);
-   el.textContent=latest?('当前版本 '+(cur||'未获取')+' · 线上最新版本 '+latest+(String(latest)===String(cur)?'，已是最新。':'，有新版，点下载最新软件安装包。')):('当前版本 '+(cur||'未获取')+' · 线上版本信息未获取，联网后再检查；页面内容点同步更新内容拉最新。');
+   el.textContent=latest?('当前版本 '+(cur||'未获取')+' · 线上最新版本 '+latest+(String(latest)===String(cur)?'，已是最新。':'，有新版，点下载最新软件安装包。')):('当前版本 '+(cur||'未获取')+' · 线上版本信息未获取，联网后再检查；页面内容点同步更新拉最新。');
   });};
  var gb=$('admGoBackup2');if(gb)gb.onclick=function(){admGo('backup')};
  var orl=$('admOpenReleases');if(orl)orl.onclick=function(){window.open('https://github.com/lkm800/video-prompt/releases','_blank')};
  var oac=$('admOpenActions');if(oac)oac.onclick=function(){window.open('https://github.com/lkm800/video-prompt/actions','_blank')};
  $('admSyncUpdate').onclick=function(){
-  try{if(typeof syncUpdate==='function'){syncUpdate();toastA('已同步更新内容');return}}catch(e){}
+  try{if(typeof syncUpdate==='function'){syncUpdate();toastA('已同步更新');return}}catch(e){}
   syncAll(true);};
  var sa=$('admSyncAddr');if(sa)sa.onclick=function(){copyA('仓库 https://github.com/lkm800/video-prompt 公版 https://lkm800.github.io/video-prompt/ 语录分享版 https://lkm800.github.io/video-prompt/yulu.html')};
  $('admCopyPush2').onclick=function(){copyA('推送更新：全部所有内容一次合并推送（工作台公版+语录分享版+公开提示词+示范池+deleted-ids删除标记），不要分开推送。')};
@@ -7433,10 +7432,10 @@ syncAll(false);
 </script>
 <style id="zm-pull-refresh-style">/* 下拉刷新(2026-12-30用户定):空间/公版/软件三版同款,页面顶部向下拉刷新当前板块数据同步;指示条奶白香槟金与整体一致 */
 html,body{overscroll-behavior-y:none}
-#zmPtr{position:fixed;top:calc(env(safe-area-inset-top,0px) + 6px);left:50%;transform:translate(-50%,-64px);z-index:100001;display:flex;align-items:center;gap:7px;padding:8px 16px;border-radius:99px;background:#12165c;border:1px solid #E3D2AC;box-shadow:0 4px 16px rgba(122,90,20,.18);color:#8a5a10;font-size:13px;font-weight:700;white-space:nowrap;pointer-events:none;opacity:0}
+#zmPtr{position:fixed;top:calc(env(safe-area-inset-top,0px) + 6px);left:50%;transform:translate(-50%,-64px);z-index:100001;display:flex;align-items:center;gap:7px;padding:8px 16px;border-radius:99px;background:#12165c;border:1px solid #171c52;box-shadow:0 4px 16px rgba(122,90,20,.18);color:#c4b5fd;font-size:13px;font-weight:700;white-space:nowrap;pointer-events:none;opacity:0}
 #zmPtr .zmPtrArrow{display:inline-block;font-size:15px;line-height:1;transition:transform .18s}
 #zmPtr.ready .zmPtrArrow{transform:rotate(180deg)}
-#zmPtr .zmPtrSpin{display:none;width:15px;height:15px;border-radius:50%;border:2px solid #E3D2AC;border-top-color:#8b5cf6;animation:zmPtrRot .7s linear infinite}
+#zmPtr .zmPtrSpin{display:none;width:15px;height:15px;border-radius:50%;border:2px solid #171c52;border-top-color:#8b5cf6;animation:zmPtrRot .7s linear infinite}
 #zmPtr.refreshing .zmPtrArrow{display:none}
 #zmPtr.refreshing .zmPtrSpin{display:inline-block}
 @keyframes zmPtrRot{to{transform:rotate(360deg)}}
@@ -7603,7 +7602,7 @@ function modalOpen(){
 function unlock(){try{if(!modalOpen()&&document.body.style.overflow==='hidden')document.body.style.overflow='';}catch(e){}}
 setInterval(unlock,800);document.addEventListener('touchstart',unlock,{passive:true});
 /* 内联奶白/香槟金样式运行时换深色(动态生成卡片/弹窗也覆盖) */
-var map={'#12165c':'#12165c','#fffdf4':'#12165c','#fffaf0':'#12165c','#fff9f0':'#0a0f38','#fff8e6':'#12165c','#fff3dc':'#12165c','#12165c':'#171c52','#fbf3dc':'#0a0f38','#fdf6de':'#12165c','#f7e8c3':'#1e1b4b','#f3e3bc':'#171c52','#ffffff':'#12165c','#fff':'#12165c','#e8dcc2':'#4c1d95','#eadfc6':'#4c1d95','#e3d2ac':'#4c1d95','#c4b5fd':'#818cf8','#e6cf94':'#818cf8','#c4b5fd':'#7c3aed','#8b5cf6':'#4f46e5','#c4b5fd':'#7c3aed','#c4b5fd':'#818cf8','#8b5cf6':'#a78bfa','#8b5cf6':'#c4b5fd','#8a6d3b':'#aab3e8','#6b4d1f':'#e0e7ff','#6f5f3e':'#aab3e8','#6f5b3e':'#aab3e8','#3d2c14':'#ffffff','#3d2f14':'#ffffff','#4a3517':'#eef2ff','#8a7350':'#aab3e8','#8a6414':'#c4b5fd','#8b5cf6':'#c4b5fd','#8a5a10':'#c4b5fd','#fdf2cf':'#1e1b4b','#f0d894':'#171c52','#fbeec3':'#1e1b4b','#f7e3ac':'#1e1b4b','#c4b5fd':'#312e81','#f9ecc6':'#12165c','#e8d29a':'#4c1d95','#f3dfae':'#4c1d95','#ecd3a0':'#4c1d95','#ffefc4':'#1e1b4b','#f9dcd8':'#4c1d95','#d3ece7':'#164e63','#fbe3c2':'#4c1d95'};
+var map={'#12165c':'#12165c','#171c52':'#12165c','#171c52':'#12165c','#171c52':'#0a0f38','#171c52':'#12165c','#171c52':'#12165c','#12165c':'#171c52','#171c52':'#0a0f38','#171c52':'#12165c','#171c52':'#1e1b4b','#171c52':'#171c52','#ffffff':'#12165c','#fff':'#12165c','#171c52':'#4c1d95','#171c52':'#4c1d95','#171c52':'#4c1d95','#c4b5fd':'#818cf8','#171c52':'#818cf8','#c4b5fd':'#7c3aed','#8b5cf6':'#4f46e5','#c4b5fd':'#7c3aed','#c4b5fd':'#818cf8','#8b5cf6':'#a78bfa','#8b5cf6':'#c4b5fd','#c4b5fd':'#aab3e8','#c4b5fd':'#e0e7ff','#c4b5fd':'#aab3e8','#6f5b3e':'#aab3e8','#c4b5fd':'#ffffff','#c4b5fd':'#ffffff','#4a3517':'#eef2ff','#c4b5fd':'#aab3e8','#c4b5fd':'#c4b5fd','#8b5cf6':'#c4b5fd','#c4b5fd':'#c4b5fd','#fdf2cf':'#1e1b4b','#f0d894':'#171c52','#171c52':'#1e1b4b','#171c52':'#1e1b4b','#c4b5fd':'#312e81','#171c52':'#12165c','#171c52':'#4c1d95','#171c52':'#4c1d95','#171c52':'#4c1d95','#ffefc4':'#1e1b4b','#171c52':'#4c1d95','#171c52':'#164e63','#171c52':'#4c1d95'};
 function fixEl(el){
  if(!el||el.nodeType!==1)return;
  var s=el.getAttribute&&el.getAttribute('style');if(!s)return;
@@ -7709,7 +7708,7 @@ function add(){
  cards.appendChild(b);
  var sec=document.createElement('section');sec.id='zmDash';
  sec.innerHTML=`<div class="db-card" id="zmDashWeb"><h3>网页版（页面内直接操作，不跳转）</h3><iframe src="https://app.dashbeam.net/" title="DashBeam 网页版" style="width:100%;height:72vh;min-height:520px;border:1px solid rgba(129,140,248,.6);border-radius:14px;background:#fff" allow="clipboard-read; clipboard-write; camera; microphone" loading="lazy"></iframe><p>直接在上面操作发送和接收，不用跳转到别的地方。</p></div><div class="db-card"><span class="db-tag">最新版 v0.7.4 · 2026-12-18</span><h3 style="font-size:24px;margin-top:10px">DashBeam 文件传输</h3><p>开源点对点文件传输，文件直接在设备之间传，不存云盘、不用注册账号、端到端加密。任意文件和文件夹、不限大小，断了可以续传。</p>
- <a class="db-big" href="https://github.com/tonyantony300/dashbeam/releases/download/v0.7.4/DashBeam-v0.7.4-arm64.apk" target="_blank" rel="noopener">安卓一键下载（arm64，约54MB）</a>
+ <a class="db-big" id="zmDashAndroid" href="https://github.com/tonyantony300/dashbeam/releases/download/v0.7.4/DashBeam-v0.7.4-arm64.apk" target="_blank" rel="noopener">安卓 v0.7.4</a>
  <div class="db-grid"><a class="db-dl" href="https://github.com/tonyantony300/dashbeam/releases/download/v0.7.4/DashBeam-v0.7.4-armv7.apk" target="_blank" rel="noopener">安卓 armv7</a><a class="db-dl" href="https://github.com/tonyantony300/dashbeam/releases/download/v0.7.4/DashBeam-v0.7.4-universal.apk" target="_blank" rel="noopener">安卓通用包</a><a class="db-dl" href="https://github.com/tonyantony300/dashbeam/releases/download/v0.7.4/DashBeam_0.7.4_x64-setup.exe" target="_blank" rel="noopener">Windows 安装包</a><a class="db-dl" href="https://github.com/tonyantony300/dashbeam/releases/download/v0.7.4/DashBeam_0.7.4_x64-portable.zip" target="_blank" rel="noopener">Windows 便携版</a><a class="db-dl" href="https://github.com/tonyantony300/dashbeam/releases/download/v0.7.4/DashBeam_0.7.4_universal.dmg" target="_blank" rel="noopener">macOS 通用版</a><a class="db-dl" href="https://github.com/tonyantony300/dashbeam/releases/download/v0.7.4/DashBeam_0.7.4_amd64.deb" target="_blank" rel="noopener">Linux deb</a><a class="db-dl" href="https://github.com/tonyantony300/dashbeam/releases/download/v0.7.4/DashBeam_0.7.4_amd64.AppImage" target="_blank" rel="noopener">Linux AppImage</a></div>
  <p><a href="https://github.com/tonyantony300/dashbeam/releases/tag/v0.7.4" target="_blank" rel="noopener">查看全部下载包和官方发布页</a> · <a href="https://github.com/tonyantony300/dashbeam" target="_blank" rel="noopener">GitHub 仓库</a></p></div>
  <div class="db-card"><h3>功能介绍</h3><ul><li>跨平台：安卓、Windows、macOS、Linux、命令行和网页版</li><li>附近设备自动发现，配对一次以后直接发送</li><li>二维码、链接或票据分享，对方不装软件也能用网页接收</li><li>断点续传、文件夹传输、传输中切换网络不断开</li><li>无账号、无广告、端到端加密，可自建中继</li></ul></div>
@@ -7837,4 +7836,99 @@ h1#pageTitle{font-size:18px!important;line-height:18px!important;margin:4px 6px 
 h1#pageTitle .ticon,h1#pageTitle svg{width:18px!important;height:18px!important;flex:0 0 18px!important}
 h1#pageTitle small{font-size:12px!important}
 </style>
-<!-- zm-about-icon-v9 --></body></html>
+<script id="zm-dash-live">/* DashBeam连接仓库实时更新:打开板块拉GitHub最新版自动显示,不用确认 */
+(function(){
+var done=0;
+function update(){
+ if(Date.now()-done<60000)return;done=Date.now();
+ fetch('https://api.github.com/repos/tonyantony300/dashbeam/releases/latest').then(function(r){return r.json()}).then(function(rel){
+  if(!rel||!rel.tag_name)return;var v=rel.tag_name;
+  document.querySelectorAll('#zmDash .db-tag').forEach(function(el){el.textContent='最新版 '+v+' · '+(rel.published_at||'').slice(0,10)});
+  var btn=document.getElementById('zmDashAndroid');if(btn)btn.textContent='安卓 '+v;
+  var assets={};(rel.assets||[]).forEach(function(a){assets[a.name]=a.browser_download_url});
+  document.querySelectorAll('#zmDash a[href*="dashbeam/releases/download/"]').forEach(function(a){
+   var name=a.href.split('/').pop().replace(/v[0-9]+\.[0-9]+\.[0-9]+/g,v);
+   if(assets[name])a.href=assets[name];
+  });
+ }).catch(function(){});
+}
+window.__zmDashUpdate=function(){done=0;update()};
+document.addEventListener('click',function(e){if(e.target&&e.target.closest&&e.target.closest('#zmDashCard'))setTimeout(update,300)},true);
+setTimeout(update,2500);
+setInterval(update,15*60*1000); /* 每15分钟检查仓库更新,半小时内同步 */
+})();
+</script>
+<style id="zm-admin-dark-final">/* 管理中心颜色统一深蓝紫 */
+.adm-wrap,.adm-head,.adm-nav,.adm-card,.adm-item,.adm-login-box{background:linear-gradient(145deg,rgba(23,27,82,.96),rgba(7,10,42,.98))!important;color:#eef2ff!important;border-color:rgba(129,140,248,.55)!important;box-shadow:0 0 18px rgba(99,102,241,.3)!important}
+.adm-wrap *{color:#e0e7ff}
+.adm-wrap h1,.adm-wrap h2,.adm-wrap h3,.adm-login-ttl{color:#fff!important}
+.adm-btn,.adm-nav button,.adm-item button{background:#171c52!important;color:#e0e7ff!important;border:1px solid rgba(129,140,248,.6)!important}
+.adm-btn.on,.adm-nav button.on{background:linear-gradient(90deg,#6d28d9,#2563eb)!important;color:#fff!important}
+.adm-input,.adm-ta,.adm-wrap input,.adm-wrap textarea,.adm-wrap select{background:#0a0f38!important;color:#f1f5ff!important;border-color:rgba(129,140,248,.6)!important}
+</style>
+<style id="zm-no-old-color">/* 全面排查旧奶黄灰白颜色,全部统一深蓝紫 */
+.card,.adm-card,.adm-item,.adm-nav,.adm-head,#about .card,#aboutAuthors,#aboutAuthorList,.upd-day,.skillcard,.qcard,.pcard{background:linear-gradient(145deg,rgba(23,27,82,.96),rgba(7,10,42,.98))!important;color:#eef2ff!important;border-color:rgba(129,140,248,.55)!important}
+</style>
+<script id="zm-no-old-color-js">(function(){
+var light=/#(fffdf4|fffaf0|fff9f0|fff8e6|fff3dc|fbf3dc|fdf6de|f7e8c3|f3e3bc|ffffff|fff|eadfc6|e3d2ac|e8dcc2|f5f5f5|eeeeee|f0f0f0|fafafa)/gi;
+function fix(root){try{(root||document).querySelectorAll('[style]').forEach(function(el){var st=el.getAttribute('style');if(st&&light.test(st)){el.setAttribute('style',st.replace(light,'#171c52'))}light.lastIndex=0;})}catch(e){}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){fix()});else fix();
+setInterval(fix,2000);
+})();
+</script>
+
+<!-- zm-about-icon-v9 -->
+<style id="zm-final-unify">
+body{background:#050824!important;color:#eef2ff!important}
+h1,h2,h3,b{color:#f1f5ff} .muted,.intro,.intro2,p,small{color:#c7cdf5}
+button{background:#171c52!important;color:#e0e7ff!important;border:1px solid rgba(129,140,248,.65)!important}
+button.on,.qseg button.on{background:linear-gradient(90deg,#6d28d9,#2563eb)!important;color:#fff!important}
+input,textarea,select{background:#0a0f38!important;color:#fff!important;border:1px solid rgba(129,140,248,.65)!important}
+input::placeholder,textarea::placeholder{color:#aab3e8!important}
+.card,.pcard,.skillcard,.mode,.qitem,.qtoday,.qadd,.qempty,.pmodal .box,.pm-head,.adm-card,.adm-item,.adm-nav,.adm-head{background:linear-gradient(145deg,rgba(23,27,82,.97),rgba(7,10,42,.98))!important;color:#eef2ff!important;border-color:rgba(129,140,248,.55)!important}
+.qitem,.qtoday{position:relative;overflow:hidden}
+.qbg{position:absolute;right:6px;bottom:2px;font-size:64px;line-height:1;opacity:.28;pointer-events:none;filter:drop-shadow(0 0 10px rgba(139,92,246,.8))}
+.qitem-main,.qmain,.qtoday-head,.qsave{position:relative;z-index:1}
+.qmark{display:none!important}.qcat{display:none!important}
+#quote .qadd{background:#0a0f38!important}#quote .qadd textarea{background:#12165c!important;color:#fff!important}
+.ticon,.micon,.uicon,.qicon,.sicon{background:transparent!important;border:none!important;box-shadow:none!important}
+.wrap>.zm-clock{left:50%!important;transform:translateX(-50%)!important;top:8px!important;font-size:15px!important;font-weight:800!important;color:#c4b5fd!important;text-align:center!important;white-space:nowrap!important;z-index:1001!important}
+.zm-clock b{font-size:15px!important;color:#c4b5fd!important}
+#syncBtn{left:10px!important;top:8px!important}.wrap>.share:not(#syncBtn){right:10px!important;top:8px!important}
+@media(max-width:560px){.wrap>.zm-clock{font-size:12.5px!important;max-width:52vw;overflow:hidden;text-overflow:ellipsis}.zm-clock b{font-size:12.5px!important}#syncBtn,.wrap>.share:not(#syncBtn){padding:6px 9px!important;font-size:12px!important}}
+</style>
+<script id="zm-quote-bg1000">
+(function(){
+var animals=['🐱','🐰','🐼','🦊','🐻','🐨','🐯','🦁','🐸','🐵','🐶','🐷','🦄','🐥','🦉','🐢','🐙','🦋','🌙','⭐'];
+function hash(t){var h=2166136261;for(var i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}return Math.abs(h)}
+function stored(){try{return JSON.parse(localStorage.getItem('zmQuoteBg1000')||'{}')}catch(e){return{}}}
+function variant(text){var m=stored();if(m[text]!=null)return m[text]%1000;return hash(text)%1000}
+function paint(el,text){if(!el||!text)return;var v=variant(text);el.dataset.bg1000=v;
+ var hue=245+(v%50),hue2=200+((v*7)%70);
+ el.style.background='linear-gradient(145deg,hsla('+hue+',75%,22%,.97),hsla('+hue2+',80%,14%,.98))';
+ var bg=el.querySelector(':scope > .qbg');if(!bg){bg=document.createElement('span');bg.className='qbg';el.appendChild(bg)}
+ bg.textContent=animals[v%animals.length];bg.style.transform='rotate('+((v%21)-10)+'deg) scale('+(0.85+(v%40)/100)+')';}
+function decorate(){
+ document.querySelectorAll('#qList .qitem').forEach(function(el){var p=el.querySelector('p');paint(el,p?p.textContent.trim():'')});
+ var today=document.querySelector('.qtoday'),qt=document.getElementById('qText');if(today&&qt)paint(today,qt.textContent.trim());
+}
+var origAdd=window.addQuote;
+if(typeof origAdd==='function'&&!origAdd._bg1000){window.addQuote=function(){var inp=document.getElementById('qNew');var v=inp?inp.value.trim():'';
+ if(v){var m=stored();if(m[v]==null){m[v]=Math.floor(Math.random()*1000);try{localStorage.setItem('zmQuoteBg1000',JSON.stringify(m))}catch(e){}}}
+ var r=origAdd.apply(this,arguments);setTimeout(decorate,50);return r};window.addQuote._bg1000=1}
+document.addEventListener('click',function(){setTimeout(decorate,80)},true);
+setInterval(decorate,1500);decorate();
+window.__zmQuoteBg1000={variant:variant,decorate:decorate,count:1000};
+})();
+</script>
+<script id="zm-sync-real">
+(function(){
+function show(msg){var el=document.getElementById('zmSyncToast');if(!el){el=document.createElement('div');el.id='zmSyncToast';el.style.cssText='position:fixed;left:50%;top:64px;transform:translateX(-50%);z-index:99999;background:linear-gradient(90deg,#6d28d9,#2563eb);color:#fff;padding:11px 18px;border-radius:99px;font-weight:800;box-shadow:0 0 22px rgba(99,102,241,.8)';document.body.appendChild(el)}el.textContent=msg;el.style.display='block';clearTimeout(el._t);el._t=setTimeout(function(){el.style.display='none'},4000)}
+document.addEventListener('click',function(e){var b=e.target&&e.target.closest?e.target.closest('button'):null;if(!b)return;var t=(b.textContent||'').trim();
+ if(t.indexOf('全部同步')>-1){show('正在全部同步…公开提示词、示范池、语录、删除标记');
+   /* 原按钮处理器照常执行真实同步;这里只做可见反馈,不拦截不禁用 */
+   setTimeout(function(){show('全部同步已执行 '+new Date().toLocaleTimeString())},3500);}
+},false);
+})();
+</script>
+</body></html>
