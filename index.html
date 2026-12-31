@@ -8356,4 +8356,71 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 setInterval(build,2000);
 })();
 </script>
+
+<style id="zm-api-detail-modal-style">
+#zmApiModal{position:fixed;inset:0;z-index:100001;background:rgba(3,5,26,.88);display:none;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}
+#zmApiModal.open{display:flex}
+#zmApiModal .box{width:min(560px,100%);max-height:86dvh;overflow:auto;background:linear-gradient(160deg,#171c52,#070a2a);border:1px solid rgba(167,139,250,.7);border-radius:18px;padding:16px;color:#eef2ff;box-shadow:0 0 30px rgba(99,102,241,.6);line-height:1.8;font-size:14px}
+#zmApiModal h3{text-align:center;margin:2px 0 10px}
+#zmApiModal button{width:100%;padding:11px;margin-top:10px;border-radius:99px;background:linear-gradient(90deg,#6d28d9,#2563eb)!important;color:#fff!important;font-weight:800;border:0}
+.zm-hero-pills span{cursor:pointer}
+</style>
+<script id="zm-api-detail-modal-js">(function(){
+function authed(){try{return !!(window.__naigaiAdminAuth&&__naigaiAdminAuth.valid())||document.body.classList.contains('zm-admin-authed')}catch(e){return false}}
+function modal(){
+ var m=document.getElementById('zmApiModal');
+ if(!m){m=document.createElement('div');m.id='zmApiModal';
+  m.innerHTML='<div class="box"><h3>在线 / 离线接口详细</h3>'
+  +'<b>在线总共 79 个</b><br>反推在线 39 个接口轮换<br>图片改图池 26 个接口<br>画质修复在线 2 个接口 6 路<br>扩图联网 10 个接口<br>涂抹修复联网 1 个接口 3 路<br>同步/语录/示范多线路竞速（共用池只算一次）'
+  +'<hr style="border-color:rgba(129,140,248,.4)"><b>离线总共 80 个</b><br>反推离线 10 个模型<br>图片处理十七板块 70 个离线方法<br>离线在本机运行，不依赖网络，全部可用。'
+  +'<hr style="border-color:rgba(129,140,248,.4)"><b>可用 / 失效</b><div id="zmApiModalOut">点下面立即检测，逐个探活代表接口；失效接口自动跳过轮换下一个。</div>'
+  +'<button type="button" id="zmApiModalCheck">立即检测可用 / 失效</button>'
+  +'<button type="button" id="zmApiModalClose">关闭</button></div>';
+  document.body.appendChild(m);
+  m.querySelector('#zmApiModalClose').onclick=function(){m.classList.remove('open')};
+  m.addEventListener('click',function(e){if(e.target===m)m.classList.remove('open')});
+  m.querySelector('#zmApiModalCheck').onclick=function(){
+   var out=m.querySelector('#zmApiModalOut');out.textContent='正在检测…';
+   var eps=[['反推·OVH','https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions'],['反推·LLM7','https://api.llm7.io/v1/chat/completions'],['反推·Pollinations','https://text.pollinations.ai/openai'],['图片改图·Qwen','https://qwen-qwen-image-edit.hf.space'],['扩图·Flux','https://multimodalart-flux-outpainting.hf.space'],['DashBeam仓库','https://api.github.com/repos/tonyantony300/dashbeam/releases/latest']];
+   var done=0,ok=0,lines=[];
+   eps.forEach(function(e){fetch(e[1],{cache:'no-store'}).then(function(r){var u=r.status<404||r.status===405;if(u)ok++;lines.push((u?'✅ 可用 ':'❌ 失效 ')+e[0]+'（HTTP '+r.status+'）')}).catch(function(){lines.push('❌ 失效/连不上 '+e[0])}).finally(function(){done++;out.innerHTML=done===eps.length?lines.join('<br>')+'<br><b>探活 '+ok+'/'+eps.length+' 可用</b>，离线 80 个全部可用。':'正在检测… '+done+'/'+eps.length})});
+  };
+ }
+ return m;
+}
+document.addEventListener('click',function(e){
+ var el=e.target&&e.target.closest?e.target.closest('.zm-hero-pills span'):null;if(!el)return;
+ var t=el.textContent||'';
+ if(t.indexOf('在线')<0&&t.indexOf('离线')<0)return;
+ if(!authed()){window.toast&&toast('输入管理员密码后才能看接口详细');return}
+ modal().classList.add('open');
+},true);
+})();
+</script>
+
+<style id="zm-admin-input-time-fix">
+/* 管理员密码输入修复:白字可见可点可输入 */
+#admLogin{z-index:100003!important;pointer-events:auto!important}
+#admLogin .adm-login-box{background:linear-gradient(160deg,#171c52,#070a2a)!important;border:1px solid rgba(167,139,250,.7)!important;color:#eef2ff!important}
+#admLoginPw{background:#0a0f38!important;color:#fff!important;-webkit-text-fill-color:#fff!important;caret-color:#f0abfc;border:1px solid rgba(167,139,250,.85)!important;pointer-events:auto!important;touch-action:manipulation;-webkit-user-select:text!important;user-select:text!important;font-size:17px!important}
+#admLoginPw::placeholder{color:#aab3e8!important;-webkit-text-fill-color:#aab3e8!important}
+/* 时间不要跳动,底图框框不要,只要数字 */
+#zmTopAlways{background:transparent!important;border:0!important;box-shadow:none!important}
+#zmTopAlways .zm-clock,#zmTopAlways .zm-clock b{animation:none!important;filter:none!important;background:none!important;border:0!important;box-shadow:none!important}
+</style>
+<script id="zm-admin-input-fix-js">(function(){
+document.addEventListener('click',function(e){
+ var inp=document.getElementById('admLoginPw');
+ if(inp&&e.target===inp){inp.removeAttribute('readonly');inp.removeAttribute('disabled');setTimeout(function(){try{inp.focus()}catch(err){}},30)}
+},true);
+setInterval(function(){var inp=document.getElementById('admLoginPw');if(inp){inp.removeAttribute('readonly');inp.removeAttribute('disabled')}},1000);
+})();
+</script>
+
+<style id="zm-top-blend">
+/* 最顶上底图跟下面颜色融合,不要一大块黑 */
+html,body{background:linear-gradient(180deg,#14124d 0,#0a0f38 220px,#050824 520px)!important;background-attachment:fixed!important}
+.wrap,#zmHero,.zm-hero{background:transparent!important}
+#zmTopAlways{background:linear-gradient(180deg,rgba(20,18,77,.92),rgba(20,18,77,0))!important;border:0!important;box-shadow:none!important}
+</style>
 </body></html>
