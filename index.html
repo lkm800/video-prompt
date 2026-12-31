@@ -5850,7 +5850,7 @@ window.__zmZeroOnline={editCount:EDIT.length,expandCount:10};
    页面每60秒+回到前台+联网恢复查version.json(相对+公版绝对地址,cache no-store),发现新构建先保存当前状态再自动刷新到最新版,不用手动点同步更新;
    同一build只刷一次(sessionStorage记已尝试,防刷新循环),查不到不刷。软件WebView(loadDataWithBaseURL)里走AndroidBridge.syncUpdate原生拉远程最新页并更新缓存,
    不靠location.reload;公版浏览器同源刷新保本机数据,file://才跳公版绝对地址。 */
-window.__PAGE_BUILD='87aed3a90f9c64d4';
+window.__PAGE_BUILD='ab255cd8b0ff72a7';
 (function(){
  var checking=false;
  function saveState(){
@@ -8100,4 +8100,24 @@ function run(){addIcon();ensureTime()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 setInterval(run,1200);
 })();
-</script></body></html>
+</script><style id="zm-title-version-style">.zm-title-ver{font-size:13px;font-weight:700;color:#c4b5fd;letter-spacing:0;margin-left:2px;align-self:flex-end;padding-bottom:6px;text-shadow:0 0 10px rgba(167,139,250,.8)}</style>
+<script id="zm-title-version">(function(){
+function setVer(v){if(!v)return;v=String(v).trim();if(!/^v?\d+\.\d+/.test(v))return;if(v[0]!=='v')v='v'+v;
+ var title=document.querySelector('.zm-hero-title');if(!title)return;
+ var el=title.querySelector('.zm-title-ver');if(!el){el=document.createElement('span');el.className='zm-title-ver';title.appendChild(el)}
+ el.textContent=v;}
+function fromAbout(){var m=(document.body.textContent||'').match(/版本\s*(?:v)?(\d+\.\d+(?:\.\d+){0,2})/);if(m)setVer(m[1])}
+function run(){fromAbout();
+ ['version.json','https://lkm800.github.io/video-prompt/version.json'].forEach(function(u){
+  fetch(u,{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.version)setVer(j.version)}).catch(function(){})});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+setInterval(function(){if(!document.querySelector('.zm-title-ver'))run()},2000);
+})();
+</script><style id="zm-title-dynamic-name">/* 名字动态炫酷与图标对应,字体颜色与图标同色系渐变流动 */
+.zm-hero-title{background:linear-gradient(90deg,#fff,#93c5fd,#a78bfa,#e879f9,#38bdf8,#fff);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:zmNameFlow 5s linear infinite,zmIcoFloat 3s ease-in-out infinite;filter:drop-shadow(0 0 14px rgba(139,92,246,.75))}
+.zm-hero-title em{background:inherit;background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:zmNameFlow 5s linear infinite}
+.zm-hero-title .zm-title-ver{-webkit-text-fill-color:#c4b5fd;color:#c4b5fd!important;background:none;animation:none}
+@keyframes zmNameFlow{0%{background-position:0% 50%}100%{background-position:220% 50%}}
+body.zm-page-hidden .zm-hero-title,body.zm-page-hidden .zm-hero-title em{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.zm-hero-title,.zm-hero-title em{animation:none!important}}
+</style></body></html>
