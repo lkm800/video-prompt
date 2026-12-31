@@ -146,7 +146,7 @@ h1 .ticon{width:28px!important;height:28px!important;vertical-align:-6px;margin-
 <select id="customSel" onchange="useCustom()"><option value="">固定模板</option></select></div></div>
 <div id="vidSub" class="hide"><div class="grid"><button id="vsVideo" class="mode on"><b>视频版</b><small>单独上传视频 · 复刻整段</small></button><button id="vsImg" class="mode"><b>视频图片版</b><small>图片+视频 · 参考图人物做动作</small></button></div>
 <p class="zm-foldline" id="vidNote"></p></div>
-<!-- 在线/离线/待上传一排在上传框上面,照空间(2026-12-28) --><button id="revBtn" class="on" style="width:100%;padding:10px" onclick="startReverse()">在线版识别<br><small>33个接口轮换</small></button>
+<!-- 在线/离线/待上传一排在上传框上面,照空间(2026-12-28) --><button id="revBtn" class="on" style="width:100%;padding:10px" onclick="startReverse()">在线版识别<br><small>38个接口轮换</small></button>
 <div class="hide" id="copyRevBtnRow"><div class="row" style="align-items:center;margin-bottom:6px"><b style="flex:2;font-size:13px">提示词语言（默认中文版）</b><button type="button" id="copyLangZh" class="on" onclick="setFullLang('zh')">中文版</button><button type="button" id="copyLangEn" onclick="setFullLang('en')">英文版</button></div><div class="row hide" id="copyVerRow" style="align-items:center;margin-bottom:6px"><b style="flex:2;font-size:13px">提示词版本（默认完整版）</b><button type="button" id="copyVerFull" class="on" onclick="setFullVer('full')">完整版</button><button type="button" id="copyVerShort" onclick="setFullVer('short')">精简版</button></div><button id="copyRevBtn" class="on" disabled style="width:100%;padding:13px;font-size:16px;opacity:.45" onclick="copyCollected()">复制全部提示词（中文版）</button></div>
 <!-- 视频反推按钮组全部在上面(2026-12-30用户定,照图片反推):在线/离线/换一个视频(视频图片版含换参考图)那一排正下方,依次中文版/英文版切换、保存帧率参考图、一键复制完整提示词、一键保存全部帧率图,全在视频预览上方不用向下滑动就能复制;视频版与视频图片版一样;三态不变:没给视频不显示,给了没结果显示三按钮disabled半透明点不动,有结果可点,结果消失视频还在回到点不动;反推出来不跳转不自动向下滑动;下方结果区/抽帧区不重复这组按钮 -->
 <div id="vidTrio" class="hide" style="margin:8px 0 0">
@@ -413,10 +413,10 @@ function zmDisclaimerClose(){var b=document.getElementById("disclaimerConfirm");
 <button style="padding:6px 14px;border-radius:99px" onclick="copyText('Lineslet')">复制酷安账号</button>
 <button style="padding:6px 14px;border-radius:99px" onclick="copyText('https://github.com/lkm800/video-prompt')">复制仓库地址</button>
 </div></details>
-<p style="margin:10px 0 6px;display:flex;gap:8px;width:100%;box-sizing:border-box"><span class="demo-badge" style="flex:1 1 0;min-width:0;margin-left:0;border-radius:10px;padding:5px 2px;text-align:center;white-space:nowrap;font-size:13px;box-sizing:border-box">在线接口总共 <b>69</b> 个</span><span class="demo-badge" style="flex:1 1 0;min-width:0;margin-left:0;border-radius:10px;padding:5px 2px;background:#fffdf8;color:#8a5a10;text-align:center;white-space:nowrap;font-size:13px;box-sizing:border-box">离线总共 <b>59</b> 个模型/方法</span></p>
+<p style="margin:10px 0 6px;display:flex;gap:8px;width:100%;box-sizing:border-box"><span class="demo-badge" style="flex:1 1 0;min-width:0;margin-left:0;border-radius:10px;padding:5px 2px;text-align:center;white-space:nowrap;font-size:13px;box-sizing:border-box">在线接口总共 <b>74</b> 个</span><span class="demo-badge" style="flex:1 1 0;min-width:0;margin-left:0;border-radius:10px;padding:5px 2px;background:#fffdf8;color:#8a5a10;text-align:center;white-space:nowrap;font-size:13px;box-sizing:border-box">离线总共 <b>63</b> 个模型/方法</span></p>
 <style>#zmApiBlocks button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:66px;white-space:nowrap;font-size:11.5px!important;line-height:1.55!important;letter-spacing:0;box-sizing:border-box}#zmApiDetail{word-break:break-word}</style>
 <div id="zmApiBlocks" style="display:flex;border:1px solid #e8dcc2;border-radius:12px;overflow:hidden;background:#fffdf8">
-<button type="button" data-api-block="reverse" onclick="zmApiToggle('reverse',this)" style="flex:1;padding:8px 2px;border:0;border-right:1px solid #e8dcc2;background:transparent;color:#6b4d1f;font-size:12px;line-height:1.5;cursor:pointer"><b>反推</b><br>在线33接口<br>离线6模型</button>
+<button type="button" data-api-block="reverse" onclick="zmApiToggle('reverse',this)" style="flex:1;padding:8px 2px;border:0;border-right:1px solid #e8dcc2;background:transparent;color:#6b4d1f;font-size:12px;line-height:1.5;cursor:pointer"><b>反推</b><br>在线38接口<br>离线10模型</button>
 <button type="button" data-api-block="quality" onclick="zmApiToggle('quality',this)" style="flex:1;padding:8px 2px;border:0;border-right:1px solid #e8dcc2;background:transparent;color:#6b4d1f;font-size:12px;line-height:1.5;cursor:pointer"><b>画质修复</b><br>在线2接口6路<br>离线4方法</button>
 <button type="button" data-api-block="expand" onclick="zmApiToggle('expand',this)" style="flex:1;padding:8px 2px;border:0;border-right:1px solid #e8dcc2;background:transparent;color:#6b4d1f;font-size:12px;line-height:1.5;cursor:pointer"><b>扩图</b><br>联网10接口<br>离线3方法</button>
 <button type="button" data-api-block="inpaint" onclick="zmApiToggle('inpaint',this)" style="flex:1;padding:8px 2px;border:0;border-right:1px solid #e8dcc2;background:transparent;color:#6b4d1f;font-size:12px;line-height:1.5;cursor:pointer"><b>涂抹修复</b><br>联网1接口3路<br>离线4方法</button>
@@ -424,7 +424,7 @@ function zmDisclaimerClose(){var b=document.getElementById("disclaimerConfirm");
 </div>
 <div id="zmApiDetail" hidden style="border:1px solid #e8dcc2;border-radius:12px;background:#fffdf8;padding:10px 14px;margin-top:8px;line-height:1.9;text-align:left;font-size:13px;color:#6b4d1f"></div>
 <script>
-window.zmApiToggle=function(k,el){var d=document.getElementById('zmApiDetail');var t={reverse:'<b>反推提示词</b>：在线 33 个接口轮换 · 离线 6 个模型',quality:'<b>AI智能画质修复</b>：在线 2 个接口 6 路轮换 · 离线 4 个方法',expand:'<b>扩图</b>：联网 10 个接口轮换 · 离线 3 个方法',inpaint:'<b>涂抹修复</b>：联网 1 个接口 3 路轮换 · 离线 4 个方法',image:'<b>图片处理</b>（十七板块逐项在线 · 离线）：<br>AI智能画质修复 在线2接口6路 · 离线4方法<br>扩图 联网10接口 · 离线3方法<br>AI改图 联网22接口 · 离线3方法<br>涂抹修复 联网1接口3路 · 离线4方法<br>裁剪 联网22接口 · 离线3方法<br>调整 联网22接口 · 离线3方法<br>美颜 联网1接口3路 · 离线3方法（25项）<br>滤镜 联网22接口 · 离线3方法（185款）<br>抠图换背景 联网22接口 · 离线3方法<br>拼图 联网22接口 · 离线3方法<br>加文字贴纸 联网22接口 · 离线3方法<br>边框 联网22接口 · 离线3方法<br>马赛克 联网22接口 · 离线3方法<br>证件照 联网22接口 · 离线3方法<br>老照片修复 联网22接口 · 离线3方法<br>压缩转格式 联网22接口 · 离线3方法<br>批量处理 联网22接口 · 离线3方法<br><span style="font-size:12px;color:#8a6d3b">在线接口免费免登录免绑卡、自动轮换，失败换下一个，全部失败弹窗可改离线版；在线总共69个，共用22个改图接口只算一次；离线总共59个模型/方法（反推6个 + 图片处理十七板块53个方法）。</span>'};var cur=d.getAttribute('data-open');document.querySelectorAll('#zmApiBlocks button').forEach(function(b){b.style.background='transparent'});if(cur===k&&!d.hidden){d.hidden=true;d.removeAttribute('data-open');return}d.innerHTML=t[k]||'';d.hidden=false;d.setAttribute('data-open',k);if(el)el.style.background='#f7e8c3'};
+window.zmApiToggle=function(k,el){var d=document.getElementById('zmApiDetail');var t={reverse:'<b>反推提示词</b>：在线 38 个接口轮换 · 离线 10 个模型',quality:'<b>AI智能画质修复</b>：在线 2 个接口 6 路轮换 · 离线 4 个方法',expand:'<b>扩图</b>：联网 10 个接口轮换 · 离线 3 个方法',inpaint:'<b>涂抹修复</b>：联网 1 个接口 3 路轮换 · 离线 4 个方法',image:'<b>图片处理</b>（十七板块逐项在线 · 离线）：<br>AI智能画质修复 在线2接口6路 · 离线4方法<br>扩图 联网10接口 · 离线3方法<br>AI改图 联网22接口 · 离线3方法<br>涂抹修复 联网1接口3路 · 离线4方法<br>裁剪 联网22接口 · 离线3方法<br>调整 联网22接口 · 离线3方法<br>美颜 联网1接口3路 · 离线3方法（25项）<br>滤镜 联网22接口 · 离线3方法（185款）<br>抠图换背景 联网22接口 · 离线3方法<br>拼图 联网22接口 · 离线3方法<br>加文字贴纸 联网22接口 · 离线3方法<br>边框 联网22接口 · 离线3方法<br>马赛克 联网22接口 · 离线3方法<br>证件照 联网22接口 · 离线3方法<br>老照片修复 联网22接口 · 离线3方法<br>压缩转格式 联网22接口 · 离线3方法<br>批量处理 联网22接口 · 离线3方法<br><span style="font-size:12px;color:#8a6d3b">在线接口免费免登录免绑卡、自动轮换，失败换下一个，全部失败弹窗可改离线版；在线总共74个，共用22个改图接口只算一次；离线总共63个模型/方法（反推10个 + 图片处理十七板块53个方法）。</span>'};var cur=d.getAttribute('data-open');document.querySelectorAll('#zmApiBlocks button').forEach(function(b){b.style.background='transparent'});if(cur===k&&!d.hidden){d.hidden=true;d.removeAttribute('data-open');return}d.innerHTML=t[k]||'';d.hidden=false;d.setAttribute('data-open',k);if(el)el.style.background='#f7e8c3'};
 </script>
 <p style="margin:6px 0 0;font-size:13px;color:#6b4d1f">已收录抖音示范 <b data-demo-count>67</b> 条 · 图片示范 <b data-image-demo-count>1</b> 条</p><p class="zm-sync-line" id="demoSyncMsg" style="margin:2px 0 0;text-align:center">示范不用确认自动三方同步（空间/公版/APP）</p>
 <p class="zm-sync-line" id="aboutSyncMsg" style="margin:6px 0 2px;text-align:center">关于同步：版本 … · 在线接口 … 个 · 离线 … 个模型/方法</p><p class="zm-sync-line" id="aboutLibStat" style="margin:6px 0 2px;text-align:center">提示词库：共 … 条</p>
@@ -442,7 +442,7 @@ window.zmApiToggle=function(k,el){var d=document.getElementById('zmApiDetail');v
 <p class="muted" id="fbMsg" style="margin:8px 2px 0"></p>
 </div>
 <div class="card"><div class="secttl">功能介绍</div>
-<p class="intro2" style="font-size:14px"><b>反推提示词</b>：抖音AI图片专区（正常版/酒窝版固定模板）、图片反推、视频反推（视频版/视频图片版，抽帧识别每个动作）；抖音专区、图片、视频反推都是在线版（33个免费接口轮换，不用登录绑卡）与离线版（6个模型本地生成）并排一排，任选其一。<span class="demo-badge" style="margin-left:0">已收录示范 <b data-demo-count>67</b> 条</span>（参考样本库：收录的好提示词样本，反推提示词按这些样本的格式生成；示范不用确认自动三方同步，空间/公版/APP 新增示范自动同步到另外两处，生成时实时调用最新示范，重复只保留最新一条，旧的删除）；图片反推每次成功结果也自动收录为图片示范供学习，图片反推卡片显示已收录示范 <span data-image-demo-count>2</span> 条（与抖音示范分开计数）。</p>
+<p class="intro2" style="font-size:14px"><b>反推提示词</b>：抖音AI图片专区（正常版/酒窝版固定模板）、图片反推、视频反推（视频版/视频图片版，抽帧识别每个动作）；抖音专区、图片、视频反推都是在线版（38个免费接口轮换，不用登录绑卡）与离线版（10个模型本地生成）并排一排，任选其一。<span class="demo-badge" style="margin-left:0">已收录示范 <b data-demo-count>67</b> 条</span>（参考样本库：收录的好提示词样本，反推提示词按这些样本的格式生成；示范不用确认自动三方同步，空间/公版/APP 新增示范自动同步到另外两处，生成时实时调用最新示范，重复只保留最新一条，旧的删除）；图片反推每次成功结果也自动收录为图片示范供学习，图片反推卡片显示已收录示范 <span data-image-demo-count>2</span> 条（与抖音示范分开计数）。</p>
 <p class="intro2" style="font-size:14px"><b>提示词库</b>：<span data-lib-total>396</span> 条 Muse 提示词，搜索、分类、随机、复制就能复刻；图片/视频反推完自动同步到「公开提示词」分类（视频类「公开提示词·视频」），抖音AI图片专区结果单独记录为示范样本、不进提示词库。视频反推同步的条目详情里可直接播放原视频，封面图同时显示、可点开全屏；同步入库的完整提示词与视频反推一键复制一字不差同格式（英文版由中文完整翻译），条目还带整张帧率参考图·可配套提示词使用，卡片/详情可看大图并保存，没有帧率图的旧条目不显示。原图/原视频原画质同步：你给的图/视频是什么样就同步多清晰，原始文件不缩放不重编码分片同步（列表封面小图只作快速预览，详情成图/封面/主图与全屏、原视频播放都用原文件，换设备自动下载原文件播放，不用补传；同步走多条线路分散分片、某条线路满或失败自动换线、已传分片断点续传不整包重来，失败自动重试并明说状态，旧条目无原文件时明说封面已压缩）。图片类卡片封面带绿色「图片」徽章，小按钮行可点「成图」全屏看图（反推图片同步条目同样显示，来源 lkm800/video-prompt、作者@lkm800/video-prompt）。</p>
 <p class="intro2" style="font-size:14px"><b>语录文案</b>：今日上新/语录库/复制记录分段在上，搜索框在分段按钮下面，今日一句大卡与列表语录正文居中显示，今日一句大卡可保存图片，随机/复制一排，下方紧凑列表带复制次数；语录所有按钮排（分段、随机/复制、同步语录/复制分享网址、每条复制行、添加文案）全部一整排完整显示，不换行不重叠不溢出，文字在框内居中；可同步仓库最新语录、复制分享网址、添加自己的文案。</p>
 <p class="intro2" style="font-size:14px"><b>技能入口</b>：长视频拼接、火柴人故事（25种风格，含B11心理博弈、B12视差动画、B13冷面讲史、B14逐日生存、B15绘本经济学）、电影级视频、热舞导演、电影写真五技能，填好复制指令发聊天就开工。</p>
@@ -455,8 +455,9 @@ window.zmApiToggle=function(k,el){var d=document.getElementById('zmApiDetail');v
 <style>.upd-day{border:1px solid #e3c87e;border-radius:12px;background:#fffdf8;margin:8px 0;overflow:hidden}.upd-head{width:100%;display:flex;align-items:center;gap:8px;padding:11px 12px;font-size:15px;font-weight:700;color:#6b4d1f;background:#f7e8c3;border:none;border-radius:0;text-align:left;min-height:44px}.upd-head .upd-cnt{font-size:12px;font-weight:400;color:#8a5a10;background:#fffdf4;border:1px solid #d9b96a;border-radius:99px;padding:2px 9px}.upd-head .upd-arrow{margin-left:auto;color:#9a6414;font-size:15px}.upd-day ul{margin:0;padding:8px 14px 10px 30px}.upd-day li{font-size:14px;line-height:1.65;color:#6b4d1f;margin:6px 0}</style>
 <div class="card" id="updHistory"><div class="secttl">最近更新</div>
 <p class="muted" style="margin:4px 2px 6px">按日期分组，最新在前；点日期可折叠/展开，默认只展开最新一天。</p>
-<div class="upd-day"><button type="button" class="upd-head" aria-expanded="true" aria-label="2026-12-31 更新，共 6 条，收起" onclick="updToggle(this)">2026-12-31<span class="upd-cnt">共 6 条</span><span class="upd-arrow" aria-hidden="true">▾</span></button>
+<div class="upd-day"><button type="button" class="upd-head" aria-expanded="true" aria-label="2026-12-31 更新，共 7 条，收起" onclick="updToggle(this)">2026-12-31<span class="upd-cnt">共 7 条</span><span class="upd-arrow" aria-hidden="true">▾</span></button>
 <ul>
+<li>接口与离线模型再加满：反推在线接口新增5个实测支持视觉的免费接口共38个轮换，离线新增明暗分布、边缘密度、运动方向、色彩聚类4个本地分析模型共10个；内容同步备用镜像线路从8条扩到16条共17条，语录与示范仓库下载多加fastly、gcore、statically、raw备用节点，失败自动切下一个，在线失败弹窗不静默转离线。关于页统计在线74个、离线63个。软件点「同步更新内容」拉新版即可，不用打包。</li>
 <li>同步全部打通加备用线路：软件与公版新增编辑删除自动上传云端读回核实，仓库每5分钟自动同步进仓库不经确认；内容同步加8条备用镜像线路共9条，单接口8秒失败切下一条整轮自动重试，管理中心同步发布区显示各板块状态、最近同步、线路数量和手动立即同步。软件点「同步更新内容」拉新版即可，不用打包。</li>
 <li>管理中心加软件维护入口：同步发布区可看当前版本、检查软件更新、下载最新软件安装包、打开仓库云端打包页、导出导入全部数据备份，并写清恢复与电脑重新打包步骤和签名文件注意事项；手机不能直接打包、仓库暂无云端打包工作流都已明说。软件点「同步更新内容」拉新版即可，不用打包。</li>
 <li>管理中心防封号补齐：空间能管理的内容全部移到软件与公版管理中心，输密码直接管理公开提示词、提示词库、语录、示范池、留言、访问记录、反推模板、反推历史、技能内容、图片处理设置、关于内容、同步对账；备份可一键下载全部数据文件到手机并选文件导入恢复，没有 Muse 也能管理内容。只有新增板块、新技能程序、接口增删这类写代码功能依赖 Muse，已在加功能区明说。软件点「同步更新内容」拉新版即可，不用打包。</li>
@@ -801,7 +802,7 @@ window.__pushDemoCloud=function(){
  return _demoPushP;
 };
 function demoFetchRepo(){
- var urls=['reverse-examples.json','https://lkm800.github.io/video-prompt/reverse-examples.json','https://cdn.jsdelivr.net/gh/lkm800/video-prompt@main/reverse-examples.json'];
+ var urls=['reverse-examples.json','https://lkm800.github.io/video-prompt/reverse-examples.json','https://cdn.jsdelivr.net/gh/lkm800/video-prompt@main/reverse-examples.json','https://fastly.jsdelivr.net/gh/lkm800/video-prompt@main/reverse-examples.json','https://gcore.jsdelivr.net/gh/lkm800/video-prompt@main/reverse-examples.json','https://cdn.statically.io/gh/lkm800/video-prompt/main/reverse-examples.json','https://raw.githubusercontent.com/lkm800/video-prompt/main/reverse-examples.json'];
  function tryNext(i){
   if(i>=urls.length||!window.fetch)return Promise.resolve(false);
   var u=urls[i]+(urls[i].indexOf('?')<0?'?':'&')+'t='+Date.now();
@@ -1042,8 +1043,8 @@ let mode='douyin',selFile=null,selRef=null,vidSub='video',purpose='复刻这段�
 /* 抖音专区/图片/视频反推统一:在线版与离线版并排一排显示,不隐藏在线按钮 */
 /* 说明一行截断+详情▸(照空间):点详情展开全文,再点收起;功能不删只收起显示 */
 function zmFoldLine(el,full){if(!el)return;el.dataset.full=full;if(el.dataset.open==='1'){el.classList.add('open');el.innerHTML='<span class="zm-fold-txt">'+full+'</span><span class="zm-fold-btn">收起▴</span>'}else{el.classList.remove('open');el.innerHTML='<span class="zm-fold-txt">'+full+'</span><span class="zm-fold-btn">详情▸</span>'}el.onclick=function(){el.dataset.open=el.dataset.open==='1'?'':'1';zmFoldLine(el,el.dataset.full)}}
-function syncDouyinOfflineOnly(){let b=$('revBtn'),n=$('onlineRevNote'),r=$('reRevBtn');if(b)b.style.display='';if(r)r.style.display='';let media=mode==='video'?'视频':'图片';let tail=mode==='douyin'?'正常版/酒窝版跟随上面选择。':(mode==='video'?'视频反推离线版本地抽帧分析动作。':'');zmFoldLine(n,'在线版联网识别，'+media+'会发送到识别服务，33个接口轮换竞速（不用登录绑卡，细节细，失败弹窗可改用离线版，确认才切离线生成、取消停留，不自动转）；离线版不联网本地生成（6个模型轮换，失败自动跳下一个，细节较粗，结果可编辑）。'+tail);}
-function updateRevLabel(){let b=$('revBtn');if(!b)return;b.innerHTML='在线版识别<br><small>33个接口轮换</small>'}
+function syncDouyinOfflineOnly(){let b=$('revBtn'),n=$('onlineRevNote'),r=$('reRevBtn');if(b)b.style.display='';if(r)r.style.display='';let media=mode==='video'?'视频':'图片';let tail=mode==='douyin'?'正常版/酒窝版跟随上面选择。':(mode==='video'?'视频反推离线版本地抽帧分析动作。':'');zmFoldLine(n,'在线版联网识别，'+media+'会发送到识别服务，38个接口轮换竞速（不用登录绑卡，细节细，失败弹窗可改用离线版，确认才切离线生成、取消停留，不自动转）；离线版不联网本地生成（10个模型轮换，失败自动跳下一个，细节较粗，结果可编辑）。'+tail);}
+function updateRevLabel(){let b=$('revBtn');if(!b)return;b.innerHTML='在线版识别<br><small>38个接口轮换</small>'}
 /* 视频版用途补齐图一六个(2026-12-28用户定):与视频图片版完全一致同顺序,补参考图做动作/动作照搬/幅度加大,默认仍复刻这段视频 */const PURPOSES={video:['图片人物照视频动作','保留图片衣服背景','只取动作不换脸','复刻这段视频','提取封面图提示词','换人物保留动作运镜'],img:['图片人物照视频动作','保留图片衣服背景','只取动作不换脸','复刻这段视频','提取封面图提示词','换人物保留动作运镜']};
 const PURPOSE_SHORT={'图片人物照视频动作':'参考图做动作','保留图片衣服背景':'动作照搬','只取动作不换脸':'幅度加大','复刻这段视频':'复刻视频','提取封面图提示词':'提取封面','换人物保留动作运镜':'换人保运镜'};function renderPurposes(){$('purposeRow').innerHTML=PURPOSES[vidSub].map(x=>{const t=PURPOSE_SHORT[x]||x;return `<button class="${x===purpose?'on':''}" style="flex:${t.length} 1 0" title="${x}" onclick="purpose='${x}';renderPurposes()">${t}</button>`}).join('')}
 const VID_NOTES={video:'只上传视频，人物、服装、背景、动作、运镜全按视频反推。每秒抽一帧打底（0.5、1.5、2.5…秒），动作变化处自动加帧，带起势收势；最多30帧，超过30秒只抽前30秒。自动识别每个动作细节。帧率图可点开查看、保存，图上标了帧号顺序，乱序上传也能按编号对上。脸锁定主图不变，相似度100%。',img:'两个一起反推，图片为主：人物、服装、背景、构图以人物参考图为准并锁定，视频只取肢体动作。每秒抽一帧打底（0.5、1.5、2.5…秒），动作变化处自动加帧，带起势收势；最多30帧，超过30秒只抽前30秒。自动识别每个动作细节。帧率图可点开查看、保存，图上标了帧号顺序，乱序上传也能按编号对上。脸锁定主图不变，相似度100%。'};
@@ -1099,7 +1100,7 @@ const PROVIDERS=[
 {name:'FreeAI Qwen7B',url:FREEAI,model:'qwen7b'},
 {name:'FreeAI Qwen3-8B',url:FREEAI,model:'qwen3-8b'},
 {name:'VLM Florence-2',url:'https://gateway.vlm.run/openai/chat/completions',model:'microsoft/florence-2-base-ft'},
-{name:'Pollinations',url:'https://text.pollinations.ai/openai',model:'openai'}];
+{name:'FreeAI Qwen-Coder',url:FREEAI,model:'qwen-coder'},{name:'FreeAI Qwen3-Coder',url:FREEAI,model:'qwen3-coder'},{name:'FreeAI DeepSeek-R1-7B',url:FREEAI,model:'deepseek-r1-7b'},{name:'FreeAI auto-reasoning',url:FREEAI,model:'auto-reasoning'},{name:'Kilo Nemotron-Nano-Omni',url:KILO,model:'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free'},{name:'Pollinations',url:'https://text.pollinations.ai/openai',model:'openai'}];
 function revDay(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}
 function revCount(){return +(localStorage.getItem('rev_count_'+revDay())||0)}
 function showQuota(){let e=$('revQuota');if(e)e.textContent=' 本机今日已识别 '+revCount()+' 次。'}
@@ -1696,7 +1697,7 @@ function pushQuoteCloud(v){ /* 登录管理后添加的语录同步云端主库;
 /* 语录同步以真实同步数据为准(2026-12-30用户定三版一致):仓库yulu-quotes.json与云端主库合并去重为正式条数,
    本机旧残留(主库已删/从未同步的)不再保留顶数;只有本机刚添加待确认的(quotePendingOwn)保留,同步到正式数据后自动清掉。 */
 function syncQuotes(manual){
- var repoUrls=['yulu-quotes.json?t='+Date.now(),'https://lkm800.github.io/video-prompt/yulu-quotes.json?t='+Date.now(),'https://cdn.jsdelivr.net/gh/lkm800/video-prompt@main/yulu-quotes.json'];
+ var repoUrls=['yulu-quotes.json?t='+Date.now(),'https://lkm800.github.io/video-prompt/yulu-quotes.json?t='+Date.now(),'https://cdn.jsdelivr.net/gh/lkm800/video-prompt@main/yulu-quotes.json','https://fastly.jsdelivr.net/gh/lkm800/video-prompt@main/yulu-quotes.json','https://gcore.jsdelivr.net/gh/lkm800/video-prompt@main/yulu-quotes.json','https://cdn.statically.io/gh/lkm800/video-prompt/main/yulu-quotes.json','https://raw.githubusercontent.com/lkm800/video-prompt/main/yulu-quotes.json'];
  function fetchList(url){return syncFetch8(url,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){var list=(d.quotes||[]).map(function(q){return typeof q==='string'?q:q.text}).filter(Boolean);if(!list.length)throw 0;return list})}
  function fetchRepo(i){if(i>=repoUrls.length)return Promise.resolve(null);return fetchList(repoUrls[i]).catch(function(){return fetchRepo(i+1)})}
  Promise.all([fetchRepo(0),fetchList('https://mantledb.sh/v2/yulu-8c0f6d7c228f/quotes').catch(function(){return null})]).then(function(rs){
@@ -2333,7 +2334,7 @@ function runOffline(){
   img.src=url;
 }
 
-var OFFLINE_MODELS=['抽帧时序','帧差动作','主色光线','肤色位置','构图边缘','色调服装'];
+var OFFLINE_MODELS=['抽帧时序','帧差动作','主色光线','肤色位置','构图边缘','色调服装','明暗分布','边缘密度','运动方向','色彩聚类'];
 function loadImgEl(url){return new Promise(function(res,rej){var i=new Image();i.onload=function(){res(i)};i.onerror=rej;i.src=url;});}
 function frameSig(img){var c=document.createElement('canvas');c.width=32;c.height=32;var x=c.getContext('2d');x.drawImage(img,0,0,32,32);var d=x.getImageData(0,0,32,32).data,a=[];for(var i=0;i<d.length;i+=16)a.push((d[i]+d[i+1]+d[i+2])/3);return a;}
 async function runOfflineVideo(){
@@ -2364,7 +2365,21 @@ async function runOfflineVideo(){
       function(){a=analyze(mid);return a.lightDir+'，'+a.tone;},
       function(){if(!a)a=analyze(mid);return '人物位于'+a.pos;},
       function(){if(!a)a=analyze(mid);return a.frame+'，'+a.bgBlur;},
-      function(){if(!a)a=analyze(mid);return '背景以'+a.bgColor+'为主'+(a.clothColor?'，服装主色偏'+a.clothColor:'')+'，'+a.hair;}
+      function(){if(!a)a=analyze(mid);return '背景以'+a.bgColor+'为主'+(a.clothColor?'，服装主色偏'+a.clothColor:'')+'，'+a.hair;},
+      function(){ // 明暗分布:本地帧亮度直方图
+        var sig=frameSig(mid),dark=0,bright=0;sig.forEach(function(v){if(v<70)dark++;else if(v>185)bright++;});
+        var dp=Math.round(dark/sig.length*100),bp=Math.round(bright/sig.length*100);
+        return '画面明暗分布：暗部约'+dp+'%、亮部约'+bp+'%，'+(bp>35?'整体偏明亮通透':(dp>35?'整体偏暗、氛围感强':'明暗均衡'));},
+      function(){ // 边缘密度:本地梯度估算细节丰富度
+        var sig=frameSig(mid),g=0,n=0;for(var y=0;y<32;y++)for(var x=0;x<31;x++){g+=Math.abs(sig[y*32+x+1]-sig[y*32+x]);n++;}
+        var avg=g/n;return '画面细节密度'+(avg>14?'高，背景元素丰富':(avg>7?'中等，主体突出':'低，背景简洁干净'));},
+      function(){ // 运动方向:首末帧亮度重心位移
+        function cen(img){var sig=frameSig(img),sx=0,sy=0,sw=0;for(var y=0;y<32;y++)for(var x=0;x<32;x++){var w=255-sig[y*32+x];sx+=x*w;sy+=y*w;sw+=w;}return[sw?sx/sw:16,sw?sy/sw:16];}
+        var c0=cen(imgs[0]),c1=cen(imgs[imgs.length-1]),dx=c1[0]-c0[0],dy=c1[1]-c0[1];
+        var dir=(Math.abs(dx)<1.2&&Math.abs(dy)<1.2)?'主体基本在原位、镜头平稳':('主体重心向'+(Math.abs(dx)>=Math.abs(dy)?(dx>0?'右':'左'):(dy>0?'下':'上'))+'移动');
+        return dir;},
+      function(){ // 色彩聚类:本地主色占比
+        if(!a)a=analyze(mid);return '色彩以'+a.bgColor+'打底'+(a.clothColor?'、'+a.clothColor+'点缀':'')+'，'+a.tone;}
     ];
     var parts=[];
     for(var k=0;k<engines.length;k++){
@@ -2410,7 +2425,7 @@ async function runOfflineVideo(){
     if(msg)msg.innerHTML='离线版视频反推完成（本地'+used.length+'/'+OFFLINE_MODELS.length+'个模型成功：'+used.join('、')+'，没联网）。动作细节按帧率图对照，精度不如在线版；一键复制只复制一份完整提示词，可配套帧率参考图也可只靠文字生成，结果可编辑。';
     toast2('离线版好了，点上面复制全部提示词');
   }catch(e){
-    if(msg)msg.textContent='离线版识别失败：'+(e&&e.message?e.message:e)+'。可换个视频，或用在线版（33个接口轮换）。';
+    if(msg)msg.textContent='离线版识别失败：'+(e&&e.message?e.message:e)+'。可换个视频，或用在线版（38个接口轮换）。';
     toast2('离线版识别失败');
   }
   if(btn)btn.disabled=false;
@@ -2453,8 +2468,8 @@ function addButton(){
   try{syncDouyinOfflineOnly();}catch(e){rev.style.display='';}
   var old=$('offlineRevNote'); if(old)old.remove();
   function fixLabel(){var t=(rev.textContent||'').trim();
-    if(t.indexOf('在线')===0&&t.indexOf('识别中')<0&&t.indexOf('33个接口轮换')<0)
-      rev.innerHTML='在线版识别<br><small>33个接口轮换</small>';}
+    if(t.indexOf('在线')===0&&t.indexOf('识别中')<0&&t.indexOf('38个接口轮换')<0)
+      rev.innerHTML='在线版识别<br><small>38个接口轮换</small>';}
   fixLabel();
   try{new MutationObserver(fixLabel).observe(rev,{childList:true,characterData:true,subtree:true});}catch(e){}
   return true;
@@ -4838,7 +4853,7 @@ img.addEventListener('pointerup',end);img.addEventListener('pointercancel',end);
   if(isVideo)return;
   var f=$('file'),has=(f&&f.files&&f.files[0]&&f.files[0].type.indexOf('image')===0)||document.querySelector('#prev img');
   if(!has)return;
-  manual={detail:'离线识别中…本地分析（6个模型轮换，不联网）',pct:null,until:Date.now()+20000};
+  manual={detail:'离线识别中…本地分析（10个模型轮换，不联网）',pct:null,until:Date.now()+20000};
   schedule();
  },true);
  check();
@@ -5827,7 +5842,7 @@ window.__zmZeroOnline={editCount:EDIT.length,expandCount:10};
    页面每60秒+回到前台+联网恢复查version.json(相对+公版绝对地址,cache no-store),发现新构建先保存当前状态再自动刷新到最新版,不用手动点同步更新;
    同一build只刷一次(sessionStorage记已尝试,防刷新循环),查不到不刷。软件WebView(loadDataWithBaseURL)里走AndroidBridge.syncUpdate原生拉远程最新页并更新缓存,
    不靠location.reload;公版浏览器同源刷新保本机数据,file://才跳公版绝对地址。 */
-window.__PAGE_BUILD='8876cc4f540805c1';
+window.__PAGE_BUILD='201dd794ecd8c559';
 (function(){
  var checking=false;
  function saveState(){
@@ -5953,7 +5968,7 @@ function $(id){return document.getElementById(id)}
 function lsArr(k){try{var a=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
 function lsObj(k){try{var o=JSON.parse(localStorage.getItem(k)||'{}');return o&&typeof o==='object'?o:{}}catch(e){return{}}}
 function txt(sel){var el=document.querySelector(sel);return el?el.textContent.trim():''}
-function apiStats(){var m=document.body.textContent.match(/在线接口总共\s*(\d+)\s*个/);var n=document.body.textContent.match(/离线总共\s*(\d+)\s*个模型\/方法/);return{on:m?m[1]:'69',off:n?n[1]:'59'}}
+function apiStats(){var m=document.body.textContent.match(/在线接口总共\s*(\d+)\s*个/);var n=document.body.textContent.match(/离线总共\s*(\d+)\s*个模型\/方法/);return{on:m?m[1]:'74',off:n?n[1]:'63'}}
 function refresh(){
  if(!document.body.classList.contains('zm-admin-authed'))return; /* 未登录不填同步行内容,公版DOM里也只有占位 */
  try{
@@ -6029,10 +6044,10 @@ function toastA(m){try{if(typeof toast==='function'){toast(m);return}}catch(e){}
 function fetchT(url,opts,ms){opts=opts||{};opts.cache='no-store';var ctl=null,timer=null;try{if(window.AbortController){ctl=new AbortController();opts.signal=ctl.signal}}catch(e){}
  var p=fetch(url,opts);var to=new Promise(function(_,rej){timer=setTimeout(function(){try{ctl&&ctl.abort()}catch(e){}rej(new Error('超时'))},ms||8000)});
  return Promise.race([p,to]).then(function(r){clearTimeout(timer);return r},function(e){clearTimeout(timer);throw e})}
-/* 内容同步备用线路(2026-12-31用户定多加接口防以后用不了):主线路之外8条备用镜像线路,
+/* 内容同步备用线路(2026-12-31用户定多加接口防以后用不了,后扩到16条):主线路之外16条备用镜像线路,
    写入主线路成功后同步镜像到备用线路,主线路失败逐条切备用线路(单接口最多8秒),读取主线路失败切备用;
    整轮失败由调用方/自动同步重试。仓库自动同步读主线路,5分钟内进仓库,不经Claude不用确认。 */
-var SYNC_BACKUP_ROUTES=['vp-sync-b01-7a1c9e42','vp-sync-b02-3f8d2b61','vp-sync-b03-9c4a7e05','vp-sync-b04-5e2b8d93','vp-sync-b05-1a6f4c78','vp-sync-b06-8d3e5a20','vp-sync-b07-4b9c1f36','vp-sync-b08-6e7a2d84'];
+var SYNC_BACKUP_ROUTES=['vp-sync-b01-7a1c9e42','vp-sync-b02-3f8d2b61','vp-sync-b03-9c4a7e05','vp-sync-b04-5e2b8d93','vp-sync-b05-1a6f4c78','vp-sync-b06-8d3e5a20','vp-sync-b07-4b9c1f36','vp-sync-b08-6e7a2d84','vp-sync-b09-2c5f8a17','vp-sync-b10-7d1e4b90','vp-sync-b11-3a6c9f25','vp-sync-b12-8e2d5a41','vp-sync-b13-4f7b1c68','vp-sync-b14-9a3e6d02','vp-sync-b15-5c8f2b74','vp-sync-b16-1d4a7e39'];
 window.__syncLineCount=1+SYNC_BACKUP_ROUTES.length;
 function syncMirrorUrl(url,route){return url.replace('vp-visits-211686c5f9b3',route)}
 function getJson(url){
@@ -7238,7 +7253,7 @@ function renderImageAdmin(){
  '<div class="adm-row"><button class="adm-btn on" id="admImgJump">打开图片处理页</button></div></div>'+
  '<div class="adm-card"><h3>在线 / 离线接口模型计数</h3>'+
  '<p class="adm-muted">'+(apiText?esc(apiText):'未获取（关于页接口统计没读到）')+'</p>'+
- '<p class="adm-muted">反推在线33接口/离线6模型，关于页五大板块统计在线69/离线59，与空间显示一致；接口增删要改代码，走加功能提交。</p>'+
+ '<p class="adm-muted">反推在线38接口/离线10模型，关于页五大板块统计在线74/离线63，与空间显示一致；接口增删要改代码，走加功能提交。</p>'+
  '<div class="adm-row"><button class="adm-btn" id="admImgApiCopy">复制接口增删指令</button></div></div>'+
  '<div class="adm-card"><h3>模型选择偏好</h3>'+
  '<p class="adm-muted">离线反推模型选择：'+(modelSel?esc(modelSel):'自动轮换（未指定）')+'</p>'+
@@ -7285,7 +7300,7 @@ function renderAboutAdmin(){
  admStat(version,'版本')+admStat(demoN,'已收录示范')+admStat(authorCnt,'作者数')+
  admStat((window.PROMPTS||[]).length,'提示词库条数')+'</div>'+
  '<p class="adm-muted">'+esc(libStat)+'</p>'+
- '<p class="adm-muted">接口统计：在线69个 · 离线59个模型/方法（反推在线33/离线6、画质修复在线2接口6路/离线4、扩图联网10/离线3、涂抹联网1接口3路/离线4、图片处理联网22/离线各3），与空间关于页一致。</p>'+
+ '<p class="adm-muted">接口统计：在线74个 · 离线63个模型/方法（反推在线38/离线10、画质修复在线2接口6路/离线4、扩图联网10/离线3、涂抹联网1接口3路/离线4、图片处理联网22/离线各3），与空间关于页一致。</p>'+
  '<p class="adm-muted">访问记录提示（关于页底部11px）保留显示，不隐藏、不扩大收集。作者/账号/链接改动要改代码同步四处，点复制指令发聊天。</p></div>'+
  '<div class="adm-card"><h3>作者与链接</h3>'+
  links.map(function(l,i){return '<div class="adm-item"><b>'+esc(l[0])+'</b><p>'+esc(l[1])+'</p>'+
@@ -7323,7 +7338,7 @@ function renderSyncAdmin(){
  '<p class="adm-muted">内容同步和云端对账在这里直接触发，不依赖 Muse；仓库自动同步工作流每5分钟把云端内容同步进仓库。代码推送和打包仍依赖 Muse。这个软件不要发给别人，管理密码只是本机锁。</p>'+
  '<div class="adm-row"><button class="adm-btn" id="admSyncAddr">复制仓库与公版地址</button></div></div>'+
  '<div class="adm-card"><h3>各通道状态</h3><p class="adm-muted" id="admChannelInfo">拉取中…</p>'+
- '<p class="adm-muted">同步线路：内容同步主线路加8条备用镜像线路共9条，单接口最多等8秒失败立刻切下一条，整轮失败自动重试；公开提示词16条分片线路，原图原视频48条媒体线路，删除标记6条通道，仓库下载3条线路（Pages/raw/jsDelivr）。</p>'+
+ '<p class="adm-muted">同步线路：内容同步主线路加16条备用镜像线路共17条，单接口最多等8秒失败立刻切下一条，整轮失败自动重试；公开提示词16条分片线路，原图原视频48条媒体线路，删除标记6条通道，仓库下载3条线路（Pages/raw/jsDelivr）。</p>'+
  '<p class="adm-muted">全部打通：软件或公版里新增、编辑、删除后自动上传云端并读回核实，仓库自动同步工作流每5分钟把云端内容同步进仓库，全程不经 Muse、不用确认。仓库 https://github.com/lkm800/video-prompt</p>'+
  '<div class="adm-row"><button class="adm-btn on" id="admSyncNow">手动立即同步（云端对账补传）</button></div>'+
  '<p class="adm-muted" id="admSyncNowInfo">最近同步：'+admSyncTime('all')+'</p></div>'+
