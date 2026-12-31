@@ -255,7 +255,8 @@ h1 .ticon{width:28px!important;height:28px!important;vertical-align:-6px;margin-
 #quote .qitem-foot span{flex:0 0 auto;font-size:clamp(10.5px,3.4vw,12.5px);color:#a8894f;white-space:nowrap;text-align:center;letter-spacing:-.2px}
 #quote .qitem-foot button{flex:0 0 auto;height:36px;padding:0 clamp(10px,4vw,16px);border-radius:99px;font-size:clamp(12px,3.6vw,13px);background:#fffdf8;display:inline-flex;align-items:center;justify-content:center}
 #quote .qempty{background:#fffdf4;border:1px dashed #e3c87e;border-radius:18px;padding:22px 16px;text-align:center;color:#8a6d3b;font-size:14.5px;line-height:1.7;margin:0 0 10px}
-#quote .qadd{background:#fffdf4;border:1px solid #e3c87e;border-radius:18px;padding:12px;margin:2px 0 0}
+#quote .qadd-toggle{width:100%;max-width:100%;box-sizing:border-box;height:48px;border:1.5px dashed #d9ba7d;border-radius:16px;background:rgba(255,253,244,.6);color:#8a5a10;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 0 12px;cursor:pointer}
+#quote .qadd{background:#fffdf4;border:1px solid #e3c87e;border-radius:18px;padding:12px;margin:0 0 12px}
 #quote .qadd textarea{min-height:64px;margin:0 0 8px;border-radius:12px;line-height:1.6;resize:vertical}
 #quote .qadd button{width:100%;max-width:100%;box-sizing:border-box;height:42px;border-radius:12px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 4px}
 @media(max-width:380px){#quote .qmain{max-width:94%;font-size:19px}#quote .qcat{width:52%}#quote .qitem{padding:12px 13px;gap:10px}#quote .qmark{flex-basis:36px;width:36px;height:36px;line-height:43px;font-size:23px}#quote .qactions{gap:8px}#quote .qtools{gap:6px}}
@@ -271,8 +272,9 @@ h1 .ticon{width:28px!important;height:28px!important;vertical-align:-6px;margin-
 <button type="button" class="qsave" onclick="saveQuoteImage()">↓ 保存图片</button></div>
 <div class="qactions"><button type="button" class="qrand" onclick="randQuote()">⇄ 随机语录</button><button type="button" class="qcopy" onclick="copyQuoteText(document.getElementById('qText').textContent)">▣ 复制</button></div>
 <div class="qtools"><button type="button" onclick="syncQuotes(true)">同步语录</button><button type="button" onclick="copyText('https://lkm800.github.io/video-prompt/yulu.html');toast('已复制语录分享网址，粘贴发给别人即可')">复制分享网址</button></div>
+<button type="button" class="qadd-toggle" id="qAddToggle" onclick="toggleQuoteAdd()">+ 添加文案</button>
+<div class="qadd hide" id="qAddBox"><textarea id="qNew" placeholder="添加我的文案（字数不限，保存在本机）"></textarea><button type="button" onclick="addQuote()">添加文案</button></div>
 <div id="qList"></div>
-<div class="qadd"><textarea id="qNew" placeholder="添加我的文案（字数不限，保存在本机）"></textarea><button type="button" onclick="addQuote()">添加文案</button></div>
 </section>
 
 <section id="skill" class="hide">
@@ -453,8 +455,11 @@ window.zmApiToggle=function(k,el){var d=document.getElementById('zmApiDetail');v
 <style>.upd-day{border:1px solid #e3c87e;border-radius:12px;background:#fffdf8;margin:8px 0;overflow:hidden}.upd-head{width:100%;display:flex;align-items:center;gap:8px;padding:11px 12px;font-size:15px;font-weight:700;color:#6b4d1f;background:#f7e8c3;border:none;border-radius:0;text-align:left;min-height:44px}.upd-head .upd-cnt{font-size:12px;font-weight:400;color:#8a5a10;background:#fffdf4;border:1px solid #d9b96a;border-radius:99px;padding:2px 9px}.upd-head .upd-arrow{margin-left:auto;color:#9a6414;font-size:15px}.upd-day ul{margin:0;padding:8px 14px 10px 30px}.upd-day li{font-size:14px;line-height:1.65;color:#6b4d1f;margin:6px 0}</style>
 <div class="card" id="updHistory"><div class="secttl">最近更新</div>
 <p class="muted" style="margin:4px 2px 6px">按日期分组，最新在前；点日期可折叠/展开，默认只展开最新一天。</p>
-<div class="upd-day"><button type="button" class="upd-head" aria-expanded="true" aria-label="2026-12-31 更新，共 1 条，收起" onclick="updToggle(this)">2026-12-31<span class="upd-cnt">共 1 条</span><span class="upd-arrow" aria-hidden="true">▾</span></button>
+<div class="upd-day"><button type="button" class="upd-head" aria-expanded="true" aria-label="2026-12-31 更新，共 4 条，收起" onclick="updToggle(this)">2026-12-31<span class="upd-cnt">共 4 条</span><span class="upd-arrow" aria-hidden="true">▾</span></button>
 <ul>
+<li>管理中心防封号补齐：空间能管理的内容全部移到软件与公版管理中心，输密码直接管理公开提示词、提示词库、语录、示范池、留言、访问记录、反推模板、反推历史、技能内容、图片处理设置、关于内容、同步对账；备份可一键下载全部数据文件到手机并选文件导入恢复，没有 Muse 也能管理内容。只有新增板块、新技能程序、接口增删这类写代码功能依赖 Muse，已在加功能区明说。软件点「同步更新内容」拉新版即可，不用打包。</li>
+<li>底部页签顺序调整：图片处理移到技能入口前面，空间版、公版、软件版顺序都是反推提示词、提示词库、语录文案、图片处理、技能入口、关于（管理中心仍在第七格），只换顺序、功能不变；软件点「同步更新内容」拉新版即可，不用打包。</li>
+<li>语录文案添加入口改空间同款：公版与软件版语录页「添加文案」不再放在页面最底下，改成随机语录下方虚线框「+ 添加文案」按钮，点开才展开输入框添加，字数不限、保存在本机、添加后同步不变；下拉刷新公版与软件版保留，软件点「同步更新内容」拉新版即可，不用打包。</li>
 <li>提示词库更新到396条、火柴人新增五种风格：提示词库新增12条视频提示词共396条；技能入口火柴人故事新增B11心理博弈、B12视差动画、B13冷面讲史、B14逐日生存、B15绘本经济学五种风格，风格共25种，空间版、公版、软件版三版同步，直接推送不用打包，软件点「同步更新内容」拉新版即可。</li>
 </ul></div>
 <div class="upd-day"><button type="button" class="upd-head" aria-expanded="false" aria-label="2026-12-30 更新，共 18 条，展开" onclick="updToggle(this)">2026-12-30<span class="upd-cnt">共 18 条</span><span class="upd-arrow" aria-hidden="true">▸</span></button>
@@ -1671,7 +1676,8 @@ if(quoteView==='record'){items=qStore('quoteCopyHistory',[]).map(function(h,i){r
 else{var added=qStore('quoteAddedDates',{}),today=qTodayStr();items=quotes.map(function(q,i){return{text:q,idx:i}}).filter(function(x){return(quoteView!=='today'||added[x.text]===today)&&(!k||x.text.includes(k))})}
 if(!items.length){$('qList').innerHTML='<div class="qempty">'+(k?'没有搜到这句语录，换个关键词试试。':quoteView==='today'?'今日暂无上新，在下面添加自己的文案后会显示在这里。':quoteView==='record'?'暂无复制记录，点语录的「复制」后会记录在这里。':'暂无语录，点「同步语录」拉取最新。')+'</div>';return}
 $('qList').innerHTML=items.map(function(x){var btn=x.hist!==undefined?'copyQuoteHistory('+x.hist+')':'copyQuoteByIndex('+x.idx+')';return '<div class="qitem"><span class="qmark">“</span><div class="qitem-main"><p>'+esc(x.text)+'</p><div class="qitem-foot">'+(x.time?'<span>'+esc(x.time)+'</span>':'')+'<span>复制'+(counts[x.text]||0)+'次</span><button type="button" onclick="'+btn+'">复制</button></div></div></div>'}).join('')}
-function addQuote(){var v=$('qNew').value.trim();if(!v)return;if(quotes.indexOf(v)<0)quotes.unshift(v);try{var _po=quotePendingOwn();if(_po.indexOf(v)<0){_po.unshift(v);localStorage.setItem('quotePendingOwn',JSON.stringify(_po))}}catch(e){}pushQuoteCloud(v);var added=qStore('quoteAddedDates',{});added[v]=qTodayStr();try{localStorage.setItem('quotes',JSON.stringify(quotes));localStorage.setItem('quoteAddedDates',JSON.stringify(added))}catch(e){}$('qNew').value='';$('qText').textContent=v;setQuoteView('today');if(typeof curTab!=='undefined'&&curTab==='quote')updateTitle();toast('已添加')}
+function toggleQuoteAdd(){var b=$('qAddBox');if(!b)return;b.classList.toggle('hide');if(!b.classList.contains('hide')){var t=$('qNew');if(t)t.focus()}}
+function addQuote(){var v=$('qNew').value.trim();if(!v)return;if(quotes.indexOf(v)<0)quotes.unshift(v);try{var _po=quotePendingOwn();if(_po.indexOf(v)<0){_po.unshift(v);localStorage.setItem('quotePendingOwn',JSON.stringify(_po))}}catch(e){}pushQuoteCloud(v);var added=qStore('quoteAddedDates',{});added[v]=qTodayStr();try{localStorage.setItem('quotes',JSON.stringify(quotes));localStorage.setItem('quoteAddedDates',JSON.stringify(added))}catch(e){}$('qNew').value='';var _qb=$('qAddBox');if(_qb)_qb.classList.add('hide');$('qText').textContent=v;setQuoteView('today');if(typeof curTab!=='undefined'&&curTab==='quote')updateTitle();toast('已添加')}
 function saveQuoteImage(){var text=$('qText').textContent.trim();if(!text){toast('先随机一条语录再保存图片');return}/* 语录字数不限(2026-12-30用户定):保存图片按全文自动加高画布完整显示不截断,短文案仍900x1200原样 */var meas=document.createElement('canvas').getContext('2d');function wrapQuote(fs){meas.font='700 '+fs+'px sans-serif';var out=[];text.split('\n').forEach(function(para){var line='';Array.from(para).forEach(function(ch){var t=line+ch;if(meas.measureText(t).width>720&&line){out.push(line);line=ch}else line=t});out.push(line)});return out}var fs=52,lines=wrapQuote(fs);while(300+lines.length*Math.round(fs*1.58)+180>15000&&fs>20){fs-=4;lines=wrapQuote(fs)}var lh=Math.round(fs*1.58),H=Math.max(1200,300+lines.length*lh+180);var c=document.createElement('canvas');c.width=900;c.height=H;var x=c.getContext('2d');x.fillStyle='#fdf6de';x.fillRect(0,0,900,H);x.strokeStyle='#d9ba7d';x.lineWidth=3;x.strokeRect(36,36,828,H-72);x.fillStyle='#8a5a10';x.font='700 34px sans-serif';x.fillText('✦ 今日一句',80,130);x.strokeStyle='#d9ba7d';x.setLineDash([2,8]);x.beginPath();x.moveTo(330,118);x.lineTo(820,118);x.stroke();x.setLineDash([]);x.fillStyle='#5a3d10';x.font='700 '+fs+'px sans-serif';var y=300;lines.forEach(function(l){if(l)x.fillText(l,80,y);y+=lh});x.font='400 30px sans-serif';x.fillStyle='#8a6d3b';var d=new Date(),ds=d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日';x.fillText(ds,80,H-110);x.textAlign='right';x.fillText('奶盖超萌',820,H-110);x.textAlign='left';var a=document.createElement('a');a.download='语录-'+qTodayStr()+'.png';a.href=c.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove();toast('图片已生成，没自动保存就长按页面截图保存')}
 /* 语录同步仓库(2026-12-28用户定):公版/APP打开自动拉仓库 yulu-quotes.json 最新语录,
    自己添加的保留,主库删掉的同步删掉;拉不到用内置24条兜底不清空。分享版地址同仓库 yulu.html */
@@ -1839,7 +1845,7 @@ ICON_G.clear='<path d="M12 4.8l1.9 5.3 5.3 1.9-5.3 1.9L12 19.2l-1.9-5.3L4.8 12l5
 ICON_G.expand='<path d="M9 5.5H5.5V9M15 5.5h3.5V9M9 18.5H5.5V15M15 18.5h3.5V15" fill="none" stroke="#B9975B" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="1.6" fill="#B9975B"/>';
 ICON_G.edit='<path d="M6 18L14.5 9.5" stroke="#B9975B" stroke-width="1.9" stroke-linecap="round"/><path d="M16.5 4.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z" fill="#B9975B"/>';
 ICON_G.paint='<path d="M6 18l1.2-4.2L15.8 5.2l2.9 2.9-8.6 8.6z" fill="none" stroke="#B9975B" stroke-width="1.9" stroke-linejoin="round"/><path d="M13.8 7.2l2.9 2.9" stroke="#B9975B" stroke-width="1.9"/>';
-var tabs=[['rev','反推提示词'],['lib','提示词库'],['quote','语录文案'],['skill','技能入口'],['img','图片处理'],['about','关于']];
+var tabs=[['rev','反推提示词'],['lib','提示词库'],['quote','语录文案'],['img','图片处理'],['skill','技能入口'],['about','关于']];/* 2026-12-31用户定:图片处理移到技能入口前面,三版同序,只换顺序功能不变 */
 var tk={rev:'rev',lib:'lib',quote:'quote',skill:'skill',img:'image',about:'about'};
 $('mainTabs').innerHTML=tabs.map(function(t){return '<button data-t="'+t[0]+'"'+(t[0]==='rev'?' class="on"':'')+'>'+iconSvg(tk[t[0]],'')+t[1]+'</button>'}).join('');
 document.querySelectorAll('[data-icon]').forEach(function(el){el.innerHTML=iconSvg(el.dataset.icon,'micon')});
@@ -5819,7 +5825,7 @@ window.__zmZeroOnline={editCount:EDIT.length,expandCount:10};
    页面每60秒+回到前台+联网恢复查version.json(相对+公版绝对地址,cache no-store),发现新构建先保存当前状态再自动刷新到最新版,不用手动点同步更新;
    同一build只刷一次(sessionStorage记已尝试,防刷新循环),查不到不刷。软件WebView(loadDataWithBaseURL)里走AndroidBridge.syncUpdate原生拉远程最新页并更新缓存,
    不靠location.reload;公版浏览器同源刷新保本机数据,file://才跳公版绝对地址。 */
-window.__PAGE_BUILD='df60ac2009de9b4b';
+window.__PAGE_BUILD='2c1760d17df28d98';
 (function(){
  var checking=false;
  function saveState(){
@@ -6274,11 +6280,16 @@ function renderHome(){
  '<button class="adm-btn" id="admCopyPush">复制合并推送指令</button>'+
  '<button class="adm-btn" id="admCopyPack">复制打包指令</button></div>'+
  '<p class="adm-muted" style="margin-top:8px">上次全部同步：'+admSyncTime('all')+' · 管理区共 '+TABS.length+' 个</p></div>'+
+ '<div class="adm-card"><h3>防封号管理（不依赖 Muse）</h3>'+
+ '<p class="adm-muted">空间里能管理的内容全部移到这里：公开提示词、提示词库、语录、示范池、留言、访问记录、反推模板、反推历史、技能内容、图片处理设置、关于内容、同步对账、备份导出导入，输密码后直接操作。只有新增板块、新技能程序、接口增删这类写代码功能依赖 Muse。</p>'+
+ '<div class="adm-row"><button class="adm-btn on" id="admHomeBackup">下载全部数据备份</button><button class="adm-btn" id="admHomeAddr">复制仓库与公版地址</button></div></div>'+
  '<div class="adm-card"><h3>全部板块管理</h3><div class="adm-map">'+
  TABS.slice(1).map(function(t){
   return '<button type="button" data-go="'+t[0]+'"><em>'+esc(counts[t[0]]||'')+'</em><b><i>'+ADM_META[t[0]][1]+'</i>'+t[1]+'</b><small>'+ADM_META[t[0]][2]+'</small></button>'}).join('')+
  '</div><p class="adm-muted">内容类（公开提示词、语录、示范、模板、历史、留言、访问记录）在管理中心直接改、立即同步；新板块、新技能、接口增删这类要写代码的，在「加功能」提交指令由助手开发。</p></div>';
  $('admGoSync').onclick=function(){syncAll(true)};
+ var hb=$('admHomeBackup');if(hb)hb.onclick=function(){admGo('backup')};
+ var ha=$('admHomeAddr');if(ha)ha.onclick=function(){copyA('仓库 https://github.com/lkm800/video-prompt 公版 https://lkm800.github.io/video-prompt/ 语录分享版 https://lkm800.github.io/video-prompt/yulu.html')};
  $('admCopyPush').onclick=function(){copyA('推送更新：全部所有内容一次合并推送（工作台公版+语录分享版+公开提示词+示范池），不要分开推送。')};
  $('admCopyPack').onclick=function(){copyA('打包：奶盖AI工坊软件打包，显示要跟空间修改的一模一样。')};
  body().querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){admGo(b.dataset.go)}});
@@ -6648,7 +6659,11 @@ function renderFeatures(){
  loading();
  getJson(BASE+'feature-requests').then(function(d){
   var items=(d&&Array.isArray(d.items))?d.items:[];
-  body().innerHTML='<div class="adm-card"><h3>加功能</h3>'+
+  body().innerHTML='<div class="adm-card"><h3>加功能（这项依赖 Muse）</h3>'+
+  '<p class="adm-muted">明说：新增板块、新技能、接口增删这类要写代码的功能，只能生成指令发给 Muse 开发；万一以后 Muse 用不了，这项就不能新增功能。内容管理不受影响：公开提示词、语录、示范、留言、访问记录、模板、历史、关于、备份都在管理中心直接改，不依赖 Muse。</p>'+
+  '<div class="adm-row"><button class="adm-btn on" id="admFeatBackup">去备份导出全部数据</button><button class="adm-btn" id="admFeatAddr">复制仓库与公版地址</button></div>'+
+  '<p class="adm-muted">恢复说明：换手机或重装后，打开公版或软件，输管理密码进管理中心，到「备份与设置」选择备份文件导入恢复；仓库和公版地址也存在备份文件里。</p></div>'+
+  '<div class="adm-card"><h3>提交功能需求</h3>'+
   '<p class="adm-muted">想加什么功能写在这里提交，会存到云端；点「复制指令发聊天」把需求发给助手，助手做好后空间、公版、软件版一起同步更新。内容类功能（提示词、语录、示范）在管理中心直接改，立即生效；新板块、新工具这类要写代码的功能，提交后由助手开发打包。</p>'+
   '<input class="adm-input" id="admFTitle" placeholder="功能名称，例如：图片处理加拼长图">'+
   '<textarea class="adm-ta" id="admFText" placeholder="详细说明：放在哪个板块、怎么用、显示成什么样"></textarea>'+
@@ -6663,6 +6678,8 @@ function renderFeatures(){
    :'<p class="adm-muted">暂无功能需求。</p>')+'</div>';
   function save(list,msg){postJson(BASE+'feature-requests',{items:list}).then(function(){toastA(msg);render()})
    .catch(function(e){toastA('保存失败：'+e.message)})}
+  var fb=$('admFeatBackup');if(fb)fb.onclick=function(){admGo('backup')};
+  var fa=$('admFeatAddr');if(fa)fa.onclick=function(){copyA('仓库 https://github.com/lkm800/video-prompt 公版 https://lkm800.github.io/video-prompt/ 语录分享版 https://lkm800.github.io/video-prompt/yulu.html')};
   $('admFAdd').onclick=function(){
    var title=$('admFTitle').value.trim(),text=$('admFText').value.trim();
    if(!title&&!text){toastA('先写功能名称或说明');return}
@@ -6683,7 +6700,9 @@ function renderFeatures(){
 function renderBackup(){
  body().innerHTML='<div class="adm-card"><h3>备份</h3>'+
  '<p class="adm-muted">导出公开提示词、语录、示范、留言、功能需求、模板、反推历史、收藏与记录为一份备份文本，复制保存好；换手机或误删时在下面粘贴导入恢复。</p>'+
- '<div class="adm-row"><button class="adm-btn on" id="admExport">导出全部备份</button></div>'+
+ '<p class="adm-muted">防封号关键：点「下载备份文件到手机」把全部数据存成文件保存在手机里，以后没有 Muse 也能在这里选文件导入恢复。备份含公开提示词、提示词库、语录、示范、留言、访问记录、功能需求、模板、反推历史、关于内容、技能与图片设置和本机全部管理数据（不含管理密码登录状态）。</p>'+
+ '<div class="adm-row"><button class="adm-btn on" id="admExportFile">下载备份文件到手机</button><button class="adm-btn" id="admExport">导出并复制备份文本</button></div>'+
+ '<div class="adm-row"><label class="adm-btn" for="admImportFile" style="display:inline-flex;align-items:center;justify-content:center;cursor:pointer">选择备份文件导入恢复</label><input type="file" id="admImportFile" accept=".json,application/json,text/plain" style="display:none"></div>'+
  '<textarea class="adm-ta" id="admBackupText" placeholder="备份内容会显示在这里；恢复时把备份文本粘贴到这里"></textarea>'+
  '<div class="adm-row"><button class="adm-btn on" id="admImport">导入恢复备份</button></div>'+
  '<p class="adm-muted">导入会合并恢复：公开提示词、语录、示范、留言、功能需求、模板、反推历史、收藏、复制记录；语录/留言/功能需求同步云端，公开提示词走既有云端通道。导入前先导出一份当前备份留底。</p></div>'+
@@ -6695,17 +6714,45 @@ function renderBackup(){
  '<p class="adm-muted">只清本机复制记录、同步日志等缓存，不动公开提示词、语录、示范、历史与云端数据。</p></div>'+
  '<div class="adm-card"><h3>删除标记</h3><p class="adm-muted" id="admTombInfo">正在拉取…</p>'+
  '<div class="adm-row"><button class="adm-btn" id="admTombSync">同步删除标记</button></div></div>';
- $('admExport').onclick=function(){
+ function buildBackup(cb){
   Promise.all([getJson(BASE+'feedback').catch(function(){return null}),
-               getJson(BASE+'feature-requests').catch(function(){return null})]).then(function(rs){
-   var data={exportedAt:new Date().toISOString(),
-    publicPrompts:publicPrompts().map(function(p){return{id:p.id,title:p.title,text:p.text,kind:p.kind,date:p.date}}),
+               getJson(BASE+'feature-requests').catch(function(){return null}),
+               getJson(BASE+'log').catch(function(){return null}),
+               getJson(BASE+'sync-deleted').catch(function(){return null})]).then(function(rs){
+   var ls={};try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k!==ADM_LOGIN_KEY)ls[k]=localStorage.getItem(k)}}catch(e){}
+   var aboutText='';try{var ab=$('about');if(ab)aboutText=ab.textContent.replace(/\s+/g,' ').trim()}catch(e){}
+   var data={app:'奶盖AI工坊',backupVersion:2,exportedAt:new Date().toISOString(),
+    publicPrompts:publicPrompts(),
+    libraryPrompts:(window.PROMPTS||[]),
     quotes:(typeof quotes!=='undefined'?quotes:[]),
     examples:(function(){try{return demoList()}catch(e){return[]}})(),imageExamples:(function(){try{return imageDemoList()}catch(e){return[]}})(),
-    feedback:(rs[0]&&rs[0].items)||[],features:(rs[1]&&rs[1].items)||[],templates:tplCloudPayload(),history:lsGet('rev_history_v1',[]),favs:lsGet('lib_favs',[]),quoteCopyHistory:lsGet('quoteCopyHistory',[]),quoteSaveLog:lsGet('admin_quote_save_log_v1',[])};
+    feedback:(rs[0]&&rs[0].items)||[],features:(rs[1]&&rs[1].items)||[],visits:(rs[2]&&rs[2].items)||[],
+    deletedMarkers:(rs[3]&&rs[3].items)||[],
+    templates:tplCloudPayload(),history:lsGet('rev_history_v1',[]),favs:lsGet('lib_favs',[]),
+    quoteCopyHistory:lsGet('quoteCopyHistory',[]),quoteSaveLog:lsGet('admin_quote_save_log_v1',[]),
+    aboutCustom:lsGet('adm_about_custom',''),customSkills:lsGet('adm_custom_skills',[]),
+    imageSettings:lsGet('adm_image_settings',''),aboutText:aboutText,localStorage:ls,
+    addresses:{repo:'https://github.com/lkm800/video-prompt',public:'https://lkm800.github.io/video-prompt/',yulu:'https://lkm800.github.io/video-prompt/yulu.html'}};
+   cb(data);
+  });
+ }
+ $('admExport').onclick=function(){buildBackup(function(data){
    $('admBackupText').value=JSON.stringify(data,null,2);
    copyA($('admBackupText').value);toastA('备份已导出并复制');
-  });
+ });};
+ $('admExportFile').onclick=function(){buildBackup(function(data){
+   var text=JSON.stringify(data,null,2);$('admBackupText').value=text;
+   var d=new Date(),pad=function(n){return (n<10?'0':'')+n};
+   var name='naigai-backup-'+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'-'+pad(d.getHours())+pad(d.getMinutes())+'.json';
+   try{var blob=new Blob([text],{type:'application/json'});var url=URL.createObjectURL(blob);
+    var a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(url)},4000);toastA('备份文件已下载：'+name);
+   }catch(e){copyA(text);toastA('文件下载失败，备份已复制，粘贴保存好')}
+ });};
+ var impFile=$('admImportFile');if(impFile)impFile.onchange=function(){
+  var f=this.files&&this.files[0];if(!f)return;
+  var r=new FileReader();r.onload=function(){$('admBackupText').value=String(r.result||'');toastA('备份文件已读入，点导入恢复备份确认恢复')};
+  r.onerror=function(){toastA('备份文件读取失败')};r.readAsText(f);
  };
 
  $('admImport').onclick=function(){
@@ -6772,6 +6819,12 @@ function renderBackup(){
   if(Array.isArray(data.favs))lsSet('lib_favs',data.favs);
   if(Array.isArray(data.quoteCopyHistory))lsSet('quoteCopyHistory',data.quoteCopyHistory);
   if(Array.isArray(data.quoteSaveLog))lsSet('admin_quote_save_log_v1',data.quoteSaveLog);
+  if(Array.isArray(data.visits))jobs.push(postJson(BASE+'log',{items:data.visits}).then(function(){notes.push('访问记录已恢复云端')}).catch(function(){notes.push('访问记录恢复失败')}));
+  if(Array.isArray(data.deletedMarkers)&&data.deletedMarkers.length)jobs.push(postJson(BASE+'sync-deleted',{items:data.deletedMarkers}).then(function(){notes.push('删除标记已恢复')}).catch(function(){}));
+  if(typeof data.aboutCustom==='string')lsSet('adm_about_custom',data.aboutCustom);
+  if(Array.isArray(data.customSkills))lsSet('adm_custom_skills',data.customSkills);
+  if(typeof data.imageSettings==='string')lsSet('adm_image_settings',data.imageSettings);
+  if(data.localStorage&&typeof data.localStorage==='object'){var _n=0;Object.keys(data.localStorage).forEach(function(k){if(k!==ADM_LOGIN_KEY&&typeof data.localStorage[k]==='string'){try{localStorage.setItem(k,data.localStorage[k]);_n++}catch(e){}}});notes.push('本机管理数据已恢复 '+_n+' 项')}
   Promise.all(jobs.map(function(j){return Promise.resolve(j).catch(function(){})})).then(function(){
    toastA('备份导入完成'+(notes.length?'：'+notes.join('、'):'（本机数据已恢复）'));
    syncAll(false);render();
@@ -7047,7 +7100,8 @@ function renderLibrary(){
  admStat(catList.length,'分类数')+admStat(authorList.length,'作者数')+
  admStat(favs.length,'本机收藏')+admStat(all.filter(function(p){return p.video||(p.media&&p.media.video)}).length,'带成片')+
  '</div><div class="adm-row"><button class="adm-btn on" id="admLibUpdate">更新提示词库（拉四仓库）</button>'+
- '<button class="adm-btn" id="admLibGoPub">管理公开提示词</button></div>'+
+ '<button class="adm-btn" id="admLibGoPub">管理公开提示词</button><button class="adm-btn" id="admLibDownload">下载提示词库数据</button></div>'+
+ '<p class="adm-muted">公开提示词在管理中心直接添加、编辑、删除并三方同步；内置396条来自四仓库，可在这里下载全部数据备份，仓库更新点上面按钮拉取，不依赖 Muse。</p>'+
  '<p class="adm-muted" id="admLibSyncInfo">仓库同步状态拉取中…</p></div>'+
  '<div class="adm-card"><h3>分类计数（'+catList.length+' 类）</h3>'+
  (catList.length?catList.map(function(c){return '<div class="adm-item"><b>'+esc(c)+'</b> <span class="adm-muted">'+cats[c]+' 条</span></div>'}).join(''):'<p class="adm-muted">未获取分类数据。</p>')+'</div>'+
@@ -7071,6 +7125,7 @@ function renderLibrary(){
   syncAll(true);
  };
  $('admLibGoPub').onclick=function(){cur='prompts';render()};
+ var ldl=$('admLibDownload');if(ldl)ldl.onclick=function(){try{var blob=new Blob([JSON.stringify(window.PROMPTS||[],null,2)],{type:'application/json'});var url=URL.createObjectURL(blob);var a=document.createElement('a');a.href=url;a.download='naigai-prompt-library.json';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url)},4000);toastA('提示词库数据已下载')}catch(e){toastA('下载失败')}};
  $('admLibCopyAuthors').onclick=function(){copyA(authorList.join('、'))};
  body().querySelectorAll('[data-repocopy]').forEach(function(b){b.onclick=function(){copyA(repos[+b.dataset.repocopy][1])}});
  body().querySelectorAll('[data-favdel]').forEach(function(b){b.onclick=function(){
@@ -7112,12 +7167,22 @@ function renderSkills(){
  '<div class="adm-card"><h3>提交技能需求</h3>'+
  '<input class="adm-input" id="admSkTitle" placeholder="技能名称，例如：口播带货视频技能">'+
  '<textarea class="adm-ta" id="admSkText" placeholder="这个技能要做什么、怎么调用、输出什么"></textarea>'+
- '<div class="adm-row"><button class="adm-btn on" id="admSkAdd">提交技能需求</button></div></div>';
+ '<div class="adm-row"><button class="adm-btn on" id="admSkAdd">提交技能需求</button></div></div>'+
+ '<div class="adm-card"><h3>我的技能内容（不依赖 Muse 直接管理）</h3>'+
+ '<p class="adm-muted">在这里直接添加、编辑、删除自己的技能名称和调用说明，保存在本机并上传云端存档，备份导出会带上；技能本体程序新增仍要写代码。</p>'+
+ '<input class="adm-input" id="admSkCustomName" placeholder="技能名称">'+
+ '<textarea class="adm-ta" id="admSkCustomText" placeholder="调用说明 / 提示词模板"></textarea>'+
+ '<div class="adm-row"><button class="adm-btn on" id="admSkCustomAdd">添加我的技能</button></div>'+
+ (function(){var list=lsGet('adm_custom_skills',[]);return list.length?list.map(function(m,i){return '<div class="adm-item"><b>'+esc(m.name||'')+'</b><p>'+esc(m.text||'')+'</p><div class="adm-row"><button class="adm-btn" data-skccopy="'+i+'">复制调用说明</button><button class="adm-btn danger" data-skcdel="'+i+'">删除</button></div></div>'}).join(''):'<p class="adm-muted">暂无我的技能。</p>'})()+
+ '</div>';
  body().querySelectorAll('[data-skupd]').forEach(function(b){b.onclick=function(){
   copyA('更新'+['muse-video-prompt-skill','stickman-video-director','cinematic-video-master','muse-hot-dance-director','bo-anh-dien-anh-ai'][+b.dataset.skupd]+'技能（'+names[+b.dataset.skupd].replace(/（.*?）/,'')+'）到最新版，更新完告诉我改了什么。')}});
  body().querySelectorAll('[data-skcall]').forEach(function(b){b.onclick=function(){
   copyA('用'+names[+b.dataset.skcall]+'做个视频，主题是（填主题）。先排分镜给我确认，再分段生成、抽帧检查，最后拼接成片。')}});
  $('admSkJump').onclick=function(){admJumpTab('skill')};
+ var ska=$('admSkCustomAdd');if(ska)ska.onclick=function(){var n=$('admSkCustomName').value.trim(),t=$('admSkCustomText').value.trim();if(!n&&!t){toastA('先写技能名称或说明');return}var list=lsGet('adm_custom_skills',[]);list.unshift({name:n,text:t,t:Date.now()});lsSet('adm_custom_skills',list);postJson(BASE+'custom-skills',{items:list}).then(function(){toastA('我的技能已保存并上传云端');render()}).catch(function(){toastA('已保存本机，云端上传失败');render()})};
+ body().querySelectorAll('[data-skccopy]').forEach(function(b){b.onclick=function(){var m=lsGet('adm_custom_skills',[])[+b.dataset.skccopy];if(m)copyA((m.name||'')+' '+(m.text||''))}});
+ body().querySelectorAll('[data-skcdel]').forEach(function(b){b.onclick=function(){if(!confirm('删除这个我的技能？'))return;var list=lsGet('adm_custom_skills',[]);list.splice(+b.dataset.skcdel,1);lsSet('adm_custom_skills',list);postJson(BASE+'custom-skills',{items:list}).catch(function(){});render()}});
  $('admSkAll').onclick=function(){copyA('更新全部视频技能到最新版：muse-video-prompt-skill、stickman-video-director、cinematic-video-master、muse-hot-dance-director、bo-anh-dien-anh-ai。更新完告诉我结果。')};
  $('admSkAdd').onclick=function(){
   var title=$('admSkTitle').value.trim(),text=$('admSkText').value.trim();
@@ -7156,8 +7221,13 @@ function renderImageAdmin(){
  prefKeys.map(function(k){
    var v=null;try{v=localStorage.getItem(k)}catch(e){}
    return '<div class="adm-item"><b>'+esc(k)+'</b> <span class="adm-muted">'+(v==null?'未设置':esc(String(v).slice(0,60)))+'</span></div>'}).join('')+
- '<div class="adm-row"><button class="adm-btn danger" id="admImgPrefReset">重置模型选择偏好</button></div></div>';
+ '<div class="adm-row"><button class="adm-btn danger" id="admImgPrefReset">重置模型选择偏好</button></div></div>'+
+ '<div class="adm-card"><h3>图片处理设置（不依赖 Muse 直接管理）</h3>'+
+ '<p class="adm-muted">在这里直接记录和修改图片处理偏好设置，保存在本机并上传云端存档，备份导出会带上；板块和接口程序增删仍要写代码。</p>'+
+ '<textarea class="adm-ta" id="admImgSettings" placeholder="图片处理设置 / 偏好说明">'+esc(lsGet('adm_image_settings',''))+'</textarea>'+
+ '<div class="adm-row"><button class="adm-btn on" id="admImgSettingsSave">保存图片处理设置</button></div></div>';
  $('admImgJump').onclick=function(){admJumpTab('img')};
+ var ims=$('admImgSettingsSave');if(ims)ims.onclick=function(){var v=$('admImgSettings').value;lsSet('adm_image_settings',v);postJson(BASE+'image-settings',{text:v,t:Date.now()}).then(function(){toastA('图片处理设置已保存并上传云端')}).catch(function(){toastA('已保存本机，云端上传失败')})};
  body().querySelectorAll('[data-imgboard]').forEach(function(b){b.onclick=function(){
   copyA('奶盖AI工坊图片处理「'+b.dataset.imgboard+'」板块要改：'+'（写要改什么）'+' 空间、公版、软件版同步改。')}});
  $('admImgApiCopy').onclick=function(){copyA('奶盖AI工坊接口增删：（写哪个板块加/删哪个在线接口或离线模型）在线失败只报错不转离线，关于页接口计数同步更新。')};
@@ -7196,7 +7266,10 @@ function renderAboutAdmin(){
  '<div class="adm-card"><h3>作者与链接</h3>'+
  links.map(function(l,i){return '<div class="adm-item"><b>'+esc(l[0])+'</b><p>'+esc(l[1])+'</p>'+
   '<div class="adm-row"><button class="adm-btn" data-aboutcopy="'+i+'">复制</button></div></div>'}).join('')+
- '<div class="adm-row"><button class="adm-btn" id="admAboutEditCopy">复制关于内容修改指令</button></div></div>'+
+ '<div class="adm-row"><button class="adm-btn" id="admAboutEditCopy">复制关于内容修改指令</button></div>'+
+ '<p class="adm-muted">不依赖 Muse 的关于内容管理：在下面直接编辑作者、账号、链接、功能介绍等关于内容，保存到本机并上传云端存档，备份导出会带上；页面固定显示文字要改代码同步时再用上面的指令。</p>'+
+ '<textarea class="adm-ta" id="admAboutCustom" placeholder="关于内容（作者/抖音号/酷安/仓库/公版链接/功能介绍）">'+esc(lsGet('adm_about_custom',''))+'</textarea>'+
+ '<div class="adm-row"><button class="adm-btn on" id="admAboutSave">保存关于内容</button></div></div>'+
  '<div class="adm-card"><h3>作者名单</h3><p class="adm-muted">'+esc(authors)+'</p></div>'+
  '<div class="adm-card"><h3>功能介绍</h3><p class="adm-muted" style="white-space:pre-wrap">'+esc(intro||'未获取')+'</p>'+
  '<div class="adm-row"><button class="adm-btn" id="admAboutIntroCopy">复制功能介绍</button></div></div>'+
@@ -7207,6 +7280,7 @@ function renderAboutAdmin(){
  $('admAboutIntroCopy').onclick=function(){copyA(intro||'未获取')};
  $('admAboutUpdCopy').onclick=function(){copyA(updates||'未获取')};
  $('admAboutJump').onclick=function(){admJumpTab('about')};
+ var abs=$('admAboutSave');if(abs)abs.onclick=function(){var v=$('admAboutCustom').value;lsSet('adm_about_custom',v);postJson(BASE+'about-content',{text:v,t:Date.now()}).then(function(){toastA('关于内容已保存并上传云端')}).catch(function(){toastA('关于内容已保存本机，云端上传失败')})};
  $('admAboutEditCopy').onclick=function(){copyA('改奶盖AI工坊关于内容：（写改作者/抖音号/酷安/仓库/公版链接/功能介绍/最近更新哪一项）空间、公版、软件版同步改，访问记录11px提示保留。')};
 }
 
@@ -7222,12 +7296,14 @@ function renderSyncAdmin(){
  '<div class="adm-row"><button class="adm-btn" id="admCopyPush2">复制合并推送指令</button>'+
  ''+
  '<button class="adm-btn" id="admCopyAdminPack">复制软件打包指令</button></div>'+
- '<p class="adm-muted">推送等统一叫、全部一次合并推不分开；这个软件不要发给别人。</p></div>'+
+ '<p class="adm-muted">内容同步和云端对账在这里直接触发，不依赖 Muse；仓库自动同步工作流每5分钟把云端内容同步进仓库。代码推送和打包仍依赖 Muse。这个软件不要发给别人，管理密码只是本机锁。</p>'+
+ '<div class="adm-row"><button class="adm-btn" id="admSyncAddr">复制仓库与公版地址</button></div></div>'+
  '<div class="adm-card"><h3>各通道状态</h3><p class="adm-muted" id="admChannelInfo">拉取中…</p></div>';
  $('admSyncAll2').onclick=function(){admLogSync('all');syncAll(true)};
  $('admSyncUpdate').onclick=function(){
   try{if(typeof syncUpdate==='function'){syncUpdate();toastA('已同步更新内容');return}}catch(e){}
   syncAll(true);};
+ var sa=$('admSyncAddr');if(sa)sa.onclick=function(){copyA('仓库 https://github.com/lkm800/video-prompt 公版 https://lkm800.github.io/video-prompt/ 语录分享版 https://lkm800.github.io/video-prompt/yulu.html')};
  $('admCopyPush2').onclick=function(){copyA('推送更新：全部所有内容一次合并推送（工作台公版+语录分享版+公开提示词+示范池+deleted-ids删除标记），不要分开推送。')};
  $('admCopyAdminPack').onclick=function(){copyA('打包软件：奶盖AI工坊打包，功能全部加满，显示跟空间一模一样，管理按钮点得动。')};
  $('admReconcile').onclick=function(){
