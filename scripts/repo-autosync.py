@@ -615,6 +615,18 @@ def sync_image_data():
     except Exception as e:
         print(f'图片处理数据拉取失败，保留仓库现有 image-data.json: {e}')
 
+def sync_operation_log():
+    """操作日志+自动加入接口云端同步仓库 operation-log.json / extra-interfaces.json,不用确认。"""
+    for key, fname in [('operation-log','operation-log.json'),('extra-interfaces','extra-interfaces.json')]:
+        try:
+            data = fetch_json_url(f'https://mantledb.sh/v2/vp-visits-211686c5f9b3/{key}')
+            assert isinstance(data, dict)
+            with open(f'{PAGES}/{fname}', 'w', encoding='utf-8') as f:
+                json.dump(data, f, ensure_ascii=False)
+            print(f'{fname} 同步仓库完成')
+        except Exception as e:
+            print(f'{fname} 拉取失败，保留仓库现有: {e}')
+
 def main():
     if '--cleanup' in sys.argv:
         try:
@@ -629,6 +641,7 @@ def main():
     sync_image_examples()
     sync_quotes()
     sync_image_data()
+    sync_operation_log()
     if MEDIA_CLEANUP:
         with open('.autosync-cleanup.json', 'w', encoding='utf-8') as f:
             json.dump(MEDIA_CLEANUP, f, ensure_ascii=False)
