@@ -5850,7 +5850,7 @@ window.__zmZeroOnline={editCount:EDIT.length,expandCount:10};
    页面每60秒+回到前台+联网恢复查version.json(相对+公版绝对地址,cache no-store),发现新构建先保存当前状态再自动刷新到最新版,不用手动点同步更新;
    同一build只刷一次(sessionStorage记已尝试,防刷新循环),查不到不刷。软件WebView(loadDataWithBaseURL)里走AndroidBridge.syncUpdate原生拉远程最新页并更新缓存,
    不靠location.reload;公版浏览器同源刷新保本机数据,file://才跳公版绝对地址。 */
-window.__PAGE_BUILD='__PAGE_BUILD__';
+window.__PAGE_BUILD='13ec2c0cfd9c69b7';
 (function(){
  var checking=false;
  function saveState(){
@@ -8422,5 +8422,17 @@ setInterval(function(){var inp=document.getElementById('admLoginPw');if(inp){inp
 html,body{background:linear-gradient(180deg,#14124d 0,#0a0f38 220px,#050824 520px)!important;background-attachment:fixed!important}
 .wrap,#zmHero,.zm-hero{background:transparent!important}
 #zmTopAlways{background:linear-gradient(180deg,rgba(20,18,77,.92),rgba(20,18,77,0))!important;border:0!important;box-shadow:none!important}
+</style>
+
+<style id="zm-card-orb-topright">
+/* 首页卡片圆圈球移到框框右上角不要挡字 */
+.zm-navcard{position:relative!important}
+.zm-card-orb{position:absolute!important;right:8px!important;top:8px!important;bottom:auto!important;left:auto!important;z-index:3!important;pointer-events:none}
+</style>
+
+<style id="zm-clock-blend">
+/* 中间时间融合不要阴影,时分秒跟日期分开但一排不要跳 */
+#zmTopAlways .zm-clock,#zmTopAlways .zm-clock b{text-shadow:none!important;filter:none!important;animation:none!important;background:none!important;border:0!important;box-shadow:none!important;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+#zmTopAlways .zm-clock b{margin-left:10px!important}
 </style>
 </body></html>
