@@ -350,7 +350,7 @@ h1 .ticon{width:28px!important;height:28px!important;vertical-align:-6px;margin-
 <div id="skillForm"></div></section>
 
 <section id="lib" class="hide">
-<div class="libbar"><b id="libCount">全部提示词 显示 384 / 384 条</b><button type="button" class="libupd-btn" onclick="updateLib()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36M21 3v6h-6"/></svg>更新</button><button type="button" class="librand-btn" onclick="randPrompt()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>随机一条</button></div>
+<div class="libbar"><b id="libCount">全部提示词 显示 396 / 396 条</b><button type="button" class="libupd-btn" onclick="updateLib()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36M21 3v6h-6"/></svg>更新</button><button type="button" class="librand-btn" onclick="randPrompt()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>随机一条</button></div>
 <p id="updMsg">内置数据（2026-12-25 三个开源仓库合并）· 点「更新」从四个仓库拉取最新（含 lkm800/video-prompt 的 custom-prompts.json），更新完立即同步显示</p>
 <p class="zm-sync-line" id="cpSyncMsg">公开提示词同步中…</p>
 <p class="zm-sync-line" id="syncDelMsg" style="margin:-4px 2px 8px">删除同步：打开自动对账（空间删掉的这里自动删，不用确认）</p>
@@ -441,9 +441,9 @@ window.zmApiToggle=function(k,el){var d=document.getElementById('zmApiDetail');v
 </div>
 <div class="card"><div class="secttl">功能介绍</div>
 <p class="intro2" style="font-size:14px"><b>反推提示词</b>：抖音AI图片专区（正常版/酒窝版固定模板）、图片反推、视频反推（视频版/视频图片版，抽帧识别每个动作）；抖音专区、图片、视频反推都是在线版（33个免费接口轮换，不用登录绑卡）与离线版（6个模型本地生成）并排一排，任选其一。<span class="demo-badge" style="margin-left:0">已收录示范 <b data-demo-count>67</b> 条</span>（参考样本库：收录的好提示词样本，反推提示词按这些样本的格式生成；示范不用确认自动三方同步，空间/公版/APP 新增示范自动同步到另外两处，生成时实时调用最新示范，重复只保留最新一条，旧的删除）；图片反推每次成功结果也自动收录为图片示范供学习，图片反推卡片显示已收录示范 <span data-image-demo-count>2</span> 条（与抖音示范分开计数）。</p>
-<p class="intro2" style="font-size:14px"><b>提示词库</b>：<span data-lib-total>384</span> 条 Muse 提示词，搜索、分类、随机、复制就能复刻；图片/视频反推完自动同步到「公开提示词」分类（视频类「公开提示词·视频」），抖音AI图片专区结果单独记录为示范样本、不进提示词库。视频反推同步的条目详情里可直接播放原视频，封面图同时显示、可点开全屏；同步入库的完整提示词与视频反推一键复制一字不差同格式（英文版由中文完整翻译），条目还带整张帧率参考图·可配套提示词使用，卡片/详情可看大图并保存，没有帧率图的旧条目不显示。原图/原视频原画质同步：你给的图/视频是什么样就同步多清晰，原始文件不缩放不重编码分片同步（列表封面小图只作快速预览，详情成图/封面/主图与全屏、原视频播放都用原文件，换设备自动下载原文件播放，不用补传；同步走多条线路分散分片、某条线路满或失败自动换线、已传分片断点续传不整包重来，失败自动重试并明说状态，旧条目无原文件时明说封面已压缩）。图片类卡片封面带绿色「图片」徽章，小按钮行可点「成图」全屏看图（反推图片同步条目同样显示，来源 lkm800/video-prompt、作者@lkm800/video-prompt）。</p>
+<p class="intro2" style="font-size:14px"><b>提示词库</b>：<span data-lib-total>396</span> 条 Muse 提示词，搜索、分类、随机、复制就能复刻；图片/视频反推完自动同步到「公开提示词」分类（视频类「公开提示词·视频」），抖音AI图片专区结果单独记录为示范样本、不进提示词库。视频反推同步的条目详情里可直接播放原视频，封面图同时显示、可点开全屏；同步入库的完整提示词与视频反推一键复制一字不差同格式（英文版由中文完整翻译），条目还带整张帧率参考图·可配套提示词使用，卡片/详情可看大图并保存，没有帧率图的旧条目不显示。原图/原视频原画质同步：你给的图/视频是什么样就同步多清晰，原始文件不缩放不重编码分片同步（列表封面小图只作快速预览，详情成图/封面/主图与全屏、原视频播放都用原文件，换设备自动下载原文件播放，不用补传；同步走多条线路分散分片、某条线路满或失败自动换线、已传分片断点续传不整包重来，失败自动重试并明说状态，旧条目无原文件时明说封面已压缩）。图片类卡片封面带绿色「图片」徽章，小按钮行可点「成图」全屏看图（反推图片同步条目同样显示，来源 lkm800/video-prompt、作者@lkm800/video-prompt）。</p>
 <p class="intro2" style="font-size:14px"><b>语录文案</b>：今日上新/语录库/复制记录分段在上，搜索框在分段按钮下面，今日一句大卡与列表语录正文居中显示，今日一句大卡可保存图片，随机/复制一排，下方紧凑列表带复制次数；语录所有按钮排（分段、随机/复制、同步语录/复制分享网址、每条复制行、添加文案）全部一整排完整显示，不换行不重叠不溢出，文字在框内居中；可同步仓库最新语录、复制分享网址、添加自己的文案。</p>
-<p class="intro2" style="font-size:14px"><b>技能入口</b>：长视频拼接、火柴人故事、电影级视频、热舞导演、电影写真五技能，填好复制指令发聊天就开工。</p>
+<p class="intro2" style="font-size:14px"><b>技能入口</b>：长视频拼接、火柴人故事（25种风格，含B11心理博弈、B12视差动画、B13冷面讲史、B14逐日生存、B15绘本经济学）、电影级视频、热舞导演、电影写真五技能，填好复制指令发聊天就开工。</p>
 <p class="intro2" style="font-size:14px"><b>图片处理</b>：AI智能画质修复、扩图、AI改图、涂抹修复、裁剪、调整、美颜、滤镜、抠图换背景、拼图、加文字贴纸、边框、马赛克、证件照、老照片修复、压缩转格式、批量处理十七个板块，各自独立选图互不干扰；APP 里是离线模型本地处理，网页版是轻量画布处理。</p>
 <p class="intro2" style="font-size:14px"><b>同步更新内容</b>：顶部按钮，点一下同步到最新内容，保留当前页签和已填内容。</p>
 <p class="intro2" style="font-size:14px"><b>保活不掉后台</b>（APP）：通知栏常驻保活，切到别的软件再切回不掉、回到原位置。</p>
@@ -453,8 +453,12 @@ window.zmApiToggle=function(k,el){var d=document.getElementById('zmApiDetail');v
 <style>.upd-day{border:1px solid #e3c87e;border-radius:12px;background:#fffdf8;margin:8px 0;overflow:hidden}.upd-head{width:100%;display:flex;align-items:center;gap:8px;padding:11px 12px;font-size:15px;font-weight:700;color:#6b4d1f;background:#f7e8c3;border:none;border-radius:0;text-align:left;min-height:44px}.upd-head .upd-cnt{font-size:12px;font-weight:400;color:#8a5a10;background:#fffdf4;border:1px solid #d9b96a;border-radius:99px;padding:2px 9px}.upd-head .upd-arrow{margin-left:auto;color:#9a6414;font-size:15px}.upd-day ul{margin:0;padding:8px 14px 10px 30px}.upd-day li{font-size:14px;line-height:1.65;color:#6b4d1f;margin:6px 0}</style>
 <div class="card" id="updHistory"><div class="secttl">最近更新</div>
 <p class="muted" style="margin:4px 2px 6px">按日期分组，最新在前；点日期可折叠/展开，默认只展开最新一天。</p>
-<div class="upd-day"><button type="button" class="upd-head" aria-expanded="true" aria-label="2026-12-30 更新，共 18 条，收起" onclick="updToggle(this)">2026-12-30<span class="upd-cnt">共 18 条</span><span class="upd-arrow" aria-hidden="true">▾</span></button>
+<div class="upd-day"><button type="button" class="upd-head" aria-expanded="true" aria-label="2026-12-31 更新，共 1 条，收起" onclick="updToggle(this)">2026-12-31<span class="upd-cnt">共 1 条</span><span class="upd-arrow" aria-hidden="true">▾</span></button>
 <ul>
+<li>提示词库更新到396条、火柴人新增五种风格：提示词库新增12条视频提示词共396条；技能入口火柴人故事新增B11心理博弈、B12视差动画、B13冷面讲史、B14逐日生存、B15绘本经济学五种风格，风格共25种，空间版、公版、软件版三版同步，直接推送不用打包，软件点「同步更新内容」拉新版即可。</li>
+</ul></div>
+<div class="upd-day"><button type="button" class="upd-head" aria-expanded="false" aria-label="2026-12-30 更新，共 18 条，展开" onclick="updToggle(this)">2026-12-30<span class="upd-cnt">共 18 条</span><span class="upd-arrow" aria-hidden="true">▸</span></button>
+<ul class="hide">
 <li>语录文案添加/编辑字数不限：语录页添加文案、管理中心添加与编辑语录都不限字数，长文案完整换行显示、完整复制，保存与同步不截断，保存图片按长文案自动加高完整显示；公版与软件版同步，直接推送不用打包，软件点「同步更新内容」拉新版即可。</li>
 <li>公开提示词三方实时互通自动补传与页面自动更新：软件/公版打开、每15秒、回到前台、联网恢复、进提示词库时自动对账，本机有而云端没有的公开提示词不用点同步、不用确认就自动补传到空间/公版/软件三方一致；单条太大的提示词单独隔离保留待同步并明说状态，不再挡住其余条目同步。页面有新版时每60秒自动检查并刷新到最新版，不用手动点「同步更新内容」。</li>
 <li>添加向下拉刷新：空间版、公版、软件版三版同款，在页面最顶部向下拉、松开就刷新当前板块数据同步，顶部有下拉/松开/正在刷新提示；横滑、输入、全屏看图时不误触，刷新不整页重载、不丢当前板块和已填内容，软件点「同步更新内容」拉新版即可，不用打包。</li>
@@ -542,7 +546,7 @@ window.zmApiToggle=function(k,el){var d=document.getElementById('zmApiDetail');v
 <div id="pModal" class="pmodal hide" onclick="if(event.target===this)closeFull()"><div class="box"><div class="pm-head"><b id="pmTitle"></b><button type="button" id="pmCloseTop" onclick="closeFull()" aria-label="关闭详情">✕ 关闭</button></div><p class="muted" id="pmMeta"></p><div id="pmBadges" style="display:flex;flex-wrap:wrap;gap:5px;margin:2px 0 8px"></div><div id="pmMedia"></div><div class="row" id="pmLangRow" style="margin:4px 0 8px"><button class="on" id="pmLangZh" type="button">中文版</button><button id="pmLangEn" type="button">英文版</button></div><textarea id="pmText" readonly></textarea><div class="row"><button class="on" id="pmCopy">复制提示词</button><button id="pmCopyEn">复制英文版</button><button onclick="closeFull()">关闭</button></div></div></div>
 <div id="fViewer" class="fviewer hide"><b id="fvTitle" style="color:#fff"></b><img id="fvImg"><div class="row"><button onclick="fvStep(-1)">上一帧</button><button class="on" onclick="saveFrame(fvIdx)">保存图片</button><button onclick="fvStep(1)">下一帧</button><button onclick="closeViewer()">关闭</button></div></div>
 <div class="toast" id="toast"></div>
-<script src="prompts-data.js?v=20261228b"></script><script>if(!window.PROMPTS_DATA||window.PROMPTS_DATA.length<384)document.write('<script src="https://cdn.jsdelivr.net/gh/lkm800/video-prompt@main/prompts-data.js"><\/script>')</script><script>
+<script src="prompts-data.js?v=20261231a"></script><script>if(!window.PROMPTS_DATA||window.PROMPTS_DATA.length<396)document.write('<script src="https://cdn.jsdelivr.net/gh/lkm800/video-prompt@main/prompts-data.js"><\/script>')</script><script>
 const PROMPTS=window.PROMPTS_DATA||[];window.PROMPTS=PROMPTS;const QUOTES_FALLBACK=["生来未逢好时，爱时未遇对人，所到之处，皆是命运的安排，关于你的风景都成了我的曾经。", "就算错过了落日余晖，也还会遇见满天星辰，人生从来不会因为一回遗憾，就再也看不到好的风景。", "学着与不完美和解，接纳一切事与愿违，再继续向前走去。", "这个世界，从来都不缺少清醒的人，真正缺的，是能够温柔接住眼泪的人。", "装作安然无恙，内心却早已伤痕累累，有些苦楚，只能独自咽下，有些疲惫，只能独自扛着。", "并不是所有委屈都可以诉说，并不是所有心事都有人能理解，成年人的世界，从来都是默默自愈。", "人人都有难以言说的苦衷，事事都是身不由己，不说出口，不代表心里不痛，沉默，是成年人最后留给自己的体面。", "这一路走来，风里来雨里去，低头默默赶路，抬头仰望星空。不说心中的酸楚，不问世间冷暖，只愿心里有光，脚下有路。", "许多事看透了，许多事也看淡了，想说的话慢慢变少，藏在心里的却越来越多。", "有人懂我，是一种幸运；无人理解，也能从容地独自前行。", "不必埋怨世界太过现实，只怪曾经的自己太过天真。学会收好真心，让善良带上锋芒，世界反而会对你多一分尊重。", "很多时候，一句“我忘了”，其实是不想再提起；一句“算了吧”，看似是放下了，心里却仍有不甘。", "嘴上说记不清了，心里是不愿再翻旧账；嘴上说就这样吧，骨子里是低头却没放下。", "有些人走进你的生命，未必是为了陪你走到最后，而是为了让你成为如今这个更勇敢、更成熟的自己，继续走向更远的地方。", "人生没有撤回键，说出口的话、走过的弯路、爱过的人，都化作岁月里抹不去的印记。", "生活中，别人的话听听就好，不妄加评论，也不随意过问、介入。待人真诚是好事，但也要懂得分寸，别让自己陷入尴尬，也别让别人为难。", "每一站都有独特的风景，每一段路都有属于自己的成长。心怀期许，去看值得看的风景，也耐心等待值得等待的人。", "人生本就是为了取悦自己，不必被他人的眼光束缚。与其费尽心思讨好世界，不如好好善待自己一次。", "情绪珍贵，多靠近那些能让自己开心的人；时间宝贵，要留给真正懂你的人。", "人生没有重来，只有后来。可走到后来才明白，很多事情早已无法回头。最遗憾的是，当你终于看透生活、真正活明白时，岁月却早已带走了青春。", "生活未必每天都有新鲜感，安稳才最难得。那些没有太多情绪起伏、平静如常的日子，其实就已经很幸福了。", "生活忙忙碌碌，谁都会有疲惫的时候，只是每个人的宣泄方式不同，有的人选择沉默，懒得诉说。", "岁月不同，取舍各异。人生自有万般滋味，不必强求，随心就好。", "前路未必有答案，日子却要继续。纵然心里满是迷茫，也只能一边摸索，一边认真生活。"];const QUOTES0=(window.QUOTES_DATA&&window.QUOTES_DATA.length)?window.QUOTES_DATA:QUOTES_FALLBACK;
 const $=id=>document.getElementById(id);
 /* 示范自动收录(2026-12-28用户定「所有版本自动收录」;2026-12-30用户定重复规则):抖音专区反推结果所有版本(正常/酒窝、在线/离线)自动收录为示范,本机存 douyin_examples_v1;≥98%相似重复只保留最新一条,旧的删除(新条替换旧条,总数不增加);自动删「无水印及多余文字」及变体;计数=基础收录27条(reverse-examples.json)+本机自动收录条数(与基础/仓库同组的新条替代旧条不重复计数),随收录动态更新,不写死总数。HTML里的27仅首屏兜底 */
@@ -1847,6 +1851,8 @@ var _si=document.getElementById('skillIntro');if(_si&&window.zmFoldLine)zmFoldLi
 $('skillGrid').innerHTML=skills.map(function(k,i){return '<button type="button" class="skillcard'+(i===0?' on':'')+'" data-sk="'+k[3]+'"><span class="sktitle"><b>'+k[0]+'</b><em>'+k[2]+'</em></span><small>'+k[1]+'</small><span class="upd" data-upd="'+i+'">更新</span></button>'}).join('');
 var SK_ASPECTS=[['9:16','9:16 竖屏'],['16:9','16:9 横屏'],['1:1','1:1 方形'],['3:4','3:4 竖版'],['4:3','4:3 横版']];
 var SK_BOANH={A:['都市夜','霓虹雨伞 · 雨窗车内 · 天台夜景 · 空地铁 · 深夜面摊 · 黑马湿街 · 电话亭 · 红蓝楼梯'],B:['复古1930-50','亚麻西装阳台 · 旧书店 · 复古自行车 · 黑奥黛 · 火车窗 · 白马铁门 · 钢琴 · 屋檐雨'],C:['史诗','云海山脊 · 骑马浅水 · 将军铠甲 · 王子金袍 · 草原骑手 · 洞口光束 · 风暴海黑马 · 雪山'],D:['浪漫','向日葵 · 雨窗咖啡 · 海崖风 · 樱花 · 马额夕阳 · 雪夜灯串 · 薰衣草白马 · 晨光窗边'],E:['总裁','高层玻璃办公室 · 皮椅 · 豪车车库 · 私人机场 · 金色电梯 · 马厩名马 · 会议桌 · 晚宴']};
+var SK_STICK_STYLES=[['A1','A1 经典黑白'],['A2','A2 现代潮酷'],['A3','A3 史前洞穴'],['A4','A4 治愈故事'],['A5','A5 历史卡通'],['A6','A6 琥珀黑色'],['A7','A7 1930橡皮管'],['A8','A8 吉卜力水粉'],['A9','A9 体素沙盒'],['A10','A10 纸片定格'],['B1','B1 极简线条'],['B2','B2 彩色手绘'],['B3','B3 复古CRT电视'],['B4','B4 生存惊悚'],['B5','B5 头像讲解'],['B6','B6 动态梗图故事'],['B7','B7 像素剧场'],['B8','B8 希腊神话'],['B9','B9 逐笔白板'],['B10','B10 生活切片'],['B11','B11 心理博弈'],['B12','B12 视差动画'],['B13','B13 冷面讲史'],['B14','B14 逐日生存'],['B15','B15 绘本经济学']];
+var SK_STICK_STYLE_DESC={A1:'黑白线条经典款，知识与心理题材都稳。',A2:'现代潮酷画风，节奏感强的故事。',A3:'洞穴壁画感，适合反转与寓言故事。',A4:'柔和治愈的日常小故事。',A5:'历史题材卡通化，讲史不枯燥。',A6:'琥珀色黑色电影感，悬疑氛围拉满。',A7:'1930 年代橡皮管动画复古风。',A8:'水粉手绘质感，治愈日常。',A9:'体素方块沙盒世界感。',A10:'纸片定格动画的手工感。',B1:'极简线条代码动画，讲解清晰。',B2:'彩色手绘感，活泼好懂。',B3:'老电视 CRT 画面质感。',B4:'生存惊悚氛围，紧张感强。',B5:'头像出镜讲解，适合知识号。',B6:'9:16 竖屏动态梗图，适合反转故事。',B7:'像素小剧场，游戏感叙事。',B8:'希腊神话风，讲神话传说。',B9:'白板逐笔手绘讲解。',B10:'生活片段切片，日常共鸣。',B11:'电影感光影与特写，揭示每个角色想隐藏的心思。',B12:'镜头穿过手绘分层场景，带观众一起移动。',B13:'一本正经的旁白，让历史荒诞的一面自己说话。',B14:'第二人称旁白把你放进生存挑战，你能撑几天。',B15:'日常交易像动画绘本一样展开，讲清生意怎么赚钱。'};
 var SK_FLOWS=[
  [['排分镜','先定人物、场景、画风、节奏，分镜表给你确认'],['分段生成','约10秒一段接续生成，人物描述逐字固定'],['抽帧检查','每段抽帧查偏差，有问题只修那一段'],['拼接成片','各段拼成整片，核对总时长后交付']],
  [['拆场景','按梗概拆分镜和旁白文案'],['生成画面','逐场景生成火柴人画面'],['配音配乐','配旁白、加BGM'],['剪成片','剪辑成整片交付']],
@@ -1861,11 +1867,11 @@ var SK_NOTES=[
  '发送时记得附本人照片，只用本人或已同意成年人的照片。先试脸确认再做整套，发布记得标「AI生成」。'];
 var skState={cur:0,
  long:{theme:'',durationSec:30,aspect:'9:16',character:'',scene:'',style:'',rhythm:'',withReference:false},
- stick:{theme:'',kind:'故事号',durationSec:60,aspect:'9:16',voice:'女声',bgm:'治愈'},
+ stick:{theme:'',kind:'故事号',style:'A1',durationSec:60,aspect:'9:16',voice:'女声',bgm:'治愈'},
  cine:{theme:'',kind:'人物',durationSec:0,aspect:'9:16',mood:'',withReference:false},
  dance:{theme:'',style:'女团风',bpm:126,outfit:'',scene:''},
  boanh:{setKey:'A',count:'trial'}};
-try{var _skSaved=JSON.parse(localStorage.getItem('skill_form_v1')||'null');if(_skSaved&&_skSaved.long)skState=_skSaved}catch(e){}
+try{var _skSaved=JSON.parse(localStorage.getItem('skill_form_v1')||'null');if(_skSaved&&_skSaved.long){skState=_skSaved;if(skState.stick&&!skState.stick.style)skState.stick.style='A1'}}catch(e){}
 function skSaveForm(){try{localStorage.setItem('skill_form_v1',JSON.stringify(skState))}catch(e){}}
 function skEsc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function skCommand(){
@@ -1880,7 +1886,8 @@ function skCommand(){
   p.push('先排分镜给我确认，再分段生成、抽帧检查，最后拼接成片');
   return p.join('。')+'。';}
  if(skState.cur===1){f=skState.stick;
-  return '用stickman-video-director做个火柴人故事视频，故事梗概是'+(f.theme.trim()||'…')+'。类型：'+f.kind+'；时长约'+f.durationSec+'秒；画幅'+f.aspect+'；旁白：'+f.voice+'；BGM：'+f.bgm+'。你自己拆场景、生成画面、配旁白加BGM，最后剪成片。';}
+  var _sty=SK_STICK_STYLES.filter(function(o){return o[0]===f.style})[0];
+  return '用stickman-video-director做个火柴人故事视频，故事梗概是'+(f.theme.trim()||'…')+'。类型：'+f.kind+(_sty?'；风格：'+_sty[1]:'')+'；时长约'+f.durationSec+'秒；画幅'+f.aspect+'；旁白：'+f.voice+'；BGM：'+f.bgm+'。你自己拆场景、生成画面、配旁白加BGM，最后剪成片。';}
  if(skState.cur===2){f=skState.cine;var d2=['类型：'+f.kind,f.durationSec>0?'时长'+f.durationSec+'秒':'时长你定，按情绪决定','画幅'+f.aspect];
   if(f.mood.trim())d2.push('氛围：'+f.mood.trim());
   var p2=['用cinematic-video-master做个电影级视频，创意是'+(f.theme.trim()||'…'),d2.join('；')];
@@ -1933,6 +1940,8 @@ function renderSkillForm(){
  }else if(skState.cur===1){f=skState.stick;
   h+='<div class="skfield"><label class="sklabel" for="stick-theme">故事梗概 <span class="req">必填</span></label><textarea class="skinput" id="stick-theme" data-skfield="stick-theme" rows="3" placeholder="比如：小明每天给楼下流浪猫留饭，一天猫叼来一张彩票，中了大奖">'+skEsc(f.theme)+'</textarea></div>';
   h+=skChips('类型',['故事号','知识号','搞笑日常','情感故事'].map(function(v){return[v,v]}),f.kind,'stick.kind');
+  h+=skChips('风格（共25个）',SK_STICK_STYLES,f.style||'A1','stick.style');
+  if(SK_STICK_STYLE_DESC[f.style||'A1'])h+='<p class="skfixed" style="color:#6f5f3e">'+skEsc(SK_STICK_STYLE_DESC[f.style||'A1'])+'</p>';
   h+=skChips('时长',[[30,'约30秒'],[60,'约60秒'],[90,'约90秒']],f.durationSec,'stick.durationSec');
   h+=skChips('旁白',[['女声','女声'],['男声','男声']],f.voice,'stick.voice');
   h+=skChips('BGM',['治愈','欢快','悬疑','燃','伤感'].map(function(v){return[v,v]}),f.bgm,'stick.bgm');
@@ -5810,7 +5819,7 @@ window.__zmZeroOnline={editCount:EDIT.length,expandCount:10};
    页面每60秒+回到前台+联网恢复查version.json(相对+公版绝对地址,cache no-store),发现新构建先保存当前状态再自动刷新到最新版,不用手动点同步更新;
    同一build只刷一次(sessionStorage记已尝试,防刷新循环),查不到不刷。软件WebView(loadDataWithBaseURL)里走AndroidBridge.syncUpdate原生拉远程最新页并更新缓存,
    不靠location.reload;公版浏览器同源刷新保本机数据,file://才跳公版绝对地址。 */
-window.__PAGE_BUILD='514b5146d418b5dc';
+window.__PAGE_BUILD='df60ac2009de9b4b';
 (function(){
  var checking=false;
  function saveState(){
@@ -6188,7 +6197,7 @@ var TABS=[['home','总览'],['templates','反推模板'],['history','反推历�
 var ADM_META={
  home:['总览','◆','全部数据一眼看清'],templates:['反推','▤','正常/酒窝固定模板与自定义反推词'],
  history:['反推','↺','三区历史查看复制删除'],prompts:['内容','✎','公开提示词增删改与删除标记'],
- library:['内容','▦','384条库统计收藏与四仓库'],quotes:['内容','❝','语录增删改复制记录分享版'],
+ library:['内容','▦','396条库统计收藏与四仓库'],quotes:['内容','❝','语录增删改复制记录分享版'],
  examples:['内容','★','抖音/图片示范池增删同步'],skills:['板块','✦','五技能更新调用与需求提交'],
  image:['板块','▣','十七板块接口模型与偏好'],about:['板块','ⓘ','作者链接介绍更新与统计'],
  feedback:['运营','✉','访客留言查看删除'],visits:['运营','◎','访问时间IP归属地设备'],
