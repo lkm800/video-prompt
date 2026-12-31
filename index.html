@@ -5850,7 +5850,7 @@ window.__zmZeroOnline={editCount:EDIT.length,expandCount:10};
    页面每60秒+回到前台+联网恢复查version.json(相对+公版绝对地址,cache no-store),发现新构建先保存当前状态再自动刷新到最新版,不用手动点同步更新;
    同一build只刷一次(sessionStorage记已尝试,防刷新循环),查不到不刷。软件WebView(loadDataWithBaseURL)里走AndroidBridge.syncUpdate原生拉远程最新页并更新缓存,
    不靠location.reload;公版浏览器同源刷新保本机数据,file://才跳公版绝对地址。 */
-window.__PAGE_BUILD='ab255cd8b0ff72a7';
+window.__PAGE_BUILD='83b2c22f2f2f73e3';
 (function(){
  var checking=false;
  function saveState(){
@@ -7913,10 +7913,10 @@ function svgFor(v){
  var flowers='';for(i=0;i<16;i++){x=8+r()*78;y=232+r()*52;flowers+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(1.6+r()*2.4).toFixed(1)+'" fill="#ddd6fe" opacity=".85"/><path d="M'+x.toFixed(1)+' 300 Q '+(x+6).toFixed(1)+' '+(y+22).toFixed(1)+' '+x.toFixed(1)+' '+y.toFixed(1)+'" stroke="#818cf8" fill="none" opacity=".55"/>'}
  var no=('00'+(v%100)).slice(-2);
  return '<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
- +'<defs><linearGradient id="qg'+v+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl('+hue+',78%,16%)"/><stop offset=".55" stop-color="hsl('+hue2+',82%,20%)"/><stop offset="1" stop-color="hsl('+(hue+18)+',76%,30%)"/></linearGradient>'
- +'<radialGradient id="qn'+v+'" cx=".78" cy=".18" r=".75"><stop offset="0" stop-color="#a78bfa" stop-opacity=".55"/><stop offset=".55" stop-color="#6366f1" stop-opacity=".22"/><stop offset="1" stop-color="#6366f1" stop-opacity="0"/></radialGradient></defs>'
+ +'<defs><linearGradient id="qg'+v+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl('+hue+',72%,8%)"/><stop offset=".55" stop-color="hsl('+hue2+',78%,11%)"/><stop offset="1" stop-color="hsl('+(hue+18)+',70%,18%)"/></linearGradient>'
+ +'<radialGradient id="qn'+v+'" cx=".78" cy=".18" r=".75"><stop offset="0" stop-color="#7c6cf0" stop-opacity=".34"/><stop offset=".55" stop-color="#6366f1" stop-opacity=".22"/><stop offset="1" stop-color="#6366f1" stop-opacity="0"/></radialGradient></defs>'
  +'<rect width="400" height="300" fill="url(#qg'+v+')"/><rect width="400" height="300" fill="url(#qn'+v+')"/>'
- +'<ellipse cx="'+(300+(v%60))+'" cy="62" rx="130" ry="42" fill="#7c3aed" opacity=".20"/><ellipse cx="70" cy="250" rx="150" ry="52" fill="#2563eb" opacity=".18"/>'
+ +'<ellipse cx="'+(300+(v%60))+'" cy="62" rx="130" ry="42" fill="#4c2a9e" opacity=".16"/><ellipse cx="70" cy="250" rx="150" ry="52" fill="#1d3fae" opacity=".14"/>'
  +stars
  +'<path d="M'+mx+' '+my+' a20 20 0 1 0 14 34 a16 16 0 1 1 -14 -34Z" fill="#fde68a" opacity=".92"/>'
  +'<text x="372" y="30" text-anchor="middle" fill="#c4b5fd" font-size="10" letter-spacing="1">No.</text><text x="372" y="50" text-anchor="middle" fill="#e9d5ff" font-size="19">'+no+'</text>'
@@ -7933,7 +7933,7 @@ function svgFor(v){
  +'<rect x="3" y="3" width="394" height="294" rx="22" fill="none" stroke="#a78bfa" stroke-opacity=".55"/></svg>';
 }
 function paint(el,text){if(!el||!text)return;var v=variant(text);if(el.dataset.bg1000==String(v)&&el.querySelector(':scope > .qbg svg'))return;el.dataset.bg1000=v;
- el.style.background='linear-gradient(145deg,#12165c,#1e1b6e)';
+ el.style.background='linear-gradient(145deg,#070a33,#120e4a)';
  var bg=el.querySelector(':scope > .qbg');if(!bg){bg=document.createElement('span');bg.className='qbg';el.insertBefore(bg,el.firstChild)}
  bg.innerHTML=svgFor(v);}
 function decorate(){
@@ -8120,4 +8120,80 @@ setInterval(function(){if(!document.querySelector('.zm-title-ver'))run()},2000);
 @keyframes zmNameFlow{0%{background-position:0% 50%}100%{background-position:220% 50%}}
 body.zm-page-hidden .zm-hero-title,body.zm-page-hidden .zm-hero-title em{animation-play-state:paused!important}
 @media(prefers-reduced-motion:reduce){.zm-hero-title,.zm-hero-title em{animation:none!important}}
+</style><style id="zm-ring-icon-style">/* 图标放进宇宙环替换球,动态炫酷不转圈 */
+.zm-title-ico{display:none!important}
+.zm-orbit .ring{border-style:solid!important}
+.zm-orbit .core{width:58px!important;height:58px!important;overflow:visible!important;background:none!important;box-shadow:none!important;animation:zmRingIconFloat 3.4s ease-in-out infinite!important}
+.zm-orbit .core::before,.zm-orbit .core::after{display:none!important}
+.zm-ring-ico{position:relative;width:58px;height:58px;border-radius:16px;overflow:hidden;box-shadow:0 0 24px rgba(167,139,250,.95),0 0 52px rgba(99,102,241,.75),inset 0 0 0 1px rgba(196,181,253,.8)}
+.zm-ring-ico img{width:100%;height:100%;object-fit:cover;display:block;animation:zmRingIconZoom 4.5s ease-in-out infinite}
+.zm-ring-ico::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.55) 48%,transparent 62%);transform:translateX(-120%);animation:zmRingIconShine 3.4s ease-in-out infinite}
+@keyframes zmRingIconFloat{0%,100%{transform:translate(-50%,-50%) translateY(0) rotate(-3deg) scale(1)}50%{transform:translate(-50%,-50%) translateY(-7px) rotate(3deg) scale(1.07)}}
+@keyframes zmRingIconZoom{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@keyframes zmRingIconShine{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+body.zm-page-hidden .zm-orbit .core,body.zm-page-hidden .zm-ring-ico img,body.zm-page-hidden .zm-ring-ico::after{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.zm-orbit .core,.zm-ring-ico img,.zm-ring-ico::after{animation:none!important}}
+</style>
+<script id="zm-ring-icon">(function(){
+function run(){var core=document.querySelector('.zm-orbit .core');if(!core||core.querySelector('.zm-ring-ico'))return;
+ var about=document.getElementById('zmAboutIcon');var src=about?about.src:'';
+ var box=document.createElement('div');box.className='zm-ring-ico';
+ box.innerHTML=src?'<img alt="奶盖AI工坊图标">':'<div style="width:100%;height:100%;background:radial-gradient(circle at 38% 32%,#fff,#93c5fd 35%,#7c3aed 72%,#312e81)"></div>';
+ if(src)box.querySelector('img').src=src;
+ core.appendChild(box);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+setInterval(run,1200);
+})();
+</script><style id="zm-ring-planets-style">/* 宇宙环每根线一个星球跟着线转圈跑一圈 */
+.zm-orbit .dot{display:none!important}
+.zm-planet{position:absolute;left:0;top:0;border-radius:50%;pointer-events:none;z-index:3;will-change:transform}
+.zm-planet.p1{width:15px;height:15px;background:radial-gradient(circle at 35% 30%,#fff,#7dd3fc 38%,#0369a1 78%);box-shadow:0 0 14px #38bdf8,0 0 28px rgba(56,189,248,.8)}
+.zm-planet.p2{width:12px;height:12px;background:radial-gradient(circle at 35% 30%,#fff,#f0abfc 38%,#a21caf 78%);box-shadow:0 0 13px #e879f9,0 0 26px rgba(217,70,239,.8)}
+.zm-planet.p3{width:10px;height:10px;background:radial-gradient(circle at 35% 30%,#fff,#a7f3d0 38%,#047857 78%);box-shadow:0 0 12px #34d399,0 0 24px rgba(16,185,129,.8)}
+</style>
+<script id="zm-ring-planets">(function(){
+var planets=null,raf=0;
+function ensure(){var o=document.querySelector('.zm-orbit');if(!o)return null;
+ if(!planets){planets=[['p1',0.44,32,9000,0],['p2',0.34,24,6500,2.2],['p3',0.23,17,4500,4.1]].map(function(c){
+  var el=document.createElement('div');el.className='zm-planet '+c[0];o.appendChild(el);
+  return {el:el,rx:c[1],ry:c[2],dur:c[3],phase:c[4]};});}
+ return o;}
+function frame(now){var o=ensure();if(o&&!document.hidden){
+  var w=o.clientWidth,h=o.clientHeight,cx=w/2,cy=h/2,tilt=-14*Math.PI/180,cos=Math.cos(tilt),sin=Math.sin(tilt);
+  planets.forEach(function(pl){var a=pl.phase+(now/pl.dur)*Math.PI*2;
+   var ex=Math.cos(a)*w*pl.rx,ey=Math.sin(a)*pl.ry;
+   var x=cx+ex*cos-ey*sin,y=cy+ex*sin+ey*cos;
+   var depth=(Math.sin(a)+1)/2,scale=0.72+depth*0.5;
+   pl.el.style.transform='translate('+(x-pl.el.offsetWidth/2)+'px,'+(y-pl.el.offsetHeight/2)+'px) scale('+scale+')';
+   pl.el.style.zIndex=depth>0.5?4:1;pl.el.style.opacity=0.65+depth*0.35;});}
+ raf=requestAnimationFrame(frame);}
+if(!window.matchMedia||!matchMedia('(prefers-reduced-motion: reduce)').matches)raf=requestAnimationFrame(frame);
+})();
+</script><style id="zm-home-dynamic-tech">/* 首页卡片重新设计动态科技感炫酷,整版动态 */
+body{background:radial-gradient(900px 520px at 50% -80px,rgba(124,58,237,.42),transparent 62%),radial-gradient(700px 460px at 92% 38%,rgba(37,99,235,.28),transparent 60%),radial-gradient(640px 420px at 4% 72%,rgba(217,70,239,.16),transparent 60%),#050824!important}
+body::before{content:"";position:fixed;inset:-40px;pointer-events:none;z-index:0;opacity:.75;background-image:radial-gradient(1.6px 1.6px at 18px 28px,#fff,transparent),radial-gradient(1.2px 1.2px at 92px 74px,#c4b5fd,transparent),radial-gradient(1.8px 1.8px at 168px 36px,#7dd3fc,transparent),radial-gradient(1.1px 1.1px at 236px 108px,#fff,transparent),radial-gradient(1.5px 1.5px at 318px 58px,#f0abfc,transparent),radial-gradient(1.2px 1.2px at 392px 132px,#fff,transparent);background-size:430px 190px;animation:zmStarsDrift 26s linear infinite,zmStarsTwinkle 3.6s ease-in-out infinite}
+@keyframes zmStarsDrift{to{transform:translate3d(-70px,34px,0)}}
+@keyframes zmStarsTwinkle{0%,100%{opacity:.5}50%{opacity:.95}}
+.wrap{position:relative;z-index:1}
+.zm-navcards{gap:12px!important}
+.zm-navcard{isolation:isolate;border-radius:20px!important;padding:18px 15px 16px 17px!important;background:linear-gradient(150deg,rgba(28,32,92,.96),rgba(7,10,42,.97) 58%,rgba(20,14,64,.97))!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--zc) 55%,transparent),0 10px 28px rgba(2,6,32,.55),0 0 22px color-mix(in srgb,var(--zc) 32%,transparent)!important;animation:zmCardFloat 4.8s ease-in-out infinite;will-change:transform}
+.zm-navcard:nth-child(2n){animation-delay:-1.6s}.zm-navcard:nth-child(3n){animation-delay:-3.1s}.zm-navcard:nth-child(4n){animation-delay:-.8s}
+.zm-navcard::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(190px 110px at 88% -10%,color-mix(in srgb,var(--zc) 48%,transparent),transparent 66%),linear-gradient(120deg,transparent 30%,rgba(255,255,255,.16) 48%,transparent 62%);background-size:100% 100%,260% 100%;animation:zmCardShine 4.6s ease-in-out infinite}
+.zm-navcard:nth-child(2n)::before{animation-delay:-1.8s}.zm-navcard:nth-child(3n)::before{animation-delay:-3.4s}
+.zm-navcard::after{content:"";position:absolute;right:13px;bottom:11px;width:34px;height:34px;border-radius:50%;border:1.5px dashed color-mix(in srgb,var(--zc) 82%,#fff);opacity:.75;animation:zmCardRing 7s linear infinite}
+.zm-navcard .num{border-radius:0 0 15px 0!important;box-shadow:0 0 16px color-mix(in srgb,var(--zc) 75%,transparent);animation:zmNumPulse 2.8s ease-in-out infinite}
+.zm-navcard .nt{font-size:20px!important;text-shadow:0 0 14px color-mix(in srgb,var(--zc) 72%,transparent)}
+.zm-navcard .ns{line-height:1.5}
+.zm-navcard:active{transform:scale(.97)!important}
+@keyframes zmCardFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes zmCardShine{0%,55%{background-position:0 0,130% 0}88%,100%{background-position:0 0,-130% 0}}
+@keyframes zmCardRing{to{transform:rotate(360deg)}}
+@keyframes zmNumPulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.35)}}
+.zm-hero-tag{animation:zmTagGlow 3s ease-in-out infinite}
+.zm-hero-pills span{animation:zmPillGlow 3.6s ease-in-out infinite}
+.zm-hero-pills span:nth-child(2){animation-delay:-1.8s}
+@keyframes zmTagGlow{0%,100%{box-shadow:0 0 18px rgba(139,92,246,.65)}50%{box-shadow:0 0 34px rgba(167,139,250,.98)}}
+@keyframes zmPillGlow{0%,100%{box-shadow:0 0 10px rgba(99,102,241,.35)}50%{box-shadow:0 0 22px rgba(99,102,241,.8)}}
+body.zm-page-hidden .zm-navcard,body.zm-page-hidden .zm-navcard::before,body.zm-page-hidden .zm-navcard::after,body.zm-page-hidden .zm-hero-tag,body.zm-page-hidden .zm-hero-pills span,body.zm-page-hidden::before{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.zm-navcard,.zm-navcard::before,.zm-navcard::after,.zm-navcard .num,.zm-hero-tag,.zm-hero-pills span,body::before{animation:none!important}}
 </style></body></html>
