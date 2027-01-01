@@ -513,7 +513,7 @@ window.zmApiToggle=function(k,el){var d=document.getElementById('zmApiDetail');v
 <div class="card" id="updHistory"><div class="secttl">最近更新</div>
 <p class="muted" style="margin:4px 2px 6px">按日期分组，最新在前；点日期可折叠/展开，默认只展开最新一天。</p>
 <div class="upd-day"><button type="button" class="upd-head" aria-expanded="true" onclick="updToggle(this)">2027-01-01<span class="upd-cnt">共 5 条</span></button><ul>
-<li>数据中心接口加入：管理中心「数据同步」新增各板块接口加入按钮，反推、AI改图、扩图、画质修复、涂抹修复、美颜、语录改写每个板块都有「加入在线接口」「加入离线模型」，还有全部板块一键正式加入，每次20个左右；点了扫描真实可用免费接口和本机离线能力并正式加入，不用确认，加入后同步其他版本设备、总数和接口详情马上更新，以后 Muse 用不了也能自己手动加。</li>
+<li>数据中心接口加入：管理中心「数据同步」新增各板块接口加入按钮，反推、AI改图、扩图、画质修复、涂抹修复、美颜、语录改写每个板块都有「加入在线接口」「加入离线模型」，还有全部板块一键正式加入，每次20个左右；点了扫描真实可用免费接口和本机离线能力并正式加入，不用确认，加入后同步其他版本设备、总数和接口详情马上更新，以后 Muse 用不了也能自己手动加；每次加入在按钮下面留记录（时间、板块、在线/离线加入数、名称、加入后总数），接口和记录走自动同步线路镜像到其他版本；管理中心数字框颜色统一深蓝紫UI。</li>
 <li>管理中心新增「数据同步」板块：点「自动增加100条自动同步线路」直接增加100条，不弹确认框、不用去任何地方确认，以后 Muse 用不了也能在管理端自己加；新线路自动同步到公版、软件版和其他设备并真正参与镜像与失败切换。</li>
  <li>语录底图与同步线路：公版与软件版语录文案卡通底图背景全部删掉，底色改用UI深蓝紫自然协调，保存图片同UI底色；语录文案空间版、公版、软件版三处打通同步到仓库显示一致，自动同步线路用到所有板块，1000条不重复自动同步线路（34个实测仓库镜像入口×20个仓库文件680条，加云端20个线路池×16个板块数据320条，失败8秒自动切下一条），部署后自动同步不用确认。</li>
 <li>语录添加文案照空间版：公版与软件版语录页添加文案改成空间版样式，深蓝卡里添加一句文案、文案内容大输入框、抖音标题建议与字数提示，新增改写功能，改写方式标题行下本地/在线/离线模型三胶囊按钮一排、点哪个用哪个改，下拉选接口/模型，完整提示与改写后结果框（采用改写/再改一次）照空间版显示交互（本地不联网换说法，在线40个真实接口可选/自动轮换、失败只报错不自动转离线，离线3个真实小模型Qwen2.5-0.5B（中文推荐）、Gemma 3 270M、LFM2-350M可选，真实小模型首次下载约250-470MB缓存后离线），在线总119个、离线总83个，不想用别人的原句点改写换个说法再保存，保存与取消两按钮，字数不限不变。</li>
@@ -6263,7 +6263,7 @@ window.__zmZeroOnline={editCount:EDIT.length,expandCount:10};
    页面每60秒+回到前台+联网恢复查version.json(相对+公版绝对地址,cache no-store),发现新构建先保存当前状态再自动刷新到最新版,不用手动点同步更新;
    同一build只刷一次(sessionStorage记已尝试,防刷新循环),查不到不刷。软件WebView(loadDataWithBaseURL)里走AndroidBridge.syncUpdate原生拉远程最新页并更新缓存,
    不靠location.reload;公版浏览器同源刷新保本机数据,file://才跳公版绝对地址。 */
-window.__PAGE_BUILD='6cf5cf7a326a5031';
+window.__PAGE_BUILD='6e4e88e89f1224ea';
 (function(){
  var checking=false;
  function saveState(){
@@ -6591,14 +6591,14 @@ var css=document.createElement('style');css.textContent=
 '.adm-nav{margin:2px 12px 4px;background:rgba(255,253,248,.82);border:1px solid #171c52;border-radius:18px;padding:9px;box-shadow:0 8px 22px rgba(122,90,28,.13)}'+
 '.adm-nav-group{font-size:10px;color:#8b5cf6;letter-spacing:2px;margin:5px 2px 5px;font-weight:700}'+
 '.adm-nav-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}'+
-'.adm-nav-grid button{background:#12165c;border:1px solid #EFE2C4;border-radius:13px;padding:6px 1px 5px;font-size:11px;color:#6F5B3E;cursor:pointer;line-height:1.25;min-width:0}'+
+'.adm-nav-grid button{background:#171c52;border:1px solid rgba(129,140,248,.55);border-radius:13px;padding:6px 1px 5px;font-size:11px;color:#c7cdf5;cursor:pointer;line-height:1.25;min-width:0}'+
 '.adm-nav-grid button i{display:block;font-style:normal;font-size:15px;color:#8b5cf6;margin-bottom:2px}'+
 '.adm-nav-grid button.on{background:linear-gradient(150deg,#c4b5fd,#8b5cf6);color:#fff;font-weight:700;border-color:transparent;box-shadow:0 6px 15px rgba(154,123,63,.38)}'+
 '.adm-nav-grid button.on i{color:#FFF3D6}'+
 '.adm-body{flex:1;overflow-y:auto;padding:4px 12px calc(22px + env(safe-area-inset-bottom,0px))}'+
 '.adm-card{background:linear-gradient(180deg,#12165c,#FFF9EC);border:1px solid #171c52;border-radius:19px;padding:15px;margin:11px 0;box-shadow:0 8px 22px rgba(122,90,28,.10)}'+
 '.adm-card h3{margin:0 0 9px;font-size:15px;padding-left:10px;border-left:4px solid #8b5cf6;line-height:1.35}'+
-'.adm-muted{color:#8A7A5C;font-size:12px;line-height:1.65}'+
+'.adm-muted{color:#aab3e8;font-size:12px;line-height:1.65}'+
 '.adm-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}'+
 '.adm-item{border-top:1px dashed #171c52;padding:10px 0}.adm-item:first-of-type{border-top:none}'+
 '.adm-item b{font-size:14px}.adm-item p{margin:4px 0;font-size:13px;line-height:1.6;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere}'+
@@ -6606,16 +6606,16 @@ var css=document.createElement('style');css.textContent=
 '.adm-input:focus,.adm-ta:focus,.adm-sel:focus{border-color:#8b5cf6;box-shadow:0 0 0 3px rgba(195,161,95,.20)}'+
 '.adm-ta{min-height:90px;line-height:1.6;resize:vertical}'+
 '.adm-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}'+
-'.adm-stat{background:linear-gradient(160deg,#FBF0D2,#F7E7BE);border:1px solid #EBD9AC;border-radius:15px;padding:11px 6px;text-align:center;font-size:11px;color:#7A6234}'+
+'.adm-stat{background:linear-gradient(160deg,rgba(49,46,129,.92),rgba(23,27,82,.96));border:1px solid rgba(129,140,248,.6);border-radius:15px;padding:11px 6px;text-align:center;font-size:11px;color:#c7cdf5}'+
 '.adm-stat b{font-size:21px;display:block;color:#c4b5fd;line-height:1.25}'+
 '.adm-hero{background:linear-gradient(135deg,#8b5cf6,#8b5cf6 70%);border:none;color:#FFF9EA;box-shadow:0 14px 30px rgba(122,90,28,.35)}'+
 '.adm-hero h3{border-left-color:#FFE9B8;color:#fff}.adm-hero .adm-muted{color:#F7E7BE}'+
 '.adm-hero .adm-stat{background:rgba(255,253,248,.16);border-color:rgba(255,240,205,.45);color:#FFF3D6}'+
 '.adm-hero .adm-stat b{color:#fff}'+
 '.adm-map{display:grid;grid-template-columns:1fr 1fr;gap:8px}'+
-'.adm-map button{text-align:left;background:#12165c;border:1px solid #EFE2C4;border-radius:15px;padding:11px;cursor:pointer;color:#4A3517;box-shadow:0 3px 9px rgba(122,90,28,.08);min-width:0}'+
+'.adm-map button{text-align:left;background:#171c52;border:1px solid rgba(129,140,248,.6);border-radius:15px;padding:11px;cursor:pointer;color:#e0e7ff;box-shadow:0 3px 9px rgba(0,0,20,.35);min-width:0}'+
 '.adm-map button b{font-size:13.5px;display:block}.adm-map button b i{font-style:normal;color:#8b5cf6;margin-right:5px}'+
-'.adm-map button small{display:block;color:#8A7A5C;font-size:11px;line-height:1.5;margin-top:3px}'+
+'.adm-map button small{display:block;color:#aab3e8;font-size:11px;line-height:1.5;margin-top:3px}'+
 '.adm-map button em{font-style:normal;float:right;background:#171c52;color:#c4b5fd;border-radius:99px;padding:1px 8px;font-size:11px;font-weight:700}'+
 '.adm-badge{display:inline-block;background:#171c52;color:#c4b5fd;border-radius:99px;padding:1px 8px;font-size:11px;font-weight:700;margin-left:5px}'+
 '#admToast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(160px + env(safe-area-inset-bottom,0px));z-index:100001!important;pointer-events:none;background:rgba(60,45,20,.92);color:#fff;border-radius:99px;padding:9px 18px;font-size:13px;display:none;max-width:88vw;text-align:center}';
@@ -7816,14 +7816,47 @@ function admScanBoardOffline(board,log){
  var seen={};admExtraList('offline').forEach(function(x){seen[x.name]=1});
  return caps.filter(function(n){return !seen[n]}).map(function(n){return{name:n,board:board}});
 }
+
+function admIfaceRecords(){try{var a=JSON.parse(localStorage.getItem('zm-iface-add-records')||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
+function admIfaceRecordsSave(a){try{localStorage.setItem('zm-iface-add-records',JSON.stringify((a||[]).slice(-200)))}catch(e){}}
+function admIfaceBoardLabel(id){var b=ADM_IFACE_BOARDS.filter(function(x){return x[0]===id})[0];return b?b[1]:(id==='all'?'全部板块':id)}
+function admIfaceDerivedRecords(){
+ /* 旧版已加入但没单独记录的,按加入时间从已加入接口里补出记录显示 */
+ var groups={};
+ ['online','offline'].forEach(function(kind){admExtraList(kind).forEach(function(it){
+  var at=it.addedAt||'';var key=at.slice(0,16)+'|'+(it.board||'');
+  if(!groups[key])groups[key]={id:'derived-'+key,at:at||new Date().toISOString(),board:it.board||'all',kind:'all',added:0,onlineAdded:0,offlineAdded:0,names:[],derived:true};
+  groups[key].added++;if(kind==='online')groups[key].onlineAdded++;else groups[key].offlineAdded++;
+  if(groups[key].names.length<30)groups[key].names.push(it.name);
+ })});
+ return Object.keys(groups).map(function(k){return groups[k]}).sort(function(a,b){return String(a.at).localeCompare(String(b.at))});
+}
+function admIfaceAllRecords(){
+ var recs=admIfaceRecords();
+ if(!recs.length)recs=admIfaceDerivedRecords();
+ return recs.slice().sort(function(a,b){return String(b.at).localeCompare(String(a.at))});
+}
+function admIfaceRecordHtml(){
+ var recs=admIfaceAllRecords().slice(0,20);
+ if(!recs.length)return '<p class="adm-muted">还没有接口加入记录，点上面按钮加入第一批，每次加入都会记录在这里。</p>';
+ return recs.map(function(r){
+  var kindLabel=r.kind==='online'?'在线接口':r.kind==='offline'?'离线模型':'在线+离线';
+  var totals=(r.totalOn!=null&&r.totalOff!=null)?(' · 加入后在线共 '+esc(r.totalOn)+' 个、离线共 '+esc(r.totalOff)+' 个'):'';
+  var names=(r.names&&r.names.length)?('<p>加入：'+esc(r.names.slice(0,12).join('、'))+(r.names.length>12?' 等 '+esc(r.names.length)+' 个':'')+'</p>'):'';
+  return '<div class="adm-item"><b>'+esc(fmtT(r.at))+'</b><p>'+esc(admIfaceBoardLabel(r.board))+' · '+esc(kindLabel)+' · 本次加入 '+esc(r.added||0)+' 个（在线 '+esc(r.onlineAdded||0)+'、离线 '+esc(r.offlineAdded||0)+'）'+totals+'</p>'+names+'</div>';
+ }).join('');
+}
 async function admPushExtraCloud(){
  var url='https://mantledb.sh/v2/vp-visits-211686c5f9b3/extra-interfaces';
  try{var r=await admFetchT(url,7000);if(r.ok){var j=await r.json();var d=(j&&j.data)||j||{};
   ['online','offline'].forEach(function(kind){var cur=admExtraList(kind),seen={};
    cur.forEach(function(x){seen[String(x.name).toLowerCase()]=1});
    (d[kind]||[]).forEach(function(x){if(x&&x.name&&!seen[String(x.name).toLowerCase()]){seen[String(x.name).toLowerCase()]=1;cur.push(x)}});
-   admExtraSave(kind,cur);});}}catch(e){}
- var payload={online:admExtraList('online'),offline:admExtraList('offline'),updatedAt:Date.now()};
+   admExtraSave(kind,cur);});
+  if(Array.isArray(d.records)){var recs=admIfaceRecords(),rseen={};recs.forEach(function(r){if(r&&r.id)rseen[r.id]=1});
+   d.records.forEach(function(r){if(r&&r.id&&!rseen[r.id]){rseen[r.id]=1;recs.push(r)}});
+   admIfaceRecordsSave(recs);}}}catch(e){}
+ var payload={online:admExtraList('online'),offline:admExtraList('offline'),records:admIfaceRecords(),updatedAt:Date.now()};
  await admFetchT(url,8000,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
 }
 async function admLogIface(text){
@@ -7841,7 +7874,7 @@ async function admAddInterfaces(board,kind,btn){
  var boards=board==='all'?ADM_IFACE_BOARDS:ADM_IFACE_BOARDS.filter(function(b){return b[0]===board});
  var kinds=kind==='all'?['online','offline']:[kind];
  if(btn){btn.disabled=true;btn.dataset.old=btn.textContent;btn.textContent='扫描加入中…'}
- var totalAdded=0;
+ var totalAdded=0,addedItems=[],addErr='';
  try{
   for(var ki=0;ki<kinds.length&&totalAdded<20;ki++){var k=kinds[ki];
    for(var bi=0;bi<boards.length&&totalAdded<20;bi++){var b=boards[bi];
@@ -7851,16 +7884,29 @@ async function admAddInterfaces(board,kind,btn){
     if(found.length){var cur=admExtraList(k),seen={};
      cur.forEach(function(x){seen[String(x.name).toLowerCase()]=1});
      found.forEach(function(x){if(!seen[String(x.name).toLowerCase()]){seen[String(x.name).toLowerCase()]=1;
-      x.addedAt=new Date().toISOString();cur.push(x);totalAdded++;}});
+      x.addedAt=new Date().toISOString();cur.push(x);totalAdded++;addedItems.push({name:x.name,board:b[0],kind:k});}});
      admExtraSave(k,cur);}
    }
   }
-  if(totalAdded){await admPushExtraCloud();
-   await admLogIface('数据中心手动加入接口 '+totalAdded+' 个（'+(board==='all'?'全部板块':board)+' · '+(kind==='all'?'在线+离线':kind)+'）');
-   var c=admIfaceCounts();
-   toastA('已正式加入 '+totalAdded+' 个接口，在线共 '+c.on+' 个、离线共 '+c.off+' 个');
-  }else toastA('这次没扫到新的可用接口，已有的都在列表里了');
- }catch(e){toastA('加入失败，网络恢复后再点一次')}
+  var c0=admIfaceCounts();
+  var rec={id:'iface-'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),at:new Date().toISOString(),board:board,kind:kind,added:totalAdded,
+   onlineAdded:addedItems.filter(function(x){return x.kind==='online'}).length,
+   offlineAdded:addedItems.filter(function(x){return x.kind==='offline'}).length,
+   names:addedItems.map(function(x){return x.name}),totalOn:c0.on,totalOff:c0.off,
+   syncRoutes:(window.__zmSyncRoutes1000&&window.__zmSyncRoutes1000.count)||1000};
+  var recs=admIfaceRecords();recs.push(rec);admIfaceRecordsSave(recs);
+  await admPushExtraCloud();
+  await admLogIface('数据中心手动加入接口 '+totalAdded+' 个（'+(board==='all'?'全部板块':board)+' · '+(kind==='all'?'在线+离线':kind)+'）');
+  if(totalAdded)toastA('已正式加入 '+totalAdded+' 个接口，在线共 '+c0.on+' 个、离线共 '+c0.off+' 个');
+  else toastA('这次没扫到新的可用接口，已有的都在列表里了');
+ }catch(e){addErr=String(e&&e.message||e);
+  try{var c1=admIfaceCounts();var recs2=admIfaceRecords();
+   recs2.push({id:'iface-'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),at:new Date().toISOString(),board:board,kind:kind,added:totalAdded,
+    onlineAdded:addedItems.filter(function(x){return x.kind==='online'}).length,
+    offlineAdded:addedItems.filter(function(x){return x.kind==='offline'}).length,
+    names:addedItems.map(function(x){return x.name}),totalOn:c1.on,totalOff:c1.off,error:addErr});
+   admIfaceRecordsSave(recs2);}catch(e2){}
+  toastA('加入失败，网络恢复后再点一次')}
  admAddingIface=false;
  if(cur==='datasync')renderDataSync();
  var info2=$('admIfaceInfo');
@@ -7886,11 +7932,12 @@ function renderDataSync(){
  '<p class="adm-muted" style="margin-top:8px">上面各分类相加就是总数 '+total+' 条。每增加100条：语录、公开提示词、接口池、操作日志、留言、图片数据各多10条，示范池、删除标记各多20条，分类数量自动更新。</p></div>'+
  '<div class="adm-card"><h3>接口加入（各板块在线 / 离线）</h3>'+
  '<div class="adm-grid">'+admStat(admIfaceCounts().on,'在线接口总数')+admStat(admIfaceCounts().off,'离线模型/方法总数')+'</div>'+
- '<p class="adm-muted" style="margin-top:8px">别的板块的接口也在这里加：点哪个板块的按钮，就扫描那个板块真实可用的免费接口或本机离线能力，扫到直接正式加入，每次加20个左右，不用确认；加入后自动同步到公版、软件版和其他设备，接口详情和总数马上更新。以后 Muse 用不了也能在这里自己手动加。</p>'+
+ '<p class="adm-muted" style="margin-top:8px">别的板块的接口也在这里加：点哪个板块的按钮，就扫描那个板块真实可用的免费接口或本机离线能力，扫到直接正式加入，每次加20个左右，不用确认；加入后走自动同步线路同步到公版、软件版和其他设备（接口和加入记录都走同步线路镜像，读取失败自动切下一条），接口详情和总数马上更新。每次点按钮加入都会在下面留下记录。以后 Muse 用不了也能在这里自己手动加。</p>'+
  '<div class="adm-row"><button class="adm-btn on" data-adm-iface="all:all" style="flex:1;padding:13px;font-size:15px;font-weight:800">全部板块在线+离线接口一键正式加入</button></div>'+
  ADM_IFACE_BOARDS.map(function(b){return '<div class="adm-item"><b>'+esc(b[1])+'</b><div class="adm-row" style="margin-top:6px"><button class="adm-btn" data-adm-iface="'+b[0]+':online" style="flex:1">加入在线接口</button><button class="adm-btn" data-adm-iface="'+b[0]+':offline" style="flex:1">加入离线模型</button></div></div>'}).join('')+
- '<p class="adm-muted" id="admIfaceInfo">在线只加免登录免绑卡、探活可用的真实接口；离线只加这台设备真支持的本机能力，不拿假的充数。</p></div>'+
- '<div class="adm-card"><h3>增加记录</h3>'+
+ '<p class="adm-muted" id="admIfaceInfo">在线只加免登录免绑卡、探活可用的真实接口；离线只加这台设备真支持的本机能力，不拿假的充数。接口加入需要同步线路：加入的接口和记录通过自动同步线路镜像到其他版本和设备。</p>'+
+ '<h3 style="margin-top:14px">接口加入记录</h3>'+admIfaceRecordHtml()+'</div>'+
+ '<div class="adm-card"><h3>自动同步线路增加记录</h3>'+
  (batches.length?batches.map(function(b){return '<div class="adm-item"><b>'+esc(fmtT(b.at))+'</b><p>自动增加 '+esc(b.count)+' 条 · 增加后共 '+esc(b.total)+' 条</p></div>'}).join('')
   :'<p class="adm-muted">还没有自己增加过，点上面按钮增加第一批100条。</p>')+'</div>';
  $('admAddSyncRoutes100').onclick=admAddSyncRoutes100;
@@ -8488,6 +8535,7 @@ setInterval(update,15*60*1000); /* 每15分钟检查仓库更新,半小时内同
 .adm-btn,.adm-nav button,.adm-item button{background:#171c52!important;color:#e0e7ff!important;border:1px solid rgba(129,140,248,.6)!important}
 .adm-btn.on,.adm-nav button.on{background:linear-gradient(90deg,#6d28d9,#2563eb)!important;color:#fff!important}
 .adm-input,.adm-ta,.adm-wrap input,.adm-wrap textarea,.adm-wrap select{background:#0a0f38!important;color:#f1f5ff!important;border-color:rgba(129,140,248,.6)!important}
+.adm-stat,.adm-hero .adm-stat{background:linear-gradient(160deg,rgba(49,46,129,.92),rgba(23,27,82,.96))!important;border:1px solid rgba(129,140,248,.6)!important;color:#c7cdf5!important}.adm-stat b,.adm-hero .adm-stat b{color:#fff!important}.adm-muted{color:#aab3e8!important}.adm-map button{background:#171c52!important;color:#e0e7ff!important;border-color:rgba(129,140,248,.6)!important}.adm-map button small{color:#aab3e8!important}.adm-nav-grid button{color:#c7cdf5!important;border-color:rgba(129,140,248,.55)!important}
 </style>
 <style id="zm-no-old-color">/* 全面排查旧奶黄灰白颜色,全部统一深蓝紫 */
 .card,.adm-card,.adm-item,.adm-nav,.adm-head,#about .card,#aboutAuthors,#aboutAuthorList,.upd-day,.skillcard,.qcard,.pcard{background:linear-gradient(145deg,rgba(23,27,82,.96),rgba(7,10,42,.98))!important;color:#eef2ff!important;border-color:rgba(129,140,248,.55)!important}
