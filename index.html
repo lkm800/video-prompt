@@ -513,7 +513,7 @@ window.zmApiToggle=function(k,el){var d=document.getElementById('zmApiDetail');v
 <div class="card" id="updHistory"><div class="secttl">最近更新</div>
 <p class="muted" style="margin:4px 2px 6px">按日期分组，最新在前；点日期可折叠/展开，默认只展开最新一天。</p>
 <div class="upd-day"><button type="button" class="upd-head" aria-expanded="true" onclick="updToggle(this)">2027-01-02<span class="upd-cnt">共 2 条</span></button><ul>
-<li>保留动态解决卡顿：首页和各板块文字、框框动态全部保留；只给屏幕上看得见的文字和框框跑动画，隐藏板块打开时再处理，滚动更顺；空间版、公版、软件版三版一样。</li><li>语录日期字数与同步线路：语录每条的日期和字数移到文案右下方（按钮上面），每条都显示添加日期（同步时自动补齐），复制次数空间版、公版、软件版三版互通，复制次数颜色换成跟深蓝紫协调的蓝紫渐变，不再用黄色；首页删掉「灵感 · 创作 · 一触即达」，软件名换回之前的专属动态（奶盖/工坊白到淡紫、AI青蓝流动、名下细线），不跟其他文字一样；首页和关于页在线接口、离线模型、自动同步线路三排对齐显示，同步线路输入管理员密码才能点进去看；管理中心数据管理→数据同步里自动同步线路和每个分类都能点进去看具体线路并逐条检测，正常/失效整齐分类显示，失效记录失效天数并有删掉按钮；空间版、公版、软件版三版一样。</li><li>在线、离线、自动同步线路分开点开检测：正常、失效、失效超过30天、未检测分类整齐显示，失效标天数可删掉；检测页顶部有返回上一页、返回首页和更新数据线路按钮，关于三框与首页同名同字号对齐，自己增加的线路也能点开查看检测。</li>
+<li>检测页彻底修复：删除旧在线/离线合一弹窗和旧同步线路弹窗的点击拦截，首页、关于在线/离线/同步三框登录管理员后分别进各自检测页，正常/失效/失效超过30天/未检测分类显示，失效标天数可删掉，自己增加的线路和数据同步分类都能点开，检测页上下都有返回上一页、返回首页和更新数据线路。</li><li>保留动态解决卡顿：首页和各板块文字、框框动态全部保留；只给屏幕上看得见的文字和框框跑动画，隐藏板块打开时再处理，滚动更顺；空间版、公版、软件版三版一样。</li><li>语录日期字数与同步线路：语录每条的日期和字数移到文案右下方（按钮上面），每条都显示添加日期（同步时自动补齐），复制次数空间版、公版、软件版三版互通，复制次数颜色换成跟深蓝紫协调的蓝紫渐变，不再用黄色；首页删掉「灵感 · 创作 · 一触即达」，软件名换回之前的专属动态（奶盖/工坊白到淡紫、AI青蓝流动、名下细线），不跟其他文字一样；首页和关于页在线接口、离线模型、自动同步线路三排对齐显示，同步线路输入管理员密码才能点进去看；管理中心数据管理→数据同步里自动同步线路和每个分类都能点进去看具体线路并逐条检测，正常/失效整齐分类显示，失效记录失效天数并有删掉按钮；空间版、公版、软件版三版一样。</li><li>在线、离线、自动同步线路分开点开检测：正常、失效、失效超过30天、未检测分类整齐显示，失效标天数可删掉；检测页顶部有返回上一页、返回首页和更新数据线路按钮，关于三框与首页同名同字号对齐，自己增加的线路也能点开查看检测。</li>
 </ul></div>
 <div class="upd-day"><button type="button" class="upd-head" aria-expanded="true" onclick="updToggle(this)">2027-01-01<span class="upd-cnt">共 10 条</span></button><ul>
 <li>全文字渐变与框框动态：所有板块只要是文字全部循环渐变色动态（标题、正文、说明、按钮、标签、列表、记录、弹窗一个不落，输入框文字同步变色），每个板块里面的卡片、框框、按钮框全部加炫酷动态边框流光发光呼吸；语录文案每条复制后面加删除按钮、随机文案复制后面也加删除按钮，删除按钮只有登录管理员密码后才显示，删除同步云端三版不复活；空间版、公版、软件版三版一样。</li><li>各板块炫酷动态：反推、提示词库、语录、图片处理、技能入口、文件传输、管理中心、关于每个板块里面都加入动态效果，卡片流光发光、按钮扫光呼吸、图标浮动；文字不做太炫，只做循环渐变色流动，标题、说明、标签、按钮文字慢慢变色，输入框和长结果保持清楚好读；空间版、公版、软件版三版一样。</li><li>数据管理卡片照首页动态：管理中心「数据管理」卡和里面十六张卡全部换成跟首页一模一样的卡片样式和动态效果（浮动发光、扫光、编号脉动、文字五彩流动、右上角小球闪烁、右下角双虚线圈小星球绕圈）；软件版启动页顶部颜色跟启动图统一成深蓝紫，正在加载和进度条透明无底图无底框、只保留一层去掉下面影子。</li><li>管理中心数据管理归类：管理中心打开先显示跟首页一样的一张「数据管理」卡片，总览、反推模板、反推历史、公开提示词、提示词库、语录文案、示范池、技能入口、图片处理、关于内容、留言建议、访问记录、加功能、同步发布、数据同步、备份与设置十六个功能全部归到数据管理里面；点数据管理进去十六张卡全部照原来两列显示，点哪张进哪个功能；数据管理页和功能页上面都有「返回上一页」「返回首页」两个按钮对齐并排等宽，方便以后加功能归类。</li>
@@ -6284,7 +6284,7 @@ window.__zmZeroOnline={editCount:EDIT.length,expandCount:10};
    页面每60秒+回到前台+联网恢复查version.json(相对+公版绝对地址,cache no-store),发现新构建先保存当前状态再自动刷新到最新版,不用手动点同步更新;
    同一build只刷一次(sessionStorage记已尝试,防刷新循环),查不到不刷。软件WebView(loadDataWithBaseURL)里走AndroidBridge.syncUpdate原生拉远程最新页并更新缓存,
    不靠location.reload;公版浏览器同源刷新保本机数据,file://才跳公版绝对地址。 */
-window.__PAGE_BUILD='1aae8943f7caeb29';
+window.__PAGE_BUILD='9e8e99ba0e2a13fa';
 (function(){
  var checking=false;
  function saveState(){
@@ -8778,6 +8778,7 @@ function gateHome(){
    if(el.children.length>3)return;
    el.style.cursor=authed()?'pointer':'default';
    /* zm-detect-v3:不再跳关于页,点框直接进对应检测页 */
+  }
  });
 }
 setInterval(gateHome,1500);gateHome();
@@ -9632,6 +9633,7 @@ function probe(m){
  if(!rows.length&&btn){btn.disabled=false;btn.textContent='重新检测'}
 }
 window.zmApiFullOpen=function(kind){
+ if(window.__zmDetectV2&&window.__zmDetectV2.open){window.__zmDetectV2.open(kind,'全部',false);return}
  var m=ensure(),title=m.querySelector('#zmApiFullTitle'),body=m.querySelector('#zmApiFullBody');
  function paint(){
   var groups=withExtra(kind,kind==='offline'?offline:online);
@@ -9670,13 +9672,7 @@ function gate(kind){
  if(typeof window.checkPin==='function'){window.checkPin(function(){zmApiFullOpen(kind)});return}
  window.toast&&toast('输入管理员密码后才能看接口详细');
 }
-document.addEventListener('click',function(e){
- var el=e.target&&e.target.closest?e.target.closest('.zm-hero-pills span,#about .demo-badge'):null;
- if(!el)return;
- var t=el.textContent||'';
- if(/在线.*(79|接口)/.test(t)){e.preventDefault();e.stopImmediatePropagation();gate('online')}
- else if(/离线.*(80|模型)/.test(t)){e.preventDefault();e.stopImmediatePropagation();gate('offline')}
-},true);
+/* 2027-01-02:旧在线/离线合一弹窗点击拦截已删除,首页/关于三框统一由zm-detect-v2分开进检测页 */
 /* 关于五个分块:输对密码直接进对应详细 */
 var blockMap={reverse:'online',quality:'online',expand:'online',inpaint:'online',image:'online'};
 function wrapToggle(){
@@ -11426,7 +11422,7 @@ function renderList(){
  $('zmRoutePageInfo').textContent='第 '+(curPage+1)+' / '+pages+' 页 · 共 '+list.length+' 条';
  $('zmRoutePrev').disabled=curPage<=0;$('zmRouteNext').disabled=curPage>=pages-1;
 }
-function openRoutes(cat){ensureModal();curCat=cat||'全部';curPage=0;renderList();modal.classList.add('open');modal.querySelector('.sheet').scrollTop=0}
+function openRoutes(cat){if(window.__zmDetectV2&&window.__zmDetectV2.open){window.__zmDetectV2.open('route',cat||'全部',false);return}ensureModal();curCat=cat||'全部';curPage=0;renderList();modal.classList.add('open');modal.querySelector('.sheet').scrollTop=0}
 window.__zmOpenSyncRoutes=function(cat){gate(function(){openRoutes(cat)})};
 
 function probeOne(url){
@@ -11610,12 +11606,7 @@ if(typeof origCopy==='function'&&!origCopy._zmCountsSync){
 }
 
 /* ===== 入口点击:首页/关于同步胶囊(管理员才进) ===== */
-document.addEventListener('click',function(e){
- var el=e.target&&e.target.closest?e.target.closest('[data-zm-sync-pill],[data-zm-sync-badge]'):null;
- if(!el)return;
- e.preventDefault();e.stopPropagation();
- gate(function(){openRoutes('全部')});
-},true);
+/* 2027-01-02:旧同步线路弹窗点击拦截已删除,统一由zm-detect-v2进线路检测页 */
 
 function run(){try{paintCounts();enhanceDataSync();fixQuoteMeta()}catch(e){}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
@@ -11628,7 +11619,7 @@ window.__zm20270102={openRoutes:openRoutes,allRoutes:allRoutes,routeCount:routeC
 </script>
 <style id="zm-detect-v2-style">
 /* 2027-01-02:在线/离线/同步分开检测,正常/失效/超30天分类,关于三框同主页字号对齐 */
-#zmApiModal{display:none!important}
+#zmApiModal,#zmApiFull,#zmRouteModal{display:none!important}
 .zm-hero-pills>span,#about .zm-about-stats3>.demo-badge{font-size:12.5px!important;line-height:1.35!important;padding:8px 2px!important}
 #about .zm-about-stats3>.demo-badge{border-radius:14px!important;background:rgba(10,14,52,.9)!important;border:1px solid rgba(129,140,248,.6)!important;color:#e0e7ff!important;font-weight:700!important}
 #zmDetectV2{position:fixed;inset:0;z-index:100010;background:rgba(3,5,26,.92);display:none;align-items:flex-end;justify-content:center;box-sizing:border-box}
@@ -11756,16 +11747,18 @@ function ensure(){
  +'<select id="zmDvFilter"><option value="all">全部</option><option value="ok">只看正常</option><option value="bad">只看失效</option><option value="old">失效超30天</option><option value="unk">只看未检测</option></select></div>'
  +'<div id="zmDvList"></div>'
  +'<div class="pager"><button type="button" id="zmDvPrev">上一页</button><span id="zmDvPageInfo"></span><button type="button" id="zmDvNext">下一页</button></div>'
+ +'<div class="nav"><button type="button" id="zmDvBack2">← 返回上一页</button><button type="button" id="zmDvHome2">⌂ 返回首页</button></div>'
+ +'<div class="tools"><button type="button" id="zmDvUpdate2">更新数据线路</button></div>'
  +'</div>';
  document.body.appendChild(modal);
- $('zmDvBack').onclick=close;
- $('zmDvHome').onclick=function(){close();var p=$('admPanel');if(p)p.classList.remove('open');if(window.__zmGoHome)__zmGoHome();window.scrollTo(0,0)};
+ $('zmDvBack').onclick=close;$('zmDvBack2').onclick=close;
+ $('zmDvHome').onclick=function(){close();var p=$('admPanel');if(p)p.classList.remove('open');if(window.__zmGoHome)__zmGoHome();window.scrollTo(0,0)};$('zmDvHome2').onclick=$('zmDvHome').onclick;
  $('zmDvSearch').oninput=function(){curQuery=this.value.trim().toLowerCase();curPage=0;render()};
  $('zmDvFilter').onchange=function(){curFilter=this.value;curPage=0;render()};
  $('zmDvPrev').onclick=function(){if(curPage>0){curPage--;render();modal.querySelector('.sheet').scrollTop=0}};
  $('zmDvNext').onclick=function(){curPage++;render();modal.querySelector('.sheet').scrollTop=0};
  $('zmDvCheck').onclick=function(){if(checking){stopCheck=true;this.textContent='正在停止检测…'}else checkCurrent()};
- $('zmDvUpdate').onclick=updateData;
+ $('zmDvUpdate').onclick=updateData;$('zmDvUpdate2').onclick=updateData;
  $('zmDvAdd').onclick=addEntry;
  $('zmDvList').addEventListener('click',function(e){
   var b=e.target.closest?e.target.closest('[data-del]'):null;
@@ -11927,7 +11920,7 @@ async function updateData(){
   await Promise.all(jobs);
   msg.textContent='数据线路已更新：在线 '+counts().on+' 个 · 离线 '+counts().off+' 个 · 同步线路 '+counts().routes+' 条。';
  }catch(e){msg.textContent='更新没成功，网络恢复后再点一次。'}
- btn.disabled=false;btn.textContent='更新数据线路';
+ btn.disabled=false;btn.textContent='更新数据线路';var b2=$('zmDvUpdate2');if(b2){b2.disabled=false;b2.textContent='更新数据线路'}
  render();$('zmDvMsg').textContent=msg.textContent;paintCounts();
 }
 async function addEntry(){
