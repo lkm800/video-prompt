@@ -319,7 +319,7 @@ h1 .ticon{width:28px!important;height:28px!important;vertical-align:-6px;margin-
 <div class="qtools"><button type="button" onclick="syncQuotes(true)">同步语录</button><button type="button" onclick="copyText('https://lkm800.github.io/video-prompt/yulu.html');toast('已复制语录分享网址，粘贴发给别人即可')">复制分享网址</button></div>
 <div class="qseg" role="tablist" aria-label="语录分类"><button type="button" data-qview="today" onclick="setQuoteView('today',this)">今日上新</button><button type="button" class="on" data-qview="lib" onclick="setQuoteView('lib',this)">语录库</button><button type="button" data-qview="record" onclick="setQuoteView('record',this)">复制记录</button></div>
 <button type="button" class="qadd-toggle" id="qAddToggle" onclick="toggleQuoteAdd()">+ 添加文案</button>
-<div class="qadd hide" id="qAddBox"><div class="qadd-title">添加一句文案</div><label class="qadd-label" for="qNew">文案内容</label><textarea id="qNew" placeholder="比如：山高路远，看世界，也找自己" oninput="qUpdateNewCount();qClearRewriteResult()"></textarea><div class="qadd-meta"><span>抖音标题建议 25-60 字，你自己写的不限字数</span><span id="qNewCount">0 字 · 不限字数</span></div><div class="qadd-mode-head"><b>改写方式</b><span>在线 40 个接口 · 离线 40 种方法+1 真实小模型</span></div><div class="qadd-mode-row" role="tablist" aria-label="改写方式"><button type="button" class="qadd-mode" id="qRewriteLocal" onclick="setQuoteRewriteMode('local')">本地改写</button><button type="button" class="qadd-mode on" id="qRewriteOnline" onclick="setQuoteRewriteMode('online')">在线改写</button><button type="button" class="qadd-mode" id="qRewriteOffline" onclick="setQuoteRewriteMode('offline')">离线模型改写</button></div><div class="qadd-sub-row hide" id="qOnlineStyles"><select id="qOnlineSelect" class="qadd-select" aria-label="在线改写接口" onchange="setQuoteOnlinePick(this.value)"></select></div><div class="qadd-sub-row hide" id="qOfflineStyles"><select id="qOfflineSelect" class="qadd-select" aria-label="离线改写模型" onchange="setQuoteOfflineStyle(this.value)"></select></div><span class="qadd-rewrite-hint">不想用别人的原句？本地、在线、离线模型三个按钮点哪个用哪个改，换个说法再保存；在线失败不会自动转离线，离线本机运行不用联网，真实小模型首次需下载约512MB、缓存后离线可用。</span><div class="qadd-result hide" id="qRewriteResult"><div class="qadd-result-meta" id="qRewriteResultMeta"></div><div class="qadd-result-text" id="qRewriteResultText"></div><div class="qadd-result-btns"><button type="button" onclick="adoptQuoteRewrite()">采用改写</button><button type="button" onclick="rewriteQuote()">再改一次</button></div></div><div class="qadd-actions"><button type="button" onclick="addQuote()">保存</button><button type="button" onclick="cancelQuoteAdd()">取消</button></div></div>
+<div class="qadd hide" id="qAddBox"><div class="qadd-title">添加一句文案</div><label class="qadd-label" for="qNew">文案内容</label><textarea id="qNew" placeholder="比如：山高路远，看世界，也找自己" oninput="qUpdateNewCount();qClearRewriteResult()"></textarea><div class="qadd-meta"><span>抖音标题建议 25-60 字，你自己写的不限字数</span><span id="qNewCount">0 字 · 不限字数</span></div><div class="qadd-mode-head"><b>改写方式</b><span>在线 40 个接口 · 离线 40 种方法+3 真实小模型</span></div><div class="qadd-mode-row" role="tablist" aria-label="改写方式"><button type="button" class="qadd-mode" id="qRewriteLocal" onclick="setQuoteRewriteMode('local')">本地改写</button><button type="button" class="qadd-mode on" id="qRewriteOnline" onclick="setQuoteRewriteMode('online')">在线改写</button><button type="button" class="qadd-mode" id="qRewriteOffline" onclick="setQuoteRewriteMode('offline')">离线模型改写</button></div><div class="qadd-sub-row hide" id="qOnlineStyles"><select id="qOnlineSelect" class="qadd-select" aria-label="在线改写接口" onchange="setQuoteOnlinePick(this.value)"></select></div><div class="qadd-sub-row hide" id="qOfflineStyles"><select id="qOfflineSelect" class="qadd-select" aria-label="离线改写模型" onchange="setQuoteOfflineStyle(this.value)"></select></div><span class="qadd-rewrite-hint">不想用别人的原句？本地、在线、离线模型三个按钮点哪个用哪个改，换个说法再保存；在线失败不会自动转离线，离线本机运行不用联网，真实小模型首次需下载约250-470MB、缓存后离线可用。</span><div class="qadd-result hide" id="qRewriteResult"><div class="qadd-result-meta" id="qRewriteResultMeta"></div><div class="qadd-result-text" id="qRewriteResultText"></div><div class="qadd-result-btns"><button type="button" onclick="adoptQuoteRewrite()">采用改写</button><button type="button" onclick="rewriteQuote()">再改一次</button></div></div><div class="qadd-actions"><button type="button" onclick="addQuote()">保存</button><button type="button" onclick="cancelQuoteAdd()">取消</button></div></div>
 <div id="qList"></div>
 </section>
 
@@ -463,7 +463,7 @@ function zmDisclaimerClose(){var b=document.getElementById("disclaimerConfirm");
 <button style="padding:6px 14px;border-radius:99px" onclick="copyText('Lineslet')">复制酷安账号</button>
 <button style="padding:6px 14px;border-radius:99px" onclick="copyText('https://github.com/lkm800/video-prompt')">复制仓库地址</button>
 </div></details>
-<p style="margin:10px 0 6px;display:flex;gap:8px;width:100%;box-sizing:border-box"><span class="demo-badge" style="flex:1 1 0;min-width:0;margin-left:0;border-radius:10px;padding:5px 2px;text-align:center;white-space:nowrap;font-size:13px;box-sizing:border-box">在线接口总共 <b>119</b> 个</span><span class="demo-badge" style="flex:1 1 0;min-width:0;margin-left:0;border-radius:10px;padding:5px 2px;background:#12165c;color:#c4b5fd;text-align:center;white-space:nowrap;font-size:13px;box-sizing:border-box">离线总共 <b>121</b> 个模型/方法</span></p>
+<p style="margin:10px 0 6px;display:flex;gap:8px;width:100%;box-sizing:border-box"><span class="demo-badge" style="flex:1 1 0;min-width:0;margin-left:0;border-radius:10px;padding:5px 2px;text-align:center;white-space:nowrap;font-size:13px;box-sizing:border-box">在线接口总共 <b>119</b> 个</span><span class="demo-badge" style="flex:1 1 0;min-width:0;margin-left:0;border-radius:10px;padding:5px 2px;background:#12165c;color:#c4b5fd;text-align:center;white-space:nowrap;font-size:13px;box-sizing:border-box">离线总共 <b>123</b> 个模型/方法</span></p>
 <style>
 #zmApiBlocks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;width:100%;box-sizing:border-box;margin:12px 0 0;padding:2px 3px 0 0;border:0;background:transparent;overflow:visible}
 #zmApiBlocks button{appearance:none;-webkit-appearance:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;min-width:0;height:78px;min-height:78px;margin:0;padding:7px 1px;box-sizing:border-box;border:1px solid rgba(129,140,248,.85);border-radius:12px;background:linear-gradient(160deg,rgba(23,28,82,.92),rgba(10,15,56,.96));color:#c4b5fd;font-size:11px;line-height:1.35;letter-spacing:0;text-align:center;white-space:nowrap;overflow:visible;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
@@ -481,7 +481,7 @@ function zmDisclaimerClose(){var b=document.getElementById("disclaimerConfirm");
 </div>
 <div id="zmApiDetail" hidden style="border:1px solid #818cf8;border-radius:12px;background:#12165c;padding:10px 14px;margin-top:8px;line-height:1.9;text-align:left;font-size:13px;color:#c4b5fd"></div>
 <script>
-window.zmApiToggle=function(k,el){var d=document.getElementById('zmApiDetail');var t={reverse:'<b>反推提示词</b>：在线 39 个接口轮换 · 离线 10 个模型',quality:'<b>AI智能画质修复</b>：在线 2 个接口 6 路轮换 · 离线 5 个方法',expand:'<b>扩图</b>：联网 10 个接口轮换 · 离线 4 个方法',inpaint:'<b>涂抹修复</b>：联网 1 个接口 3 路轮换 · 离线 5 个方法',image:'<b>图片处理</b>（十七板块逐项在线 · 离线）：<br>AI智能画质修复 在线2接口6路 · 离线5方法<br>扩图 联网10接口 · 离线4方法<br>AI改图 联网26接口 · 离线4方法<br>涂抹修复 联网1接口3路 · 离线5方法<br>裁剪 联网26接口 · 离线4方法<br>调整 联网26接口 · 离线4方法<br>美颜 联网1接口3路 · 离线4方法（25项）<br>滤镜 联网26接口 · 离线4方法（185款）<br>抠图换背景 联网26接口 · 离线4方法<br>拼图 联网26接口 · 离线4方法<br>加文字贴纸 联网26接口 · 离线4方法<br>边框 联网26接口 · 离线4方法<br>马赛克 联网26接口 · 离线4方法<br>证件照 联网26接口 · 离线4方法<br>老照片修复 联网26接口 · 离线4方法<br>压缩转格式 联网26接口 · 离线4方法<br>批量处理 联网26接口 · 离线4方法<br><span style="font-size:12px;color:#c4b5fd">在线接口免费免登录免绑卡、自动轮换，失败换下一个，全部失败弹窗可改离线版；在线总共119个（原79个 + 语录改写40个接口），共用26个改图接口只算一次；离线总共121个模型/方法（反推10个 + 图片处理十七板块70个方法 + 语录改写40种方法+1个真实小模型Qwen2.5-0.5B）。</span>'};var cur=d.getAttribute('data-open');document.querySelectorAll('#zmApiBlocks button').forEach(function(b){b.classList.remove('zm-api-on')});if(cur===k&&!d.hidden){d.hidden=true;d.removeAttribute('data-open');return}d.innerHTML=t[k]||'';d.hidden=false;d.setAttribute('data-open',k);if(el)el.classList.add('zm-api-on')};
+window.zmApiToggle=function(k,el){var d=document.getElementById('zmApiDetail');var t={reverse:'<b>反推提示词</b>：在线 39 个接口轮换 · 离线 10 个模型',quality:'<b>AI智能画质修复</b>：在线 2 个接口 6 路轮换 · 离线 5 个方法',expand:'<b>扩图</b>：联网 10 个接口轮换 · 离线 4 个方法',inpaint:'<b>涂抹修复</b>：联网 1 个接口 3 路轮换 · 离线 5 个方法',image:'<b>图片处理</b>（十七板块逐项在线 · 离线）：<br>AI智能画质修复 在线2接口6路 · 离线5方法<br>扩图 联网10接口 · 离线4方法<br>AI改图 联网26接口 · 离线4方法<br>涂抹修复 联网1接口3路 · 离线5方法<br>裁剪 联网26接口 · 离线4方法<br>调整 联网26接口 · 离线4方法<br>美颜 联网1接口3路 · 离线4方法（25项）<br>滤镜 联网26接口 · 离线4方法（185款）<br>抠图换背景 联网26接口 · 离线4方法<br>拼图 联网26接口 · 离线4方法<br>加文字贴纸 联网26接口 · 离线4方法<br>边框 联网26接口 · 离线4方法<br>马赛克 联网26接口 · 离线4方法<br>证件照 联网26接口 · 离线4方法<br>老照片修复 联网26接口 · 离线4方法<br>压缩转格式 联网26接口 · 离线4方法<br>批量处理 联网26接口 · 离线4方法<br><span style="font-size:12px;color:#c4b5fd">在线接口免费免登录免绑卡、自动轮换，失败换下一个，全部失败弹窗可改离线版；在线总共119个（原79个 + 语录改写40个接口），共用26个改图接口只算一次；离线总共123个模型/方法（反推10个 + 图片处理十七板块70个方法 + 语录改写40种方法+3个真实小模型Qwen2.5-0.5B、Gemma 3 270M、LFM2-350M）。</span>'};var cur=d.getAttribute('data-open');document.querySelectorAll('#zmApiBlocks button').forEach(function(b){b.classList.remove('zm-api-on')});if(cur===k&&!d.hidden){d.hidden=true;d.removeAttribute('data-open');return}d.innerHTML=t[k]||'';d.hidden=false;d.setAttribute('data-open',k);if(el)el.classList.add('zm-api-on')};
 </script>
 <p style="margin:6px 0 0;font-size:13px;color:#c4b5fd">已收录抖音示范 <b data-demo-count>67</b> 条 · 图片示范 <b data-image-demo-count>1</b> 条</p><p class="zm-sync-line" id="demoSyncMsg" style="margin:2px 0 0;text-align:center">示范不用确认自动三方同步（空间/公版/APP）</p>
 <p class="zm-sync-line" id="aboutSyncMsg" style="margin:6px 0 2px;text-align:center">关于同步：版本 … · 在线接口 … 个 · 离线 … 个模型/方法</p><p class="zm-sync-line" id="aboutLibStat" style="margin:6px 0 2px;text-align:center">提示词库：共 … 条</p>
@@ -513,7 +513,7 @@ window.zmApiToggle=function(k,el){var d=document.getElementById('zmApiDetail');v
 <div class="card" id="updHistory"><div class="secttl">最近更新</div>
 <p class="muted" style="margin:4px 2px 6px">按日期分组，最新在前；点日期可折叠/展开，默认只展开最新一天。</p>
 <div class="upd-day"><button type="button" class="upd-head" aria-expanded="true" onclick="updToggle(this)">2027-01-01<span class="upd-cnt">共 2 条</span></button><ul>
-<li>语录添加文案照空间版：公版与软件版语录页添加文案改成空间版样式，深蓝卡里添加一句文案、文案内容大输入框、抖音标题建议与字数提示，新增改写功能，改写方式标题行下本地/在线/离线模型三胶囊按钮一排、点哪个用哪个改，下拉选接口/模型，完整提示与改写后结果框（采用改写/再改一次）照空间版显示交互（本地不联网换说法，在线40个真实接口可选/自动轮换、失败只报错不自动转离线，离线40种方法+1个真实小模型Qwen2.5-0.5B可选，真实小模型首次下载约512MB缓存后离线），在线总119个、离线总121个，不想用别人的原句点改写换个说法再保存，保存与取消两按钮，字数不限不变。</li>
+<li>语录添加文案照空间版：公版与软件版语录页添加文案改成空间版样式，深蓝卡里添加一句文案、文案内容大输入框、抖音标题建议与字数提示，新增改写功能，改写方式标题行下本地/在线/离线模型三胶囊按钮一排、点哪个用哪个改，下拉选接口/模型，完整提示与改写后结果框（采用改写/再改一次）照空间版显示交互（本地不联网换说法，在线40个真实接口可选/自动轮换、失败只报错不自动转离线，离线40种方法+3个真实小模型Qwen2.5-0.5B（中文推荐）、Gemma 3 270M、LFM2-350M可选，真实小模型首次下载约250-470MB缓存后离线），在线总119个、离线总123个，不想用别人的原句点改写换个说法再保存，保存与取消两按钮，字数不限不变。</li>
 <li>接口自动更新加入：在线接口与离线模型详情顶部新增「自动更新加入接口」按钮，点了自动扫描公开免费接口和本机离线能力并直接加入，不用确认；添加后自动同步到别人，别人不用确认不用密码就能用到，管理中心操作日志同步记录并同步仓库不用确认。</li>
 </ul></div>
 <div class="upd-day"><button type="button" class="upd-head" aria-expanded="true" aria-label="2026-12-31 更新，共 7 条，收起" onclick="updToggle(this)">2026-12-31<span class="upd-cnt">共 7 条</span><span class="upd-arrow" aria-hidden="true">▾</span></button>
@@ -1907,13 +1907,15 @@ var Q_OFFLINE_METHODS=[
  ['温柔语气','gentle',0],['坚定语气','firm',0],['俏皮语气','playful',0],['古风韵味','classic',0],
  ['现代白话','modern',0],['重复强调','repeat',0],['首尾呼应','echo',0],['留白收尾','blank',0]];
 var qOfflineStyle='0';
-try{var _qs=localStorage.getItem('qOfflineStyle');if(_qs==='qwen05'||(_qs!==null&&Q_OFFLINE_METHODS[+_qs]))qOfflineStyle=_qs}catch(e){}
-function qOfflineName(){if(qOfflineStyle==='qwen05')return '真实小模型 Qwen2.5-0.5B';var m=Q_OFFLINE_METHODS[+qOfflineStyle];return m?m[0]:'离线改写'}
-function setQuoteOfflineStyle(st){if(st==='qwen05'||Q_OFFLINE_METHODS[+st])qOfflineStyle=(st==='qwen05'?'qwen05':String(+st));
+var Q_REAL_MODELS={qwen05:{name:'Qwen2.5-0.5B（中文推荐）',repo:'onnx-community/Qwen2.5-0.5B-Instruct',mb:'约470MB'},gemma270:{name:'Gemma 3 270M',repo:'onnx-community/gemma-3-270m-it-ONNX',mb:'约285MB'},lfm350:{name:'LFM2-350M',repo:'onnx-community/LFM2-350M-ONNX',mb:'约250MB'}};
+function qIsRealModel(s){return !!Q_REAL_MODELS[s]}
+try{var _qs=localStorage.getItem('qOfflineStyle');if(qIsRealModel(_qs)||(_qs!==null&&Q_OFFLINE_METHODS[+_qs]))qOfflineStyle=_qs}catch(e){}
+function qOfflineName(){if(qIsRealModel(qOfflineStyle))return '真实小模型 '+Q_REAL_MODELS[qOfflineStyle].name;var m=Q_OFFLINE_METHODS[+qOfflineStyle];return m?m[0]:'离线改写'}
+function setQuoteOfflineStyle(st){if(qIsRealModel(st)||Q_OFFLINE_METHODS[+st])qOfflineStyle=(qIsRealModel(st)?st:String(+st));
  try{localStorage.setItem('qOfflineStyle',qOfflineStyle)}catch(e){}
- qOfflineApplyStyle();toast('离线已选：'+qOfflineName()+'（40种方法+1真实小模型可选）')}
+ qOfflineApplyStyle();toast('离线已选：'+qOfflineName()+'（40种方法+3真实小模型可选）')}
 function qOfflineApplyStyle(){var sel=$('qOfflineSelect');
- if(sel&&!sel.options.length){var om=document.createElement('option');om.value='qwen05';om.textContent='真实小模型 · Qwen2.5-0.5B（首次下载约512MB，缓存后离线）';sel.appendChild(om);
+ if(sel&&!sel.options.length){Object.keys(Q_REAL_MODELS).forEach(function(k){var om=document.createElement('option');om.value=k;om.textContent='真实小模型 · '+Q_REAL_MODELS[k].name+'（首次下载'+Q_REAL_MODELS[k].mb+'，缓存后离线）';sel.appendChild(om)});
   Q_OFFLINE_METHODS.forEach(function(m,i){var o=document.createElement('option');o.value=String(i);o.textContent=(i+1)+'. '+m[0];sel.appendChild(o)})}
  if(sel)sel.value=qOfflineStyle;
  var row=$('qOfflineStyles');if(row)row.classList.toggle('hide',qRewriteMode!=='offline');
@@ -2044,20 +2046,21 @@ async function rewriteQuoteOnline(){
   toast('在线改写没成功（'+lastErr+'），等一会儿再点，或切离线改写');
  }finally{if(btn){btn.disabled=false;btn.textContent='在线改写'}}
 }
-/* 真实离线小模型(2027-01-01追加,40种方法保留):Qwen2.5-0.5B-Instruct ONNX q8,Transformers.js本机推理,
-   首次下载约512MB进浏览器缓存,之后离线可用;下载/运行失败只报错,40种方法照常可选 */
-var qRealModelPipe=null,qRealModelLoading=null;
+/* 真实离线小模型(2027-01-01追加,40种方法保留,同步空间版3个):Qwen2.5-0.5B/Gemma 3 270M/LFM2-350M ONNX,
+   Transformers.js本机推理(WebGPU q4f16约250-470MB,无WebGPU用WASM q8),首次下载进浏览器缓存,之后离线可用;失败只报错不冒充 */
+var qRealModelPipes={},qRealModelLoadings={};
 async function rewriteQuoteRealModel(){
  var t=$('qNew');if(!t)return;var v=t.value.trim();
  if(!v){toast('先写一句文案再改写');t.focus();return}
+ var mid=qIsRealModel(qOfflineStyle)?qOfflineStyle:'qwen05',meta=Q_REAL_MODELS[mid];
  var btn=$('qRewriteOffline');if(btn&&btn.disabled)return;
- var ready=false;try{ready=localStorage.getItem('qRealModelReady')==='1'}catch(e){}
- if(!qRealModelPipe&&!ready&&!confirm('真实小模型 Qwen2.5-0.5B 首次使用需下载约512MB到本机缓存，下载后离线可用。建议连Wi-Fi下载，现在开始吗？')){toast('已取消下载，40种离线方法照常可用');return}
+ var ready=false;try{ready=localStorage.getItem('qRealModelReady_'+mid)==='1'||(mid==='qwen05'&&localStorage.getItem('qRealModelReady')==='1')}catch(e){}
+ if(!qRealModelPipes[mid]&&!ready&&!confirm('真实小模型 '+meta.name+' 首次使用需下载'+meta.mb+'到本机缓存，下载后离线可用。建议连Wi-Fi下载，现在开始吗？')){toast('已取消下载，40种离线方法照常可用');return}
  if(btn){btn.disabled=true;btn.textContent='模型加载中'}
  try{
-  if(!qRealModelPipe){
-   if(!qRealModelLoading){
-    qRealModelLoading=(async function(){
+  if(!qRealModelPipes[mid]){
+   if(!qRealModelLoadings[mid]){
+    qRealModelLoadings[mid]=(async function(){
      var urls=['https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1/dist/transformers.min.js',
       'https://fastly.jsdelivr.net/npm/@huggingface/transformers@3.8.1/dist/transformers.min.js',
       'https://unpkg.com/@huggingface/transformers@3.8.1/dist/transformers.min.js'];
@@ -2065,29 +2068,30 @@ async function rewriteQuoteRealModel(){
      for(var u=0;u<urls.length&&!mod;u++){try{mod=await import(urls[u])}catch(e){lastErr=e}}
      if(!mod)throw new Error('推理库加载失败'+(lastErr?('：'+lastErr.message):''));
      if(mod.env){mod.env.allowLocalModels=false;mod.env.useBrowserCache=true}
-     return await mod.pipeline('text-generation','onnx-community/Qwen2.5-0.5B-Instruct',{dtype:'q8',
-      progress_callback:function(pr){if(btn&&pr&&pr.status==='progress'&&pr.total){btn.textContent='下载模型 '+Math.round(pr.loaded/pr.total*100)+'%'}}});
+     var prog=function(pr){if(btn&&pr&&pr.status==='progress'&&pr.total){btn.textContent='下载模型 '+Math.round(pr.loaded/pr.total*100)+'%'}};
+     if(navigator.gpu){try{return await mod.pipeline('text-generation',meta.repo,{device:'webgpu',dtype:'q4f16',progress_callback:prog})}catch(e){}}
+     return await mod.pipeline('text-generation',meta.repo,{dtype:'q8',progress_callback:prog});
     })();
    }
-   qRealModelPipe=await qRealModelLoading;
-   try{localStorage.setItem('qRealModelReady','1')}catch(e){}
+   qRealModelPipes[mid]=await qRealModelLoadings[mid];
+   try{localStorage.setItem('qRealModelReady_'+mid,'1')}catch(e){}
   }
   if(btn)btn.textContent='模型改写中';
   var msgs=[{role:'system',content:'你只做中文文案轻改写。保留原意、结构和语气，长度相近，换一种说法。只输出改写后的文案，不要解释、不要标题、不要加引号。'},
    {role:'user',content:'轻改写这句文案：'+v}];
-  var out=await qRealModelPipe(msgs,{max_new_tokens:220,do_sample:true,temperature:0.7,top_p:0.9,repetition_penalty:1.1});
+  var out=await qRealModelPipes[mid](msgs,{max_new_tokens:220,do_sample:true,temperature:0.7,top_p:0.9,repetition_penalty:1.1});
   var gen=out&&out[0]?out[0].generated_text:'';
   var text=Array.isArray(gen)?(gen[gen.length-1]&&gen[gen.length-1].content||''):String(gen||'');
-  text=text.replace(/^```[a-z]*\s*/i,'').replace(/\s*```$/,'').replace(/^["“「『]+/,'').replace(/["”」』]+$/,'').trim();
+  text=text.replace(/<think>[\s\S]*?<\/think>/g,'').replace(/^```[a-z]*\s*/i,'').replace(/\s*```$/,'').replace(/^[\"“「『]+/,'').replace(/[\"”」』]+$/,'').trim();
   if(!text||text===v){toast('真实小模型没改出新说法，再改一次或换40种方法试试');return}
-  qShowRewriteResult(text,'离线 · 真实小模型 Qwen2.5-0.5B');
- }catch(e){qRealModelLoading=null;
+  qShowRewriteResult(text,'离线 · 真实小模型 '+meta.name);
+ }catch(e){qRealModelLoadings[mid]=null;
   toast('真实小模型没跑起来（'+String(e&&e.message||e).slice(0,80)+'），40种离线方法照常可用');
  }finally{if(btn){btn.disabled=false;btn.textContent='离线模型改写'}}
 }
 function rewriteQuote(){
  if(qRewriteMode==='local'){var _keep=qOfflineStyle;qOfflineStyle='0';var r=rewriteQuoteOffline();qOfflineStyle=_keep;qOfflineApplyStyle();return r}
- if(qRewriteMode==='offline'){if(qOfflineStyle==='qwen05')return rewriteQuoteRealModel();return rewriteQuoteOffline()}
+ if(qRewriteMode==='offline'){if(qIsRealModel(qOfflineStyle))return rewriteQuoteRealModel();return rewriteQuoteOffline()}
  return rewriteQuoteOnline()}
 /* 语录同步以真实同步数据为准(2026-12-30用户定三版一致):仓库yulu-quotes.json与云端主库合并去重为正式条数,
    本机旧残留(主库已删/从未同步的)不再保留顶数;只有本机刚添加待确认的(quotePendingOwn)保留,同步到正式数据后自动清掉。 */
@@ -6246,7 +6250,7 @@ window.__zmZeroOnline={editCount:EDIT.length,expandCount:10};
    页面每60秒+回到前台+联网恢复查version.json(相对+公版绝对地址,cache no-store),发现新构建先保存当前状态再自动刷新到最新版,不用手动点同步更新;
    同一build只刷一次(sessionStorage记已尝试,防刷新循环),查不到不刷。软件WebView(loadDataWithBaseURL)里走AndroidBridge.syncUpdate原生拉远程最新页并更新缓存,
    不靠location.reload;公版浏览器同源刷新保本机数据,file://才跳公版绝对地址。 */
-window.__PAGE_BUILD='df438752b90ba303';
+window.__PAGE_BUILD='5a1690272099f1c0';
 (function(){
  var checking=false;
  function saveState(){
@@ -6372,7 +6376,7 @@ function $(id){return document.getElementById(id)}
 function lsArr(k){try{var a=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
 function lsObj(k){try{var o=JSON.parse(localStorage.getItem(k)||'{}');return o&&typeof o==='object'?o:{}}catch(e){return{}}}
 function txt(sel){var el=document.querySelector(sel);return el?el.textContent.trim():''}
-function apiStats(){var m=document.body.textContent.match(/在线接口总共\s*(\d+)\s*个/);var n=document.body.textContent.match(/离线总共\s*(\d+)\s*个模型\/方法/);return{on:m?m[1]:'119',off:n?n[1]:'121'}}
+function apiStats(){var m=document.body.textContent.match(/在线接口总共\s*(\d+)\s*个/);var n=document.body.textContent.match(/离线总共\s*(\d+)\s*个模型\/方法/);return{on:m?m[1]:'119',off:n?n[1]:'123'}}
 function refresh(){
  if(!document.body.classList.contains('zm-admin-authed'))return; /* 未登录不填同步行内容,公版DOM里也只有占位 */
  try{
@@ -7659,7 +7663,7 @@ function renderImageAdmin(){
  '<div class="adm-row"><button class="adm-btn on" id="admImgJump">打开图片处理页</button></div></div>'+
  '<div class="adm-card"><h3>在线 / 离线接口模型计数</h3>'+
  '<p class="adm-muted">'+(apiText?esc(apiText):'未获取（关于页接口统计没读到）')+'</p>'+
- '<p class="adm-muted">反推在线39接口/离线10模型，关于页统计在线119/离线121（含语录改写在线40/离线40种方法+1真实小模型），与空间显示一致；接口增删要改代码，走加功能提交。</p>'+
+ '<p class="adm-muted">反推在线39接口/离线10模型，关于页统计在线119/离线123（含语录改写在线40/离线40种方法+3真实小模型），与空间显示一致；接口增删要改代码，走加功能提交。</p>'+
  '<div class="adm-row"><button class="adm-btn" id="admImgApiCopy">复制接口增删指令</button></div></div>'+
  '<div class="adm-card"><h3>模型选择偏好</h3>'+
  '<p class="adm-muted">离线反推模型选择：'+(modelSel?esc(modelSel):'自动轮换（未指定）')+'</p>'+
@@ -7706,7 +7710,7 @@ function renderAboutAdmin(){
  admStat(version,'版本')+admStat(demoN,'已收录示范')+admStat(authorCnt,'作者数')+
  admStat((window.PROMPTS||[]).length,'提示词库条数')+'</div>'+
  '<p class="adm-muted">'+esc(libStat)+'</p>'+
- '<p class="adm-muted">接口统计：在线119个 · 离线121个模型/方法（反推在线39/离线10、画质修复在线2接口6路/离线5、扩图联网10/离线4、涂抹联网1接口3路/离线5、图片处理联网26/离线各4、语录改写在线40/离线40种方法+1真实小模型），与空间关于页一致。</p>'+
+ '<p class="adm-muted">接口统计：在线119个 · 离线123个模型/方法（反推在线39/离线10、画质修复在线2接口6路/离线5、扩图联网10/离线4、涂抹联网1接口3路/离线5、图片处理联网26/离线各4、语录改写在线40/离线40种方法+3真实小模型），与空间关于页一致。</p>'+
  '<p class="adm-muted">访问记录提示（关于页底部11px）保留显示，不隐藏、不扩大收集。作者/账号/链接改动要改代码同步四处，点复制指令发聊天。</p></div>'+
  '<div class="adm-card"><h3>作者与链接</h3>'+
  links.map(function(l,i){return '<div class="adm-item"><b>'+esc(l[0])+'</b><p>'+esc(l[1])+'</p>'+
@@ -7898,7 +7902,7 @@ var hero=document.createElement('div');hero.className='zm-hero';hero.id='zmHero'
 hero.innerHTML='<div class="zm-orbit" aria-hidden="true"><div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div><div class="core"></div><div class="dot"></div><div class="dot d2"></div><div class="dot d3"></div><div class="dot d4"></div></div>'
 +'<div class="zm-hero-title">奶盖<em>AI</em>工坊</div>'
 +'<div class="zm-hero-tag">✦ 灵感 · 创作 · 一触即达</div>'
-+'<div class="zm-hero-pills"><span>● 在线 <b class="g">119</b> 个接口</span><span>● 离线 <b class="p">121</b> 个模型</span></div>'
++'<div class="zm-hero-pills"><span>● 在线 <b class="g">119</b> 个接口</span><span>● 离线 <b class="p">123</b> 个模型</span></div>'
 +'<div class="zm-navcards">'
 +[['01','rev','反推提示词','上传图片 · 一键解析','#0ea5e9'],['02','lib','提示词库','海量精选 · 灵感直达','#a855f7'],['03','quote','语录文案','治愈语录 · 创意文案','#ec4899'],['04','img','图片处理','高清修复 · 一键增强','#10b981'],['05','skill','技能入口','发现更多 · 专业能力','#c4b5fd'],['06','about','关于','版本信息 · 使用说明','#3b82f6']].map(function(c){return '<button type="button" class="zm-navcard" style="--zc:'+c[4]+'" data-go="'+c[1]+'"><span class="num">'+c[0]+'</span><div class="nt">'+c[2]+'</div><div class="ns">'+c[3]+'</div></button>'}).join('')
 +'</div>';
@@ -8396,16 +8400,16 @@ function check(out){
   }).catch(function(){lines.push('❌ 失效/连不上 '+e[0])}).finally(function(){
     if(timer)clearTimeout(timer);done++;
     if(done===endpoints.length){
-      out.innerHTML=lines.join('<br>')+'<br><b>探活结果：'+ok+'/'+endpoints.length+' 个代表接口可用</b>（其余同池接口自动轮换，失效自动跳过）<br>离线 121 个模型/方法在本机运行（真实小模型首次下载缓存后离线），其余不依赖网络。';
+      out.innerHTML=lines.join('<br>')+'<br><b>探活结果：'+ok+'/'+endpoints.length+' 个代表接口可用</b>（其余同池接口自动轮换，失效自动跳过）<br>离线 123 个模型/方法在本机运行（真实小模型首次下载缓存后离线），其余不依赖网络。';
     }else out.textContent='正在检测… '+done+'/'+endpoints.length;
   });
  });
 }
-/* 首页在线119/离线120与关于总数:没输密码只显示数量点不动,输了点进详情 */
+/* 首页在线119/离线123与关于总数:没输密码只显示数量点不动,输了点进详情 */
 function gateHome(){
  document.querySelectorAll('.demo-badge,span,div,button').forEach(function(el){
   var t=(el.textContent||'').trim();
-  if((t.indexOf('在线')>-1&&t.indexOf('119')>-1)||(t.indexOf('离线')>-1&&t.indexOf('121')>-1)){
+  if((t.indexOf('在线')>-1&&t.indexOf('119')>-1)||(t.indexOf('离线')>-1&&t.indexOf('123')>-1)){
    if(el.children.length>3)return;
    el.style.cursor=authed()?'pointer':'default';
    if(!el._apiGate){el._apiGate=1;el.addEventListener('click',function(){
@@ -8877,7 +8881,7 @@ function modal(){
    var out=m.querySelector('#zmApiModalOut');out.textContent='正在检测…';
    var eps=[['反推·OVH','https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions'],['反推·LLM7','https://api.llm7.io/v1/chat/completions'],['反推·Pollinations','https://text.pollinations.ai/openai'],['图片改图·Qwen','https://qwen-qwen-image-edit.hf.space'],['扩图·Flux','https://multimodalart-flux-outpainting.hf.space'],['DashBeam仓库','https://api.github.com/repos/tonyantony300/dashbeam/releases/latest']];
    var done=0,ok=0,lines=[];
-   eps.forEach(function(e){fetch(e[1],{cache:'no-store'}).then(function(r){var u=r.status<404||r.status===405;if(u)ok++;lines.push((u?'✅ 可用 ':'❌ 失效 ')+e[0]+'（HTTP '+r.status+'）')}).catch(function(){lines.push('❌ 失效/连不上 '+e[0])}).finally(function(){done++;out.innerHTML=done===eps.length?lines.join('<br>')+'<br><b>探活 '+ok+'/'+eps.length+' 可用</b>，离线 121 个模型/方法可用（真实小模型首次需下载）。':'正在检测… '+done+'/'+eps.length})});
+   eps.forEach(function(e){fetch(e[1],{cache:'no-store'}).then(function(r){var u=r.status<404||r.status===405;if(u)ok++;lines.push((u?'✅ 可用 ':'❌ 失效 ')+e[0]+'（HTTP '+r.status+'）')}).catch(function(){lines.push('❌ 失效/连不上 '+e[0])}).finally(function(){done++;out.innerHTML=done===eps.length?lines.join('<br>')+'<br><b>探活 '+ok+'/'+eps.length+' 可用</b>，离线 123 个模型/方法可用（真实小模型首次需下载）。':'正在检测… '+done+'/'+eps.length})});
   };
  }
  return m;
@@ -9234,7 +9238,7 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden)pain
 #zmApiFull .ok{color:#4ade80}#zmApiFull .bad{color:#fb7185}#zmApiFull .wait{color:#aab3e8}
 </style>
 <script id="zm-api-full-detail">
-/* 公版/软件接口详情跟空间一样显示(2027-01-01用户定):逐个列在线119/离线120(含语录改写各40),打开自动检测 */
+/* 公版/软件接口详情跟空间一样显示(2027-01-01用户定):逐个列在线119/离线123(含语录改写在线40/离线40种方法+3真实小模型),打开自动检测 */
 (function(){
 var FREEAI='https://api.free.ai/v1/chat/completions',VLM='https://gateway.vlm.run/openai/chat/completions';
 function hf(n){return 'https://'+n+'.hf.space/gradio_api/info'}
@@ -9271,7 +9275,7 @@ var offline=[
  sec('图片处理 · 老照片修复离线 4 方法',['去噪修复','划痕修复','褪色修复','清晰增强']),
  sec('图片处理 · 压缩转格式离线 4 方法',['体积压缩','尺寸压缩','格式转换','质量压缩']),
   sec('图片处理 · 批量处理离线 4 方法',['批量压缩','批量改尺寸','批量加水印','批量转格式']),
-  sec('语录文案 · 改写离线 40 种方法+1真实小模型', ['真实小模型 Qwen2.5-0.5B（首次下载约512MB，缓存后离线）'].concat(["同义词轻改写", "换句式重组", "文艺润色", "简洁精炼", "口语口播", "温暖治愈", "有力短句", "诗意意象", "正式书面", "年轻网感", "强调重组", "节奏断句", "分行排版", "疑问句式", "感叹句式", "排比句式", "倒装句式", "第一人称", "第二人称", "扩写丰满", "缩写凝练", "金句提炼", "故事感叙述", "画面感描写", "情绪加强", "情绪收敛", "哲理感", "励志感", "伤感氛围", "希望氛围", "释怀氛围", "清醒通透", "温柔语气", "坚定语气", "俏皮语气", "古风韵味", "现代白话", "重复强调", "首尾呼应", "留白收尾"]))
+  sec('语录文案 · 改写离线 40 种方法+3真实小模型', ['Qwen2.5-0.5B 真实小模型（中文推荐，首次下载约470MB，缓存后离线）','Gemma 3 270M 真实小模型（首次下载约285MB，缓存后离线）','LFM2-350M 真实小模型（首次下载约250MB，缓存后离线）'].concat(["同义词轻改写", "换句式重组", "文艺润色", "简洁精炼", "口语口播", "温暖治愈", "有力短句", "诗意意象", "正式书面", "年轻网感", "强调重组", "节奏断句", "分行排版", "疑问句式", "感叹句式", "排比句式", "倒装句式", "第一人称", "第二人称", "扩写丰满", "缩写凝练", "金句提炼", "故事感叙述", "画面感描写", "情绪加强", "情绪收敛", "哲理感", "励志感", "伤感氛围", "希望氛围", "释怀氛围", "清醒通透", "温柔语气", "坚定语气", "俏皮语气", "古风韵味", "现代白话", "重复强调", "首尾呼应", "留白收尾"]))
  ];
 function authed(){try{return !!(window.__naigaiAdminAuth&&__naigaiAdminAuth.valid())||document.body.classList.contains('zm-admin-authed')}catch(e){return false}}
 function esc(x){return String(x).replace(/[<>&"]/g,'')}
