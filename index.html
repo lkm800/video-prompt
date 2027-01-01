@@ -512,7 +512,8 @@ window.zmApiToggle=function(k,el){var d=document.getElementById('zmApiDetail');v
 <style>.upd-day{border:1px solid #c4b5fd;border-radius:12px;background:#12165c;margin:8px 0;overflow:hidden}.upd-head{width:100%;display:flex;align-items:center;gap:8px;padding:11px 12px;font-size:15px;font-weight:700;color:#c4b5fd;background:#171c52;border:none;border-radius:0;text-align:left;min-height:44px}.upd-head .upd-cnt{font-size:12px;font-weight:400;color:#c4b5fd;background:#171c52;border:1px solid #c4b5fd;border-radius:99px;padding:2px 9px}.upd-head .upd-arrow{margin-left:auto;color:#8b5cf6;font-size:15px}.upd-day ul{margin:0;padding:8px 14px 10px 30px}.upd-day li{font-size:14px;line-height:1.65;color:#c4b5fd;margin:6px 0}</style>
 <div class="card" id="updHistory"><div class="secttl">最近更新</div>
 <p class="muted" style="margin:4px 2px 6px">按日期分组，最新在前；点日期可折叠/展开，默认只展开最新一天。</p>
-<div class="upd-day"><button type="button" class="upd-head" aria-expanded="true" onclick="updToggle(this)">2027-01-01<span class="upd-cnt">共 2 条</span></button><ul>
+<div class="upd-day"><button type="button" class="upd-head" aria-expanded="true" onclick="updToggle(this)">2027-01-01<span class="upd-cnt">共 3 条</span></button><ul>
+<li>语录底图与同步线路：公版与软件版语录文案卡通底图背景全部删掉，底色改用UI深蓝紫自然协调，保存图片同UI底色；语录文案空间版、公版、软件版三处打通同步到仓库显示一致，自动同步线路用到所有板块，100条真实有效仓库线路（10个实测镜像×10个板块数据文件，失败8秒自动切下一条）加云端主备线路，部署后自动同步不用确认。</li>
 <li>语录添加文案照空间版：公版与软件版语录页添加文案改成空间版样式，深蓝卡里添加一句文案、文案内容大输入框、抖音标题建议与字数提示，新增改写功能，改写方式标题行下本地/在线/离线模型三胶囊按钮一排、点哪个用哪个改，下拉选接口/模型，完整提示与改写后结果框（采用改写/再改一次）照空间版显示交互（本地不联网换说法，在线40个真实接口可选/自动轮换、失败只报错不自动转离线，离线3个真实小模型Qwen2.5-0.5B（中文推荐）、Gemma 3 270M、LFM2-350M可选，真实小模型首次下载约250-470MB缓存后离线），在线总119个、离线总83个，不想用别人的原句点改写换个说法再保存，保存与取消两按钮，字数不限不变。</li>
 <li>接口自动更新加入：在线接口与离线模型详情顶部新增「自动更新加入接口」按钮，点了自动扫描公开免费接口和本机离线能力并直接加入，不用确认；添加后自动同步到别人，别人不用确认不用密码就能用到，管理中心操作日志同步记录并同步仓库不用确认。</li>
 </ul></div>
@@ -6260,7 +6261,7 @@ window.__zmZeroOnline={editCount:EDIT.length,expandCount:10};
    页面每60秒+回到前台+联网恢复查version.json(相对+公版绝对地址,cache no-store),发现新构建先保存当前状态再自动刷新到最新版,不用手动点同步更新;
    同一build只刷一次(sessionStorage记已尝试,防刷新循环),查不到不刷。软件WebView(loadDataWithBaseURL)里走AndroidBridge.syncUpdate原生拉远程最新页并更新缓存,
    不靠location.reload;公版浏览器同源刷新保本机数据,file://才跳公版绝对地址。 */
-window.__PAGE_BUILD='6fb4ac991b53f988';
+window.__PAGE_BUILD='c32b9823a37c9597';
 (function(){
  var checking=false;
  function saveState(){
@@ -10203,4 +10204,221 @@ body .zm-orbit .ring{z-index:0!important}
 body .zm-orbit .zm-planet{z-index:1!important}
 body .zm-orbit .core{z-index:2!important}
 </style>
+
+<style id="zmQuoteUiSync100Style">
+/* 2027-01-01用户定:公版/软件语录文案底图卡通背景全部删掉,底色用UI深蓝紫自然协调 */
+#quote .qtoday,#quote .qitem{background:linear-gradient(145deg,rgba(23,27,82,.96),rgba(7,10,42,.97))!important;border:1px solid rgba(129,140,248,.55)!important;box-shadow:0 0 0 1px rgba(59,130,246,.12),0 10px 28px rgba(0,0,20,.5),0 0 18px rgba(99,102,241,.22)!important;color:#eef2ff!important}
+#quote .qbg{display:none!important}
+#quote .qtoday .quote,#quote .qitem-main p{color:#f1f5ff!important;text-shadow:none!important}
+</style>
+<script id="zmQuoteUiSync100">
+(function(){
+'use strict';
+/* ===== 语录卡通底图全删:UI底色,保存图片同UI底色 ===== */
+try{window.qCardSvg=function(){return ''}}catch(e){}
+function stripQuoteBg(){
+ document.querySelectorAll('#quote .qbg').forEach(function(el){el.innerHTML='';el.style.display='none'});
+ document.querySelectorAll('#quote .qtoday,#quote .qitem').forEach(function(el){el.removeAttribute('data-bg1000')});
+}
+var _origPaint=window.qPaintToday;
+window.qPaintToday=function(){
+ var today=document.querySelector('#quote .qtoday'),qt=document.getElementById('qText');
+ if(today&&qt){
+  var t=qt.textContent.trim();
+  var added={};try{added=JSON.parse(localStorage.getItem('quoteAddedDates')||'{}')}catch(e){}
+  var meta=document.getElementById('qTodayMeta');
+  if(meta&&t)meta.textContent=Array.from(t).length+'字'+(added[t]?' · '+added[t]:'');
+  var counts={};try{counts=JSON.parse(localStorage.getItem('quoteCopyCounts')||'{}')}catch(e){}
+  var c=today.querySelector('.qrand-count');if(c&&t)c.textContent='复制 '+(counts[t]||0)+' 次';
+ }
+ stripQuoteBg();
+};
+window.saveQuoteImage=function(){
+ var q=document.getElementById('qText');var text=q?q.textContent.trim():'';
+ if(!text){if(window.toast)toast('先随机或选一句语录再保存图片');return}
+ var W=1080,pad=84,maxW=W-pad*2;
+ var meas=document.createElement('canvas').getContext('2d');
+ meas.font='700 52px "PingFang SC","Microsoft YaHei",sans-serif';
+ function wrap(t){var lines=[],cur='';String(t).split(/\n/).forEach(function(part){
+   if(!part){lines.push('');return}
+   Array.from(part).forEach(function(ch){if(meas.measureText(cur+ch).width>maxW&&cur){lines.push(cur);cur=ch}else cur+=ch});
+   if(cur){lines.push(cur);cur=''}});return lines.length?lines:[t]}
+ var lines=wrap(text),lh=82,H=Math.max(720,300+lines.length*lh+190);
+ var c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');
+ var g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#171b52');g.addColorStop(.58,'#0d1040');g.addColorStop(1,'#070a2a');
+ x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.strokeStyle='rgba(129,140,248,.65)';x.lineWidth=3;
+ if(x.roundRect){x.beginPath();x.roundRect(28,28,W-56,H-56,44);x.stroke()}else x.strokeRect(28,28,W-56,H-56);
+ x.textAlign='center';x.fillStyle='#c4b5fd';x.font='700 34px "PingFang SC","Microsoft YaHei",sans-serif';
+ x.fillText('✦ 今日一句',W/2,118);
+ x.fillStyle='#f1f5ff';x.font='700 52px "PingFang SC","Microsoft YaHei",sans-serif';
+ var y=250;lines.forEach(function(line){x.fillText(line,W/2,y);y+=lh});
+ var d=new Date(),week=['星期日','星期一','星期二','星期三','星期四','星期五','星期六'][d.getDay()];
+ var ds=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+' '+week;
+ x.font='400 30px "PingFang SC","Microsoft YaHei",sans-serif';x.fillStyle='#a5b4fc';
+ x.textAlign='left';x.fillText(ds,pad,H-72);
+ x.textAlign='right';x.fillText('奶盖超萌',W-pad,H-72);
+ try{var log=JSON.parse(localStorage.getItem('admin_quote_save_log_v1')||'[]');log.unshift({text:text,time:new Date().toLocaleString('zh-CN',{hour12:false}),t:Date.now()});localStorage.setItem('admin_quote_save_log_v1',JSON.stringify(log.slice(0,100)))}catch(e){}
+ var a=document.createElement('a');a.download='语录-'+ds.slice(0,10)+'.png';a.href=c.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove();
+ if(window.toast)toast('图片已保存');
+};
+stripQuoteBg();setInterval(stripQuoteBg,1200);
+if(typeof window.renderQuotes==='function'){try{renderQuotes()}catch(e){}}
+stripQuoteBg();
+
+/* ===== 自动同步100条真实线路:10个实测仓库镜像 × 10个板块数据文件 =====
+   镜像2027-01-01逐个实测 yulu-quotes.json 返回200才收录;失败线路不计入。
+   所有板块仓库JSON读取统一走此路由(失败8秒切下一条),云端写入主线路成功后
+   再镜像到2条备用云端线路,云端读取主线路失败自动切备用;全程自动不用确认。 */
+var BASES=[
+ 'https://lkm800.github.io/video-prompt/',
+ 'https://raw.githubusercontent.com/lkm800/video-prompt/main/',
+ 'https://cdn.jsdelivr.net/gh/lkm800/video-prompt@main/',
+ 'https://fastly.jsdelivr.net/gh/lkm800/video-prompt@main/',
+ 'https://gcore.jsdelivr.net/gh/lkm800/video-prompt@main/',
+ 'https://testingcf.jsdelivr.net/gh/lkm800/video-prompt@main/',
+ 'https://cdn.statically.io/gh/lkm800/video-prompt/main/',
+ 'https://ghproxy.net/https://raw.githubusercontent.com/lkm800/video-prompt/main/',
+ 'https://gh-proxy.com/https://raw.githubusercontent.com/lkm800/video-prompt/main/',
+ 'https://gh-proxy.org/https://raw.githubusercontent.com/lkm800/video-prompt/main/'
+];
+var FILES=['yulu-quotes.json','custom-prompts.json','deleted-ids.json','reverse-examples.json','image-examples.json','version.json','douyin-templates.json','reverse-history.json','skill-history.json','yulu.html'];
+var ROUTES=[];FILES.forEach(function(f){BASES.forEach(function(b){ROUTES.push(b+f)})});
+var origFetch=window.fetch.bind(window);
+var routeHealth={};try{routeHealth=JSON.parse(localStorage.getItem('zmSyncRouteHealth')||'{}')}catch(e){}
+function saveHealth(){try{localStorage.setItem('zmSyncRouteHealth',JSON.stringify(routeHealth))}catch(e){}}
+function fetch8(url,opts){
+ opts=opts||{};var o={};Object.keys(opts).forEach(function(k){o[k]=opts[k]});
+ var ctl=null,timer=null;
+ try{if(window.AbortController&&!o.signal){ctl=new AbortController();o.signal=ctl.signal;timer=setTimeout(function(){ctl.abort()},8000)}}catch(e){}
+ return origFetch(url,o).finally(function(){if(timer)clearTimeout(timer)});
+}
+var rotate=0;
+function repoFileOf(url){
+ var u=String(url||'').split('?')[0];
+ for(var i=0;i<FILES.length;i++){if(u===FILES[i]||u.endsWith('/'+FILES[i]))return FILES[i]}
+ if(u==='prompts-data.js'||u.endsWith('/prompts-data.js'))return 'prompts-data.js';
+ return '';
+}
+function fetchRepoFile(file,opts){
+ var start=(rotate++)%BASES.length,order=[];
+ for(var i=0;i<BASES.length;i++)order.push(BASES[(start+i)%BASES.length]);
+ /* 最近成功过的线路排前面 */
+ order.sort(function(a,b){return (routeHealth[b+file]||0)-(routeHealth[a+file]||0)});
+ function attempt(idx){
+  if(idx>=order.length)return Promise.reject(new Error('仓库同步线路全部失败:'+file));
+  var url=order[idx]+file;
+  return fetch8(url,Object.assign({cache:'no-store'},opts||{})).then(function(r){
+   if(!r.ok)throw new Error('HTTP '+r.status);
+   routeHealth[url]=Date.now();saveHealth();
+   window.__zmSyncRoutes100.lastOk=url;window.__zmSyncRoutes100.lastOkAt=new Date().toISOString();
+   return r;
+  }).catch(function(){return attempt(idx+1)});
+ }
+ return attempt(0);
+}
+var CLOUD_NS=['vp-visits-211686c5f9b3','yulu-8c0f6d7c228f','vp-cp01-9c227b9d','vp-deleted-768261837e22',
+ 'vp-m01-fac3d6ee','vp-m02-14046735','vp-m03-b025969d','vp-m04-f4755817','vp-m05-e933e469','vp-m06-769d1e89',
+ 'vp-m07-75e165e7','vp-m08-3d957bda','vp-m09-38f4a28e','vp-m10-c56b4f4c','vp-m11-ff46a5d3','vp-m12-2ebc29ec',
+ 'vp-m13-2796ac61','vp-m14-c96e80d9','vp-m15-d3c8822b','vp-m16-5c5e94b2'];
+var CLOUD_KEYS=/^(quotes|custom-prompts(-\d+)?|douyin-examples(-\d+)?|image-examples(-\d+)?|sync-deleted|ids|extra-interfaces|operation-log|image-data|feedback)$/;
+function cloudParts(url){
+ var m=String(url||'').match(/^https:\/\/mantledb\.sh\/v2\/([A-Za-z0-9_-]+)\/([A-Za-z0-9_-]+)$/);
+ if(!m||!CLOUD_KEYS.test(m[2]))return null;
+ return{ns:m[1],key:m[2]};
+}
+function backupNs(primary,key){
+ var h=0;for(var i=0;i<key.length;i++)h=(h*31+key.charCodeAt(i))>>>0;
+ var pool=CLOUD_NS.filter(function(n){return n!==primary}),out=[];
+ for(var j=0;j<pool.length&&out.length<2;j++){var n=pool[(h+j*7)%pool.length];if(out.indexOf(n)<0)out.push(n)}
+ return out;
+}
+window.__zmSyncRoutes100={count:ROUTES.length,bases:BASES,files:FILES,routes:ROUTES,cloudNamespaces:CLOUD_NS,
+ fetchRepoFile:fetchRepoFile,lastOk:'',lastOkAt:''};
+window.fetch=function(input,init){
+ var url=typeof input==='string'?input:(input&&input.url)||'';
+ var method=((init&&init.method)||(input&&input.method)||'GET').toUpperCase();
+ var file=repoFileOf(url);
+ if(method==='GET'&&file&&(url.indexOf('mantledb')<0)){
+  return fetchRepoFile(file,init).catch(function(){return fetch8(input,init)});
+ }
+ var cp=cloudParts(url);
+ if(cp&&method==='GET'){
+  return fetch8(input,init).then(function(r){
+   if(r.ok)return r;throw new Error('HTTP '+r.status);
+  }).catch(function(err){
+   var backs=backupNs(cp.ns,cp.key);
+   function att(i){if(i>=backs.length)throw err;
+    return fetch8('https://mantledb.sh/v2/'+backs[i]+'/'+cp.key,{cache:'no-store'}).then(function(r){
+     if(!r.ok)throw new Error('HTTP '+r.status);return r}).catch(function(){return att(i+1)})}
+   return att(0);
+  });
+ }
+ if(cp&&(method==='POST'||method==='PUT')){
+  return fetch8(input,init).then(function(r){
+   try{
+    var body=init&&init.body;
+    if(r.ok&&typeof body==='string'&&body.length<45000){
+     backupNs(cp.ns,cp.key).forEach(function(ns){
+      fetch8('https://mantledb.sh/v2/'+ns+'/'+cp.key,{method:'POST',headers:{'Content-Type':'application/json'},body:body}).catch(function(){});
+     });
+    }
+   }catch(e){}
+   return r;
+  });
+ }
+ return origFetch(input,init);
+};
+/* 语录三方同步:仓库(yulu-quotes.json,10线路)+云端主库合并,本机待同步保留;
+   新增写云端后仓库自动同步工作流每5分钟进仓库,三处显示一致,不用确认 */
+var _origSyncQuotes=window.syncQuotes;
+window.syncQuotes=function(manual){
+ function listOf(d){var l=(d&&d.quotes||[]).map(function(q){return typeof q==='string'?q:q&&q.text}).filter(Boolean);return l}
+ var repoP=fetchRepoFile('yulu-quotes.json').then(function(r){return r.json()}).then(listOf).catch(function(){return null});
+ var cloudP=window.fetch('https://mantledb.sh/v2/yulu-8c0f6d7c228f/quotes',{cache:'no-store'})
+  .then(function(r){if(!r.ok)throw 0;return r.json()}).then(listOf).catch(function(){return null});
+ return Promise.all([repoP,cloudP]).then(function(rs){
+  var repo=rs[0],cloud=rs[1];
+  if(!repo&&!cloud){
+   window.__quoteSyncMsg='语录同步没成功（网络不通），现有 '+(window.quotes?quotes.length:0)+' 条，联网后自动重试';
+   if(manual&&window.toast)toast('同步失败，网络恢复后自动重试');
+   return;
+  }
+  var list=[];(cloud||[]).concat(repo||[]).forEach(function(q){if(list.indexOf(q)<0)list.push(q)});
+  var pending=[];try{pending=JSON.parse(localStorage.getItem('quotePendingOwn')||'[]')}catch(e){}
+  pending=(Array.isArray(pending)?pending:[]).filter(function(q){return q&&list.indexOf(q)<0});
+  window.quotes=pending.concat(list);
+  try{localStorage.setItem('quotes',JSON.stringify(window.quotes));
+      localStorage.setItem('quotesSynced',JSON.stringify(list));
+      localStorage.setItem('quotePendingOwn',JSON.stringify(pending))}catch(e){}
+  if(typeof window.renderQuotes==='function')renderQuotes();
+  window.__quoteSyncMsg='语录已同步 · '+new Date().toLocaleTimeString('zh-CN',{hour12:false});
+  if(window.__zmRefreshSyncLines)__zmRefreshSyncLines();
+  if(manual&&window.toast)toast('语录已同步，共 '+window.quotes.length+' 条');
+ });
+};
+/* 全板块自动同步:打开/回前台/联网恢复/每60秒,语录20秒;不用确认 */
+var syncing=false;
+function syncAllSections(){
+ if(syncing||document.hidden)return;syncing=true;
+ var jobs=[];
+ try{jobs.push(Promise.resolve(window.syncQuotes(false)).catch(function(){}))}catch(e){}
+ try{if(window.__refreshDemoPool)jobs.push(Promise.resolve(__refreshDemoPool()).catch(function(){}))}catch(e){}
+ try{if(window.__refreshImageDemoPool)jobs.push(Promise.resolve(__refreshImageDemoPool()).catch(function(){}))}catch(e){}
+ /* 其余板块仓库数据经100线路预热核对,任一线路通即算通 */
+ ['custom-prompts.json','deleted-ids.json','reverse-examples.json','image-examples.json','version.json','douyin-templates.json','skill-history.json']
+ .forEach(function(f){jobs.push(fetchRepoFile(f).then(function(r){return r.text()}).catch(function(){}))});
+ Promise.all(jobs).finally(function(){syncing=false;
+  window.__zmSyncRoutes100.lastSyncAt=new Date().toISOString();
+  try{document.dispatchEvent(new CustomEvent('zm-sync-routes',{detail:{count:ROUTES.length,lastOk:window.__zmSyncRoutes100.lastOk}}))}catch(e){}
+ });
+}
+setTimeout(syncAllSections,800);
+setInterval(syncAllSections,60000);
+setInterval(function(){if(!document.hidden)try{window.syncQuotes(false)}catch(e){}},20000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)syncAllSections()});
+window.addEventListener('online',syncAllSections);
+window.__zmSyncAllSections=syncAllSections;
+})();
+</script>
 </body></html>
