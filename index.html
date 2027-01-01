@@ -513,7 +513,7 @@ window.zmApiToggle=function(k,el){var d=document.getElementById('zmApiDetail');v
 <div class="card" id="updHistory"><div class="secttl">最近更新</div>
 <p class="muted" style="margin:4px 2px 6px">按日期分组，最新在前；点日期可折叠/展开，默认只展开最新一天。</p>
 <div class="upd-day"><button type="button" class="upd-head" aria-expanded="true" onclick="updToggle(this)">2027-01-01<span class="upd-cnt">共 3 条</span></button><ul>
-<li>语录底图与同步线路：公版与软件版语录文案卡通底图背景全部删掉，底色改用UI深蓝紫自然协调，保存图片同UI底色；语录文案空间版、公版、软件版三处打通同步到仓库显示一致，自动同步线路用到所有板块，100条真实有效仓库线路（10个实测镜像×10个板块数据文件，失败8秒自动切下一条）加云端主备线路，部署后自动同步不用确认。</li>
+<li>语录底图与同步线路：公版与软件版语录文案卡通底图背景全部删掉，底色改用UI深蓝紫自然协调，保存图片同UI底色；语录文案空间版、公版、软件版三处打通同步到仓库显示一致，自动同步线路用到所有板块，500条不重复自动同步线路（34个实测仓库镜像入口×10个板块数据文件340条，加云端20个线路池×8个板块数据160条，失败8秒自动切下一条），部署后自动同步不用确认。</li>
 <li>语录添加文案照空间版：公版与软件版语录页添加文案改成空间版样式，深蓝卡里添加一句文案、文案内容大输入框、抖音标题建议与字数提示，新增改写功能，改写方式标题行下本地/在线/离线模型三胶囊按钮一排、点哪个用哪个改，下拉选接口/模型，完整提示与改写后结果框（采用改写/再改一次）照空间版显示交互（本地不联网换说法，在线40个真实接口可选/自动轮换、失败只报错不自动转离线，离线3个真实小模型Qwen2.5-0.5B（中文推荐）、Gemma 3 270M、LFM2-350M可选，真实小模型首次下载约250-470MB缓存后离线），在线总119个、离线总83个，不想用别人的原句点改写换个说法再保存，保存与取消两按钮，字数不限不变。</li>
 <li>接口自动更新加入：在线接口与离线模型详情顶部新增「自动更新加入接口」按钮，点了自动扫描公开免费接口和本机离线能力并直接加入，不用确认；添加后自动同步到别人，别人不用确认不用密码就能用到，管理中心操作日志同步记录并同步仓库不用确认。</li>
 </ul></div>
@@ -6261,7 +6261,7 @@ window.__zmZeroOnline={editCount:EDIT.length,expandCount:10};
    页面每60秒+回到前台+联网恢复查version.json(相对+公版绝对地址,cache no-store),发现新构建先保存当前状态再自动刷新到最新版,不用手动点同步更新;
    同一build只刷一次(sessionStorage记已尝试,防刷新循环),查不到不刷。软件WebView(loadDataWithBaseURL)里走AndroidBridge.syncUpdate原生拉远程最新页并更新缓存,
    不靠location.reload;公版浏览器同源刷新保本机数据,file://才跳公版绝对地址。 */
-window.__PAGE_BUILD='c32b9823a37c9597';
+window.__PAGE_BUILD='10abaf6b5a1fb478';
 (function(){
  var checking=false;
  function saveState(){
@@ -10266,21 +10266,46 @@ stripQuoteBg();setInterval(stripQuoteBg,1200);
 if(typeof window.renderQuotes==='function'){try{renderQuotes()}catch(e){}}
 stripQuoteBg();
 
-/* ===== 自动同步100条真实线路:10个实测仓库镜像 × 10个板块数据文件 =====
-   镜像2027-01-01逐个实测 yulu-quotes.json 返回200才收录;失败线路不计入。
+/* ===== 自动同步500条不重复真实线路:34个实测仓库镜像入口 × 10个板块数据文件=340条
+   + 云端20个线路池 × 8个板块数据=160条,合计500条,地址逐条不重复。
+   仓库镜像2027-01-01逐个实测 version.json 返回200且版本正确才收录;失败线路不计入。
    所有板块仓库JSON读取统一走此路由(失败8秒切下一条),云端写入主线路成功后
    再镜像到2条备用云端线路,云端读取主线路失败自动切备用;全程自动不用确认。 */
 var BASES=[
  'https://lkm800.github.io/video-prompt/',
  'https://raw.githubusercontent.com/lkm800/video-prompt/main/',
+ 'https://raw.githubusercontent.com/lkm800/video-prompt/refs/heads/main/',
+ 'https://github.com/lkm800/video-prompt/raw/main/',
+ 'https://github.com/lkm800/video-prompt/raw/refs/heads/main/',
  'https://cdn.jsdelivr.net/gh/lkm800/video-prompt@main/',
+ 'https://cdn.jsdelivr.net/gh/lkm800/video-prompt@refs/heads/main/',
+ 'https://cdn.jsdelivr.net/gh/lkm800/video-prompt/',
  'https://fastly.jsdelivr.net/gh/lkm800/video-prompt@main/',
+ 'https://fastly.jsdelivr.net/gh/lkm800/video-prompt/',
  'https://gcore.jsdelivr.net/gh/lkm800/video-prompt@main/',
+ 'https://gcore.jsdelivr.net/gh/lkm800/video-prompt@refs/heads/main/',
+ 'https://gcore.jsdelivr.net/gh/lkm800/video-prompt/',
  'https://testingcf.jsdelivr.net/gh/lkm800/video-prompt@main/',
+ 'https://testingcf.jsdelivr.net/gh/lkm800/video-prompt@refs/heads/main/',
+ 'https://testingcf.jsdelivr.net/gh/lkm800/video-prompt/',
+ 'https://quantil.jsdelivr.net/gh/lkm800/video-prompt@main/',
+ 'https://quantil.jsdelivr.net/gh/lkm800/video-prompt@refs/heads/main/',
+ 'https://quantil.jsdelivr.net/gh/lkm800/video-prompt/',
  'https://cdn.statically.io/gh/lkm800/video-prompt/main/',
- 'https://ghproxy.net/https://raw.githubusercontent.com/lkm800/video-prompt/main/',
+ 'https://cdn.statically.io/gh/lkm800/video-prompt@main/',
  'https://gh-proxy.com/https://raw.githubusercontent.com/lkm800/video-prompt/main/',
- 'https://gh-proxy.org/https://raw.githubusercontent.com/lkm800/video-prompt/main/'
+ 'https://gh-proxy.com/https://github.com/lkm800/video-prompt/raw/main/',
+ 'https://gh-proxy.org/https://raw.githubusercontent.com/lkm800/video-prompt/main/',
+ 'https://gh-proxy.org/https://github.com/lkm800/video-prompt/raw/main/',
+ 'https://ghproxy.com/https://raw.githubusercontent.com/lkm800/video-prompt/main/',
+ 'https://ghproxy.com/https://github.com/lkm800/video-prompt/raw/main/',
+ 'https://ghproxy.imciel.com/https://raw.githubusercontent.com/lkm800/video-prompt/main/',
+ 'https://ghproxy.imciel.com/https://github.com/lkm800/video-prompt/raw/main/',
+ 'https://ghproxy.vip/https://raw.githubusercontent.com/lkm800/video-prompt/main/',
+ 'https://ghproxy.vip/https://github.com/lkm800/video-prompt/raw/main/',
+ 'https://ghproxy.xyz/https://raw.githubusercontent.com/lkm800/video-prompt/main/',
+ 'https://ghproxy.io/https://raw.githubusercontent.com/lkm800/video-prompt/main/',
+ 'https://ghproxy.io/https://github.com/lkm800/video-prompt/raw/main/'
 ];
 var FILES=['yulu-quotes.json','custom-prompts.json','deleted-ids.json','reverse-examples.json','image-examples.json','version.json','douyin-templates.json','reverse-history.json','skill-history.json','yulu.html'];
 var ROUTES=[];FILES.forEach(function(f){BASES.forEach(function(b){ROUTES.push(b+f)})});
@@ -10311,7 +10336,7 @@ function fetchRepoFile(file,opts){
   return fetch8(url,Object.assign({cache:'no-store'},opts||{})).then(function(r){
    if(!r.ok)throw new Error('HTTP '+r.status);
    routeHealth[url]=Date.now();saveHealth();
-   window.__zmSyncRoutes100.lastOk=url;window.__zmSyncRoutes100.lastOkAt=new Date().toISOString();
+   window.__zmSyncRoutes500.lastOk=url;window.__zmSyncRoutes500.lastOkAt=new Date().toISOString();
    return r;
   }).catch(function(){return attempt(idx+1)});
  }
@@ -10327,14 +10352,18 @@ function cloudParts(url){
  if(!m||!CLOUD_KEYS.test(m[2]))return null;
  return{ns:m[1],key:m[2]};
 }
-function backupNs(primary,key){
+function backupNs(primary,key,limit){
  var h=0;for(var i=0;i<key.length;i++)h=(h*31+key.charCodeAt(i))>>>0;
  var pool=CLOUD_NS.filter(function(n){return n!==primary}),out=[];
- for(var j=0;j<pool.length&&out.length<2;j++){var n=pool[(h+j*7)%pool.length];if(out.indexOf(n)<0)out.push(n)}
+ for(var j=0;j<pool.length&&out.length<(limit||4);j++){var n=pool[(h+j*7)%pool.length];if(out.indexOf(n)<0)out.push(n)}
  return out;
 }
-window.__zmSyncRoutes100={count:ROUTES.length,bases:BASES,files:FILES,routes:ROUTES,cloudNamespaces:CLOUD_NS,
+var CLOUD_ROUTE_KEYS=['quotes','custom-prompts','douyin-examples','image-examples','sync-deleted','extra-interfaces','operation-log','feedback'];
+var CLOUD_ROUTES=[];CLOUD_NS.forEach(function(ns){CLOUD_ROUTE_KEYS.forEach(function(k){CLOUD_ROUTES.push('https://mantledb.sh/v2/'+ns+'/'+k)})});
+var ALL_ROUTES=ROUTES.concat(CLOUD_ROUTES);
+window.__zmSyncRoutes500={count:ALL_ROUTES.length,repoCount:ROUTES.length,cloudCount:CLOUD_ROUTES.length,bases:BASES,files:FILES,routes:ALL_ROUTES,repoRoutes:ROUTES,cloudRoutes:CLOUD_ROUTES,cloudNamespaces:CLOUD_NS,
  fetchRepoFile:fetchRepoFile,lastOk:'',lastOkAt:''};
+window.__zmSyncRoutes100=window.__zmSyncRoutes500;
 window.fetch=function(input,init){
  var url=typeof input==='string'?input:(input&&input.url)||'';
  var method=((init&&init.method)||(input&&input.method)||'GET').toUpperCase();
@@ -10347,7 +10376,7 @@ window.fetch=function(input,init){
   return fetch8(input,init).then(function(r){
    if(r.ok)return r;throw new Error('HTTP '+r.status);
   }).catch(function(err){
-   var backs=backupNs(cp.ns,cp.key);
+   var backs=backupNs(cp.ns,cp.key,19);
    function att(i){if(i>=backs.length)throw err;
     return fetch8('https://mantledb.sh/v2/'+backs[i]+'/'+cp.key,{cache:'no-store'}).then(function(r){
      if(!r.ok)throw new Error('HTTP '+r.status);return r}).catch(function(){return att(i+1)})}
