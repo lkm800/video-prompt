@@ -419,8 +419,8 @@ function zmDisclaimerClose(){var b=document.getElementById("disclaimerConfirm");
 </div></details>
 <p style="margin:10px 0 6px;display:flex;gap:8px;width:100%;box-sizing:border-box"><span class="demo-badge" style="flex:1 1 0;min-width:0;margin-left:0;border-radius:10px;padding:5px 2px;text-align:center;white-space:nowrap;font-size:13px;box-sizing:border-box">在线接口总共 <b>79</b> 个</span><span class="demo-badge" style="flex:1 1 0;min-width:0;margin-left:0;border-radius:10px;padding:5px 2px;background:#12165c;color:#c4b5fd;text-align:center;white-space:nowrap;font-size:13px;box-sizing:border-box">离线总共 <b>80</b> 个模型/方法</span></p>
 <style>
-#zmApiBlocks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;width:100%;box-sizing:border-box;margin:0;padding:0;border:0;background:transparent}
-#zmApiBlocks button{appearance:none;-webkit-appearance:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;min-width:0;height:78px;min-height:78px;margin:0;padding:7px 1px;box-sizing:border-box;border:1px solid rgba(129,140,248,.85);border-radius:12px;background:linear-gradient(160deg,rgba(23,28,82,.92),rgba(10,15,56,.96));color:#c4b5fd;font-size:11px;line-height:1.35;letter-spacing:0;text-align:center;white-space:nowrap;overflow:hidden;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+#zmApiBlocks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;width:100%;box-sizing:border-box;margin:12px 0 0;padding:2px 3px 0 0;border:0;background:transparent;overflow:visible}
+#zmApiBlocks button{appearance:none;-webkit-appearance:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;min-width:0;height:78px;min-height:78px;margin:0;padding:7px 1px;box-sizing:border-box;border:1px solid rgba(129,140,248,.85);border-radius:12px;background:linear-gradient(160deg,rgba(23,28,82,.92),rgba(10,15,56,.96));color:#c4b5fd;font-size:11px;line-height:1.35;letter-spacing:0;text-align:center;white-space:nowrap;overflow:visible;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
 #zmApiBlocks button b{display:block;font-size:12.5px;line-height:1.25;color:#ede9fe;font-weight:800}
 #zmApiBlocks button span{display:block;font-size:10.5px;line-height:1.35;color:#c4b5fd}
 #zmApiBlocks button.zm-api-on{background:linear-gradient(160deg,#312e81,#1e1b4b);border-color:#a78bfa;color:#fff}
@@ -5960,7 +5960,7 @@ window.__zmZeroOnline={editCount:EDIT.length,expandCount:10};
    页面每60秒+回到前台+联网恢复查version.json(相对+公版绝对地址,cache no-store),发现新构建先保存当前状态再自动刷新到最新版,不用手动点同步更新;
    同一build只刷一次(sessionStorage记已尝试,防刷新循环),查不到不刷。软件WebView(loadDataWithBaseURL)里走AndroidBridge.syncUpdate原生拉远程最新页并更新缓存,
    不靠location.reload;公版浏览器同源刷新保本机数据,file://才跳公版绝对地址。 */
-window.__PAGE_BUILD='6289c643c34ea000';
+window.__PAGE_BUILD='137b992266464239';
 (function(){
  var checking=false;
  function saveState(){
@@ -8779,7 +8779,7 @@ document.addEventListener('click',function(){setTimeout(paintAll,60)},true);
 @keyframes zmOrbPulse{from{transform:scale(1);filter:brightness(1)}to{transform:scale(1.14);filter:brightness(1.5) drop-shadow(0 0 12px rgba(192,132,252,.9))}}
 @media(prefers-reduced-motion:reduce){.zm-orbit .ring,.zm-navcard::after,.zm-card-orb{animation:none!important}}
 </style>
-<style id="zm-admin-lock-badge">/* 没输管理员密码显示锁跟空间一样,输密码后隐藏 */.zm-hero-pills span,#about .demo-badge,#zmApiBlocks button{position:relative}.zm-lock-badge{position:absolute;top:-9px;right:-5px;z-index:5;width:22px;height:22px;border-radius:50%;background:#171c52;border:1px solid rgba(196,181,253,.85);display:flex;align-items:center;justify-content:center;font-size:11px;line-height:1;box-shadow:0 0 10px rgba(139,92,246,.8);pointer-events:none}body.zm-admin-authed .zm-lock-badge{display:none!important}</style>
+<style id="zm-admin-lock-badge">/* 没输管理员密码显示锁跟空间一样,输密码后隐藏 */.zm-hero-pills span,#about .demo-badge,#zmApiBlocks button{position:relative;overflow:visible!important}.zm-lock-badge{position:absolute;top:-10px;right:-2px;z-index:20;width:22px;height:22px;border-radius:50%;background:#171c52;border:1px solid rgba(196,181,253,.85);display:flex;align-items:center;justify-content:center;font-size:11px;line-height:1;box-shadow:0 0 10px rgba(139,92,246,.8);pointer-events:none}body.zm-admin-authed .zm-lock-badge{display:none!important}</style>
 <script id="zm-admin-lock-badge-js">(function(){function paint(){var authed=false;try{authed=!!(window.__naigaiAdminAuth&&__naigaiAdminAuth.valid())}catch(e){}document.body.classList.toggle('zm-admin-authed',authed);document.querySelectorAll('.zm-hero-pills span,#about .demo-badge,#zmApiBlocks button').forEach(function(el){if(!el.querySelector(':scope > .zm-lock-badge')){var b=document.createElement('i');b.className='zm-lock-badge';b.textContent='🔒';b.setAttribute('aria-label','需管理员密码');el.appendChild(b)}})}paint();setInterval(paint,800);document.addEventListener('click',function(){setTimeout(paint,80)},true)})();</script>
 
 <style id="zm-icon-live-v2-style">/* 首页+关于图标分层动态:宇宙环小球绕行/牛奶流光滴落/字体扫光,图与特效同步呼吸不脱位 */
