@@ -512,7 +512,8 @@ window.zmApiToggle=function(k,el){var d=document.getElementById('zmApiDetail');v
 <style>.upd-day{border:1px solid #c4b5fd;border-radius:12px;background:#12165c;margin:8px 0;overflow:hidden}.upd-head{width:100%;display:flex;align-items:center;gap:8px;padding:11px 12px;font-size:15px;font-weight:700;color:#c4b5fd;background:#171c52;border:none;border-radius:0;text-align:left;min-height:44px}.upd-head .upd-cnt{font-size:12px;font-weight:400;color:#c4b5fd;background:#171c52;border:1px solid #c4b5fd;border-radius:99px;padding:2px 9px}.upd-head .upd-arrow{margin-left:auto;color:#8b5cf6;font-size:15px}.upd-day ul{margin:0;padding:8px 14px 10px 30px}.upd-day li{font-size:14px;line-height:1.65;color:#c4b5fd;margin:6px 0}</style>
 <div class="card" id="updHistory"><div class="secttl">最近更新</div>
 <p class="muted" style="margin:4px 2px 6px">按日期分组，最新在前；点日期可折叠/展开，默认只展开最新一天。</p>
-<div class="upd-day"><button type="button" class="upd-head" aria-expanded="true" onclick="updToggle(this)">2027-01-01<span class="upd-cnt">共 6 条</span></button><ul>
+<div class="upd-day"><button type="button" class="upd-head" aria-expanded="true" onclick="updToggle(this)">2027-01-01<span class="upd-cnt">共 7 条</span></button><ul>
+<li>管理中心数据管理归类：管理中心打开先显示跟首页一样的一张「数据管理」卡片，总览、反推模板、反推历史、公开提示词、提示词库、语录文案、示范池、技能入口、图片处理、关于内容、留言建议、访问记录、加功能、同步发布、数据同步、备份与设置十六个功能全部归到数据管理里面；点数据管理进去十六张卡全部照原来两列显示，点哪张进哪个功能；数据管理页和功能页上面都有「返回上一页」「返回首页」两个按钮对齐并排等宽，方便以后加功能归类。</li>
 <li>管理中心布局重新设计：打开管理中心只显示功能卡片（跟首页一样两列大卡），下面不再显示内容，点哪张卡就进哪个功能里面；管理中心顶部有「返回首页」，进功能后顶部「返回上一页」和「返回首页」两个按钮对齐并排等宽；顶部三个空框删掉。访问记录空间版、公版、软件版三版都记录、同一份显示并标来源版本，主线路限流自动切备用线路，不再显示0条。</li>
 <li>数据中心接口加入：管理中心「数据同步」新增各板块接口加入按钮，反推、AI改图、扩图、画质修复、涂抹修复、美颜、语录改写每个板块都有「加入在线接口」「加入离线模型」，还有全部板块一键正式加入，每次20个左右；点了扫描真实可用免费接口和本机离线能力并正式加入，不用确认，加入后同步其他版本设备、总数和接口详情马上更新，以后 Muse 用不了也能自己手动加；每次加入在按钮下面留记录（时间、板块、在线/离线加入数、名称、加入后总数），接口和记录走自动同步线路镜像到其他版本；管理中心数字框颜色统一深蓝紫UI；加入接口/线路后停在原位置不跳转。</li>
 <li>管理中心新增「数据同步」板块：点「自动增加100条自动同步线路」直接增加100条，不弹确认框、不用去任何地方确认，以后 Muse 用不了也能在管理端自己加；新线路自动同步到公版、软件版和其他设备并真正参与镜像与失败切换。</li>
@@ -6280,7 +6281,7 @@ window.__zmZeroOnline={editCount:EDIT.length,expandCount:10};
    页面每60秒+回到前台+联网恢复查version.json(相对+公版绝对地址,cache no-store),发现新构建先保存当前状态再自动刷新到最新版,不用手动点同步更新;
    同一build只刷一次(sessionStorage记已尝试,防刷新循环),查不到不刷。软件WebView(loadDataWithBaseURL)里走AndroidBridge.syncUpdate原生拉远程最新页并更新缓存,
    不靠location.reload;公版浏览器同源刷新保本机数据,file://才跳公版绝对地址。 */
-window.__PAGE_BUILD='3a8ac2ef85a7df3a';
+window.__PAGE_BUILD='bbb5ebc8ba8b86c6';
 (function(){
  var checking=false;
  function saveState(){
@@ -10979,6 +10980,63 @@ setInterval(function(){
 },400);
 build();
 window.__zmAdminLayoutV2={setMode:setMode,goHome:goHome};
+})();
+</script>
+
+<style id="zm-admin-datamgmt">
+/* 数据管理归类(2027-01-01用户定):管理中心先一张数据管理卡(跟首页卡一样),
+   十六个功能全归里面,点进去全部两列卡显示;返回上一页+返回首页并排对齐 */
+#admPanel.adm-menu-mode .adm-nav-grid button:not(#admDataCard){display:none!important}
+#admPanel.adm-data-mode #admBody{display:none!important}
+#admPanel.adm-data-mode #admTabs{flex:1;overflow-y:auto;margin:6px 12px 12px;padding:12px}
+#admPanel.adm-data-mode #admDataCard{display:none!important}
+#admPanel.adm-data-mode #admBackPrev{display:block!important}
+#admPanel.adm-data-mode .adm-nav-grid button:not(#admDataCard){display:block!important}
+#admPanel.adm-menu-mode #admBackPrev{display:none!important}
+#admPanel.adm-menu-mode.adm-data-mode #admBackPrev{display:block!important}
+#admDataCard .adm-card-desc{color:#aab3e8}
+</style>
+<script id="zm-admin-datamgmt-js">
+(function(){
+function panel(){return document.getElementById('admPanel')}
+function setData(){
+ var p=panel();if(!p)return;
+ p.classList.remove('adm-section-mode');p.classList.add('adm-menu-mode','adm-data-mode');
+ var nav=document.getElementById('admTabs');if(nav)nav.scrollTop=0;
+ var prev=document.getElementById('admBackPrev');if(prev)prev.style.display='';
+}
+function setMenu(){
+ var p=panel();if(!p)return;
+ p.classList.remove('adm-data-mode','adm-section-mode');p.classList.add('adm-menu-mode');
+ var nav=document.getElementById('admTabs');if(nav)nav.scrollTop=0;
+}
+function build(){
+ var p=panel();if(!p)return;
+ var grid=p.querySelector('.adm-nav-grid');
+ if(grid&&grid.dataset.cards&&!document.getElementById('admDataCard')){
+  var b=document.createElement('button');b.type='button';b.id='admDataCard';
+  b.innerHTML='<span class="adm-card-num">01</span><i>▦</i>'+
+   '<span class="adm-card-name">数据管理</span>'+
+   '<span class="adm-card-desc">十六个功能全部归类在这里</span>';
+  grid.insertBefore(b,grid.firstChild);
+ }
+}
+/* 返回上一页:数据管理页回管理中心卡片,功能页回数据管理十六卡(拦截旧逻辑) */
+document.addEventListener('click',function(e){
+ var t=e.target;
+ if(t&&t.closest&&t.closest('#admBackPrev')){
+  var p=panel();if(!p)return;
+  e.preventDefault();e.stopPropagation();
+  if(p.classList.contains('adm-section-mode'))setData();else setMenu();
+  return;
+ }
+ var d=t&&t.closest?t.closest('#admDataCard'):null;
+ if(d){e.preventDefault();e.stopPropagation();setData();return}
+ var inner=t&&t.closest?t.closest('#admTabs .adm-nav-grid button'):null;
+ if(inner){var p2=panel();if(p2)p2.classList.remove('adm-data-mode')}
+},true);
+var wasOpen2=false;setInterval(function(){build();var p=panel();if(!p)return;var open=p.classList.contains('open');if(open&&!wasOpen2)p.classList.remove('adm-data-mode');wasOpen2=open},300);build();
+window.__zmAdminDataMgmt={setData:setData,setMenu:setMenu};
 })();
 </script>
 </body></html>
