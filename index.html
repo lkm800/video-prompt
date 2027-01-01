@@ -512,8 +512,8 @@ window.zmApiToggle=function(k,el){var d=document.getElementById('zmApiDetail');v
 <style>.upd-day{border:1px solid #c4b5fd;border-radius:12px;background:#12165c;margin:8px 0;overflow:hidden}.upd-head{width:100%;display:flex;align-items:center;gap:8px;padding:11px 12px;font-size:15px;font-weight:700;color:#c4b5fd;background:#171c52;border:none;border-radius:0;text-align:left;min-height:44px}.upd-head .upd-cnt{font-size:12px;font-weight:400;color:#c4b5fd;background:#171c52;border:1px solid #c4b5fd;border-radius:99px;padding:2px 9px}.upd-head .upd-arrow{margin-left:auto;color:#8b5cf6;font-size:15px}.upd-day ul{margin:0;padding:8px 14px 10px 30px}.upd-day li{font-size:14px;line-height:1.65;color:#c4b5fd;margin:6px 0}</style>
 <div class="card" id="updHistory"><div class="secttl">最近更新</div>
 <p class="muted" style="margin:4px 2px 6px">按日期分组，最新在前；点日期可折叠/展开，默认只展开最新一天。</p>
-<div class="upd-day"><button type="button" class="upd-head" aria-expanded="true" onclick="updToggle(this)">2027-01-02<span class="upd-cnt">共 1 条</span></button><ul>
-<li>语录日期字数与同步线路：语录每条的日期和字数移到文案右下方（按钮上面），每条都显示添加日期（同步时自动补齐），复制次数空间版、公版、软件版三版互通，复制次数颜色换成跟深蓝紫协调的蓝紫渐变，不再用黄色；首页删掉「灵感 · 创作 · 一触即达」，软件名换回之前的专属动态（奶盖/工坊白到淡紫、AI青蓝流动、名下细线），不跟其他文字一样；首页和关于页在线接口、离线模型、自动同步线路三排对齐显示，同步线路输入管理员密码才能点进去看；管理中心数据管理→数据同步里自动同步线路和每个分类都能点进去看具体线路并逐条检测，正常/失效整齐分类显示，失效记录失效天数并有删掉按钮；空间版、公版、软件版三版一样。</li>
+<div class="upd-day"><button type="button" class="upd-head" aria-expanded="true" onclick="updToggle(this)">2027-01-02<span class="upd-cnt">共 2 条</span></button><ul>
+<li>语录日期字数与同步线路：语录每条的日期和字数移到文案右下方（按钮上面），每条都显示添加日期（同步时自动补齐），复制次数空间版、公版、软件版三版互通，复制次数颜色换成跟深蓝紫协调的蓝紫渐变，不再用黄色；首页删掉「灵感 · 创作 · 一触即达」，软件名换回之前的专属动态（奶盖/工坊白到淡紫、AI青蓝流动、名下细线），不跟其他文字一样；首页和关于页在线接口、离线模型、自动同步线路三排对齐显示，同步线路输入管理员密码才能点进去看；管理中心数据管理→数据同步里自动同步线路和每个分类都能点进去看具体线路并逐条检测，正常/失效整齐分类显示，失效记录失效天数并有删掉按钮；空间版、公版、软件版三版一样。</li><li>在线、离线、自动同步线路分开点开检测：正常、失效、失效超过30天、未检测分类整齐显示，失效标天数可删掉；检测页顶部有返回上一页、返回首页和更新数据线路按钮，关于三框与首页同名同字号对齐，自己增加的线路也能点开查看检测。</li>
 </ul></div>
 <div class="upd-day"><button type="button" class="upd-head" aria-expanded="true" onclick="updToggle(this)">2027-01-01<span class="upd-cnt">共 10 条</span></button><ul>
 <li>全文字渐变与框框动态：所有板块只要是文字全部循环渐变色动态（标题、正文、说明、按钮、标签、列表、记录、弹窗一个不落，输入框文字同步变色），每个板块里面的卡片、框框、按钮框全部加炫酷动态边框流光发光呼吸；语录文案每条复制后面加删除按钮、随机文案复制后面也加删除按钮，删除按钮只有登录管理员密码后才显示，删除同步云端三版不复活；空间版、公版、软件版三版一样。</li><li>各板块炫酷动态：反推、提示词库、语录、图片处理、技能入口、文件传输、管理中心、关于每个板块里面都加入动态效果，卡片流光发光、按钮扫光呼吸、图标浮动；文字不做太炫，只做循环渐变色流动，标题、说明、标签、按钮文字慢慢变色，输入框和长结果保持清楚好读；空间版、公版、软件版三版一样。</li><li>数据管理卡片照首页动态：管理中心「数据管理」卡和里面十六张卡全部换成跟首页一模一样的卡片样式和动态效果（浮动发光、扫光、编号脉动、文字五彩流动、右上角小球闪烁、右下角双虚线圈小星球绕圈）；软件版启动页顶部颜色跟启动图统一成深蓝紫，正在加载和进度条透明无底图无底框、只保留一层去掉下面影子。</li><li>管理中心数据管理归类：管理中心打开先显示跟首页一样的一张「数据管理」卡片，总览、反推模板、反推历史、公开提示词、提示词库、语录文案、示范池、技能入口、图片处理、关于内容、留言建议、访问记录、加功能、同步发布、数据同步、备份与设置十六个功能全部归到数据管理里面；点数据管理进去十六张卡全部照原来两列显示，点哪张进哪个功能；数据管理页和功能页上面都有「返回上一页」「返回首页」两个按钮对齐并排等宽，方便以后加功能归类。</li>
@@ -6284,7 +6284,7 @@ window.__zmZeroOnline={editCount:EDIT.length,expandCount:10};
    页面每60秒+回到前台+联网恢复查version.json(相对+公版绝对地址,cache no-store),发现新构建先保存当前状态再自动刷新到最新版,不用手动点同步更新;
    同一build只刷一次(sessionStorage记已尝试,防刷新循环),查不到不刷。软件WebView(loadDataWithBaseURL)里走AndroidBridge.syncUpdate原生拉远程最新页并更新缓存,
    不靠location.reload;公版浏览器同源刷新保本机数据,file://才跳公版绝对地址。 */
-window.__PAGE_BUILD='8d3ce2a04cd7ca8a';
+window.__PAGE_BUILD='03a3bdf39a4c8eef';
 (function(){
  var checking=false;
  function saveState(){
@@ -11667,6 +11667,435 @@ setTimeout(pullQuoteMeta,1200);
 setInterval(function(){if(!document.hidden)pullQuoteMeta()},60000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)pullQuoteMeta()});
 window.__zm20270102={openRoutes:openRoutes,allRoutes:allRoutes,routeCount:routeCount,pullQuoteMeta:pullQuoteMeta,fixQuoteMeta:fixQuoteMeta};
+})();
+</script>
+<style id="zm-detect-v2-style">
+/* 2027-01-02:在线/离线/同步分开检测,正常/失效/超30天分类,关于三框同主页字号对齐 */
+#zmApiModal{display:none!important}
+.zm-hero-pills>span,#about .zm-about-stats3>.demo-badge{font-size:12.5px!important;line-height:1.35!important;padding:8px 2px!important}
+#about .zm-about-stats3>.demo-badge{border-radius:14px!important;background:rgba(10,14,52,.9)!important;border:1px solid rgba(129,140,248,.6)!important;color:#e0e7ff!important;font-weight:700!important}
+#zmDetectV2{position:fixed;inset:0;z-index:100010;background:rgba(3,5,26,.92);display:none;align-items:flex-end;justify-content:center;box-sizing:border-box}
+#zmDetectV2.open{display:flex}
+#zmDetectV2 .sheet{width:min(640px,100%);height:min(94dvh,94vh);overflow:auto;background:linear-gradient(165deg,#171c52,#070a2a 70%);border:1px solid rgba(167,139,250,.75);border-bottom:0;border-radius:20px 20px 0 0;padding:12px 14px calc(18px + env(safe-area-inset-bottom,0px));color:#eef2ff;box-sizing:border-box}
+#zmDetectV2 .nav{display:flex;gap:8px;margin-bottom:10px}
+#zmDetectV2 .nav button{flex:1 1 0;min-width:0;padding:12px 4px;border-radius:99px;border:1px solid rgba(167,139,250,.8);background:linear-gradient(90deg,rgba(109,40,217,.95),rgba(37,99,235,.95));color:#fff;font-size:14px;font-weight:800;cursor:pointer;white-space:nowrap}
+#zmDetectV2 h3{text-align:center;margin:2px 0 4px;font-size:19px}
+#zmDetectV2 .sub{text-align:center;color:#a5b4fc;font-size:12.5px;line-height:1.65;margin-bottom:8px}
+#zmDetectV2 .tools{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+#zmDetectV2 .tools button{flex:1 1 30%;min-width:0;padding:11px 4px;border-radius:99px;border:0;background:linear-gradient(90deg,#6d28d9,#2563eb);color:#fff;font-weight:800;font-size:13.5px;cursor:pointer;white-space:nowrap}
+#zmDetectV2 .tools button.add{background:linear-gradient(90deg,#059669,#2563eb)}
+#zmDetectV2 .tools button:disabled{opacity:.6}
+#zmDetectV2 .cats{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+#zmDetectV2 .cats button{flex:1 1 30%;min-width:0;padding:8px 2px;border-radius:99px;border:1px solid rgba(129,140,248,.65);background:rgba(23,27,82,.9);color:#dbe4ff;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#zmDetectV2 .cats button.on{background:linear-gradient(90deg,#6d28d9,#2563eb);color:#fff;border-color:transparent}
+#zmDetectV2 .search{display:flex;gap:6px;margin:8px 0}
+#zmDetectV2 .search input,#zmDetectV2 .search select{flex:1 1 0;min-width:0;box-sizing:border-box;border:1px solid rgba(129,140,248,.65);border-radius:99px;background:#0a0f38;color:#fff;padding:9px 12px;font-size:13px}
+#zmDetectV2 .search select{flex:0 0 128px}
+#zmDetectV2 .prog{height:8px;border-radius:99px;background:rgba(129,140,248,.25);overflow:hidden;margin:8px 0;display:none}
+#zmDetectV2 .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#22d3ee,#818cf8,#e879f9);transition:width .25s}
+#zmDetectV2 .grp{margin:16px 0 6px;font-size:14px;font-weight:900;padding:9px 12px;border-radius:12px;border:1px solid rgba(129,140,248,.5);background:rgba(23,27,82,.85)}
+#zmDetectV2 .grp.ok{color:#6ee7b7}#zmDetectV2 .grp.bad{color:#fda4af}#zmDetectV2 .grp.old{color:#fca5a5;border-color:rgba(248,113,113,.8);background:rgba(69,10,10,.55)}#zmDetectV2 .grp.unk{color:#a5b4fc}
+#zmDetectV2 .row{border:1px solid rgba(129,140,248,.45);border-radius:13px;padding:9px 11px;margin:6px 0;background:rgba(13,16,64,.72)}
+#zmDetectV2 .row .u{font-size:13px;color:#eef2ff;word-break:break-all;line-height:1.5;font-weight:700}
+#zmDetectV2 .row .m{font-size:11.5px;color:#a5b4fc;margin-top:4px;line-height:1.6;word-break:break-all}
+#zmDetectV2 .ok{color:#6ee7b7;font-weight:800}#zmDetectV2 .bad{color:#fda4af;font-weight:800}#zmDetectV2 .unk{color:#a5b4fc;font-weight:700}
+#zmDetectV2 .del{float:right;padding:5px 13px;border-radius:99px;border:1px solid rgba(248,113,113,.9);background:rgba(69,10,10,.9);color:#fff;font-size:12px;font-weight:800;cursor:pointer;margin-left:8px}
+#zmDetectV2 .pager{display:flex;gap:8px;align-items:center;margin:12px 0}
+#zmDetectV2 .pager button{flex:1;padding:10px;border-radius:99px;border:1px solid rgba(129,140,248,.7);background:rgba(23,27,82,.95);color:#fff;font-weight:700;cursor:pointer}
+#zmDetectV2 .pager span{font-size:12.5px;color:#a5b4fc;white-space:nowrap}
+.zm-hero-pills>span>span .zm-lock-badge,.zm-hero-pills b .zm-lock-badge,#about .demo-badge>span .zm-lock-badge,#about .demo-badge b .zm-lock-badge{display:none!important}
+.adm-stat.zm-detect-cat{cursor:pointer}.adm-stat.zm-detect-cat:active{transform:scale(.98)}
+</style>
+<script id="zm-detect-v2-js">(function(){
+'use strict';
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function lsGet(k,d){try{var v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function authed(){try{return !!(window.__naigaiAdminAuth&&window.__naigaiAdminAuth.valid())||document.body.classList.contains('zm-admin-authed')}catch(e){return document.body.classList.contains('zm-admin-authed')}}
+function gate(cb){if(authed()){cb();return}if(typeof window.checkPin==='function'){window.checkPin(cb);return}if(window.toast)toast('输入管理员密码后才能点进去看')}
+function fmtTime(ts){if(!ts)return '';var d=new Date(ts);function p(n){return(n<10?'0':'')+n}return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())}
+function failDays(h){if(!h||h.ok||!h.firstFailAt)return 0;return Math.max(0,Math.floor((Date.now()-h.firstFailAt)/86400000))}
+
+/* ---------- 数据:在线/离线(复用已有详情清单,补齐反推39计数) ---------- */
+var IFACE_DATA={"edit": ["qwen-qwen-image-edit", "qwen-qwen-image-edit-2509", "qwen-qwen-image-edit-2511", "mcp-tools-flux-1-kontext-dev", "black-forest-labs-flux-1-kontext-dev", "multimodalart-qwen-image-edit-fast", "linoyts-qwen-image-edit-2511-fast", "lpx55-qwen-image-edit-2511-turbo-lightning", "a333ffff-qwen-image-edit-2511-custom", "bluebuff-qwen-image-edit-2511-loras-fast", "detarusa-qwen-image-edit-2509-loras-fast", "kylesublime21-the-qwen-image-edit-2509", "medtec1-qwen-image-edit-plus-mcnl-lite", "mwsjr419-qwen-image-edit-rapid-aio-loras-plus", "pgausl-qwen-image-edit-rapid-aio-loras-experimental", "prithivmlmods-qwen-image-edit-2509-loras-fast", "prithivmlmods-qwen-image-edit-2509-loras-fast-fusion", "prithivmlmods-qwen-image-edit-2511-loras-fast", "qdpie-seemees-qwen-image-editor", "rl74-qdpie-qwen-image-editor", "rubmai-qwen-image-edit-2509-loras-fast2", "spark0001-qwen-image-edit-2511-loras-fast", "upsampler-qwen-image-edit", "wafflebr-qwen-edit-image", "walkeralbashar-qwen-image-edit-2511-loras-fast", "alekseycalvin-fast-kontext-flux-loras-bysilveragepoets"], "expand": ["multimodalart-flux-outpainting", "multimodalart-flux-fill-outpaint", "fffiloni-diffusers-image-outpaint", "cardoyle1999-image-outpaint", "nimzuk-u2y-stable-diffusion-outpaint", "hugging-apps-qwen-image-21-outpaint", "hugging-apps-p-q-image-2-1-outpaint", "oliver577-qwen-image-21-outpaint", "prunaai-p-q-image-2-1-outpaint", "yijunwang2-krea2-outpaint"], "quotes": ["FreeAI auto", "FreeAI auto-fast", "FreeAI auto-chat", "FreeAI qwen7b", "FreeAI qwen3-8b", "FreeAI mistral", "FreeAI auto-coding", "FreeAI auto-reasoning", "FreeAI qwen-coder", "FreeAI qwen3-coder", "FreeAI deepseek-r1", "FreeAI deepseek-r1-7b", "FreeAI qwen-vl", "FreeAI qwen25-vl", "OVH Qwen3.5-9B", "OVH Qwen3.6-27B", "OVH Qwen3.6-35B", "OVH Qwen3.8-27B", "OVH Gemma4-26B", "OVH Mistral-Small", "OVH DeepSeek-V4.1-Flash", "OVH Olala-mini", "OVH Olala-summarise", "OVH Qwen3-VL", "OVH Nemotron-Omni", "OVH gpt-oss-20B", "OVH gpt-oss-120B", "OVH Llama-3.3-70B", "OVH Laguna-XS", "OVH Nemotron-Nano-30B", "OVH Qwen2.5-VL-72B", "Kilo Particle", "Kilo auto-free", "Kilo Solar-Mini", "Kilo Intellect-4", "Kilo Flint-latest", "Kilo Flint-v1.1", "Kilo Liquid-LFM", "Kilo Nemotron-Lightning", "BlockRun Nemotron-Omni"], "off": [["反推提示词 · 离线 10 个模型", ["抽帧时序", "帧差动作", "主色光线", "肤色位置", "构图边缘", "色调服装", "明暗分布", "边缘清晰度", "色彩丰富度", "主体占比"]], ["图片处理 · AI智能画质修复离线 5 方法", ["保边降噪+锐化", "柔和人像·护肤色", "强力清晰·锐化+局部对比", "快速轻量·中平滑", "局部对比·细节层次"]], ["图片处理 · 扩图离线 4 方法", ["边缘镜像延展", "边缘拉伸延展", "主色填充延展", "模糊背景延展"]], ["图片处理 · AI改图离线 4 方法", ["本地滤镜改图", "本地色调改图", "本地锐化增强", "本地画布合成"]], ["图片处理 · 涂抹修复离线 5 方法", ["周围像素填充", "镜像填充", "主色填充", "模糊融合", "纹理复制填充"]], ["图片处理 · 裁剪离线 4 方法", ["自由裁剪", "比例裁剪", "旋转裁剪", "透视裁剪"]], ["图片处理 · 调整离线 4 方法", ["亮度对比调整", "色彩饱和调整", "色温调整", "曲线调整"]], ["图片处理 · 美颜离线 4 方法", ["磨皮美白", "五官微调", "妆容贴合", "肤色均匀"]], ["图片处理 · 滤镜离线 4 方法", ["相机滤镜", "胶片滤镜", "黑白滤镜", "收藏滤镜"]], ["图片处理 · 抠图换背景离线 4 方法", ["主体抠图", "纯色背景", "渐变背景", "图片背景"]], ["图片处理 · 拼图离线 4 方法", ["横拼", "竖拼", "九宫格拼", "自由拼图"]], ["图片处理 · 加文字贴纸离线 4 方法", ["文字添加", "贴纸添加", "描边文字", "阴影文字"]], ["图片处理 · 边框离线 4 方法", ["纯色边框", "圆角边框", "相纸边框", "渐变边框"]], ["图片处理 · 马赛克离线 4 方法", ["方块马赛克", "模糊马赛克", "涂抹马赛克", "区域马赛克"]], ["图片处理 · 证件照离线 4 方法", ["尺寸裁切", "底色更换", "人像居中", "排版打印"]], ["图片处理 · 老照片修复离线 4 方法", ["去噪修复", "划痕修复", "褪色修复", "清晰增强"]], ["图片处理 · 压缩转格式离线 4 方法", ["体积压缩", "尺寸压缩", "格式转换", "质量压缩"]], ["图片处理 · 批量处理离线 4 方法", ["批量压缩", "批量改尺寸", "批量加水印", "批量转格式"]], ["语录文案 · 改写离线 3 个真实小模型", ["Qwen2.5-0.5B 真实小模型（中文推荐，首次下载约470MB，缓存后离线）", "Gemma 3 270M 真实小模型（首次下载约285MB，缓存后离线）", "LFM2-350M 真实小模型（首次下载约250MB，缓存后离线）"]]]};
+function ifaceItems(kind){
+ var items=[];
+ function push(cat,name,url){items.push({id:kind+'|'+cat+'|'+name,name:name,cat:cat,url:url||'',sub:cat})}
+ if(kind==='online'){
+  var rc='反推提示词 · 在线 39 个接口';
+  for(var i=1;i<=22;i++)push(rc,'空间识别送法 '+(i<10?'0':'')+i,'');
+  ['auto','auto-fast','auto-chat','auto-coding','auto-reasoning','qwen7b','qwen3-8b','qwen-coder','qwen3-coder','qwen-vl','qwen25-vl','mistral','deepseek-r1','deepseek-r1-7b'].forEach(function(m){push(rc,'FreeAI '+m,'https://api.free.ai/v1/chat/completions')});
+  ['VLM Run qwen3.5-0.8b','VLM Run dots.mocr','VLM Run Florence-2'].forEach(function(n){push(rc,n,'https://gateway.vlm.run/openai/chat/completions')});
+  IFACE_DATA.edit.forEach(function(n){push('图片处理 · AI改图池 26 个接口',n,'https://'+n+'.hf.space/gradio_api/info')});
+  IFACE_DATA.expand.forEach(function(n){push('图片处理 · 扩图联网 10 个接口',n,'https://'+n+'.hf.space/gradio_api/info')});
+  push('图片处理 · 画质修复在线 2 个接口 6 路','画质修复接口 1（3 路轮换）','');
+  push('图片处理 · 画质修复在线 2 个接口 6 路','画质修复接口 2（3 路轮换）','');
+  push('图片处理 · 涂抹修复联网 1 个接口 3 路','涂抹修复接口（3 路轮换）','');
+  push('图片处理 · 美颜联网 1 个接口 3 路','美颜接口（3 路轮换）','');
+  IFACE_DATA.quotes.forEach(function(n){
+   var url=n.indexOf('FreeAI ')===0?'https://api.free.ai/v1/chat/completions':n.indexOf('OVH ')===0?'https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions':n.indexOf('Kilo ')===0?'https://ai-gateway.kilo.ai/api/v1/chat/completions':'';
+   push('语录文案 · 改写在线 40 个接口',n,url);
+  });
+ }else{
+  IFACE_DATA.off.forEach(function(g){g[1].forEach(function(n){push(g[0],n,'')})});
+ }
+ extraList(kind).forEach(function(x){
+  if(x&&x.name)push(kind==='online'?'自动扫描加入 · 在线接口':'自动扫描加入 · 离线模型/方法',x.name,x.url||'');
+ });
+ var del=lsGet('zmIfaceDeletedV1',{});
+ return items.filter(function(x){return !del[x.id]});
+}
+function extraList(kind){var a=lsGet('zm-extra-'+kind,[]);return Array.isArray(a)?a:[]}
+function counts(){
+ var del=lsGet('zmIfaceDeletedV1',{});
+ var dOn=Object.keys(del).filter(function(k){return k.indexOf('online|')===0}).length;
+ var dOff=Object.keys(del).filter(function(k){return k.indexOf('offline|')===0}).length;
+ var routes=(window.__zm20270102&&window.__zm20270102.routeCount)?window.__zm20270102.routeCount():((window.__zmSyncRoutes1000||{}).count||1000);
+ return{on:119+extraList('online').length-dOn,off:83+extraList('offline').length-dOff,routes:routes};
+}
+/* ---------- 数据:同步线路(复用已有分类) ---------- */
+function routeItems(onlyExtra){
+ var raw=(window.__zm20270102&&window.__zm20270102.allRoutes)?window.__zm20270102.allRoutes():[];
+ var extra=lsGet('zmSyncExtraRoutesV1',{routes:[],namespaces:[]});
+ var extraSet={};(extra.routes||[]).forEach(function(u){extraSet[u]=1});
+ var extraNs={};(extra.namespaces||[]).forEach(function(n){extraNs[n]=1});
+ return raw.map(function(r){
+  var m=String(r.url).match(/mantledb\.sh\/v2\/([A-Za-z0-9_-]+)\//);
+  var isExtra=!!extraSet[r.url]||(m&&!!extraNs[m[1]]);
+  return{id:'route|'+r.url,name:r.url,cat:onlyExtra?'自己增加的线路':r.cat,url:r.url,sub:r.cat+' · '+r.sub,extra:isExtra};
+ }).filter(function(x){return !onlyExtra||x.extra});
+}
+
+/* ---------- 健康记录 ---------- */
+function health(kind){var h=lsGet(kind==='route'?'zmSyncRouteHealthV1':'zmIfaceHealthV1',{});return(h&&typeof h==='object')?h:{}}
+function healthKey(kind,item){return kind==='route'?item.url:item.id}
+function statusOf(kind,item){
+ var h=health(kind)[healthKey(kind,item)];
+ if(kind==='offline'&&!h){
+  if(/真实小模型/.test(item.name))return{cls:'unk',label:'未检测',meta:'真实小模型首次需下载，下载缓存后离线可用'};
+  return{cls:'ok',label:'正常',meta:'本机方法，不依赖网络'};
+ }
+ if(!h)return{cls:'unk',label:'未检测',meta:''};
+ if(h.ok)return{cls:'ok',label:'正常',meta:'上次检测 '+fmtTime(h.at)+(h.status?' · HTTP '+h.status:'')};
+ var d=failDays(h);
+ return{cls:d>30?'old':'bad',label:'失效',days:d,meta:'已失效 '+d+' 天'+(d===0?'（今天发现）':'')+(d>30?' · 超过30天':'')+' · 首次发现 '+fmtTime(h.firstFailAt)+' · 上次检测 '+fmtTime(h.at)+(h.error?' · '+h.error:'')};
+}
+
+/* ---------- 弹窗 ---------- */
+var modal=null,curKind='online',curCat='全部',curFilter='all',curQuery='',curPage=0,checking=false,stopCheck=false,onlyExtra=false;
+var PAGE=50;
+var TITLES={online:'在线接口详细',offline:'离线模型详细',route:'自动同步线路详细'};
+function ensure(){
+ if(modal)return modal;
+ modal=document.createElement('div');modal.id='zmDetectV2';
+ modal.innerHTML='<div class="sheet">'
+ +'<div class="nav"><button type="button" id="zmDvBack">← 返回上一页</button><button type="button" id="zmDvHome">⌂ 返回首页</button></div>'
+ +'<h3 id="zmDvTitle"></h3><div class="sub" id="zmDvSub"></div>'
+ +'<div class="tools"><button type="button" id="zmDvUpdate">更新数据线路</button><button type="button" class="add" id="zmDvAdd"></button><button type="button" id="zmDvCheck"></button></div>'
+ +'<div class="prog" id="zmDvProg"><i></i></div><div class="sub" id="zmDvMsg"></div>'
+ +'<div class="cats" id="zmDvCats"></div>'
+ +'<div class="search"><input id="zmDvSearch" type="search" placeholder="搜名称 / 地址 / 分类">'
+ +'<select id="zmDvFilter"><option value="all">全部</option><option value="ok">只看正常</option><option value="bad">只看失效</option><option value="old">失效超30天</option><option value="unk">只看未检测</option></select></div>'
+ +'<div id="zmDvList"></div>'
+ +'<div class="pager"><button type="button" id="zmDvPrev">上一页</button><span id="zmDvPageInfo"></span><button type="button" id="zmDvNext">下一页</button></div>'
+ +'</div>';
+ document.body.appendChild(modal);
+ $('zmDvBack').onclick=close;
+ $('zmDvHome').onclick=function(){close();var p=$('admPanel');if(p)p.classList.remove('open');if(window.__zmGoHome)__zmGoHome();window.scrollTo(0,0)};
+ $('zmDvSearch').oninput=function(){curQuery=this.value.trim().toLowerCase();curPage=0;render()};
+ $('zmDvFilter').onchange=function(){curFilter=this.value;curPage=0;render()};
+ $('zmDvPrev').onclick=function(){if(curPage>0){curPage--;render();modal.querySelector('.sheet').scrollTop=0}};
+ $('zmDvNext').onclick=function(){curPage++;render();modal.querySelector('.sheet').scrollTop=0};
+ $('zmDvCheck').onclick=function(){if(checking){stopCheck=true;this.textContent='正在停止检测…'}else checkCurrent()};
+ $('zmDvUpdate').onclick=updateData;
+ $('zmDvAdd').onclick=addEntry;
+ $('zmDvList').addEventListener('click',function(e){
+  var b=e.target.closest?e.target.closest('[data-del]'):null;
+  if(b){deleteItem(b.dataset.del);render()}
+ });
+ return modal;
+}
+function close(){if(modal)modal.classList.remove('open');paintCounts();enhanceAdmin()}
+function items(){return curKind==='route'?routeItems(onlyExtra):ifaceItems(curKind)}
+function open(kind,cat,extra){
+ ensure();curKind=kind;onlyExtra=!!extra;curCat=cat||'全部';curFilter='all';curQuery='';curPage=0;
+ $('zmDvFilter').value='all';$('zmDvSearch').value='';$('zmDvMsg').textContent='';
+ render();modal.classList.add('open');modal.querySelector('.sheet').scrollTop=0;
+}
+window.__zmDetectOpen=function(kind,cat,extra){gate(function(){open(kind,cat,extra)})};
+
+function render(){
+ ensure();
+ var list=items();
+ var stats={ok:0,bad:0,old:0,unk:0};
+ list.forEach(function(x){stats[statusOf(curKind,x).cls]++});
+ $('zmDvTitle').textContent=(onlyExtra?'自己增加的线路详细':TITLES[curKind])+' · 共 '+list.length+(curKind==='route'?' 条':' 个');
+ $('zmDvSub').textContent='正常 '+stats.ok+' · 失效 '+stats.bad+' · 失效超过30天 '+stats.old+' · 未检测 '+stats.unk+'。正常、失效、失效超过30天、未检测分开显示；失效的标失效天数，可直接删掉。';
+ $('zmDvAdd').textContent=curKind==='route'?'自动增加100条线路':(curKind==='online'?'自动更新加入接口':'自动更新加入离线模型');
+ $('zmDvCheck').textContent=checking?'停止检测':(curKind==='route'?'检测本类线路':'检测本类'+(curKind==='online'?'接口':'模型'));
+ /* 分类 */
+ var catMap={};list.forEach(function(x){catMap[x.cat]=(catMap[x.cat]||0)+1});
+ var cats=['全部'].concat(Object.keys(catMap));
+ if(cats.indexOf(curCat)<0)curCat='全部';
+ $('zmDvCats').innerHTML=cats.map(function(c){
+  var n=c==='全部'?list.length:catMap[c];
+  return '<button type="button" data-cat="'+esc(c)+'" class="'+(curCat===c?'on':'')+'" title="'+esc(c)+'">'+esc(c)+' '+n+(curKind==='route'?'条':'个')+'</button>';
+ }).join('');
+ $('zmDvCats').querySelectorAll('[data-cat]').forEach(function(b){b.onclick=function(){curCat=b.dataset.cat;curPage=0;render()}});
+ /* 筛选+分组排序:正常→失效→超30天→未检测,组内按分类 */
+ var order={ok:0,bad:1,old:2,unk:3};
+ var filtered=list.filter(function(x){
+  if(curCat!=='全部'&&x.cat!==curCat)return false;
+  if(curQuery&&(x.name+' '+x.cat+' '+x.sub+' '+x.url).toLowerCase().indexOf(curQuery)<0)return false;
+  if(curFilter!=='all'&&statusOf(curKind,x).cls!==curFilter)return false;
+  return true;
+ }).sort(function(a,b){
+  var d=order[statusOf(curKind,a).cls]-order[statusOf(curKind,b).cls];
+  if(d)return d;
+  return (a.cat+'|'+a.name).localeCompare(b.cat+'|'+b.name);
+ });
+ var pages=Math.max(1,Math.ceil(filtered.length/PAGE));
+ if(curPage>=pages)curPage=pages-1;if(curPage<0)curPage=0;
+ var pageItems=filtered.slice(curPage*PAGE,curPage*PAGE+PAGE);
+ var grpTitles={ok:'✅ 正常',bad:'❌ 失效（30天内）',old:'⛔ 失效超过30天（单独管理）',unk:'？ 未检测'};
+ var grpCount={ok:0,bad:0,old:0,unk:0};
+ filtered.forEach(function(x){grpCount[statusOf(curKind,x).cls]++});
+ var html='',lastCls='',lastCat='';
+ if(!pageItems.length)html='<div class="sub">这一类暂时没有符合条件的内容。</div>';
+ pageItems.forEach(function(x){
+  var s=statusOf(curKind,x);
+  if(s.cls!==lastCls){html+='<div class="grp '+s.cls+'">'+grpTitles[s.cls]+' · 共 '+grpCount[s.cls]+(curKind==='route'?' 条':' 个')+'</div>';lastCls=s.cls;lastCat=''}
+  if(x.cat!==lastCat){html+='<div class="grp unk" style="font-size:12.5px;padding:6px 12px">'+esc(x.cat)+'</div>';lastCat=x.cat}
+  var canDel=(s.cls==='bad'||s.cls==='old');
+  html+='<div class="row">'+(canDel?'<button type="button" class="del" data-del="'+esc(x.id)+'">删掉</button>':'')
+   +'<div class="u">'+esc(x.name)+'</div><div class="m"><span class="'+(s.cls==='old'?'bad':s.cls)+'">'+s.label+'</span> · '+esc(x.sub)+(s.meta?' · '+esc(s.meta):'')+(x.url&&x.url!==x.name?' · '+esc(x.url):'')+'</div></div>';
+ });
+ $('zmDvList').innerHTML=html;
+ $('zmDvPageInfo').textContent='第 '+(curPage+1)+' / '+pages+' 页 · 共 '+filtered.length+(curKind==='route'?' 条':' 个');
+ $('zmDvPrev').disabled=curPage<=0;$('zmDvNext').disabled=curPage>=pages-1;
+}
+
+/* ---------- 删除失效 ---------- */
+function deleteItem(id){
+ if(curKind==='route'){
+  var url=id.replace(/^route\|/,'');
+  var a=lsGet('zmSyncRouteDeletedV1',[]);if(!Array.isArray(a))a=[];
+  if(a.indexOf(url)<0)a.push(url);lsSet('zmSyncRouteDeletedV1',a.slice(-2000));
+  var extra=lsGet('zmSyncExtraRoutesV1',null);
+  if(extra&&Array.isArray(extra.routes)){extra.routes=extra.routes.filter(function(u){return u!==url});lsSet('zmSyncExtraRoutesV1',extra)}
+  var h=health('route');delete h[url];lsSet('zmSyncRouteHealthV1',h);
+  var o=window.__zmSyncRoutes1000;
+  if(o&&Array.isArray(o.routes)){for(var i=o.routes.length-1;i>=0;i--){if(o.routes[i]===url)o.routes.splice(i,1)}o.count=o.routes.length}
+ }else{
+  var name=id.split('|').pop();
+  var ex=extraList(curKind),before=ex.length;
+  ex=ex.filter(function(x){return x.name!==name});
+  if(ex.length!==before)lsSet('zm-extra-'+curKind,ex);
+  else{var del=lsGet('zmIfaceDeletedV1',{});del[id]=Date.now();lsSet('zmIfaceDeletedV1',del)}
+  var h2=health(curKind);delete h2[id];lsSet('zmIfaceHealthV1',h2);
+ }
+ if(window.toast)toast('已删掉，总数已更新');
+ paintCounts();
+}
+
+/* ---------- 检测 ---------- */
+function probeOne(url){
+ return new Promise(function(resolve){
+  var x=new XMLHttpRequest(),done=false;
+  var timer=setTimeout(function(){if(!done){done=true;try{x.abort()}catch(e){}resolve({ok:false,error:'超时'})}},7000);
+  x.open('GET',url,true);
+  x.onreadystatechange=function(){if(x.readyState!==4||done)return;done=true;clearTimeout(timer);
+   resolve({ok:x.status>=200&&x.status<500&&x.status!==404,status:x.status,error:x.status?'HTTP '+x.status:'连不上'})};
+  x.onerror=function(){if(done)return;done=true;clearTimeout(timer);resolve({ok:false,error:'连不上'})};
+  try{x.send()}catch(e){if(!done){done=true;clearTimeout(timer);resolve({ok:false,error:'连不上'})}}
+ });
+}
+async function checkCurrent(){
+ var list=items().filter(function(x){return curCat==='全部'||x.cat===curCat});
+ if(!list.length)return;
+ checking=true;stopCheck=false;render();
+ var prog=$('zmDvProg'),bar=prog.querySelector('i'),msg=$('zmDvMsg');
+ prog.style.display='block';bar.style.width='0%';
+ var h=health(curKind),done=0,ok=0,bad=0,unk=0,idx=0;
+ var probeCache={};
+ msg.textContent='正在检测 '+list.length+(curKind==='route'?' 条线路':' 个')+'…';
+ async function worker(){
+  while(idx<list.length&&!stopCheck){
+   var x=list[idx++],key=healthKey(curKind,x);
+   if(curKind==='offline'){
+    if(/真实小模型/.test(x.name)){unk++}
+    else{ok++;h[key]={ok:true,at:Date.now()}}
+   }else if(!x.url){unk++}
+   else{
+    if(!probeCache[x.url])probeCache[x.url]=probeOne(x.url);
+    var res=await probeCache[x.url],old=h[key];
+    if(res.ok){ok++;h[key]={ok:true,at:Date.now(),status:res.status||200}}
+    else{bad++;h[key]={ok:false,at:Date.now(),status:res.status||0,error:res.error||'连不上',firstFailAt:(old&&!old.ok&&old.firstFailAt)?old.firstFailAt:Date.now()}}
+   }
+   done++;
+   if(done%5===0||done===list.length){
+    lsSet(curKind==='route'?'zmSyncRouteHealthV1':'zmIfaceHealthV1',h);
+    bar.style.width=Math.round(done/list.length*100)+'%';
+    msg.textContent='检测中 '+done+' / '+list.length+' · 正常 '+ok+' · 失效 '+bad+' · 未检测 '+unk;
+   }
+  }
+ }
+ var workers=[];for(var i=0;i<Math.min(10,list.length);i++)workers.push(worker());
+ await Promise.all(workers);
+ lsSet(curKind==='route'?'zmSyncRouteHealthV1':'zmIfaceHealthV1',h);
+ checking=false;
+ msg.textContent=(stopCheck?'已停止检测':'检测完成')+'：共检 '+done+' · 正常 '+ok+' · 失效 '+bad+' · 未检测 '+unk+'。失效的已按天数分类，超过30天的单独一区，可点删掉。';
+ render();$('zmDvMsg').textContent=msg.textContent;
+}
+
+/* ---------- 更新数据线路 / 自动加入 ---------- */
+async function updateData(){
+ var btn=$('zmDvUpdate'),msg=$('zmDvMsg');
+ btn.disabled=true;btn.textContent='更新中…';msg.textContent='正在更新数据和线路…';
+ try{
+  var jobs=[];
+  if(window.__zmRefreshSyncRouteRegistry)jobs.push(Promise.resolve(__zmRefreshSyncRouteRegistry()).catch(function(){}));
+  if(window.__zmSyncAllSections)jobs.push(Promise.resolve(__zmSyncAllSections()).catch(function(){}));
+  /* 拉云端已加入接口合并 */
+  jobs.push(fetch('https://mantledb.sh/v2/vp-visits-211686c5f9b3/extra-interfaces',{cache:'no-store'})
+   .then(function(r){return r.ok?r.json():null}).then(function(j){
+    var d=(j&&j.data)||j||{};
+    ['online','offline'].forEach(function(k){
+     var cur=extraList(k),seen={};cur.forEach(function(x){seen[String(x.name).toLowerCase()]=1});
+     (d[k]||[]).forEach(function(x){if(x&&x.name&&!seen[String(x.name).toLowerCase()]){seen[String(x.name).toLowerCase()]=1;cur.push(x)}});
+     lsSet('zm-extra-'+k,cur);
+    });
+   }).catch(function(){}));
+  await Promise.all(jobs);
+  msg.textContent='数据线路已更新：在线 '+counts().on+' 个 · 离线 '+counts().off+' 个 · 同步线路 '+counts().routes+' 条。';
+ }catch(e){msg.textContent='更新没成功，网络恢复后再点一次。'}
+ btn.disabled=false;btn.textContent='更新数据线路';
+ render();$('zmDvMsg').textContent=msg.textContent;paintCounts();
+}
+async function addEntry(){
+ if(curKind==='route'){
+  close();
+  if(window.__naigaiAdminGo)__naigaiAdminGo('datasync');
+  setTimeout(function(){var b=$('admAddSyncRoutes100');if(b)b.scrollIntoView({behavior:'smooth',block:'center'})},600);
+  if(window.toast)toast('在数据同步里点「自动增加100条自动同步线路」直接增加，不用确认');
+  return;
+ }
+ var btn=$('zmDvAdd'),msg=$('zmDvMsg');
+ btn.disabled=true;btn.textContent='自动扫描加入中…';
+ try{
+  var found=curKind==='online'?await scanOnline(msg):scanOffline(msg);
+  found=found.slice(0,20);
+  if(found.length){
+   var cur=extraList(curKind),seen={};cur.forEach(function(x){seen[String(x.name).toLowerCase()]=1});
+   var added=0;
+   found.forEach(function(x){if(!seen[String(x.name).toLowerCase()]){seen[String(x.name).toLowerCase()]=1;x.addedAt=new Date().toISOString();cur.push(x);added++}});
+   lsSet('zm-extra-'+curKind,cur);
+   /* 同步云端给其他版本/设备 */
+   try{
+    var payload={online:extraList('online'),offline:extraList('offline'),updatedAt:Date.now()};
+    await fetch('https://mantledb.sh/v2/vp-visits-211686c5f9b3/extra-interfaces',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+   }catch(e){}
+   msg.textContent='已自动加入 '+added+' 个，已同步到其他版本和设备，不用确认。';
+  }else msg.textContent='这次没扫到新的可用接口，已有的都在列表里了。';
+ }catch(e){msg.textContent='扫描失败，网络恢复后再点一次。'}
+ btn.disabled=false;render();$('zmDvMsg').textContent=msg.textContent;paintCounts();
+}
+async function scanOnline(msg){
+ var found=[],seen={};
+ ifaceItems('online').forEach(function(x){seen[x.name.toLowerCase()]=1});
+ var catalogs=[['FreeAI','https://api.free.ai/v1/models'],['Pollinations','https://text.pollinations.ai/models']];
+ for(var ci=0;ci<catalogs.length;ci++){
+  try{msg.textContent='扫描 '+catalogs[ci][0]+' 模型目录…';
+   var r=await fetch(catalogs[ci][1],{cache:'no-store'});if(!r.ok)continue;
+   var j=await r.json(),arr=Array.isArray(j)?j:(j.data||j.models||[]);
+   arr.forEach(function(m){var id=(m&&(m.id||m.name))||'';if(!id)return;var name=catalogs[ci][0]+' '+id;
+    if(!seen[name.toLowerCase()]){seen[name.toLowerCase()]=1;found.push({name:name,url:catalogs[ci][1],board:'all'})}});
+  }catch(e){}
+ }
+ return found;
+}
+function scanOffline(msg){
+ msg.textContent='扫描本机离线能力…';
+ var caps=[],seen={};
+ ifaceItems('offline').forEach(function(x){seen[x.name]=1});
+ function add(name,ok){if(ok&&!seen[name]){seen[name]=1;caps.push({name:name,board:'all'})}}
+ try{add('WebGPU 本地推理',!!navigator.gpu)}catch(e){}
+ try{add('WebAssembly 本地推理',typeof WebAssembly!=='undefined')}catch(e){}
+ try{var c=document.createElement('canvas');add('Canvas 2D 本地处理',!!c.getContext('2d'));
+  add('OffscreenCanvas 后台处理',typeof OffscreenCanvas!=='undefined');
+  add('WebGL 本地滤镜',!!(c.getContext('webgl2')||c.getContext('webgl')));}catch(e){}
+ try{add('本地人脸检测 FaceDetector','FaceDetector' in window)}catch(e){}
+ try{add('本地文字识别 TextDetector','TextDetector' in window)}catch(e){}
+ try{add('本地图片解码 createImageBitmap',typeof createImageBitmap==='function')}catch(e){}
+ try{add('本地视频抽帧 VideoFrame','VideoFrame' in window)}catch(e){}
+ try{add('本地音频分析 WebAudio',!!(window.AudioContext||window.webkitAudioContext))}catch(e){}
+ try{add('本地多线程 Worker',typeof Worker!=='undefined')}catch(e){}
+ return caps;
+}
+
+/* ---------- 入口:首页/关于三框分开进,名字数量同主页对齐 ---------- */
+function paintCounts(){
+ var c=counts();
+ document.querySelectorAll('.zm-hero-pills > span').forEach(function(el){
+  var t=el.textContent||'',kind=null,html='';
+  if(el.dataset.zmSyncPill||/同步/.test(t)){kind='route';html='● 同步 <b class="s">'+c.routes+'</b> 条线路'}
+  else if(/在线/.test(t)){kind='online';html='● 在线 <b class="g">'+c.on+'</b> 个接口'}
+  else if(/离线/.test(t)){kind='offline';html='● 离线 <b class="p">'+c.off+'</b> 个模型'}
+  if(kind){el.dataset.zmDetect=kind;el.title='输入管理员密码后点进去看详细';
+   el.querySelectorAll('.zm-lock-badge').forEach(function(b,i){if(i>0||b.parentNode!==el)b.remove()});if(el.dataset.zmDvHtml!==html){var lock=el.querySelector(':scope > .zm-lock-badge');el.innerHTML=html;if(lock)el.appendChild(lock);el.dataset.zmDvHtml=html}}
+ });
+ document.querySelectorAll('#about .demo-badge').forEach(function(el){
+  var t=el.textContent||'',kind=null,html='';
+  if(el.dataset.zmSyncBadge||/同步/.test(t)){kind='route';html='● 同步 <b>'+c.routes+'</b> 条线路'}
+  else if(/在线/.test(t)){kind='online';html='● 在线 <b>'+c.on+'</b> 个接口'}
+  else if(/离线/.test(t)){kind='offline';html='● 离线 <b>'+c.off+'</b> 个模型'}
+  if(kind){el.dataset.zmDetect=kind;el.title='输入管理员密码后点进去看详细';
+   var row=el.parentElement;if(row)row.classList.add('zm-about-stats3');
+   el.querySelectorAll('.zm-lock-badge').forEach(function(b,i){if(i>0||b.parentNode!==el)b.remove()});if(el.dataset.zmDvHtml!==html){var lock=el.querySelector(':scope > .zm-lock-badge');el.innerHTML=html;if(lock)el.appendChild(lock);el.dataset.zmDvHtml=html}}
+ });
+}
+document.addEventListener('click',function(e){
+ var el=e.target&&e.target.closest?e.target.closest('[data-zm-detect]'):null;
+ if(!el)return;
+ e.preventDefault();e.stopPropagation();
+ var kind=el.dataset.zmDetect;
+ gate(function(){open(kind,'全部',false)});
+},true);
+
+/* ---------- 数据管理:自己增加的线路/分类/总数都能点开 ---------- */
+function enhanceAdmin(){
+ var body=$('admBody');if(!body)return;
+ body.querySelectorAll('.adm-card').forEach(function(card){
+  var h3=card.querySelector('h3');if(!h3)return;
+  var title=h3.textContent.trim();
+  if(title!=='数据同步'&&title!=='数据同步分类')return;
+  card.querySelectorAll('.adm-grid > .adm-stat').forEach(function(el){
+   var label=el.textContent||'';
+   var isExtra=/自己增加的线路/.test(label);
+   var isTotal=/自动同步线路总数/.test(label);
+   var catMatch=label.match(/(仓库文件同步|语录文案|公开提示词|反推示范池|删除标记|接口池|操作日志|留言建议|图片处理数据)线路/);
+   if(!isExtra&&!isTotal&&!catMatch)return;
+   el.classList.add('zm-detect-cat');
+   if(isExtra){
+    var n=routeItems(true).length,b=el.querySelector('b');
+    if(b&&b.textContent!=String(n))b.textContent=n;
+    if(!el.querySelector('.zm-route-sub')){var s=document.createElement('small');s.className='zm-route-sub';s.textContent='点开查看/检测 ›';el.appendChild(s)}
+   }
+   if(!el.dataset.zmDvBound){el.dataset.zmDvBound='1';
+    el.addEventListener('click',function(ev){
+     ev.preventDefault();ev.stopPropagation();
+     if(isExtra)open('route','全部',true);
+     else if(isTotal)open('route','全部',false);
+     else open('route',catMatch[1],false);
+    },true);}
+  });
+ });
+}
+function run(){try{paintCounts();enhanceAdmin()}catch(e){}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+setInterval(run,1500);
+window.__zmDetectV2={open:open,counts:counts,items:items};
 })();
 </script>
 </body></html>
