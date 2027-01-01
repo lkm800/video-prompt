@@ -512,8 +512,8 @@ window.zmApiToggle=function(k,el){var d=document.getElementById('zmApiDetail');v
 <style>.upd-day{border:1px solid #c4b5fd;border-radius:12px;background:#12165c;margin:8px 0;overflow:hidden}.upd-head{width:100%;display:flex;align-items:center;gap:8px;padding:11px 12px;font-size:15px;font-weight:700;color:#c4b5fd;background:#171c52;border:none;border-radius:0;text-align:left;min-height:44px}.upd-head .upd-cnt{font-size:12px;font-weight:400;color:#c4b5fd;background:#171c52;border:1px solid #c4b5fd;border-radius:99px;padding:2px 9px}.upd-head .upd-arrow{margin-left:auto;color:#8b5cf6;font-size:15px}.upd-day ul{margin:0;padding:8px 14px 10px 30px}.upd-day li{font-size:14px;line-height:1.65;color:#c4b5fd;margin:6px 0}</style>
 <div class="card" id="updHistory"><div class="secttl">最近更新</div>
 <p class="muted" style="margin:4px 2px 6px">按日期分组，最新在前；点日期可折叠/展开，默认只展开最新一天。</p>
-<div class="upd-day"><button type="button" class="upd-head" aria-expanded="true" onclick="updToggle(this)">2027-01-01<span class="upd-cnt">共 7 条</span></button><ul>
-<li>数据管理卡片照首页动态：管理中心「数据管理」卡和里面十六张卡全部换成跟首页一模一样的卡片样式和动态效果（浮动发光、扫光、编号脉动、文字五彩流动、右上角小球闪烁、右下角双虚线圈小星球绕圈）；软件版启动页顶部颜色跟启动图统一成深蓝紫，正在加载和进度条透明无底图无底框、只保留一层去掉下面影子。</li><li>管理中心数据管理归类：管理中心打开先显示跟首页一样的一张「数据管理」卡片，总览、反推模板、反推历史、公开提示词、提示词库、语录文案、示范池、技能入口、图片处理、关于内容、留言建议、访问记录、加功能、同步发布、数据同步、备份与设置十六个功能全部归到数据管理里面；点数据管理进去十六张卡全部照原来两列显示，点哪张进哪个功能；数据管理页和功能页上面都有「返回上一页」「返回首页」两个按钮对齐并排等宽，方便以后加功能归类。</li>
+<div class="upd-day"><button type="button" class="upd-head" aria-expanded="true" onclick="updToggle(this)">2027-01-01<span class="upd-cnt">共 9 条</span></button><ul>
+<li>各板块炫酷动态：反推、提示词库、语录、图片处理、技能入口、文件传输、管理中心、关于每个板块里面都加入动态效果，卡片流光发光、按钮扫光呼吸、图标浮动；文字不做太炫，只做循环渐变色流动，标题、说明、标签、按钮文字慢慢变色，输入框和长结果保持清楚好读；空间版、公版、软件版三版一样。</li><li>数据管理卡片照首页动态：管理中心「数据管理」卡和里面十六张卡全部换成跟首页一模一样的卡片样式和动态效果（浮动发光、扫光、编号脉动、文字五彩流动、右上角小球闪烁、右下角双虚线圈小星球绕圈）；软件版启动页顶部颜色跟启动图统一成深蓝紫，正在加载和进度条透明无底图无底框、只保留一层去掉下面影子。</li><li>管理中心数据管理归类：管理中心打开先显示跟首页一样的一张「数据管理」卡片，总览、反推模板、反推历史、公开提示词、提示词库、语录文案、示范池、技能入口、图片处理、关于内容、留言建议、访问记录、加功能、同步发布、数据同步、备份与设置十六个功能全部归到数据管理里面；点数据管理进去十六张卡全部照原来两列显示，点哪张进哪个功能；数据管理页和功能页上面都有「返回上一页」「返回首页」两个按钮对齐并排等宽，方便以后加功能归类。</li>
 <li>管理中心布局重新设计：打开管理中心只显示功能卡片（跟首页一样两列大卡），下面不再显示内容，点哪张卡就进哪个功能里面；管理中心顶部有「返回首页」，进功能后顶部「返回上一页」和「返回首页」两个按钮对齐并排等宽；顶部三个空框删掉。访问记录空间版、公版、软件版三版都记录、同一份显示并标来源版本，主线路限流自动切备用线路，不再显示0条。</li>
 <li>数据中心接口加入：管理中心「数据同步」新增各板块接口加入按钮，反推、AI改图、扩图、画质修复、涂抹修复、美颜、语录改写每个板块都有「加入在线接口」「加入离线模型」，还有全部板块一键正式加入，每次20个左右；点了扫描真实可用免费接口和本机离线能力并正式加入，不用确认，加入后同步其他版本设备、总数和接口详情马上更新，以后 Muse 用不了也能自己手动加；每次加入在按钮下面留记录（时间、板块、在线/离线加入数、名称、加入后总数），接口和记录走自动同步线路镜像到其他版本；管理中心数字框颜色统一深蓝紫UI；加入接口/线路后停在原位置不跳转。</li>
 <li>管理中心新增「数据同步」板块：点「自动增加100条自动同步线路」直接增加100条，不弹确认框、不用去任何地方确认，以后 Muse 用不了也能在管理端自己加；新线路自动同步到公版、软件版和其他设备并真正参与镜像与失败切换。</li>
@@ -6281,7 +6281,7 @@ window.__zmZeroOnline={editCount:EDIT.length,expandCount:10};
    页面每60秒+回到前台+联网恢复查version.json(相对+公版绝对地址,cache no-store),发现新构建先保存当前状态再自动刷新到最新版,不用手动点同步更新;
    同一build只刷一次(sessionStorage记已尝试,防刷新循环),查不到不刷。软件WebView(loadDataWithBaseURL)里走AndroidBridge.syncUpdate原生拉远程最新页并更新缓存,
    不靠location.reload;公版浏览器同源刷新保本机数据,file://才跳公版绝对地址。 */
-window.__PAGE_BUILD='a09596d6c5d82fc5';
+window.__PAGE_BUILD='58cb54264568b377';
 (function(){
  var checking=false;
  function saveState(){
@@ -11071,4 +11071,31 @@ body.zm-page-hidden #admPanel .adm-nav-grid button,body.zm-page-hidden #admPanel
  if(!c.querySelector(':scope > .zm-card-orb')){var s=document.createElement('span');s.className='zm-card-orb';s.innerHTML='<i></i><b>✦</b>';c.appendChild(s)}
  if(!c.querySelector(':scope > .zm-card-ring')){var r=document.createElement('span');r.className='zm-card-ring';r.setAttribute('aria-hidden','true');c.appendChild(r)}})}
 run();setInterval(run,600);document.addEventListener('click',function(){setTimeout(run,200)},true);})();</script>
+
+<style id="zm-section-dynamic-all">/* 各板块里面炫酷动态(2027-01-01用户定):卡片流光发光/按钮呼吸扫光/图标浮动;文字只循环渐变不太炫;输入与长结果保持可读;三版一样 */
+@keyframes zmSecAurora{0%{background-position:0% 0%,100% 20%,50% 100%}50%{background-position:100% 30%,0% 70%,20% 0%}100%{background-position:0% 0%,100% 20%,50% 100%}}
+@keyframes zmSecTextFlow{0%{background-position:0% 50%}100%{background-position:240% 50%}}
+@keyframes zmSecBtnText{0%,100%{filter:brightness(1)}50%{filter:brightness(1.22)}}
+@keyframes zmSecCardGlow{0%,100%{box-shadow:0 8px 26px rgba(2,6,32,.45),0 0 12px rgba(99,102,241,.28);border-color:rgba(129,140,248,.55)}50%{box-shadow:0 10px 30px rgba(2,6,32,.5),0 0 24px rgba(192,132,252,.55),0 0 10px rgba(34,211,238,.35);border-color:rgba(192,132,252,.85)}}
+@keyframes zmSecFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes zmSecIconFloat{0%,100%{transform:translateY(0) scale(1);filter:drop-shadow(0 0 5px rgba(129,140,248,.55))}50%{transform:translateY(-3px) scale(1.06);filter:drop-shadow(0 0 11px rgba(240,171,252,.85))}}
+@keyframes zmSecBorderFlow{0%{background-position:0% 50%}100%{background-position:240% 50%}}
+.wrap>section,#admPanel,#zmOwnTransfer{animation:zmSecAurora 16s ease-in-out infinite;background-image:radial-gradient(520px 240px at 12% 0%,rgba(56,189,248,.13),transparent 65%),radial-gradient(560px 260px at 92% 18%,rgba(217,70,239,.11),transparent 65%),radial-gradient(620px 300px at 50% 105%,rgba(99,102,241,.13),transparent 68%);background-size:180% 180%,180% 180%,180% 180%}
+.wrap>section .card,.wrap>section .db-card,.wrap>section .ot-card,.wrap>section .qtoday,.wrap>section .qadd,.wrap>section .upload,.wrap>section .box,#admPanel .adm-card,#admPanel .adm-item,#admPanel .adm-stat,#zmOwnTransfer .ot-card{animation:zmSecCardGlow 5.2s ease-in-out infinite}
+.wrap>section .mode,.wrap>section .skillcard,.wrap>section .pcard{animation:zmSecCardGlow 6s ease-in-out infinite}
+.wrap>section .mode:nth-child(2n),.wrap>section .skillcard:nth-child(2n),.wrap>section .pcard:nth-child(3n),#admPanel .adm-card:nth-child(2n),#admPanel .adm-item:nth-child(2n){animation-delay:-2.2s}
+.wrap>section button,#admPanel button,#zmOwnTransfer button{animation:zmSecBtnText 4.6s ease-in-out infinite}
+.wrap>section button:active,#admPanel button:active,#zmOwnTransfer button:active{animation:none}
+.wrap>section :is(h1,h2,h3,h4,.secttl,.ptitle,.qadd-title,.skflow-title,.libbar b),#admPanel :is(h1,h2,h3,h4,.adm-ttl),#zmOwnTransfer :is(h1,h2,h3,h4){background-image:linear-gradient(90deg,#fff,#7dd3fc,#a78bfa,#f0abfc,#fde68a,#fff)!important;background-size:240% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;animation:zmSecTextFlow 6s linear infinite}
+.wrap>section :is(p,li,label,small,summary,figcaption,dt,dd,td,th):not(.pprev):not(.zm-sync-line),#admPanel :is(p,li,label,small,summary,figcaption,dt,dd,td,th),#zmOwnTransfer :is(p,li,label,small,summary){background-image:linear-gradient(90deg,#e0e7ff,#a5f3fc,#c4b5fd,#fbcfe8,#e0e7ff);background-size:240% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent;animation:zmSecTextFlow 11s linear infinite}
+.wrap>section :is(p,li,label,small) :is(b,strong,span,a),#admPanel :is(p,li,label,small) :is(b,strong,span,a){color:transparent}
+.wrap>section :is(.muted,.intro2,.qmeta-bl,.adm-muted),#admPanel .adm-muted{background-image:linear-gradient(90deg,#aab3e8,#67e8f9,#c4b5fd,#f9a8d4,#aab3e8);background-size:240% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent;animation:zmSecTextFlow 12s linear infinite}
+.wrap>section :is(input,textarea,select,pre,code),#admPanel :is(input,textarea,select,pre,code),#zmOwnTransfer :is(input,textarea,select,pre,code){color:#eef2ff!important;-webkit-text-fill-color:#eef2ff;animation:none}
+.wrap>section :is(.pprev,.revhist-modal-text,.qadd-result-text),#admPanel :is(pre,code){background-image:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#e6eaff!important;animation:none!important}
+.wrap>section :is(.chiprow button,.subtabs button,.qseg button,.hotwords button,#imgSubTabs button),#admPanel .adm-tabs button{background-size:220% 100%!important;animation:zmSecBorderFlow 7s linear infinite,zmSecBtnText 4.6s ease-in-out infinite}
+.wrap>section :is(.ticon,.uicon,.sklabel i,.mode i,.skillcard i),#admPanel .adm-nav-grid button i{display:inline-block;animation:zmSecIconFloat 4.2s ease-in-out infinite}
+.wrap>section .upload{border-image:linear-gradient(90deg,#22d3ee,#818cf8,#e879f9,#fbbf24,#22d3ee) 1;animation:zmSecCardGlow 4.8s ease-in-out infinite}
+body.zm-page-hidden .wrap>section,body.zm-page-hidden .wrap>section *,body.zm-page-hidden #admPanel,body.zm-page-hidden #admPanel *,body.zm-page-hidden #zmOwnTransfer,body.zm-page-hidden #zmOwnTransfer *{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.wrap>section,.wrap>section *,#admPanel,#admPanel *,#zmOwnTransfer,#zmOwnTransfer *{animation:none!important}}
+</style>
 </body></html>
