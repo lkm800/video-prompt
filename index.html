@@ -512,8 +512,8 @@ window.zmApiToggle=function(k,el){var d=document.getElementById('zmApiDetail');v
 <style>.upd-day{border:1px solid #c4b5fd;border-radius:12px;background:#12165c;margin:8px 0;overflow:hidden}.upd-head{width:100%;display:flex;align-items:center;gap:8px;padding:11px 12px;font-size:15px;font-weight:700;color:#c4b5fd;background:#171c52;border:none;border-radius:0;text-align:left;min-height:44px}.upd-head .upd-cnt{font-size:12px;font-weight:400;color:#c4b5fd;background:#171c52;border:1px solid #c4b5fd;border-radius:99px;padding:2px 9px}.upd-head .upd-arrow{margin-left:auto;color:#8b5cf6;font-size:15px}.upd-day ul{margin:0;padding:8px 14px 10px 30px}.upd-day li{font-size:14px;line-height:1.65;color:#c4b5fd;margin:6px 0}</style>
 <div class="card" id="updHistory"><div class="secttl">最近更新</div>
 <p class="muted" style="margin:4px 2px 6px">按日期分组，最新在前；点日期可折叠/展开，默认只展开最新一天。</p>
-<div class="upd-day"><button type="button" class="upd-head" aria-expanded="true" onclick="updToggle(this)">2027-01-02<span class="upd-cnt">共 8 条</span></button><ul>
-<li>语录字数日期移到每张文案卡片右上角：随机文案和文案库每条都一样，不再压在右下角猫咪底图上；空间版、公版、软件版三版一样。</li><li>语录文案底图恢复空间版同款深蓝紫星空猫咪卡：从1000张里随机抽100张不重复的保存到仓库，同一份打包进软件；公版显示用仓库的图，软件版用打包进去的图，同一条文案在公版和软件版显示同一张底图，保存图片也用同一张。</li><li>退出管理移到管理中心右上角小按钮，下面大红条删掉；语录每条重复的字数、日期和复制次数删掉只保留一个，字数日期放到下载图片/保存图片上面右边显示，不再乱七八糟重叠；空间版、公版、软件版三版一样。</li>
+<div class="upd-day"><button type="button" class="upd-head" aria-expanded="true" onclick="updToggle(this)">2027-01-02<span class="upd-cnt">共 10 条</span></button><ul>
+<li>语录字数日期改到每张文案卡片左上角：随机文案和文案库每条都一样，完整显示在左边，不再压猫咪底图；空间版、公版、软件版三版一样。</li><li>锁不闪修复：首页和关于在线、离线、同步三个框与关于五个小框右上角的锁改成完全静态，不闪、不呼吸、不发光；框内文字渐变动态保留。公版、软件版一样。</li><li>语录字数日期移到每张文案卡片右上角：随机文案和文案库每条都一样，不再压在右下角猫咪底图上；空间版、公版、软件版三版一样。</li><li>语录文案底图恢复空间版同款深蓝紫星空猫咪卡：从1000张里随机抽100张不重复的保存到仓库，同一份打包进软件；公版显示用仓库的图，软件版用打包进去的图，同一条文案在公版和软件版显示同一张底图，保存图片也用同一张。</li><li>退出管理移到管理中心右上角小按钮，下面大红条删掉；语录每条重复的字数、日期和复制次数删掉只保留一个，字数日期放到下载图片/保存图片上面右边显示，不再乱七八糟重叠；空间版、公版、软件版三版一样。</li>
 <li>语录日期字数移到复制那一排：随机文案和每条文案的日期、字数都和复制次数、复制/保存图片按钮同一排显示，字号自适应完整显示不溢出框外；空间版、公版、软件版三版一样。</li><li>今日一句标签修复单层底色亮字看得清；首页与管理中心卡片光影换成视频同款斜向柔光从左扫到右，只动光影、顺滑不卡；空间版、公版、软件版三版一样。</li>
 <li>检测页彻底修复：删除旧在线/离线合一弹窗和旧同步线路弹窗的点击拦截，首页、关于在线/离线/同步三框登录管理员后分别进各自检测页，正常/失效/失效超过30天/未检测分类显示，失效标天数可删掉，自己增加的线路和数据同步分类都能点开，检测页上下都有返回上一页、返回首页和更新数据线路。</li><li>保留动态解决卡顿：首页和各板块文字、框框动态全部保留；只给屏幕上看得见的文字和框框跑动画，隐藏板块打开时再处理，滚动更顺；空间版、公版、软件版三版一样。</li><li>语录日期字数与同步线路：语录每条的日期和字数移到文案右下方（按钮上面），每条都显示添加日期（同步时自动补齐），复制次数空间版、公版、软件版三版互通，复制次数颜色换成跟深蓝紫协调的蓝紫渐变，不再用黄色；首页删掉「灵感 · 创作 · 一触即达」，软件名换回之前的专属动态（奶盖/工坊白到淡紫、AI青蓝流动、名下细线），不跟其他文字一样；首页和关于页在线接口、离线模型、自动同步线路三排对齐显示，同步线路输入管理员密码才能点进去看；管理中心数据管理→数据同步里自动同步线路和每个分类都能点进去看具体线路并逐条检测，正常/失效整齐分类显示，失效记录失效天数并有删掉按钮；空间版、公版、软件版三版一样。</li><li>在线、离线、自动同步线路分开点开检测：正常、失效、失效超过30天、未检测分类整齐显示，失效标天数可删掉；检测页顶部有返回上一页、返回首页和更新数据线路按钮，关于三框与首页同名同字号对齐，自己增加的线路也能点开查看检测。</li>
 </ul></div>
@@ -9390,7 +9390,7 @@ document.addEventListener('click',function(){setTimeout(paintAll,60)},true);
 @media(prefers-reduced-motion:reduce){.zm-orbit .ring,.zm-navcard::after,.zm-card-orb{animation:none!important}}
 </style>
 <style id="zm-admin-lock-badge">/* 没输管理员密码显示锁跟空间一样,输密码后隐藏 */.zm-hero-pills span,#about .demo-badge,#zmApiBlocks button{position:relative;overflow:visible!important}.zm-lock-badge{position:absolute;top:-10px;right:-2px;z-index:20;width:22px;height:22px;border-radius:50%;background:#171c52;border:1px solid rgba(196,181,253,.85);display:flex;align-items:center;justify-content:center;font-size:11px;line-height:1;box-shadow:0 0 10px rgba(139,92,246,.8);pointer-events:none}body.zm-admin-authed .zm-lock-badge{display:none!important}</style>
-<script id="zm-admin-lock-badge-js">(function(){function paint(){var authed=false;try{authed=!!(window.__naigaiAdminAuth&&__naigaiAdminAuth.valid())}catch(e){}document.body.classList.toggle('zm-admin-authed',authed);document.querySelectorAll('.zm-hero-pills span,#about .demo-badge,#zmApiBlocks button').forEach(function(el){if(!el.querySelector(':scope > .zm-lock-badge')){var b=document.createElement('i');b.className='zm-lock-badge';b.textContent='🔒';b.setAttribute('aria-label','需管理员密码');el.appendChild(b)}})}paint();setInterval(paint,800);document.addEventListener('click',function(){setTimeout(paint,80)},true)})();</script>
+<script id="zm-admin-lock-badge-js">(function(){function paint(){var authed=false;try{authed=!!(window.__naigaiAdminAuth&&__naigaiAdminAuth.valid())}catch(e){}document.body.classList.toggle('zm-admin-authed',authed);document.querySelectorAll('.zm-hero-pills > span,#about .demo-badge,#zmApiBlocks button').forEach(function(el){el.querySelectorAll('.zm-lock-badge').forEach(function(x){if(x.parentNode!==el)x.remove()});if(!el.querySelector(':scope > .zm-lock-badge')){var b=document.createElement('i');b.className='zm-lock-badge';b.textContent='🔒';b.setAttribute('aria-label','需管理员密码');el.appendChild(b)}})}paint();setInterval(paint,800);document.addEventListener('click',function(){setTimeout(paint,80)},true)})();</script>
 
 <style id="zm-icon-live-v2-style">/* 首页+关于图标分层动态:宇宙环小球绕行/牛奶流光滴落/字体扫光,图与特效同步呼吸不脱位 */
 .zm-icon-fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;display:block}
@@ -10810,13 +10810,15 @@ window.__zmSyncAllSections=syncAllSections;
 </script>
 <script id="zm-iface-counts">/* 接口总数随正式加入更新:119/83+已加入 */
 (function(){function n(k){try{return JSON.parse(localStorage.getItem('zm-extra-'+k)||'[]').length}catch(e){return 0}}
+function setHtmlKeepLock(el,html){if(el.dataset.zmIfaceHtml===html)return;var lock=el.querySelector(':scope > .zm-lock-badge');el.innerHTML=html;if(lock)el.appendChild(lock);el.dataset.zmIfaceHtml=html}
 function paint(){var on=119+n('online'),off=83+n('offline');
- document.querySelectorAll('.zm-hero-pills span').forEach(function(el){var t=el.textContent||'';
-  if(t.indexOf('在线')>-1)el.innerHTML='● 在线 <b class="g">'+on+'</b> 个接口';
-  if(t.indexOf('离线')>-1)el.innerHTML='● 离线 <b class="p">'+off+'</b> 个模型';});
+ document.querySelectorAll('.zm-hero-pills > span').forEach(function(el){var t=el.textContent||'';
+  if(el.dataset.zmSyncPill)return;
+  if(t.indexOf('在线')>-1)setHtmlKeepLock(el,'● 在线 <b class="g">'+on+'</b> 个接口');
+  else if(t.indexOf('离线')>-1)setHtmlKeepLock(el,'● 离线 <b class="p">'+off+'</b> 个模型');});
  document.querySelectorAll('.demo-badge').forEach(function(el){var t=el.textContent||'';
-  if(/在线接口总共/.test(t))el.innerHTML='在线接口总共 <b>'+on+'</b> 个';
-  if(/离线总共/.test(t))el.innerHTML='离线总共 <b>'+off+'</b> 个模型/方法';});}
+  if(/在线接口总共/.test(t))setHtmlKeepLock(el,'在线接口总共 <b>'+on+'</b> 个');
+  else if(/离线总共/.test(t))setHtmlKeepLock(el,'离线总共 <b>'+off+'</b> 个模型/方法');});}
 paint();setInterval(paint,3000);document.addEventListener('click',function(){setTimeout(paint,300)},true);})();
 </script>
 
@@ -11316,7 +11318,7 @@ function paintCounts(){
  document.querySelectorAll('.zm-hero-pills > span,#about .demo-badge').forEach(function(el){
   var locks=el.querySelectorAll(':scope > .zm-lock-badge');
   locks.forEach(function(b,i){if(i>0)b.remove()});
-  el.querySelectorAll('span .zm-lock-badge,b .zm-lock-badge').forEach(function(b){b.remove()});
+  el.querySelectorAll('.zm-lock-badge').forEach(function(b){if(b.parentNode!==el)b.remove()});
  });
  var n=routeCount();
  document.querySelectorAll('.zm-hero-tag').forEach(function(e){e.remove()});
@@ -11326,7 +11328,7 @@ function paintCounts(){
   spans.forEach(function(s){if(s.dataset.zmSyncPill)sync=s});
   if(!sync){sync=document.createElement('span');sync.dataset.zmSyncPill='1';p.appendChild(sync)}
   var html='● 同步 <b class="s">'+n+'</b> 条线路';
-  if(sync.dataset.zmN!=String(n)){sync.innerHTML=html;sync.dataset.zmN=String(n)}
+  if(sync.dataset.zmN!=String(n)){var _lk=sync.querySelector(':scope > .zm-lock-badge');sync.innerHTML=html;if(_lk)sync.appendChild(_lk);sync.dataset.zmN=String(n)}
   sync.title='输入管理员密码后点开看同步线路详细';
  });
  document.querySelectorAll('#about .demo-badge').forEach(function(el){
@@ -11341,7 +11343,7 @@ function paintCounts(){
   }
  });
  document.querySelectorAll('#about [data-zm-sync-badge]').forEach(function(b){
-  if(b.dataset.zmN!=String(n)){b.innerHTML='同步总共 <b>'+n+'</b> 条线路';b.dataset.zmN=String(n)}
+  if(b.dataset.zmN!=String(n)){var _lk2=b.querySelector(':scope > .zm-lock-badge');b.innerHTML='同步总共 <b>'+n+'</b> 条线路';if(_lk2)b.appendChild(_lk2);b.dataset.zmN=String(n)}
  });
 }
 
@@ -12315,4 +12317,19 @@ body.zm-scrolling *:not(.zm-orbit):not(.zm-orbit *),body.zm-scrolling *::before,
 #quote .qmeta-bl{position:absolute!important;top:10px!important;right:14px!important;bottom:auto!important;left:auto!important;z-index:8!important;margin:0!important;text-align:right!important;white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;max-width:calc(100% - 28px)!important;font-size:12px!important;line-height:1.3!important;color:#e0e7ff!important;text-shadow:0 1px 8px rgba(0,0,0,.9),0 0 10px rgba(99,102,241,.65)!important;pointer-events:none!important}
 @media(max-width:420px){#quote .qmeta-bl{top:9px!important;right:12px!important;font-size:11.5px!important}}
 @media(max-width:360px){#quote .qmeta-bl{font-size:11px!important}}
-</style></body></html>
+</style><style id="zm-lock-noflash-final">
+/* 2027-01-02用户真机视频:锁老是闪不要闪的。真因:①锁外面框框有filter亮度动画带着锁一起闪;
+   ②数字刷新每3秒重写框框把锁删掉、锁0.8秒后才加回。已改刷新保锁不删;
+   这里再把锁和带锁框框的亮度/发光动画全关,锁实心静态,框内文字渐变动态保留。公版软件一样 */
+.zm-hero-pills>span,#about .demo-badge,#zmApiBlocks button{animation:none!important;filter:none!important;transition:none!important;box-shadow:0 4px 14px rgba(2,6,32,.45)!important}
+.zm-lock-badge{animation:none!important;transition:none!important;transform:none!important;filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;opacity:1!important;background:#1b2060!important;background-image:none!important;border:1px solid #c4b5fd!important;outline:none!important;box-shadow:none!important;text-shadow:none!important;color:#facc15!important;-webkit-text-fill-color:#facc15!important;will-change:auto!important;contain:paint}
+.zm-lock-badge *{animation:none!important;transition:none!important;transform:none!important;filter:none!important;background:none!important;background-image:none!important;box-shadow:none!important;text-shadow:none!important;color:#facc15!important;-webkit-text-fill-color:#facc15!important}
+</style>
+<style id="zm-qmeta-top-left">/* 2027-01-02用户真机:所有语录字数日期改到卡片左上角,随机文案保留,公版软件一样 */
+#quote .qtoday{padding-top:42px!important}
+#quote .qitem{padding-top:34px!important}
+#quote .qmeta-bl{position:absolute!important;top:10px!important;left:14px!important;right:auto!important;bottom:auto!important;z-index:8!important;margin:0!important;text-align:left!important;white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;max-width:calc(100% - 28px)!important;font-size:12px!important;line-height:1.3!important;color:#e0e7ff!important;text-shadow:0 1px 8px rgba(0,0,0,.9),0 0 10px rgba(99,102,241,.65)!important;pointer-events:none!important}
+@media(max-width:420px){#quote .qmeta-bl{top:9px!important;left:12px!important;font-size:11.5px!important}}
+@media(max-width:360px){#quote .qmeta-bl{font-size:11px!important}}
+</style>
+</body></html>
