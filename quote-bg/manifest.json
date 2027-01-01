@@ -1,0 +1,707 @@
+{
+  "count": 100,
+  "totalBytes": 1450538,
+  "rule": "同一文案按文案哈希%100固定同一张,公版用仓库quote-bg/,软件用打包assets/quote-bg/同款文件",
+  "files": [
+    {
+      "slot": 0,
+      "file": "bg-000.svg",
+      "variant": 28,
+      "bytes": 13828,
+      "sha256": "904c3ffa5cd2e1bc19049d3981eee4e09680710619d4fdf967066a14b10770bb"
+    },
+    {
+      "slot": 1,
+      "file": "bg-001.svg",
+      "variant": 837,
+      "bytes": 14850,
+      "sha256": "a112a46619c6fe0d77cd9a3081d2406556fc76f8dbd9e578535c4664b5384af5"
+    },
+    {
+      "slot": 2,
+      "file": "bg-002.svg",
+      "variant": 954,
+      "bytes": 14278,
+      "sha256": "0721b18f51413a89959b79146c21558e0bfe823a69ac95bae656a023e23e3b45"
+    },
+    {
+      "slot": 3,
+      "file": "bg-003.svg",
+      "variant": 113,
+      "bytes": 14623,
+      "sha256": "90150c7aaaf32c1bc2ce9bd567c103c7ccb89b0c2b2c627222658136004e6e3f"
+    },
+    {
+      "slot": 4,
+      "file": "bg-004.svg",
+      "variant": 80,
+      "bytes": 14516,
+      "sha256": "36c5975e97b98ac7c730e6cb07fab44d43685a6c2cdfab0501149bd337620961"
+    },
+    {
+      "slot": 5,
+      "file": "bg-005.svg",
+      "variant": 909,
+      "bytes": 14394,
+      "sha256": "2ec135efc391af355e68d9102357429015917f9864abad38c665cc6a908f2cbd"
+    },
+    {
+      "slot": 6,
+      "file": "bg-006.svg",
+      "variant": 683,
+      "bytes": 14738,
+      "sha256": "7223ba4946aeabdcbfee6155c3109132e098c8d2bada0132cc1368d6ceeda085"
+    },
+    {
+      "slot": 7,
+      "file": "bg-007.svg",
+      "variant": 7,
+      "bytes": 14355,
+      "sha256": "78f1e56dfa34b9fc23ce28307cfe0811acdecf77e4c33ebe6a42c52ec79c70e8"
+    },
+    {
+      "slot": 8,
+      "file": "bg-008.svg",
+      "variant": 72,
+      "bytes": 15401,
+      "sha256": "ef66c63efb0fe0c3059ded12a531444b3a3a84b914007c18171ef023615bd8cc"
+    },
+    {
+      "slot": 9,
+      "file": "bg-009.svg",
+      "variant": 88,
+      "bytes": 14612,
+      "sha256": "bf01a676a98f672a87518a12b8e722a00a19335046f6d4b2a67e8922fb3d9e69"
+    },
+    {
+      "slot": 10,
+      "file": "bg-010.svg",
+      "variant": 159,
+      "bytes": 14552,
+      "sha256": "594af128e262741bfb1fbf15cb297ba9493527e1e940bf2084fa7acd7e306c2a"
+    },
+    {
+      "slot": 11,
+      "file": "bg-011.svg",
+      "variant": 365,
+      "bytes": 14303,
+      "sha256": "031e8a180726e29c79f7616b9fcd3194266e06d838c359fdd4f3399e236c6ee4"
+    },
+    {
+      "slot": 12,
+      "file": "bg-012.svg",
+      "variant": 413,
+      "bytes": 15070,
+      "sha256": "66463e89853a4288745ab8fc1d89a35891ed8a01c04e2f84dda06ce5b1dfd3df"
+    },
+    {
+      "slot": 13,
+      "file": "bg-013.svg",
+      "variant": 165,
+      "bytes": 14809,
+      "sha256": "2e67f05d206ebbe6851ffbd0bbf2775cdcbcfc1a87a0d5d51e4e2866562d128b"
+    },
+    {
+      "slot": 14,
+      "file": "bg-014.svg",
+      "variant": 343,
+      "bytes": 14092,
+      "sha256": "3686714cfabbe93c632d8cbc4b20a923950f4d20e59cd39051e98bec7de0e0b0"
+    },
+    {
+      "slot": 15,
+      "file": "bg-015.svg",
+      "variant": 168,
+      "bytes": 14291,
+      "sha256": "37247fc870ce4cadf1aa5c86d32f607e77a8e27150f4125e77ab94338cf51534"
+    },
+    {
+      "slot": 16,
+      "file": "bg-016.svg",
+      "variant": 14,
+      "bytes": 14404,
+      "sha256": "b265a1ddbf5fee09e4f135833e967642872e11a5a0ca378d6e64185dc747c9a1"
+    },
+    {
+      "slot": 17,
+      "file": "bg-017.svg",
+      "variant": 517,
+      "bytes": 14863,
+      "sha256": "21915a9220e049ee61b3fe305b383ac7538794f0b60b4be59204ff70e58a8f91"
+    },
+    {
+      "slot": 18,
+      "file": "bg-018.svg",
+      "variant": 868,
+      "bytes": 14341,
+      "sha256": "8eda0765c49b33f352425cf32800f73f6889d3f79b884fee2845522853050d6a"
+    },
+    {
+      "slot": 19,
+      "file": "bg-019.svg",
+      "variant": 149,
+      "bytes": 14214,
+      "sha256": "37b7ab83bcba31e9a813543bcf5fcc80f80f7b302ea9d1cf361ff664a9a6ce87"
+    },
+    {
+      "slot": 20,
+      "file": "bg-020.svg",
+      "variant": 134,
+      "bytes": 14169,
+      "sha256": "46a15d234cd903481ca789f5aab2038f62e2d4d4eff19f45941b55a48612d563"
+    },
+    {
+      "slot": 21,
+      "file": "bg-021.svg",
+      "variant": 617,
+      "bytes": 14549,
+      "sha256": "b8ee9a1a946fcc474416266eb11d57e837913c8889ae03914b7445e6309ad4d3"
+    },
+    {
+      "slot": 22,
+      "file": "bg-022.svg",
+      "variant": 963,
+      "bytes": 14787,
+      "sha256": "d910e4bc73d3ac84ec2753de012408ab4944b4345fe6e0d3453fc1dc2bf2467d"
+    },
+    {
+      "slot": 23,
+      "file": "bg-023.svg",
+      "variant": 620,
+      "bytes": 14553,
+      "sha256": "0e0e80169b4965c244dbcbc96f1b1048c6bdf4fa87f24f8ed816591cb5904493"
+    },
+    {
+      "slot": 24,
+      "file": "bg-024.svg",
+      "variant": 667,
+      "bytes": 15129,
+      "sha256": "ed2a675b793b06ba626eb0da8f5fd95b2081f6d057268b1779b5a876df9f1ae3"
+    },
+    {
+      "slot": 25,
+      "file": "bg-025.svg",
+      "variant": 482,
+      "bytes": 14623,
+      "sha256": "7a9667486938fd192b02dc0c27980352272a39a0b9db112d249f35c70089b97b"
+    },
+    {
+      "slot": 26,
+      "file": "bg-026.svg",
+      "variant": 122,
+      "bytes": 14553,
+      "sha256": "1dc86c1d484e6ea7f29832bbfd38d606e775526a2a87ee9885835038ba1574b3"
+    },
+    {
+      "slot": 27,
+      "file": "bg-027.svg",
+      "variant": 234,
+      "bytes": 14428,
+      "sha256": "97017a21edba16751fa6c63f131261fc40c6eb300664789438ca086300efce62"
+    },
+    {
+      "slot": 28,
+      "file": "bg-028.svg",
+      "variant": 490,
+      "bytes": 14106,
+      "sha256": "009fb388bdb057c9fdb4457b177064f7cb752d4615aa7e385c037e8aad975725"
+    },
+    {
+      "slot": 29,
+      "file": "bg-029.svg",
+      "variant": 286,
+      "bytes": 14670,
+      "sha256": "ef2f4e6b31d9b32be5b26eccbaec19747b4dc7b825b778d03c553e8f855835bc"
+    },
+    {
+      "slot": 30,
+      "file": "bg-030.svg",
+      "variant": 509,
+      "bytes": 14363,
+      "sha256": "715895828e40ebbb6b7414fb5a55436a854c5449e0e196ebfa8274f3ce34504f"
+    },
+    {
+      "slot": 31,
+      "file": "bg-031.svg",
+      "variant": 756,
+      "bytes": 14353,
+      "sha256": "326eefd8be41e885f91ba44e905a8710f9ffef8f0b6df5ce360a1f619e7cfafd"
+    },
+    {
+      "slot": 32,
+      "file": "bg-032.svg",
+      "variant": 760,
+      "bytes": 14334,
+      "sha256": "36e75a9e675c9631401b06427891b133f258f409e1032eb259bbb2785e74b9aa"
+    },
+    {
+      "slot": 33,
+      "file": "bg-033.svg",
+      "variant": 865,
+      "bytes": 14241,
+      "sha256": "720902774faf7f6bff15e1be689cc9915a0c7683e5abcc68de5e4e956793e376"
+    },
+    {
+      "slot": 34,
+      "file": "bg-034.svg",
+      "variant": 758,
+      "bytes": 14895,
+      "sha256": "21a44011d30e6cb8aad7c23d72e544335363ea6c92138046ac314336abaa87e4"
+    },
+    {
+      "slot": 35,
+      "file": "bg-035.svg",
+      "variant": 350,
+      "bytes": 14282,
+      "sha256": "382f3a9e49fd236294336ae9b5a038171d9c92ad1d455c80fe0547eb96de1533"
+    },
+    {
+      "slot": 36,
+      "file": "bg-036.svg",
+      "variant": 268,
+      "bytes": 14329,
+      "sha256": "d5a01ff654d0c4c4c332fdbc7daee754efb801ed787a69b5879776d9261f1e47"
+    },
+    {
+      "slot": 37,
+      "file": "bg-037.svg",
+      "variant": 30,
+      "bytes": 15184,
+      "sha256": "9f1526afcf7ede063a1cc504a72337f9b62952f86af5195170d8f56d39987bce"
+    },
+    {
+      "slot": 38,
+      "file": "bg-038.svg",
+      "variant": 725,
+      "bytes": 14760,
+      "sha256": "8bf19c0b97680e83edf3f8a2eece88676292fd9a15dc0b0ab69e03a6c85333ef"
+    },
+    {
+      "slot": 39,
+      "file": "bg-039.svg",
+      "variant": 342,
+      "bytes": 14432,
+      "sha256": "e6815bf3ed2be2644894ab8f2c7272a04900c0d0c78f74e8144f8dc51bbd4267"
+    },
+    {
+      "slot": 40,
+      "file": "bg-040.svg",
+      "variant": 734,
+      "bytes": 14370,
+      "sha256": "16fd509605ab46e7837606cb9dc3f049a9d7f3eba612a4d9de084556a40ca762"
+    },
+    {
+      "slot": 41,
+      "file": "bg-041.svg",
+      "variant": 310,
+      "bytes": 14822,
+      "sha256": "edbbbc2691a167e71f1fe4d0d90f93145d0019bd7f7daf2b01e47286c22561e8"
+    },
+    {
+      "slot": 42,
+      "file": "bg-042.svg",
+      "variant": 818,
+      "bytes": 15022,
+      "sha256": "ae11e183bc0d3c03365312fd2821050ef09f2b64e172f4cbb75663a4a2fb338a"
+    },
+    {
+      "slot": 43,
+      "file": "bg-043.svg",
+      "variant": 611,
+      "bytes": 14654,
+      "sha256": "d137e003c8dd592937ab9e0d2f8cb5a0f257d3c169c375769172b4630394bb6a"
+    },
+    {
+      "slot": 44,
+      "file": "bg-044.svg",
+      "variant": 201,
+      "bytes": 14808,
+      "sha256": "bd08848bae484867dd398696c565b4e31d5049f8a62d715011910facbb64fd96"
+    },
+    {
+      "slot": 45,
+      "file": "bg-045.svg",
+      "variant": 956,
+      "bytes": 14172,
+      "sha256": "d8cf115fd52fb0fe741eb896b3710c5fa34590ef08e324e15cdaecc0d065bc71"
+    },
+    {
+      "slot": 46,
+      "file": "bg-046.svg",
+      "variant": 770,
+      "bytes": 14543,
+      "sha256": "09ea81f98e7a15b52ccbd13f9bbabf20c280c6174a57750d980ed6b0d9aa873b"
+    },
+    {
+      "slot": 47,
+      "file": "bg-047.svg",
+      "variant": 102,
+      "bytes": 14651,
+      "sha256": "d2f06f13e049fb4adfa6ca89f6282b6f84d9f081b933836d1c36607dda91187c"
+    },
+    {
+      "slot": 48,
+      "file": "bg-048.svg",
+      "variant": 417,
+      "bytes": 14838,
+      "sha256": "eea9a349399895000a2457ce290c497a11d7af2c2ed47d50220b8425b70cbb1e"
+    },
+    {
+      "slot": 49,
+      "file": "bg-049.svg",
+      "variant": 938,
+      "bytes": 14555,
+      "sha256": "05d51414fb27ba3f578c716dc28d9c068978b5863f54cc3dacca763141c7d357"
+    },
+    {
+      "slot": 50,
+      "file": "bg-050.svg",
+      "variant": 450,
+      "bytes": 14336,
+      "sha256": "e183048fe89973866d43eb2d9918b0d51882ff0fa3d1d62d85fa9baa98e33170"
+    },
+    {
+      "slot": 51,
+      "file": "bg-051.svg",
+      "variant": 880,
+      "bytes": 14388,
+      "sha256": "d3e27d9fbecf7bb0ace3b11d750848e906e3f903edbe36f4693c22905a377404"
+    },
+    {
+      "slot": 52,
+      "file": "bg-052.svg",
+      "variant": 733,
+      "bytes": 14542,
+      "sha256": "f4f75c561032f78c8789c72e689a0b00c9c454e08fb38427e09b1950097b012e"
+    },
+    {
+      "slot": 53,
+      "file": "bg-053.svg",
+      "variant": 986,
+      "bytes": 14777,
+      "sha256": "974b3c96dc9c1e77248670601bc20e3457437a4b8d195e1515e01bc91f1c892e"
+    },
+    {
+      "slot": 54,
+      "file": "bg-054.svg",
+      "variant": 397,
+      "bytes": 14579,
+      "sha256": "94e4f3526880b9fb903c4a52fad333d5f468fd77edddd4f326ac8b23e9528893"
+    },
+    {
+      "slot": 55,
+      "file": "bg-055.svg",
+      "variant": 34,
+      "bytes": 14376,
+      "sha256": "1e5072f675a92409790e40e82328f13d47656c44f34f8d1f6a6d5c8abb52d89d"
+    },
+    {
+      "slot": 56,
+      "file": "bg-056.svg",
+      "variant": 618,
+      "bytes": 14053,
+      "sha256": "433329d4d588daf220bebc6c9110a91f4bc3b8107a74722ec035e50d6944275c"
+    },
+    {
+      "slot": 57,
+      "file": "bg-057.svg",
+      "variant": 443,
+      "bytes": 14246,
+      "sha256": "e9f6266c4e8ee99c42a00334ca67e70476a488c46a83cde48ae2ad75cee9fc18"
+    },
+    {
+      "slot": 58,
+      "file": "bg-058.svg",
+      "variant": 777,
+      "bytes": 14084,
+      "sha256": "699ec93b3d5cdde0bf969fa2fdf153ae23e28a94a56035c4c9cbb493536ab937"
+    },
+    {
+      "slot": 59,
+      "file": "bg-059.svg",
+      "variant": 943,
+      "bytes": 14736,
+      "sha256": "446d6d0b7519b28c736823022a2c3e8ebd572ccaab490adae13381a3c0e4fbf8"
+    },
+    {
+      "slot": 60,
+      "file": "bg-060.svg",
+      "variant": 93,
+      "bytes": 14222,
+      "sha256": "b0c5b198af808ba1fbdb4ad78d3225a2242dbf34e0f42b24fc024307e3a95886"
+    },
+    {
+      "slot": 61,
+      "file": "bg-061.svg",
+      "variant": 875,
+      "bytes": 14487,
+      "sha256": "08c6bc0e1a17735ad06601ad256e255428147a28cb6ed3d5e9f5db56b5e2f6f4"
+    },
+    {
+      "slot": 62,
+      "file": "bg-062.svg",
+      "variant": 492,
+      "bytes": 14593,
+      "sha256": "2b6ea3f6089b744dd4edc99b0bbdf5412c879b8782041ebc042ad5bb5d5cd5d6"
+    },
+    {
+      "slot": 63,
+      "file": "bg-063.svg",
+      "variant": 825,
+      "bytes": 13930,
+      "sha256": "b1af896cba968098ab84bd6862ffa28fe68bc244c37f3fb68b7c785759366583"
+    },
+    {
+      "slot": 64,
+      "file": "bg-064.svg",
+      "variant": 714,
+      "bytes": 14843,
+      "sha256": "6f767d0286d746dd1ef2462c74fd0c4b1ed67e59ef778b6b840564dddcf3d075"
+    },
+    {
+      "slot": 65,
+      "file": "bg-065.svg",
+      "variant": 389,
+      "bytes": 14306,
+      "sha256": "7712a08cce732f6c41db7bf84e4728d4ea666dd0b1f7021b4d3d9fee838e3a39"
+    },
+    {
+      "slot": 66,
+      "file": "bg-066.svg",
+      "variant": 677,
+      "bytes": 14610,
+      "sha256": "d0f397e46d2daf2b88cd948a97f932f2a5a0f941fceac5afdc7ce61d86de3f95"
+    },
+    {
+      "slot": 67,
+      "file": "bg-067.svg",
+      "variant": 136,
+      "bytes": 14511,
+      "sha256": "78c4d255346339181a838a5520b2e3689deef511a6d4c52f821a8e337c3a4b78"
+    },
+    {
+      "slot": 68,
+      "file": "bg-068.svg",
+      "variant": 866,
+      "bytes": 14385,
+      "sha256": "fd37d011d04d9887409ed79ef38e554ecb606e6b8c5b8982c631d94b42eb662c"
+    },
+    {
+      "slot": 69,
+      "file": "bg-069.svg",
+      "variant": 4,
+      "bytes": 14166,
+      "sha256": "119973adab8c757ffca63f1399f5bc62430c30477352df145f02833417d4da6d"
+    },
+    {
+      "slot": 70,
+      "file": "bg-070.svg",
+      "variant": 589,
+      "bytes": 14718,
+      "sha256": "2b42c43d6c011f526e04889edc83730e63ab9cd1aef9f2c9d6cb4c8ad7afbdd0"
+    },
+    {
+      "slot": 71,
+      "file": "bg-071.svg",
+      "variant": 887,
+      "bytes": 14245,
+      "sha256": "3041d070cf22e032728055cc7e55ed27d854612952beaa471b12a5ebb57c8d43"
+    },
+    {
+      "slot": 72,
+      "file": "bg-072.svg",
+      "variant": 686,
+      "bytes": 14062,
+      "sha256": "ee15847d36cde325db05f454e28637811377f5f491eaa7e47abfd4d0b7da16a7"
+    },
+    {
+      "slot": 73,
+      "file": "bg-073.svg",
+      "variant": 782,
+      "bytes": 14255,
+      "sha256": "3578a4837b32caf95751e186e74c03a5f200aa4448401b7ffa6c7881380c6727"
+    },
+    {
+      "slot": 74,
+      "file": "bg-074.svg",
+      "variant": 842,
+      "bytes": 14036,
+      "sha256": "82f00620567865950917be4cb3f4bcc058355b95cd4be27192ad162fedda2dba"
+    },
+    {
+      "slot": 75,
+      "file": "bg-075.svg",
+      "variant": 70,
+      "bytes": 14540,
+      "sha256": "a03f5d1aef5e228f1202d8bfa44b28eccba8905789f1ab9b25070b368df6852f"
+    },
+    {
+      "slot": 76,
+      "file": "bg-076.svg",
+      "variant": 429,
+      "bytes": 14850,
+      "sha256": "0e799706df73676ac141ad204434c9c18922c029fd116e6e20173049568e44a1"
+    },
+    {
+      "slot": 77,
+      "file": "bg-077.svg",
+      "variant": 872,
+      "bytes": 14513,
+      "sha256": "2962b508645f1699c1c6d52c29057be50c0ee60dd35acdfd8a2f0ab0e175e6d7"
+    },
+    {
+      "slot": 78,
+      "file": "bg-078.svg",
+      "variant": 741,
+      "bytes": 14918,
+      "sha256": "564db53ae330f3b273e9a508f436cef06c7fa246b1106976548f5fb8b7b1d48a"
+    },
+    {
+      "slot": 79,
+      "file": "bg-079.svg",
+      "variant": 532,
+      "bytes": 14251,
+      "sha256": "2d832f5ed461cc777b1e1b31d4322f6947908ea7e2bc35d8f8968555870497f0"
+    },
+    {
+      "slot": 80,
+      "file": "bg-080.svg",
+      "variant": 626,
+      "bytes": 14773,
+      "sha256": "89de8378a898af7b2c64a25e56162e2e3322ed5a2b88f5a8d8da285a0c140df2"
+    },
+    {
+      "slot": 81,
+      "file": "bg-081.svg",
+      "variant": 226,
+      "bytes": 14679,
+      "sha256": "b38e945af8b6610bd4dd41beae9eb98e47b61043aafb2a9685c521061d65d9b4"
+    },
+    {
+      "slot": 82,
+      "file": "bg-082.svg",
+      "variant": 994,
+      "bytes": 14143,
+      "sha256": "4918d09c489c6351b16dc0c6480b15bedf20eeea54fa1469622e7a9467a69bfc"
+    },
+    {
+      "slot": 83,
+      "file": "bg-083.svg",
+      "variant": 644,
+      "bytes": 14432,
+      "sha256": "c8f0765b3a44a2c327fad3ff02f10863abd0dcf3963be2a0d6f2b23d20d8e0f4"
+    },
+    {
+      "slot": 84,
+      "file": "bg-084.svg",
+      "variant": 67,
+      "bytes": 14575,
+      "sha256": "c1ae259654c40d256bf8af766426fd60166556590e4817e701f3c3af929929c8"
+    },
+    {
+      "slot": 85,
+      "file": "bg-085.svg",
+      "variant": 206,
+      "bytes": 14187,
+      "sha256": "28031269ffcb337cff930bd8dab51872202b7f6f7e5c3cace32b82dd85f7a38b"
+    },
+    {
+      "slot": 86,
+      "file": "bg-086.svg",
+      "variant": 56,
+      "bytes": 14458,
+      "sha256": "9450e05498b808da2284bf85c5762f047ff5ac5a0090a7c73621b564fb038c75"
+    },
+    {
+      "slot": 87,
+      "file": "bg-087.svg",
+      "variant": 852,
+      "bytes": 14660,
+      "sha256": "30374eaab9cb2cfc4c17b0039d6878fe002de98cb3d89403daf465549d7d7a5c"
+    },
+    {
+      "slot": 88,
+      "file": "bg-088.svg",
+      "variant": 305,
+      "bytes": 14202,
+      "sha256": "f9440e3fb44df5ab33da01779c39d93338ee869df8755965bf13caab43661e91"
+    },
+    {
+      "slot": 89,
+      "file": "bg-089.svg",
+      "variant": 315,
+      "bytes": 14959,
+      "sha256": "8b8b4f38f8e693de1f0c95109393918f9b86afd09e11a35728687ab1170b87d0"
+    },
+    {
+      "slot": 90,
+      "file": "bg-090.svg",
+      "variant": 762,
+      "bytes": 14733,
+      "sha256": "7022d65d7199ca32bb313789e0c0f289dd9f22e3945a3ad260325245fa01f781"
+    },
+    {
+      "slot": 91,
+      "file": "bg-091.svg",
+      "variant": 491,
+      "bytes": 14662,
+      "sha256": "768b0cd722637ead739160a0f15e197290ca1427fb7b24c1eb97f17e32d88743"
+    },
+    {
+      "slot": 92,
+      "file": "bg-092.svg",
+      "variant": 383,
+      "bytes": 14427,
+      "sha256": "d50298bdffb123bef81e846311db4a3f39a0fae82b0816c0b23ae5337358e309"
+    },
+    {
+      "slot": 93,
+      "file": "bg-093.svg",
+      "variant": 399,
+      "bytes": 14711,
+      "sha256": "8dea70cb07258b53e30925c36b93c8c7bec2f1fa8f803baea317033e9b7b6bf6"
+    },
+    {
+      "slot": 94,
+      "file": "bg-094.svg",
+      "variant": 565,
+      "bytes": 14572,
+      "sha256": "991f660a407db59cfa4f4557ab6ae3516a0f3a3e5ec5cc0039bb6cd506e8dcd4"
+    },
+    {
+      "slot": 95,
+      "file": "bg-095.svg",
+      "variant": 598,
+      "bytes": 14560,
+      "sha256": "e74966a086e0c47d99a536c0087af34636e70bb82ed8cc4acea36d78e04934db"
+    },
+    {
+      "slot": 96,
+      "file": "bg-096.svg",
+      "variant": 205,
+      "bytes": 15029,
+      "sha256": "5fa7fb41d7868c9ab6eb37b685a638424fd1975043eced7bcb6257850c803d84"
+    },
+    {
+      "slot": 97,
+      "file": "bg-097.svg",
+      "variant": 433,
+      "bytes": 14197,
+      "sha256": "cd3b5e31bd7c8eed35deafcf6d4b014c92f50203a67a18b4fe1bd8e5c82d6e1a"
+    },
+    {
+      "slot": 98,
+      "file": "bg-098.svg",
+      "variant": 204,
+      "bytes": 14170,
+      "sha256": "18c6f6920ac865e953494bfb0a69e78b214c57ff9ab88ea81d54a982b1eef0b4"
+    },
+    {
+      "slot": 99,
+      "file": "bg-099.svg",
+      "variant": 836,
+      "bytes": 14142,
+      "sha256": "149ef0fc774f16be334e7cacf4064a010bb948f00bbe1bc7708549ccbd5befe6"
+    }
+  ]
+}
