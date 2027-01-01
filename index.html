@@ -512,8 +512,8 @@ window.zmApiToggle=function(k,el){var d=document.getElementById('zmApiDetail');v
 <style>.upd-day{border:1px solid #c4b5fd;border-radius:12px;background:#12165c;margin:8px 0;overflow:hidden}.upd-head{width:100%;display:flex;align-items:center;gap:8px;padding:11px 12px;font-size:15px;font-weight:700;color:#c4b5fd;background:#171c52;border:none;border-radius:0;text-align:left;min-height:44px}.upd-head .upd-cnt{font-size:12px;font-weight:400;color:#c4b5fd;background:#171c52;border:1px solid #c4b5fd;border-radius:99px;padding:2px 9px}.upd-head .upd-arrow{margin-left:auto;color:#8b5cf6;font-size:15px}.upd-day ul{margin:0;padding:8px 14px 10px 30px}.upd-day li{font-size:14px;line-height:1.65;color:#c4b5fd;margin:6px 0}</style>
 <div class="card" id="updHistory"><div class="secttl">最近更新</div>
 <p class="muted" style="margin:4px 2px 6px">按日期分组，最新在前；点日期可折叠/展开，默认只展开最新一天。</p>
-<div class="upd-day"><button type="button" class="upd-head" aria-expanded="true" onclick="updToggle(this)">2027-01-02<span class="upd-cnt">共 7 条</span></button><ul>
-<li>退出管理移到管理中心右上角小按钮，下面大红条删掉；语录每条重复的字数、日期和复制次数删掉只保留一个，字数日期放到下载图片/保存图片上面右边显示，不再乱七八糟重叠；空间版、公版、软件版三版一样。</li>
+<div class="upd-day"><button type="button" class="upd-head" aria-expanded="true" onclick="updToggle(this)">2027-01-02<span class="upd-cnt">共 8 条</span></button><ul>
+<li>语录文案底图恢复空间版同款深蓝紫星空猫咪卡：从1000张里随机抽100张不重复的保存到仓库，同一份打包进软件；公版显示用仓库的图，软件版用打包进去的图，同一条文案在公版和软件版显示同一张底图，保存图片也用同一张。</li><li>退出管理移到管理中心右上角小按钮，下面大红条删掉；语录每条重复的字数、日期和复制次数删掉只保留一个，字数日期放到下载图片/保存图片上面右边显示，不再乱七八糟重叠；空间版、公版、软件版三版一样。</li>
 <li>语录日期字数移到复制那一排：随机文案和每条文案的日期、字数都和复制次数、复制/保存图片按钮同一排显示，字号自适应完整显示不溢出框外；空间版、公版、软件版三版一样。</li><li>今日一句标签修复单层底色亮字看得清；首页与管理中心卡片光影换成视频同款斜向柔光从左扫到右，只动光影、顺滑不卡；空间版、公版、软件版三版一样。</li>
 <li>检测页彻底修复：删除旧在线/离线合一弹窗和旧同步线路弹窗的点击拦截，首页、关于在线/离线/同步三框登录管理员后分别进各自检测页，正常/失效/失效超过30天/未检测分类显示，失效标天数可删掉，自己增加的线路和数据同步分类都能点开，检测页上下都有返回上一页、返回首页和更新数据线路。</li><li>保留动态解决卡顿：首页和各板块文字、框框动态全部保留；只给屏幕上看得见的文字和框框跑动画，隐藏板块打开时再处理，滚动更顺；空间版、公版、软件版三版一样。</li><li>语录日期字数与同步线路：语录每条的日期和字数移到文案右下方（按钮上面），每条都显示添加日期（同步时自动补齐），复制次数空间版、公版、软件版三版互通，复制次数颜色换成跟深蓝紫协调的蓝紫渐变，不再用黄色；首页删掉「灵感 · 创作 · 一触即达」，软件名换回之前的专属动态（奶盖/工坊白到淡紫、AI青蓝流动、名下细线），不跟其他文字一样；首页和关于页在线接口、离线模型、自动同步线路三排对齐显示，同步线路输入管理员密码才能点进去看；管理中心数据管理→数据同步里自动同步线路和每个分类都能点进去看具体线路并逐条检测，正常/失效整齐分类显示，失效记录失效天数并有删掉按钮；空间版、公版、软件版三版一样。</li><li>在线、离线、自动同步线路分开点开检测：正常、失效、失效超过30天、未检测分类整齐显示，失效标天数可删掉；检测页顶部有返回上一页、返回首页和更新数据线路按钮，关于三框与首页同名同字号对齐，自己增加的线路也能点开查看检测。</li>
 </ul></div>
@@ -6286,7 +6286,7 @@ window.__zmZeroOnline={editCount:EDIT.length,expandCount:10};
    页面每60秒+回到前台+联网恢复查version.json(相对+公版绝对地址,cache no-store),发现新构建先保存当前状态再自动刷新到最新版,不用手动点同步更新;
    同一build只刷一次(sessionStorage记已尝试,防刷新循环),查不到不刷。软件WebView(loadDataWithBaseURL)里走AndroidBridge.syncUpdate原生拉远程最新页并更新缓存,
    不靠location.reload;公版浏览器同源刷新保本机数据,file://才跳公版绝对地址。 */
-window.__PAGE_BUILD='2a82aa0c196d42fa';
+window.__PAGE_BUILD='405b91f53ed2f74f';
 (function(){
  var checking=false;
  function saveState(){
@@ -8711,9 +8711,9 @@ function decorate(){
 var origAdd=window.addQuote;
 if(typeof origAdd==='function'&&!origAdd._bg1000){window.addQuote=function(){var inp=document.getElementById('qNew');var v=inp?inp.value.trim():'';
  if(v){var m=stored();if(m[v]==null){m[v]=Math.floor(Math.random()*1000);try{localStorage.setItem('zmQuoteBg1000',JSON.stringify(m))}catch(e){}}}
- var r=origAdd.apply(this,arguments);setTimeout(decorate,50);return r};window.addQuote._bg1000=1}
-document.addEventListener('click',function(){setTimeout(decorate,80)},true);
-setInterval(decorate,1500);decorate();
+ var r=origAdd.apply(this,arguments);/*bg100接管*/return r};window.addQuote._bg1000=1}
+/*bg100接管*/
+/*bg100接管*/
 window.__zmQuoteBg1000={variant:variant,decorate:decorate,count:1000,svgFor:svgFor};
 })();
 </script>
@@ -10512,7 +10512,7 @@ body .zm-orbit .core{z-index:2!important}
 <style id="zmQuoteUiSync100Style">
 /* 2027-01-01用户定:公版/软件语录文案底图卡通背景全部删掉,底色用UI深蓝紫自然协调 */
 #quote .qtoday,#quote .qitem{background:linear-gradient(145deg,rgba(23,27,82,.96),rgba(7,10,42,.97))!important;border:1px solid rgba(129,140,248,.55)!important;box-shadow:0 0 0 1px rgba(59,130,246,.12),0 10px 28px rgba(0,0,20,.5),0 0 18px rgba(99,102,241,.22)!important;color:#eef2ff!important}
-#quote .qbg{display:none!important}
+#quote .qbg{display:block!important}
 #quote .qtoday .quote,#quote .qitem-main p{color:#f1f5ff!important;text-shadow:none!important}
 </style>
 <script id="zmQuoteUiSync100">
@@ -10520,10 +10520,7 @@ body .zm-orbit .core{z-index:2!important}
 'use strict';
 /* ===== 语录卡通底图全删:UI底色,保存图片同UI底色 ===== */
 try{window.qCardSvg=function(){return ''}}catch(e){}
-function stripQuoteBg(){
- document.querySelectorAll('#quote .qbg').forEach(function(el){el.innerHTML='';el.style.display='none'});
- document.querySelectorAll('#quote .qtoday,#quote .qitem').forEach(function(el){el.removeAttribute('data-bg1000')});
-}
+function stripQuoteBg(){}
 var _origPaint=window.qPaintToday;
 window.qPaintToday=function(){
  var today=document.querySelector('#quote .qtoday'),qt=document.getElementById('qText');
@@ -10566,7 +10563,7 @@ window.saveQuoteImage=function(){
  var a=document.createElement('a');a.download='语录-'+ds.slice(0,10)+'.png';a.href=c.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove();
  if(window.toast)toast('图片已保存');
 };
-stripQuoteBg();setInterval(stripQuoteBg,1200);
+/* 2027-01-02用户定:语录底图恢复同款100张,不再清除 */
 if(typeof window.renderQuotes==='function'){try{renderQuotes()}catch(e){}}
 stripQuoteBg();
 
@@ -12214,6 +12211,89 @@ body.zm-page-hidden .zm-navcard::before,body.zm-page-hidden #admPanel .adm-nav-g
   setInterval(place,2000);
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+</script>
+
+<style id="zm-quote-bg100-style">/* 2027-01-02用户定:语录底图100张同款,公版用仓库quote-bg/,软件拦截用打包assets/quote-bg/,同一文案同一张 */
+#quote .qbg{display:block!important;position:absolute!important;inset:0!important;z-index:0!important;pointer-events:none!important;overflow:hidden!important;border-radius:inherit!important}
+#quote .qbg img{width:100%!important;height:100%!important;display:block!important;object-fit:cover!important;object-position:center bottom!important}
+#quote .qtoday,#quote .qitem{position:relative!important;overflow:hidden!important}
+#quote .qitem-main p,#quote .qmain{color:#fff!important;text-shadow:0 2px 12px rgba(0,0,0,.75)!important}
+</style>
+<script id="zm-quote-bg100-js">(function(){
+'use strict';
+function hash(t){var h=2166136261;for(var i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}return Math.abs(h)}
+function indexFor(text){return hash(String(text||'').trim())%100}
+function srcFor(text){return 'quote-bg/bg-'+String(indexFor(text)).padStart(3,'0')+'.svg'}
+function paintEl(el,text){
+ if(!el||!text)return;
+ var bg=el.querySelector(':scope > .qbg');
+ if(!bg){bg=document.createElement('span');bg.className='qbg';bg.setAttribute('aria-hidden','true');el.insertBefore(bg,el.firstChild)}
+ var idx=indexFor(text);
+ if(bg.dataset.bg100===String(idx)&&bg.querySelector('img'))return;
+ bg.dataset.bg100=String(idx);bg.style.display='block';
+ bg.innerHTML='<img alt="" src="'+srcFor(text)+'" onerror="this.onerror=null;this.src=\'https://lkm800.github.io/video-prompt/'+srcFor(text)+'\'">';
+ el.dataset.bg100=String(idx);
+}
+function paintAll(){
+ var today=document.querySelector('#quote .qtoday'),qt=document.getElementById('qText');
+ if(today&&qt)paintEl(today,qt.textContent.trim());
+ document.querySelectorAll('#quote .qitem').forEach(function(el){
+  var p=el.querySelector('.qitem-main p')||el.querySelector('p');
+  if(p)paintEl(el,p.textContent.trim());
+ });
+}
+var scheduled=false;
+function queue(){if(scheduled)return;scheduled=true;requestAnimationFrame(function(){scheduled=false;paintAll()})}
+function start(){
+ paintAll();
+ var q=document.getElementById('quote');
+ if(q&&window.MutationObserver)new MutationObserver(queue).observe(q,{childList:true,subtree:true,characterData:true});
+ document.addEventListener('click',function(){setTimeout(paintAll,80)},true);
+ setInterval(paintAll,1500);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+/* 保存图片:用同一张底图 */
+window.saveQuoteImage=function(){
+ var q=document.getElementById('qText');var text=q?q.textContent.trim():'';
+ if(!text){if(window.toast)toast('先随机或选一句语录再保存图片');return}
+ var W=1080,pad=84,maxW=W-pad*2;
+ var meas=document.createElement('canvas').getContext('2d');
+ meas.font='700 52px "PingFang SC","Microsoft YaHei",sans-serif';
+ function wrap(t){var lines=[],cur='';String(t).split(/\n/).forEach(function(part){
+   if(!part){lines.push('');return}
+   Array.from(part).forEach(function(ch){if(meas.measureText(cur+ch).width>maxW&&cur){lines.push(cur);cur=ch}else cur+=ch});
+   if(cur){lines.push(cur);cur=''}});return lines.length?lines:[t]}
+ var lines=wrap(text),lh=82,H=Math.max(720,300+lines.length*lh+190);
+ function draw(img){
+  var c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');
+  if(img){var sc=Math.max(W/img.width,H/img.height),dw=img.width*sc,dh=img.height*sc;
+   x.drawImage(img,(W-dw)/2,H-dh,dw,dh);
+   x.fillStyle='rgba(5,8,36,.28)';x.fillRect(0,0,W,H);
+  }else{var g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#171b52');g.addColorStop(.58,'#0d1040');g.addColorStop(1,'#070a2a');x.fillStyle=g;x.fillRect(0,0,W,H)}
+  x.strokeStyle='rgba(167,139,250,.65)';x.lineWidth=3;
+  if(x.roundRect){x.beginPath();x.roundRect(28,28,W-56,H-56,44);x.stroke()}else x.strokeRect(28,28,W-56,H-56);
+  x.textAlign='center';x.shadowColor='rgba(0,0,0,.7)';x.shadowBlur=10;
+  x.fillStyle='#e9d5ff';x.font='700 34px "PingFang SC","Microsoft YaHei",sans-serif';
+  x.fillText('✦ 今日一句',W/2,118);
+  x.fillStyle='#ffffff';x.font='700 52px "PingFang SC","Microsoft YaHei",sans-serif';
+  var y=250;lines.forEach(function(line){x.fillText(line,W/2,y);y+=lh});
+  var d=new Date(),week=['星期日','星期一','星期二','星期三','星期四','星期五','星期六'][d.getDay()];
+  var ds=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+' '+week;
+  x.font='400 30px "PingFang SC","Microsoft YaHei",sans-serif';x.fillStyle='#c7d2fe';
+  x.textAlign='left';x.fillText(ds,pad,H-72);
+  x.textAlign='right';x.fillText('奶盖超萌',W-pad,H-72);
+  try{var log=JSON.parse(localStorage.getItem('admin_quote_save_log_v1')||'[]');log.unshift({text:text,time:new Date().toLocaleString('zh-CN',{hour12:false}),t:Date.now()});localStorage.setItem('admin_quote_save_log_v1',JSON.stringify(log.slice(0,100)))}catch(e){}
+  var a=document.createElement('a');a.download='语录-'+ds.slice(0,10)+'.png';a.href=c.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove();
+  if(window.toast)toast('图片已保存');
+ }
+ var img=new Image();
+ img.onload=function(){draw(img)};
+ img.onerror=function(){var i2=new Image();i2.crossOrigin='anonymous';i2.onload=function(){draw(i2)};i2.onerror=function(){draw(null)};i2.src='https://lkm800.github.io/video-prompt/'+srcFor(text)};
+ img.src=srcFor(text);
+};
+window.__zmQuoteBg100={count:100,indexFor:indexFor,srcFor:srcFor,paintAll:paintAll};
+if(window.__zmQuoteBg1000){window.__zmQuoteBg1000.decorate=paintAll;window.__zmQuoteBg1000.count=100}
 })();
 </script>
 </body></html>
