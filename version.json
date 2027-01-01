@@ -2,5 +2,5 @@
   "version": "1.0.3.6",
   "versionCode": 26,
   "note": "奶盖AI工坊当前软件版本号统一来源：打包升版时先改这里与AndroidManifest.xml、template.html内置兜底，再同步空间/公版/软件三版关于页显示同一版本。1.0.4与下次打包APK一起上线，不要提前单独推送。",
-  "pageBuild": "b61c793c90c810a1"
+  "pageBuild": "3e6743bb62b3bfcd"
 }
