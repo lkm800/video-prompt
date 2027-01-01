@@ -388,7 +388,7 @@ h1 .ticon{width:28px!important;height:28px!important;vertical-align:-6px;margin-
 </div></div><div style="position:fixed;left:0;right:0;bottom:0;padding:14px 20px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#12165c 35%)"><button type="button" id="disclaimerConfirm" onclick="zmDisclaimerClose()" style="display:block;width:100%;max-width:600px;margin:0 auto;padding:14px;border:none;border-radius:14px;background:linear-gradient(90deg,#c4b5fd,#8b5cf6);color:#fff;font-size:16px;font-weight:700">我同意</button></div></div>
 <script>/* 免责声明(2026-12-30用户定):软件端新安装/覆盖新版未确认时首次打开全屏强制显示,滑到底确认才可点,确认后本机保存不再弹;关于小字随时查看。空间/公版只可查看不强制。 */
 var zmDisclaimerForced=false;var zmDisclaimerReadyAt=0;var zmDisclaimerTimer=null;/* 新装免责十秒后才能点我同意 */
-function zmDisclaimerVersion(){try{if(window.AndroidBridge&&AndroidBridge.getVersionName){var v=AndroidBridge.getVersionName();if(v)return String(v)}}catch(e){}var el=document.getElementById("zmVersion");return el?el.textContent.trim():""}
+function zmDisclaimerVersion(){try{if(window.AndroidBridge&&AndroidBridge.getVersionName){var v=AndroidBridge.getVersionName();if(v){var c="";try{c=AndroidBridge.getVersionCode?String(AndroidBridge.getVersionCode()||""):""}catch(e2){}return String(v)+(c?"+"+c:"")}}}catch(e){}var el=document.getElementById("zmVersion");return el?el.textContent.trim():""}
 function zmDisclaimerOpen(){var x=document.getElementById("disclaimerBox");x.classList.remove("hide");x.scrollTop=0;document.body.style.overflow="hidden";
  var b=document.getElementById("disclaimerConfirm");
  if(zmDisclaimerForced){zmDisclaimerReadyAt=Date.now()+10000;b.disabled=true;b.style.opacity=".45";zmDisclaimerScrollCheck();if(zmDisclaimerTimer)clearInterval(zmDisclaimerTimer);zmDisclaimerTimer=setInterval(zmDisclaimerScrollCheck,250)}
@@ -5953,7 +5953,7 @@ window.__zmZeroOnline={editCount:EDIT.length,expandCount:10};
    页面每60秒+回到前台+联网恢复查version.json(相对+公版绝对地址,cache no-store),发现新构建先保存当前状态再自动刷新到最新版,不用手动点同步更新;
    同一build只刷一次(sessionStorage记已尝试,防刷新循环),查不到不刷。软件WebView(loadDataWithBaseURL)里走AndroidBridge.syncUpdate原生拉远程最新页并更新缓存,
    不靠location.reload;公版浏览器同源刷新保本机数据,file://才跳公版绝对地址。 */
-window.__PAGE_BUILD='5103ef30a2d68b04';
+window.__PAGE_BUILD='4df27ddbf2589e2b';
 (function(){
  var checking=false;
  function saveState(){
@@ -7730,25 +7730,34 @@ body:not(.zm-home) #zmHero{display:none!important}
 body:not(.zm-home) #zmBackHome{display:block}
 body.zm-imgmode #zmBackHome{display:none!important}
 </style>
-<script id="zm-home">(function(){
-function goHome(){document.body.classList.add('zm-home');window.scrollTo(0,0);}
+<script id="zm-home">/* 首页修复(2027-01-01用户反馈三版没有首页只有反推):冷启动/刷新/同步更新后优先首页卡片页。
+真因:记住最后板块脚本在每次加载时自动点上次卡片(多为反推),软件原生层又恢复uiState.tab自动点页签,
+两者都在goHome之后执行,把zm-home摘掉,首页卡片被body:not(.zm-home)#zmHero隐藏。
+修法:启动守卫__zmHomeBoot,只有用户本人点卡片/页签(isTrusted)才离开首页;
+程序自动点击(恢复状态/同步/注入脚本)一律留在首页。切后台回来页面不重载,仍回原板块原位置。 */
+(function(){
+window.__zmHomeBoot=true;
+function goHome(){document.body.classList.remove('zm-dash');document.body.classList.add('zm-home');window.scrollTo(0,0);}
 function leaveHome(){document.body.classList.remove('zm-home');}
 window.__zmGoHome=goHome;
+window.__zmLeaveHome=function(){window.__zmHomeBoot=false;leaveHome();};
 function init(){
  var hero=document.getElementById('zmHero');if(!hero){setTimeout(init,400);return;}
  if(!document.getElementById('zmBackHome')){
   var b=document.createElement('button');b.id='zmBackHome';b.type='button';b.textContent='← 返回首页';
-  b.onclick=function(){if(document.body.classList.contains('zm-imgmode')&&window.AndroidBridge&&AndroidBridge.hideQingxi){AndroidBridge.hideQingxi('rev');}goHome();};
+  b.onclick=function(){if(document.body.classList.contains('zm-imgmode')&&window.AndroidBridge&&AndroidBridge.hideQingxi){AndroidBridge.hideQingxi('home');}goHome();};
   hero.parentNode.insertBefore(b,hero.nextSibling);
  }
- goHome();
+ if(window.__zmHomeBoot)goHome();
 }
 document.addEventListener('click',function(e){
  var t=e.target&&e.target.closest?e.target.closest('.tabs button,.zm-navcard'):null;
- if(t){leaveHome();setTimeout(function(){window.scrollTo(0,0);},30);}
+ if(!t)return;
+ if(e.isTrusted){window.__zmHomeBoot=false;leaveHome();setTimeout(function(){window.scrollTo(0,0);},30);}
+ else if(window.__zmHomeBoot){setTimeout(function(){if(window.__zmHomeBoot)goHome();},0);}
 },true);
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
-setTimeout(init,900);
+[300,900,1800,3200].forEach(function(t){setTimeout(init,t);});
 })();
 </script>
 
@@ -7891,7 +7900,7 @@ document.addEventListener('touchend',function(e){if(y0===null)return;var y1=e.ch
 .zm-navcards{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important;align-items:stretch!important}
 .zm-navcard{grid-column:auto!important;width:100%!important;height:100%!important;min-height:104px!important;box-sizing:border-box!important}
 </style>
-<script id="zm-remember-section">/* 记住最后板块:切后台回来原板块,下次启动恢复最后板块或首页 */
+<script id="zm-remember-section">/* 只记录最后板块供状态保存;冷启动/刷新不再自动恢复板块,一律先首页卡片(2027-01-01用户定)。切后台回来页面不重载,自然回原板块。 */
 (function(){
 var KEY='zmLastSection';
 function save(v){try{localStorage.setItem(KEY,v)}catch(e){}}
@@ -7913,20 +7922,10 @@ document.addEventListener('click',function(e){
 },true);
 document.addEventListener('visibilitychange',function(){if(document.hidden)window.__zmSaveState();});
 window.addEventListener('pagehide',function(){window.__zmSaveState();});
-var restored=false;
-function restore(){
- if(restored)return;var v=null;try{v=localStorage.getItem(KEY)}catch(e){}
- if(!v||v==='home'){restored=true;return;}
- var el=null;
- if(v==='dash')el=document.getElementById('zmDashCard');
- else if(v==='admin')el=document.getElementById('zmAdminCard');
- else el=document.querySelector('.zm-navcard[data-go="'+v+'"]');
- if(!el)return; /* 卡片还没建好,等下一轮 */
- restored=true;el.click();
-}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(restore,500)});
-else setTimeout(restore,500);
-[1200,2500,4500].forEach(function(t){setTimeout(restore,t)});
+/* 首页修复:删掉加载时自动点上次卡片的restore——它正是三版打开只有反推、首页没了的真因之一。
+启动时把记录重置为home,用户点卡进板块后照常记录,切后台回来不重载仍在原板块。 */
+save('home');
+if(window.__zmGoHome)window.__zmGoHome();
 })();
 </script>
 <style id="zm-topbar-final">/* 首页/板块顶部:左同步更新 中日期时间并排同色 右分享网页;标题图标缩小同高 */
@@ -9461,4 +9460,32 @@ if(qt)new MutationObserver(run).observe(qt,{childList:true,characterData:true,su
 setInterval(run,1500);
 })();
 </script>
+<style id="zm-home-fix-final">/* 首页修复兜底(2027-01-01):首页卡片必显,板块页返回首页必显,无底部导航 */
+body.zm-home #zmHero{display:block!important}
+body:not(.zm-home) #zmBackHome{display:block!important}
+body.zm-home #zmBackHome{display:none!important}
+.tabs{display:none!important}
+body.zm-home .wrap>*:not(#zmHero):not(.tabs):not(#zmClock):not(.share):not(#zmVisitCount){display:none!important}
+</style>
+<script id="zm-home-fix-final-js">(function(){
+function order(){
+ var cards=document.querySelector('.zm-navcards');if(!cards)return;
+ var want=['反推提示词','提示词库','语录文案','图片处理','技能入口','DashBeam 文件传输','管理中心','关于'];
+ var items=[].slice.call(cards.children);
+ items.sort(function(a,b){function idx(el){var t=el.textContent||'';for(var i=0;i<want.length;i++)if(t.indexOf(want[i])>-1)return i;return 99;}return idx(a)-idx(b);});
+ items.forEach(function(el,i){cards.appendChild(el);var n=el.querySelector('.num');if(n)n.textContent=('0'+(i+1)).slice(-2);});
+}
+function ensure(){
+ var hero=document.getElementById('zmHero');
+ if(hero&&!document.getElementById('zmBackHome')){
+  var b=document.createElement('button');b.id='zmBackHome';b.type='button';b.textContent='← 返回首页';
+  b.onclick=function(){if(document.body.classList.contains('zm-imgmode')&&window.AndroidBridge&&AndroidBridge.hideQingxi){AndroidBridge.hideQingxi('home');}if(window.__zmGoHome)window.__zmGoHome();};
+  hero.parentNode.insertBefore(b,hero.nextSibling);
+ }
+ order();
+ if(window.__zmHomeBoot&&window.__zmGoHome)window.__zmGoHome();
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ensure);else ensure();
+[400,1000,2200,4000].forEach(function(t){setTimeout(ensure,t);});
+})();</script>
 </body></html>
