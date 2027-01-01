@@ -5960,7 +5960,7 @@ window.__zmZeroOnline={editCount:EDIT.length,expandCount:10};
    页面每60秒+回到前台+联网恢复查version.json(相对+公版绝对地址,cache no-store),发现新构建先保存当前状态再自动刷新到最新版,不用手动点同步更新;
    同一build只刷一次(sessionStorage记已尝试,防刷新循环),查不到不刷。软件WebView(loadDataWithBaseURL)里走AndroidBridge.syncUpdate原生拉远程最新页并更新缓存,
    不靠location.reload;公版浏览器同源刷新保本机数据,file://才跳公版绝对地址。 */
-window.__PAGE_BUILD='9d881d561a54e5bd';
+window.__PAGE_BUILD='4554a12b46c70bf2';
 (function(){
  var checking=false;
  function saveState(){
@@ -9850,5 +9850,42 @@ body.zm-page-hidden .zm-hero-title,body.zm-page-hidden .zm-hero-title em,body.zm
 </style>
 <script id="zmSpaceNameDynamicJs">
 (function(){function fix(){document.querySelectorAll('.secttl').forEach(function(el){if(el.querySelector('.zm-about-name'))return;el.childNodes.forEach(function(n){if(n.nodeType===3&&n.textContent.indexOf('奶盖AI工坊')>=0){var sp=document.createElement('span');sp.className='zm-about-name';sp.textContent='奶盖AI工坊';n.textContent=n.textContent.replace('奶盖AI工坊','');el.insertBefore(sp,n.nextSibling);}});});}fix();document.addEventListener('DOMContentLoaded',fix);setInterval(fix,1200);})();
+</script>
+<style id="zmSpaceNameDynamicV2">
+/* 2027-01-01对照空间视频c82/公版fb74:名字奶盖工坊白淡紫、AI青蓝,下面独立亮细线流动;旧::after在background-clip:text里被裁掉故单独元素 */
+.zm-hero-title{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#fff!important;-webkit-text-fill-color:#fff!important;animation:zmSpaceNameGlowV2 3.6s ease-in-out infinite!important}
+.zm-hero-title::after{content:none!important;display:none!important}
+.zm-hero-title .zm-name-cn,.zm-hero-title .zm-name-ai,.zm-about-name .zm-name-cn,.zm-about-name .zm-name-ai{display:inline-block!important;background-size:220% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;animation:zmSpaceNameFlowV2 5s linear infinite!important}
+.zm-hero-title .zm-name-cn,.zm-about-name .zm-name-cn{background-image:linear-gradient(100deg,#ffffff 0%,#eef2ff 28%,#c4b5fd 52%,#f5f3ff 76%,#ffffff 100%)!important}
+.zm-hero-title .zm-name-ai,.zm-about-name .zm-name-ai{background-image:linear-gradient(100deg,#a5f3fc 0%,#22d3ee 30%,#38bdf8 52%,#818cf8 78%,#a5f3fc 100%)!important;animation-duration:4.2s!important;animation-direction:reverse!important}
+@keyframes zmSpaceNameFlowV2{0%{background-position:0% 50%}100%{background-position:220% 50%}}
+@keyframes zmSpaceNameGlowV2{0%,100%{filter:drop-shadow(0 2px 3px rgba(30,27,75,.95)) drop-shadow(0 0 7px rgba(167,139,250,.55))}50%{filter:drop-shadow(0 2px 3px rgba(30,27,75,.95)) drop-shadow(0 0 16px rgba(96,165,250,.9))}}
+.zm-name-line{display:block!important;width:min(64%,310px)!important;height:2px!important;margin:2px auto 7px!important;border-radius:99px!important;background-image:linear-gradient(90deg,transparent 0%,#67e8f9 22%,#818cf8 48%,#e879f9 74%,transparent 100%)!important;background-size:220% 100%!important;box-shadow:0 0 9px rgba(103,232,249,.75),0 0 16px rgba(167,139,250,.55)!important;animation:zmSpaceNameFlowV2 4.5s linear infinite,zmNameLinePulseV2 3.6s ease-in-out infinite!important;pointer-events:none!important}
+@keyframes zmNameLinePulseV2{0%,100%{opacity:.72}50%{opacity:1}}
+.zm-about-name{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#fff!important;-webkit-text-fill-color:#fff!important;animation:zmSpaceNameGlowV2 3.6s ease-in-out infinite!important}
+body.zm-page-hidden .zm-hero-title,body.zm-page-hidden .zm-name-cn,body.zm-page-hidden .zm-name-ai,body.zm-page-hidden .zm-name-line,body.zm-page-hidden .zm-about-name{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.zm-hero-title,.zm-name-cn,.zm-name-ai,.zm-name-line,.zm-about-name{animation:none!important}}
+</style>
+<script id="zmSpaceNameDynamicV2Js">
+(function(){
+function split(el){
+ if(!el||el.dataset.spaceNameV2)return;
+ var ver=el.querySelector('.zm-title-ver');
+ el.innerHTML='<span class="zm-name-cn">奶盖</span><span class="zm-name-ai">AI</span><span class="zm-name-cn">工坊</span>';
+ if(ver)el.appendChild(ver);
+ el.dataset.spaceNameV2='1';
+}
+function fix(){
+ document.querySelectorAll('.zm-hero-title').forEach(function(t){
+   split(t);
+   if(!t.nextElementSibling||!t.nextElementSibling.classList.contains('zm-name-line')){
+     var line=document.createElement('div');line.className='zm-name-line';line.setAttribute('aria-hidden','true');
+     t.parentNode.insertBefore(line,t.nextSibling);
+   }
+ });
+ document.querySelectorAll('.zm-about-name').forEach(split);
+}
+fix();document.addEventListener('DOMContentLoaded',fix);setInterval(fix,900);
+})();
 </script>
 </body></html>
