@@ -268,6 +268,17 @@ h1 .ticon{width:28px!important;height:28px!important;vertical-align:-6px;margin-
 #quote .qadd-meta span:first-child{flex:1;min-width:0}
 #quote .qadd-meta span:last-child{flex:0 0 auto;white-space:nowrap;color:#a5b4fc}
 #quote .qadd-rewrite-row{display:flex;align-items:center;gap:14px;margin:0 0 16px}
+#quote .qadd-mode-row{display:flex;gap:10px;margin:0 0 14px}
+#quote .qadd-mode{flex:1 1 0;min-width:0;border:1px solid rgba(99,102,241,.5);border-radius:13px;background:rgba(20,26,80,.65);color:#9aa7e8;padding:9px 6px 8px;cursor:pointer;text-align:center;box-sizing:border-box}
+#quote .qadd-mode b{display:block;font-size:15px;font-weight:700;color:#c7d2fe;white-space:nowrap}
+#quote .qadd-mode small{display:block;font-size:11px;margin-top:2px;color:#7c86c4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#quote .qadd-mode.on{background:linear-gradient(135deg,#4f46e5,#7c3aed);border-color:#a78bfa;box-shadow:0 0 16px rgba(124,58,237,.55)}
+#quote .qadd-mode.on b{color:#fff}#quote .qadd-mode.on small{color:#ddd6fe}
+#quote .qadd-rewrite:disabled{opacity:.55}
+#quote .qadd-sub-row{display:flex;gap:8px;margin:-4px 0 14px}
+#quote .qadd-sub-row.hide{display:none}
+#quote .qadd-sub{flex:1 1 0;min-width:0;height:38px;border:1px solid rgba(99,102,241,.5);border-radius:99px;background:rgba(20,26,80,.65);color:#9aa7e8;font-size:13.5px;font-weight:600;cursor:pointer;padding:0 4px;box-sizing:border-box;white-space:nowrap}
+#quote .qadd-sub.on{background:linear-gradient(135deg,#0ea5e9,#6366f1);border-color:#7dd3fc;color:#fff;box-shadow:0 0 14px rgba(56,189,248,.5)}
 #quote .qadd-rewrite{flex:0 0 27%;min-width:96px;height:50px;border:1px solid rgba(99,102,241,.6);border-radius:13px;background:#1a2060;color:#e0e7ff;font-size:16px;font-weight:600;letter-spacing:.55em;text-indent:.55em;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0 4px;box-sizing:border-box}
 #quote .qadd-rewrite:active{background:#252b78}
 #quote .qadd-rewrite-hint{flex:1;min-width:0;font-size:13.5px;line-height:1.6;color:#9aa7e8}
@@ -288,7 +299,7 @@ h1 .ticon{width:28px!important;height:28px!important;vertical-align:-6px;margin-
 <div class="qtools"><button type="button" onclick="syncQuotes(true)">同步语录</button><button type="button" onclick="copyText('https://lkm800.github.io/video-prompt/yulu.html');toast('已复制语录分享网址，粘贴发给别人即可')">复制分享网址</button></div>
 <div class="qseg" role="tablist" aria-label="语录分类"><button type="button" data-qview="today" onclick="setQuoteView('today',this)">今日上新</button><button type="button" class="on" data-qview="lib" onclick="setQuoteView('lib',this)">语录库</button><button type="button" data-qview="record" onclick="setQuoteView('record',this)">复制记录</button></div>
 <button type="button" class="qadd-toggle" id="qAddToggle" onclick="toggleQuoteAdd()">+ 添加文案</button>
-<div class="qadd hide" id="qAddBox"><div class="qadd-title">添加一句文案</div><label class="qadd-label" for="qNew">文案内容</label><textarea id="qNew" placeholder="比如：山高路远，看世界，也找自己" oninput="qUpdateNewCount()"></textarea><div class="qadd-meta"><span>抖音标题建议 25-60 字，你自己写的不限字数</span><span id="qNewCount">0 字 · 不限字数</span></div><div class="qadd-rewrite-row"><button type="button" class="qadd-rewrite" onclick="rewriteQuote()">改写</button><span class="qadd-rewrite-hint">不想用别人的原句？点改写，换个说法再保存</span></div><div class="qadd-actions"><button type="button" onclick="addQuote()">保存</button><button type="button" onclick="cancelQuoteAdd()">取消</button></div></div>
+<div class="qadd hide" id="qAddBox"><div class="qadd-title">添加一句文案</div><label class="qadd-label" for="qNew">文案内容</label><textarea id="qNew" placeholder="比如：山高路远，看世界，也找自己" oninput="qUpdateNewCount()"></textarea><div class="qadd-meta"><span>抖音标题建议 25-60 字，你自己写的不限字数</span><span id="qNewCount">0 字 · 不限字数</span></div><div class="qadd-mode-row" role="tablist" aria-label="改写方式"><button type="button" class="qadd-mode on" id="qRewriteOnline" onclick="setQuoteRewriteMode('online')"><b>在线改写</b><small>联网 · 免费接口加满轮换</small></button><button type="button" class="qadd-mode" id="qRewriteOffline" onclick="setQuoteRewriteMode('offline')"><b>离线改写</b><small>不联网 · 三种本地改法</small></button></div><div class="qadd-sub-row hide" id="qOfflineStyles"><button type="button" class="qadd-sub on" data-qstyle="syn" onclick="setQuoteOfflineStyle('syn')">换说法</button><button type="button" class="qadd-sub" data-qstyle="struct" onclick="setQuoteOfflineStyle('struct')">换句式</button><button type="button" class="qadd-sub" data-qstyle="literary" onclick="setQuoteOfflineStyle('literary')">文艺版</button></div><div class="qadd-rewrite-row"><button type="button" class="qadd-rewrite" id="qRewriteBtn" onclick="rewriteQuote()">改写</button><span class="qadd-rewrite-hint">不想用别人的原句？点改写，换个说法再保存</span></div><div class="qadd-actions"><button type="button" onclick="addQuote()">保存</button><button type="button" onclick="cancelQuoteAdd()">取消</button></div></div>
 <div id="qList"></div>
 </section>
 
@@ -482,7 +493,7 @@ window.zmApiToggle=function(k,el){var d=document.getElementById('zmApiDetail');v
 <div class="card" id="updHistory"><div class="secttl">最近更新</div>
 <p class="muted" style="margin:4px 2px 6px">按日期分组，最新在前；点日期可折叠/展开，默认只展开最新一天。</p>
 <div class="upd-day"><button type="button" class="upd-head" aria-expanded="true" onclick="updToggle(this)">2027-01-01<span class="upd-cnt">共 2 条</span></button><ul>
-<li>语录添加文案照空间版：公版与软件版语录页添加文案改成空间版样式，深蓝卡里添加一句文案、文案内容大输入框、抖音标题建议与字数提示，新增改写功能，不想用别人的原句点改写换个说法再保存，保存与取消两按钮，字数不限不变。</li>
+<li>语录添加文案照空间版：公版与软件版语录页添加文案改成空间版样式，深蓝卡里添加一句文案、文案内容大输入框、抖音标题建议与字数提示，新增改写功能且在线离线可选多加（在线联网免费接口加满轮换、失败只报错不自动转离线，离线不联网有换说法/换句式/文艺版三种本地改法），不想用别人的原句点改写换个说法再保存，保存与取消两按钮，字数不限不变。</li>
 <li>接口自动更新加入：在线接口与离线模型详情顶部新增「自动更新加入接口」按钮，点了自动扫描公开免费接口和本机离线能力并直接加入，不用确认；添加后自动同步到别人，别人不用确认不用密码就能用到，管理中心操作日志同步记录并同步仓库不用确认。</li>
 </ul></div>
 <div class="upd-day"><button type="button" class="upd-head" aria-expanded="true" aria-label="2026-12-31 更新，共 7 条，收起" onclick="updToggle(this)">2026-12-31<span class="upd-cnt">共 7 条</span><span class="upd-arrow" aria-hidden="true">▾</span></button>
@@ -1774,19 +1785,114 @@ $('qList').innerHTML=items.map(function(x){
  +'<button type="button" onclick="'+btn+'">复制</button>'
  +'<button type="button" class="qdl" onclick="'+dl+'">↓ 下载图片</button></div></div>'}).join('')}
 function qUpdateNewCount(){var t=$('qNew'),c=$('qNewCount');if(!t||!c)return;c.textContent=Array.from(t.value).length+' 字 · 不限字数'}
-function toggleQuoteAdd(){var b=$('qAddBox');if(!b)return;b.classList.toggle('hide');if(!b.classList.contains('hide')){qUpdateNewCount();var t=$('qNew');if(t)t.focus()}}
+function toggleQuoteAdd(){var b=$('qAddBox');if(!b)return;b.classList.toggle('hide');if(!b.classList.contains('hide')){qUpdateNewCount();if(typeof qRewriteApplyMode==='function')qRewriteApplyMode();var t=$('qNew');if(t)t.focus()}}
 function cancelQuoteAdd(){var t=$('qNew');if(t)t.value='';qUpdateNewCount();var b=$('qAddBox');if(b)b.classList.add('hide')}
 /* 语录轻改写(照空间版):保留意思和结构,换同义词说法,不用别人的原句;本地完成不联网 */
-var Q_REWRITE_MAP={'山高路远':['山长水远','路远山高'],'看世界':['望人间','看人间'],'找自己':['寻自己','找回自己'],'世界':['人间','世间'],'人生':['这一生','人这一生'],'生活':['日子','日常'],'时间':['岁月','时光'],'岁月':['时光','光阴'],'心里':['心底','内心'],'心中':['心底','内心'],'内心':['心底','心里'],'遇见':['遇上','碰见'],'相遇':['相逢','遇见'],'错过':['错失','错过了'],'遗憾':['惋惜','遗恨'],'幸福':['安稳幸福','幸福安稳'],'快乐':['欢喜','开心'],'开心':['欢喜','快乐'],'难过':['难受','伤心'],'悲伤':['伤感','难过'],'眼泪':['泪水','眼泪水'],'微笑':['笑容','浅笑'],'努力':['用力','拼命'],'坚持':['撑住','咬牙坚持'],'放弃':['放下','松手'],'忘记':['忘却','忘了'],'记得':['记着','记住'],'希望':['盼望','期盼'],'梦想':['心愿','理想'],'未来':['以后','往后'],'过去':['从前','以往'],'现在':['如今','眼下'],'今天':['今日','今朝'],'明天':['明日','明天一早'],'昨天':['昨日','昨儿'],'永远':['一辈子','一生'],'一直':['始终','一直以来'],'很多':['许多','好多'],'所有':['全部','一切'],'一切':['所有','全部'],'真的':['确实','当真'],'其实':['说到底','实际上'],'也许':['或许','可能'],'可能':['也许','或许'],'因为':['只因','由于'],'所以':['于是','因此'],'但是':['可是','但'],'然而':['可是','不过'],'如果':['要是','假如'],'虽然':['纵然','尽管'],'不管':['无论','不论'],'只要':['只需','只要肯'],'只有':['唯有','只剩'],'不要':['别','莫要'],'不能':['没法','无法'],'知道':['明白','清楚'],'明白':['懂得','看清'],'懂得':['看透','明白'],'看透':['看淡','看清'],'温柔':['柔软','温和'],'勇敢':['坚强','无畏'],'成熟':['长大','懂事'],'青春':['年少','少年时'],'孤独':['孤单','寂寞'],'寂寞':['落寞','孤单'],'安静':['安宁','宁静'],'平静':['平和','安稳'],'自由':['自在','无拘无束'],'简单':['纯粹','简简单单'],'重要':['要紧','珍贵'],'珍惜':['珍重','好好珍惜'],'陪伴':['相伴','陪着'],'离开':['离去','走了'],'回来':['归来','回来了'],'等待':['等候','守候'],'寻找':['寻觅','找寻'],'得到':['拥有','收获'],'失去':['丢了','失去了'],'选择':['抉择','选'],'相信':['坚信','信'],'害怕':['惧怕','怕'],'担心':['挂心','牵挂'],'想念':['惦念','思念'],'思念':['牵挂','想念'],'别人':['旁人','他人'],'他人':['旁人','别人'],'人们':['世人','大家'],'故事':['往事','经历'],'风景':['景色','风光'],'阳光':['暖阳','日光'],'星辰':['星光','繁星'],'月亮':['月光','明月'],'天空':['天边','苍穹'],'道路':['长路','前路'],'前路':['前方的路','往后的路'],'远方':['远处','天涯'],'故乡':['家乡','老家'],'回家':['归家','回老家'],'成长':['长大','蜕变'],'经历':['走过','历经'],'经历过':['走过','熬过'],'熬过':['挺过','走过'],'挺过':['熬过','撑过'],'看淡':['放下','看轻'],'放下':['释怀','松开'],'释怀':['放下','想开'],'想开':['释怀','看开'],'清醒':['明白','通透'],'通透':['清醒','明白'],'尊重':['敬重','看重'],'善良':['心善','好心'],'真心':['真情','诚心'],'真诚':['诚恳','真心'],'分寸':['边界','尺度'],'取悦':['讨好','迎合'],'讨好':['迎合','取悦'],'善待':['好好对待','疼惜'],'情绪':['心情','心绪'],'时间宝贵':['光阴珍贵','岁月不等人'],'新鲜感':['新鲜劲','新意'],'安稳':['安宁','踏实'],'平静如常':['平平淡淡','安安稳稳'],'忙忙碌碌':['忙忙碌碌地','整日奔波'],'疲惫':['劳累','累'],'沉默':['不说话','默不作声'],'诉说':['倾诉','说出口'],'取舍':['抉择','舍得'],'滋味':['味道','酸甜'],'强求':['勉强','执着'],'随心':['顺心','随缘'],'答案':['结果','归处'],'迷茫':['茫然','看不清方向'],'摸索':['探路','慢慢找'],'认真生活':['好好生活','用心过日子'],'好好生活':['认真生活','用心过日子'],'落日':['夕阳','晚霞'],'余晖':['晚霞','余光'],'满天':['满眼','一整片'],'星辰大海':['星光大海','山海星辰'],'好的风景':['好风景','更美的风景'],'风景都':['风景全都','景色都'],'曾经':['过往','从前'],'命运':['宿命','缘分'],'安排':['注定','缘分'],'生来':['生下来','一出生'],'未逢':['没遇上','未遇'],'好时':['好时候','好时节'],'对人':['对的人','良人'],'所到之处':['走过的地方','到过的地方'],'关于你的':['与你有关的','你的'],'成了我的':['变成我的','成了我一个人的'],'和解':['讲和','释然'],'接纳':['接受','容纳'],'事与愿违':['不如意','不遂人愿'],'向前走':['往前走','继续走'],'继续':['接着','一直'],'缺少':['缺','少'],'真正缺的':['真正少的是','最缺的'],'能够':['能','可以'],'接住':['托住','接稳'],'装作':['假装','装成'],'安然无恙':['没事一样','一切都好'],'伤痕累累':['满身伤痕','伤痕遍布'],'苦楚':['苦','心酸'],'独自':['一个人','孤身'],'咽下':['吞下','忍下'],'扛着':['撑着','扛下来'],'委屈':['委屈难受','心酸'],'心事':['心底事','烦心事'],'理解':['懂','体谅'],'成年人':['长大的人','大人'],'默默':['悄悄','一声不吭地'],'自愈':['自己疗伤','自我治愈'],'难以言说':['说不出口','难以说清'],'苦衷':['难处','苦楚'],'身不由己':['由不得自己','无可奈何'],'不说出口':['不开口','藏在心里'],'体面':['尊严','最后的倔强'],'风里来雨里去':['风里雨里','一路奔波'],'低头':['埋头','低着头'],'赶路':['赶路前行','往前赶'],'抬头':['仰起头','抬起头'],'仰望':['望着','看着'],'酸楚':['心酸','苦楚'],'冷暖':['凉薄','人情冷暖'],'心里有光':['心中有光','眼里有光'],'脚下有路':['脚下有方向','前方有路'],'看透了':['看清了','看明白了'],'看淡了':['放下了','看轻了'],'变少':['少了','越来越少'],'越来越多':['越积越多','一天比一天多'],'幸运':['福气','难得'],'从容':['坦然','自在'],'独自前行':['一个人走','独自往前'],'埋怨':['怪','抱怨'],'现实':['凉薄','功利'],'天真':['单纯','傻'],'收好':['收起','藏好'],'锋芒':['棱角','锋利'],'多一分':['多几分','多一分'],'记不清了':['记不住了','想不起来了'],'不愿再':['不想再','不愿再去'],'翻旧账':['提旧事','翻过去的事'],'就这样吧':['算了吧','就到这吧'],'骨子里':['打心底','内心深处'],'低头却没放下':['嘴上放下心里没放下','低头了却没释怀'],'走进你的生命':['来到你身边','走进你的生活'],'陪你走到最后':['陪你到最后','陪你走完'],'成为如今':['变成如今','成就如今'],'更勇敢':['更坚强','更无畏'],'更成熟':['更懂事','更沉稳'],'更远的地方':['更远处','远方'],'撤回键':['后悔药','撤回的按钮'],'说出口的话':['说过的话','讲出口的话'],'走过的弯路':['走过的弯弯绕绕','绕过的弯路'],'爱过的人':['爱过的人啊','深爱过的人'],'化作':['变成','成了'],'抹不去':['擦不掉','忘不掉'],'印记':['痕迹','记号'],'听听就好':['听听就算了','不必当真'],'妄加评论':['乱评论','随便评说'],'随意过问':['随便打听','多问'],'介入':['插手','掺和'],'待人真诚':['对人真心','待人诚恳'],'懂得分寸':['知道分寸','有边界感'],'陷入尴尬':['难堪','下不来台'],'为难':['难做','为难人'],'每一站':['每一程','每一段'],'独特':['独有','不一样'],'属于自己的成长':['自己的成长','独一无二的成长'],'心怀期许':['心里有期待','怀着期待'],'值得看的风景':['值得一看的风景','该看的风景'],'耐心等待':['慢慢等','静心等候'],'值得等待的人':['值得等的人','该等的人'],'取悦自己':['让自己开心','为自己而活'],'眼光束缚':['眼光绑住','看法左右'],'费尽心思':['费尽力气','绞尽脑汁'],'好好善待自己一次':['好好疼自己一次','善待自己一回'],'珍贵':['宝贵','难得'],'靠近':['走近','亲近'],'能让自己开心的人':['让你开心的人','带给你快乐的人'],'真正懂你的人':['真正懂你的人啊','懂你的人'],'重来':['重头再来','再来一次'],'只有后来':['只剩后来','只有往后'],'看透生活':['看懂生活','活明白'],'真正活明白':['真的活明白','活通透'],'岁月却':['时光却','岁月偏偏'],'带走了青春':['带走了年少','偷走了青春'],'未必':['不一定','未必会'],'每天都有':['天天都有','日日都有'],'最难得':['最珍贵','最不容易'],'情绪起伏':['情绪波动','大起大落'],'其实就已经':['其实已经','说到底已经'],'很幸福了':['很幸福','足够幸福'],'谁都会有':['人人都会有','谁都有'],'宣泄方式':['发泄方式','排解方式'],'懒得诉说':['懒得说','不想倾诉'],'各异':['不同','不一样'],'万般滋味':['百般滋味','各种滋味'],'不必强求':['不用强求','别勉强'],'随心就好':['顺心就好','随缘就好'],'未必有答案':['不一定有答案','未必有结果'],'日子却要继续':['日子还得过','生活还要继续'],'纵然':['哪怕','就算'],'满是迷茫':['全是迷茫','一片茫然'],'一边摸索':['一边找路','一边探路'],'一边认真生活':['一边好好生活','一边用心过日子'],'喜欢':['心仪','中意'],'爱':['深爱','爱着'],'好':['美好','好'],'大':['广阔','大'],'远':['遥远','远'],'美':['美好','动人']};
-function rewriteQuote(){var t=$('qNew');if(!t)return;var v=t.value.trim();if(!v){toast('先写一句文案再改写');t.focus();return}
+var Q_REWRITE_MAP={'山高路远':['山长水远','路远山高'],'看世界':['望人间','看人间'],'找自己':['寻自己','找回自己'],'世界':['人间','世间'],'人生':['这一生','人这一生'],'生活':['日子','日常'],'时间':['岁月','时光'],'岁月':['时光','光阴'],'心里':['心底','内心'],'心中':['心底','内心'],'内心':['心底','心里'],'遇见':['遇上','碰见'],'相遇':['相逢','遇见'],'错过':['错失','错失掉'],'遗憾':['惋惜','遗恨'],'幸福':['安稳幸福','幸福安稳'],'快乐':['欢喜','开心'],'开心':['欢喜','快乐'],'难过':['难受','伤心'],'悲伤':['伤感','难过'],'眼泪':['泪水','眼泪水'],'微笑':['笑容','浅笑'],'努力':['用力','拼命'],'坚持':['撑住','咬牙坚持'],'放弃':['放下','松手'],'忘记':['忘却','忘了'],'记得':['记着','记住'],'希望':['盼望','期盼'],'梦想':['心愿','理想'],'未来':['以后','往后'],'过去':['从前','以往'],'现在':['如今','眼下'],'今天':['今日','今朝'],'明天':['明日','明天一早'],'昨天':['昨日','昨儿'],'永远':['一辈子','一生'],'一直':['始终','一直以来'],'很多':['许多','好多'],'所有':['全部','一切'],'一切':['所有','全部'],'真的':['确实','当真'],'其实':['说到底','实际上'],'也许':['或许','可能'],'可能':['也许','或许'],'因为':['只因','由于'],'所以':['于是','因此'],'但是':['可是','但'],'然而':['可是','不过'],'如果':['要是','假如'],'虽然':['纵然','尽管'],'不管':['无论','不论'],'只要':['只需','只要肯'],'只有':['唯有','只剩'],'不要':['别','莫要'],'不能':['没法','无法'],'知道':['明白','清楚'],'明白':['懂得','看清'],'懂得':['看透','明白'],'看透':['看淡','看清'],'温柔':['柔软','温和'],'勇敢':['坚强','无畏'],'成熟':['长大','懂事'],'青春':['年少','少年时'],'孤独':['孤单','寂寞'],'寂寞':['落寞','孤单'],'安静':['安宁','宁静'],'平静':['平和','安稳'],'自由':['自在','无拘无束'],'简单':['纯粹','简简单单'],'重要':['要紧','珍贵'],'珍惜':['珍重','好好珍惜'],'陪伴':['相伴','陪着'],'离开':['离去','走了'],'回来':['归来','回来了'],'等待':['等候','守候'],'寻找':['寻觅','找寻'],'得到':['拥有','收获'],'失去':['丢了','失去掉'],'选择':['抉择','选'],'相信':['坚信','信'],'害怕':['惧怕','怕'],'担心':['挂心','牵挂'],'想念':['惦念','思念'],'思念':['牵挂','想念'],'别人':['旁人','他人'],'他人':['旁人','别人'],'人们':['世人','大家'],'故事':['往事','经历'],'风景':['景色','风光'],'阳光':['暖阳','日光'],'星辰':['星光','繁星'],'月亮':['月光','明月'],'天空':['天边','苍穹'],'道路':['长路','前路'],'前路':['前方的路','往后的路'],'远方':['远处','天涯'],'故乡':['家乡','老家'],'回家':['归家','回老家'],'成长':['长大','蜕变'],'经历':['走过','历经'],'经历过':['走过','熬过'],'熬过':['挺过','走过'],'挺过':['熬过','撑过'],'看淡':['放下','看轻'],'放下':['释怀','松开'],'释怀':['放下','想开'],'想开':['释怀','看开'],'清醒':['明白','通透'],'通透':['清醒','明白'],'尊重':['敬重','看重'],'善良':['心善','好心'],'真心':['真情','诚心'],'真诚':['诚恳','真心'],'分寸':['边界','尺度'],'取悦':['讨好','迎合'],'讨好':['迎合','取悦'],'善待':['好好对待','疼惜'],'情绪':['心情','心绪'],'时间宝贵':['光阴珍贵','岁月不等人'],'新鲜感':['新鲜劲','新意'],'安稳':['安宁','踏实'],'平静如常':['平平淡淡','安安稳稳'],'忙忙碌碌':['忙忙碌碌地','整日奔波'],'疲惫':['劳累','累'],'沉默':['不说话','默不作声'],'诉说':['倾诉','说出口'],'取舍':['抉择','舍得'],'滋味':['味道','酸甜'],'强求':['勉强','执着'],'随心':['顺心','随缘'],'答案':['结果','归处'],'迷茫':['茫然','看不清方向'],'摸索':['探路','慢慢找'],'认真生活':['好好生活','用心过日子'],'好好生活':['认真生活','用心过日子'],'落日':['夕阳','晚霞'],'余晖':['晚霞','余光'],'满天':['满眼','一整片'],'星辰大海':['星光大海','山海星辰'],'好的风景':['好风景','更美的风景'],'风景都':['风景全都','景色都'],'曾经':['过往','从前'],'命运':['宿命','缘分'],'安排':['注定','缘分'],'生来':['生下来','一出生'],'未逢':['没遇上','未遇'],'好时':['好时候','好时节'],'对人':['对的人','良人'],'所到之处':['走过的地方','到过的地方'],'关于你的':['与你有关的','你的'],'成了我的':['变成我的','成了我一个人的'],'和解':['讲和','释然'],'接纳':['接受','容纳'],'事与愿违':['不如意','不遂人愿'],'向前走':['往前走','继续走'],'继续':['接着','一直'],'缺少':['缺','少'],'真正缺的':['真正少的是','最缺的'],'能够':['能','可以'],'接住':['托住','接稳'],'装作':['假装','装成'],'安然无恙':['没事一样','一切都好'],'伤痕累累':['满身伤痕','伤痕遍布'],'苦楚':['苦','心酸'],'独自':['一个人','孤身'],'咽下':['吞下','忍下'],'扛着':['撑着','扛下来'],'委屈':['委屈难受','心酸'],'心事':['心底事','烦心事'],'理解':['懂','体谅'],'成年人':['长大的人','大人'],'默默':['悄悄','一声不吭地'],'自愈':['自己疗伤','自我治愈'],'难以言说':['说不出口','难以说清'],'苦衷':['难处','苦楚'],'身不由己':['由不得自己','无可奈何'],'不说出口':['不开口','藏在心里'],'体面':['尊严','最后的倔强'],'风里来雨里去':['风里雨里','一路奔波'],'低头':['埋头','低着头'],'赶路':['赶路前行','往前赶'],'抬头':['仰起头','抬起头'],'仰望':['望着','看着'],'酸楚':['心酸','苦楚'],'冷暖':['凉薄','人情冷暖'],'心里有光':['心中有光','眼里有光'],'脚下有路':['脚下有方向','前方有路'],'看透了':['看清了','看明白了'],'看淡了':['放下了','看轻了'],'变少':['少了','越来越少'],'越来越多':['越积越多','一天比一天多'],'幸运':['福气','难得'],'从容':['坦然','自在'],'独自前行':['一个人走','独自往前'],'埋怨':['怪','抱怨'],'现实':['凉薄','功利'],'天真':['单纯','傻'],'收好':['收起','藏好'],'锋芒':['棱角','锋利'],'多一分':['多几分','多一分'],'记不清了':['记不住了','想不起来了'],'不愿再':['不想再','不愿再去'],'翻旧账':['提旧事','翻过去的事'],'就这样吧':['算了吧','就到这吧'],'骨子里':['打心底','内心深处'],'低头却没放下':['嘴上放下心里没放下','低头了却没释怀'],'走进你的生命':['来到你身边','走进你的生活'],'陪你走到最后':['陪你到最后','陪你走完'],'成为如今':['变成如今','成就如今'],'更勇敢':['更坚强','更无畏'],'更成熟':['更懂事','更沉稳'],'更远的地方':['更远处','远方'],'撤回键':['后悔药','撤回的按钮'],'说出口的话':['说过的话','讲出口的话'],'走过的弯路':['走过的弯弯绕绕','绕过的弯路'],'爱过的人':['爱过的人啊','深爱过的人'],'化作':['变成','成了'],'抹不去':['擦不掉','忘不掉'],'印记':['痕迹','记号'],'听听就好':['听听就算了','不必当真'],'妄加评论':['乱评论','随便评说'],'随意过问':['随便打听','多问'],'介入':['插手','掺和'],'待人真诚':['对人真心','待人诚恳'],'懂得分寸':['知道分寸','有边界感'],'陷入尴尬':['难堪','下不来台'],'为难':['难做','为难人'],'每一站':['每一程','每一段'],'独特':['独有','不一样'],'属于自己的成长':['自己的成长','独一无二的成长'],'心怀期许':['心里有期待','怀着期待'],'值得看的风景':['值得一看的风景','该看的风景'],'耐心等待':['慢慢等','静心等候'],'值得等待的人':['值得等的人','该等的人'],'取悦自己':['让自己开心','为自己而活'],'眼光束缚':['眼光绑住','看法左右'],'费尽心思':['费尽力气','绞尽脑汁'],'好好善待自己一次':['好好疼自己一次','善待自己一回'],'珍贵':['宝贵','难得'],'靠近':['走近','亲近'],'能让自己开心的人':['让你开心的人','带给你快乐的人'],'真正懂你的人':['真正懂你的人啊','懂你的人'],'重来':['重头再来','再来一次'],'只有后来':['只剩后来','只有往后'],'看透生活':['看懂生活','活明白'],'真正活明白':['真的活明白','活通透'],'岁月却':['时光却','岁月偏偏'],'带走了青春':['带走了年少','偷走了青春'],'未必':['不一定','未必会'],'每天都有':['天天都有','日日都有'],'最难得':['最珍贵','最不容易'],'情绪起伏':['情绪波动','大起大落'],'其实就已经':['其实已经','说到底已经'],'很幸福了':['很幸福','足够幸福'],'谁都会有':['人人都会有','谁都有'],'宣泄方式':['发泄方式','排解方式'],'懒得诉说':['懒得说','不想倾诉'],'各异':['不同','不一样'],'万般滋味':['百般滋味','各种滋味'],'不必强求':['不用强求','别勉强'],'随心就好':['顺心就好','随缘就好'],'未必有答案':['不一定有答案','未必有结果'],'日子却要继续':['日子还得过','生活还要继续'],'纵然':['哪怕','就算'],'满是迷茫':['全是迷茫','一片茫然'],'一边摸索':['一边找路','一边探路'],'一边认真生活':['一边好好生活','一边用心过日子'],'喜欢':['心仪','中意'],'爱':['深爱','爱着'],'好':['美好','好'],'大':['广阔','大'],'远':['遥远','远'],'美':['美好','动人']};
+function rewriteQuoteOffline(){var t=$('qNew');if(!t)return;var v=t.value.trim();if(!v){toast('先写一句文案再改写');t.focus();return}
  var round=(+t.dataset.rewriteRound||0);t.dataset.rewriteRound=round+1;
+ var r;
+ if(qOfflineStyle==='struct'){
+  var out=v,hit=false;
+  for(var i=0;i<Q_STRUCT_RULES.length;i++){if(Q_STRUCT_RULES[i][0].test(v)){out=v.replace(Q_STRUCT_RULES[i][0],Q_STRUCT_RULES[i][1]);hit=out!==v;break}}
+  var syn=qSynRewrite(out,round);
+  r={out:syn.out,changed:syn.changed+(hit?1:0)};
+ }else if(qOfflineStyle==='literary'){r=qLiteraryRewrite(v,round)}
+ else{r=qSynRewrite(v,round)}
+ if(!r.changed||r.out===v){toast('这句没找到可换的说法，换一种离线改法或改几个字再试');return}
+ t.value=r.out;qUpdateNewCount();t.focus();
+ toast('已离线改写（'+({syn:'换说法',struct:'换句式',literary:'文艺版'}[qOfflineStyle])+'），检查一下再保存')}
+/* 离线改写多加(2027-01-01用户追加):同义词库扩充+换句式+文艺版三种本地改法 */
+Object.assign(Q_REWRITE_MAP,{'清晨':['清早','晨光里'],'黄昏':['傍晚','暮色里'],'夜晚':['夜里','深夜'],'白天':['白日','日间'],'春天':['春日','阳春'],'夏天':['夏日','盛夏'],'秋天':['秋日','深秋'],'冬天':['冬日','寒冬'],'下雨':['落雨','雨落'],'下雪':['落雪','雪落'],'刮风':['起风','风起'],'云朵':['云','白云'],'河流':['江河','流水'],'大海':['沧海','汪洋'],'高山':['青山','山峦'],'城市':['城里','都市'],'乡村':['乡间','村里'],'街道':['长街','街巷'],'灯火':['灯光','万家灯火'],'烟火气':['人间烟火','生活气息'],'人间烟火':['烟火气','人间气息'],'柴米油盐':['一日三餐','平凡日子'],'一日三餐':['三餐四季','柴米油盐'],'三餐四季':['一日三餐','四季三餐'],'平凡':['平淡','普通'],'普通':['平凡','寻常'],'寻常':['平常','普通'],'热闹':['喧闹','热火朝天'],'冷清':['清冷','冷寂'],'温暖':['暖意','温热'],'寒冷':['冰冷','严寒'],'明亮':['透亮','光亮'],'黑暗':['暗处','黑夜'],'光明':['光亮','亮光'],'影子':['身影','倒影'],'脚步':['步子','步伐'],'方向':['去向','前方'],'终点':['尽头','终点站'],'起点':['开始','出发点'],'开始':['起头','开端'],'结束':['落幕','终了'],'相逢':['相遇','重逢'],'重逢':['再见','相逢'],'告别':['道别','离别'],'离别':['分别','告别'],'相守':['守候','相伴'],'相伴':['相守','陪伴'],'相爱':['相恋','彼此喜欢'],'相恋':['相爱','恋爱'],'心动':['动心','心跳漏拍'],'心痛':['心疼','心碎'],'心碎':['心痛','心都碎了'],'心酸':['酸楚','心头一酸'],'心安':['安心','踏实'],'安心':['心安','放心'],'放心':['安心','宽心'],'宽心':['放心','安心'],'释然':['想开','放下'],'坦然':['从容','坦荡'],'淡然':['淡定','平静'],'淡定':['从容','淡然'],'坚定':['笃定','坚决'],'笃定':['坚定','确信'],'迷茫时':['看不清路时','茫然时'],'低谷':['低潮','最难的时候'],'高峰':['巅峰','最高处'],'巅峰':['高峰','顶峰'],'顺境':['顺的时候','好时候'],'逆境':['难的时候','困境'],'困境':['难关','逆境'],'难关':['关卡','困境'],'关卡':['难关','坎'],'坎':['难关','关卡'],'风雨':['风风雨雨','雨雪风霜'],'风浪':['波浪','风雨'],'波折':['曲折','坎坷'],'坎坷':['曲折','不平坦'],'曲折':['坎坷','弯弯绕绕'],'平坦':['顺畅','平顺'],'顺畅':['顺遂','通顺'],'顺遂':['顺心','顺畅'],'如意':['顺心','称心'],'称心':['如意','顺心'],'圆满':['美满','圆满无缺'],'美满':['圆满','幸福美满'],'缺憾':['遗憾','不圆满'],'不圆满':['有缺憾','不完美'],'不完美':['不圆满','有缺憾'],'完美':['圆满','无缺'],'缺口':['缺憾','空缺'],'空缺':['空位','缺口'],'填满':['填补','补满'],'补满':['填满','补齐'],'治愈':['疗愈','治好'],'疗愈':['治愈','抚平'],'抚平':['抹平','抚慰'],'抚慰':['安慰','抚平'],'安慰':['宽慰','抚慰'],'宽慰':['安慰','劝慰'],'鼓励':['打气','激励'],'激励':['鼓舞','鼓励'],'鼓舞':['激励','振奋'],'振奋':['提气','鼓舞'],'提气':['振奋','打气'],'打气':['鼓劲','加油'],'加油':['鼓劲','打气'],'努力活着':['认真活着','好好活着'],'好好活着':['认真活着','用力活着'],'认真活着':['好好活着','用心活着'],'活着':['活下去','过日子'],'活下去':['撑下去','活着'],'撑下去':['熬下去','坚持下去'],'坚持下去':['撑下去','走下去'],'走下去':['往前走','继续走'],'往前走':['向前走','往前赶'],'向前走':['往前走','继续向前'],'回头':['回望','转身'],'回望':['回头看','望回去'],'转身':['回头','转过身'],'停留':['停下','驻足'],'驻足':['停留','停下脚步'],'停下':['停住','驻足'],'出发':['启程','动身'],'启程':['出发','上路'],'上路':['启程','出发'],'归途':['回家的路','归程'],'归程':['归途','回程'],'旅途':['旅程','路上'],'旅程':['旅途','行程'],'路上':['途中','旅途中'],'途中':['路上','半路'],'半路':['途中','半道'],'半道':['半路','途中'],'终会':['总会','终究会'],'总会':['终会','迟早会'],'迟早':['早晚','总有一天'],'早晚':['迟早','总有一天'],'总有一天':['迟早有一天','终有一天'],'终有一天':['总有一天','迟早有一天'],'有一天':['某一天','终有一天'],'某一天':['有一天','某日'],'某日':['某一天','那一天'],'那一天':['那日','某一天'],'那日':['那一天','当日'],'当日':['那天','那日'],'那天':['那一天','当日'],'这一天':['今日','这一日'],'这一日':['这一天','今日'],'此刻':['此时','这一刻'],'此时':['此刻','这时候'],'这一刻':['此刻','这一瞬'],'一瞬间':['一刹那','转眼间'],'转眼':['转眼间','一转眼'],'转眼间':['一转眼','眨眼间'],'眨眼间':['转眼间','一眨眼'],'一眨眼':['眨眼间','转眼间'],'瞬间':['刹那','一瞬'],'刹那':['瞬间','一刹那'],'长久':['长长久久','久久'],'久久':['长久','很久很久'],'很久':['好久','许久'],'许久':['很久','好久'],'好久':['许久','很久'],'短暂':['短短','转瞬即逝'],'漫长':['长长','漫漫'],'漫漫':['漫长','长长'],'长长':['漫长','长长的'],'短短':['短暂','短短的']});
+var qOfflineStyle='syn';
+try{qOfflineStyle=['syn','struct','literary'].indexOf(localStorage.getItem('qOfflineStyle'))>=0?localStorage.getItem('qOfflineStyle'):'syn'}catch(e){}
+function setQuoteOfflineStyle(st){qOfflineStyle=['syn','struct','literary'].indexOf(st)>=0?st:'syn';
+ try{localStorage.setItem('qOfflineStyle',qOfflineStyle)}catch(e){}
+ document.querySelectorAll('#qOfflineStyles .qadd-sub').forEach(function(b){b.classList.toggle('on',b.dataset.qstyle===qOfflineStyle)});
+ toast('离线改法已选：'+({syn:'换说法',struct:'换句式',literary:'文艺版'}[qOfflineStyle]))}
+function qOfflineApplyStyle(){document.querySelectorAll('#qOfflineStyles .qadd-sub').forEach(function(b){b.classList.toggle('on',b.dataset.qstyle===qOfflineStyle)});
+ var row=$('qOfflineStyles');if(row)row.classList.toggle('hide',qRewriteMode!=='offline')}
+function qSynRewrite(v,round){
  var keys=Object.keys(Q_REWRITE_MAP).sort(function(a,b){return b.length-a.length});
  var out='',i=0,changed=0;
  while(i<v.length){var hit=null;for(var k=0;k<keys.length;k++){if(v.startsWith(keys[k],i)){hit=keys[k];break}}
   if(hit){var opts=Q_REWRITE_MAP[hit];var rep=opts[round%opts.length];if(rep===hit&&opts.length>1)rep=opts[(round+1)%opts.length];out+=rep;if(rep!==hit)changed++;i+=hit.length}
   else{out+=v[i];i++}}
- if(!changed||out===v){toast('这句没找到可换的说法，改几个字再点改写试试');return}
- t.value=out;qUpdateNewCount();t.focus();toast('已改写，换了个说法，检查一下再保存')}
+ return{out:out,changed:changed}}
+var Q_STRUCT_RULES=[
+ [/^就算(.+?)，也(.+)$/,'哪怕$1，$2'],
+ [/^即使(.+?)，也(.+)$/,'哪怕$1，$2'],
+ [/^哪怕(.+?)，(.+)$/,'就算$1，$2'],
+ [/^不是(.+?)，而是(.+)$/,'与其说$1，不如说$2'],
+ [/^与其说(.+?)，不如说(.+)$/,'不是$1，而是$2'],
+ [/^因为(.+?)，所以(.+)$/,'只因$1，于是$2'],
+ [/^如果(.+?)，就(.+)$/,'要是$1，便$2'],
+ [/^要是(.+?)，便(.+)$/,'如果$1，就$2'],
+ [/^虽然(.+?)，但是(.+)$/,'纵然$1，可$2'],
+ [/^不要(.+?)，要(.+)$/,'别$1，要$2'],
+ [/^没有(.+?)，只有(.+)$/,'没了$1，只剩$2'],
+ [/^越(.+?)，越(.+)$/,'越是$1，越是$2'],
+ [/^(.+?)，却(.+)$/,'$1，可偏偏$2'],
+ [/^(.+?)，也(.+)$/,'$1，同样$2'],
+ [/^(.+?)，就(.+)$/,'$1，便$2'],
+ [/^(.+?)，还(.+)$/,'$1，仍$2'],
+ [/^(.+?)，再(.+)$/,'$1，而后再$2']];
+var Q_LITERARY_MAP={'世界':'人间','时间':'光阴','岁月':'流年','心里':'心房','心中':'心房','眼泪':'泪珠','月亮':'明月','太阳':'暖阳','星辰':'繁星','大海':'沧海','天空':'苍穹','故乡':'故园','远方':'天涯','青春':'年华','梦想':'心愿','希望':'期许','孤独':'孤寂','寂寞':'落寞','温柔':'柔情','幸福':'安暖','快乐':'欢愉','悲伤':'哀愁','难过':'心伤','想念':'相思','思念':'相思','相遇':'相逢','离开':'远去','回来':'归来','等待':'守候','寻找':'寻觅','故事':'旧事','风景':'景致','人生':'此生','生活':'烟火日常','今天':'今日','明天':'明日','昨天':'昨日','永远':'生生世世','一直':'始终','朋友':'知己','自己':'本心','道路':'长路','前路':'前程','风雨':'风霜','阳光':'暖光','夜晚':'长夜','清晨':'晨光','黄昏':'暮色','春天':'春光','秋天':'秋意','冬天':'寒冬','夏天':'盛夏','花开':'花开时节','落叶':'落叶纷飞','白发':'华发','少年':'少年郎','姑娘':'姑娘家','喜欢':'心悦','爱':'深爱','心动':'怦然心动','心安':'心安处','归宿':'归处','答案':'归处','迷茫':'彷徨','清醒':'通透','成熟':'沉稳','勇敢':'无畏','自由':'自在','安静':'静谧','平静':'安然','简单':'纯粹','珍惜':'珍重','陪伴':'相伴','遗憾':'憾事','错过':'错失','遇见':'邂逅','相逢':'邂逅','告别':'辞别','重逢':'重聚','开始':'启程','结束':'落幕','成长':'蜕变','经历':'阅历','命运':'宿命','缘分':'缘','曾经':'往昔','过去':'往昔','未来':'来日','现在':'当下','此刻':'此时此刻'};
+function qLiteraryRewrite(v,round){
+ var r=qSynRewrite(v,round),out=r.out;
+ var keys=Object.keys(Q_LITERARY_MAP).sort(function(a,b){return b.length-a.length});
+ keys.forEach(function(k){out=out.split(k).join(Q_LITERARY_MAP[k])});
+ return{out:out,changed:r.changed+(out!==r.out?1:0)}}
+/* 改写在线/离线可选(2027-01-01用户追加):在线走既有免费接口轮换,失败只报错不自动转离线;离线本地同义词换说法 */
+var qRewriteMode='online';
+try{qRewriteMode=localStorage.getItem('qRewriteMode')==='offline'?'offline':'online'}catch(e){}
+function setQuoteRewriteMode(m){qRewriteMode=m==='offline'?'offline':'online';try{localStorage.setItem('qRewriteMode',qRewriteMode)}catch(e){}
+ var on=$('qRewriteOnline'),off=$('qRewriteOffline');
+ if(on)on.classList.toggle('on',qRewriteMode==='online');
+ if(off)off.classList.toggle('on',qRewriteMode==='offline');
+ if(typeof qOfflineApplyStyle==='function')qOfflineApplyStyle();
+ toast(qRewriteMode==='online'?'已选在线改写，点改写联网换说法':'已选离线改写，点改写本地换说法不联网')}
+function qRewriteApplyMode(){var on=$('qRewriteOnline'),off=$('qRewriteOffline');
+ if(on)on.classList.toggle('on',qRewriteMode==='online');
+ if(off)off.classList.toggle('on',qRewriteMode==='offline');
+ if(typeof qOfflineApplyStyle==='function')qOfflineApplyStyle()}
+async function rewriteQuoteOnline(){
+ var t=$('qNew');if(!t)return;var v=t.value.trim();
+ if(!v){toast('先写一句文案再改写');t.focus();return}
+ var btn=$('qRewriteBtn');if(btn&&btn.disabled)return;
+ var names=['FreeAI auto','OVH Qwen3.5-9B','Pollinations','FreeAI DeepSeek-R1','OVH Qwen3.6-27B','LLM7 默认视觉','FreeAI Qwen3-8B','Kilo 免费路由','FreeAI auto-chat','OVH Gemma4','Grex Gemma4-26B','FreeAI Mistral','Kilo Nemotron-Lightning','Grex Llama4','VLM Qwen3.5-0.8B','FreeAI Qwen7B'];
+ var all=(typeof PROVIDERS!=='undefined'?PROVIDERS:[]).slice();
+ var pool=all.sort(function(a,b){var ia=names.indexOf(a.name),ib=names.indexOf(b.name);
+   return (ia<0?999:ia)-(ib<0?999:ib)});
+ var startAt=0;try{startAt=(+localStorage.getItem('qRewriteOnlineStart')||0)%Math.max(pool.length,1);
+   localStorage.setItem('qRewriteOnlineStart',String(startAt+3))}catch(e){}
+ pool=pool.slice(startAt).concat(pool.slice(0,startAt)).slice(0,12);
+ if(!pool.length){toast('在线改写接口没加载好，刷新页面再试，或切离线改写');return}
+ var prompt='请轻改写下面这句中文文案：保留原意、结构和语气，长度相近，换一种说法，不要用原句。只输出改写后的文案，不要解释、不要标题、不要加引号。\n原句：'+v;
+ if(btn){btn.disabled=true;btn.textContent='改写中'}
+ var lastErr='';
+ try{
+  for(var i=0;i<pool.length;i++){
+   var pr=pool[i];
+   try{
+    var ctl=new AbortController();var timer=setTimeout(function(){ctl.abort()},10000);
+    if(btn)btn.textContent='改写中 '+(i+1)+'/'+pool.length;
+    var headers={'Content-Type':'application/json'};if(pr.auth)headers.Authorization=pr.auth;
+    var r=await fetch(pr.url,{method:'POST',headers:headers,signal:ctl.signal,
+      body:JSON.stringify({model:pr.model,messages:[{role:'user',content:prompt}],max_tokens:600,temperature:0.7})});
+    clearTimeout(timer);
+    if(!r.ok)throw new Error('http'+r.status);
+    var d=await r.json().catch(function(){return null});
+    var out=d&&d.choices&&d.choices[0]&&d.choices[0].message?String(d.choices[0].message.content||'').trim():'';
+    out=out.replace(/^```[a-z]*\s*/i,'').replace(/\s*```$/,'').replace(/^["“「『]+/,'').replace(/["”」』]+$/,'').trim();
+    if(out&&out!==v){t.value=out;qUpdateNewCount();t.focus();toast('已在线改写（'+pr.name+'），检查一下再保存');return}
+    lastErr='接口返回为空或和原句一样';
+   }catch(e){lastErr=(e&&e.name==='AbortError')?'接口超时':String(e&&e.message||e)}
+  }
+  toast('在线改写没成功（'+lastErr+'），等一会儿再点，或切离线改写');
+ }finally{if(btn){btn.disabled=false;btn.textContent='改写'}}
+}
+function rewriteQuote(){if(qRewriteMode==='offline')return rewriteQuoteOffline();return rewriteQuoteOnline()}
 function addQuote(){var v=$('qNew').value.trim();if(!v)return;if(quotes.indexOf(v)<0)quotes.unshift(v);try{var _po=quotePendingOwn();if(_po.indexOf(v)<0){_po.unshift(v);localStorage.setItem('quotePendingOwn',JSON.stringify(_po))}}catch(e){}pushQuoteCloud(v);var added=qStore('quoteAddedDates',{});added[v]=qTodayStr();try{localStorage.setItem('quotes',JSON.stringify(quotes));localStorage.setItem('quoteAddedDates',JSON.stringify(added))}catch(e){}$('qNew').value='';if(typeof qUpdateNewCount==='function')qUpdateNewCount();var _qb=$('qAddBox');if(_qb)_qb.classList.add('hide');$('qText').textContent=v;qPaintToday();setQuoteView('today');if(typeof curTab!=='undefined'&&curTab==='quote')updateTitle();toast('已添加')}
 function saveQuoteImage(){var text=$('qText').textContent.trim();if(!text){toast('先随机一条语录再保存图片');return}/* 语录字数不限:保存图片按全文自动加高画布完整显示不截断;底图与空间版卡片同款深色星空睡猫 */
 var meas=document.createElement('canvas').getContext('2d');
@@ -5989,7 +6095,7 @@ window.__zmZeroOnline={editCount:EDIT.length,expandCount:10};
    页面每60秒+回到前台+联网恢复查version.json(相对+公版绝对地址,cache no-store),发现新构建先保存当前状态再自动刷新到最新版,不用手动点同步更新;
    同一build只刷一次(sessionStorage记已尝试,防刷新循环),查不到不刷。软件WebView(loadDataWithBaseURL)里走AndroidBridge.syncUpdate原生拉远程最新页并更新缓存,
    不靠location.reload;公版浏览器同源刷新保本机数据,file://才跳公版绝对地址。 */
-window.__PAGE_BUILD='b4d27eb909d08886';
+window.__PAGE_BUILD='166a44666528fb90';
 (function(){
  var checking=false;
  function saveState(){
