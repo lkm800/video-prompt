@@ -6263,7 +6263,7 @@ window.__zmZeroOnline={editCount:EDIT.length,expandCount:10};
    页面每60秒+回到前台+联网恢复查version.json(相对+公版绝对地址,cache no-store),发现新构建先保存当前状态再自动刷新到最新版,不用手动点同步更新;
    同一build只刷一次(sessionStorage记已尝试,防刷新循环),查不到不刷。软件WebView(loadDataWithBaseURL)里走AndroidBridge.syncUpdate原生拉远程最新页并更新缓存,
    不靠location.reload;公版浏览器同源刷新保本机数据,file://才跳公版绝对地址。 */
-window.__PAGE_BUILD='cbc822f4178c1296';
+window.__PAGE_BUILD='ef685e632786f426';
 (function(){
  var checking=false;
  function saveState(){
@@ -6598,11 +6598,13 @@ var css=document.createElement('style');css.textContent=
 '.adm-card h3{margin:0 0 9px;font-size:15px;padding-left:10px;border-left:4px solid #8b5cf6;line-height:1.35}'+
 '.adm-muted{color:#aab3e8;font-size:12px;line-height:1.65}'+
 '.adm-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}'+
+'.adm-row-3{flex-wrap:nowrap;gap:6px}.adm-row-3 .adm-btn{flex:1 1 0;min-width:0;padding:8px 2px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}'+
 '.adm-item{border-top:1px dashed #171c52;padding:10px 0}.adm-item:first-of-type{border-top:none}'+
 '.adm-item b{font-size:14px}.adm-item p{margin:4px 0;font-size:13px;line-height:1.6;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere}'+
 '.adm-date-fold{border:1px solid rgba(129,140,248,.55);border-radius:15px;background:rgba(10,15,56,.72);margin:9px 0;overflow:hidden}'+
-'.adm-date-fold>summary{cursor:pointer;list-style:none;padding:12px 13px;font-weight:800;color:#eef2ff;background:linear-gradient(90deg,rgba(76,29,149,.75),rgba(23,27,82,.9));display:flex;justify-content:space-between;gap:8px;align-items:center}'+
-'.adm-date-fold>summary::-webkit-details-marker{display:none}.adm-date-fold>summary small{color:#c4b5fd;font-weight:700;text-align:right}'+
+'.adm-date-fold>summary{cursor:pointer;list-style:none;padding:9px 11px;font-size:12.5px;font-weight:800;color:#eef2ff;background:linear-gradient(90deg,rgba(76,29,149,.75),rgba(23,27,82,.9));display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:nowrap;white-space:nowrap;overflow:hidden}'+
+'.adm-date-fold>summary>span{flex:0 0 auto;white-space:nowrap}'+
+'.adm-date-fold>summary::-webkit-details-marker{display:none}.adm-date-fold>summary small{color:#c4b5fd;font-size:11.5px;font-weight:700;text-align:right;flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+
 '.adm-date-body{padding:2px 13px 8px}.adm-kind-grid{display:grid;grid-template-columns:1fr;gap:8px;margin-top:8px}'+
 '.adm-kind-box{border:1px solid rgba(129,140,248,.5);border-radius:13px;padding:9px 11px;background:rgba(23,27,82,.66)}'+
 '.adm-kind-box b{color:#c4b5fd}.adm-kind-box.off b{color:#7dd3fc}.adm-kind-box p{color:#dbe4ff}'+
@@ -6742,7 +6744,7 @@ function renderHome(){
  '<div class="adm-stat"><b>'+lsGet('lib_favs',[]).length+'</b>本机收藏</div>'+
  '<div class="adm-stat"><b>'+(lsGet('custom_normal',[]).length+lsGet('custom_dimple',[]).length)+'</b>自定义反推词</div>'+
  '<div class="adm-stat"><b>'+lsGet('quoteCopyHistory',[]).length+'</b>语录复制记录</div></div>'+
- '<div class="adm-row"><button class="adm-btn on" id="admGoSync">全部同步一遍</button>'+
+ '<div class="adm-row adm-row-3"><button class="adm-btn on" id="admGoSync">全部同步一遍</button>'+
  '<button class="adm-btn" id="admCopyPush">复制合并推送指令</button>'+
  '<button class="adm-btn" id="admCopyPack">复制打包指令</button></div>'+
  '<p class="adm-muted" style="margin-top:8px">上次全部同步：'+admSyncTime('all')+' · 管理区共 '+TABS.length+' 个</p></div>'+
@@ -7057,8 +7059,9 @@ function renderExamples(){
 
 /* ---------- 留言 / 访问记录 ---------- */
 function renderFeedback(){
- loading();
- getJson(BASE+'feedback').then(function(d){
+ /* 直接显示:先用本机缓存(没有就先显示板块框架),后台再拉新,不等拉取 */
+ function paint(d){
+  lsSet('adm-cache-feedback',d);
   var items=(d&&Array.isArray(d.items))?d.items.slice().reverse():[];
   body().innerHTML='<div class="adm-card"><h3>留言建议（'+items.length+' 条）</h3>'+
   '<p class="adm-muted">公版、普通APP、空间里提交的留言都在这里看。</p>'+
@@ -7077,21 +7080,29 @@ function renderFeedback(){
    copyA(items.map(function(m){return fmtT(m.t)+' '+m.text}).join('\n'))};
   var fcl=$('admFbClear');if(fcl)fcl.onclick=function(){
    if(!confirm('清空全部 '+items.length+' 条留言？'))return;
-   postJson(BASE+'feedback',{items:[]}).then(function(){toastA('留言已清空');render()})
+   postJson(BASE+'feedback',{items:[]}).then(function(){lsSet('adm-cache-feedback',{items:[]});toastA('留言已清空');render()})
     .catch(function(e){toastA('清空失败：'+e.message)})};
   body().querySelectorAll('[data-fbcopy]').forEach(function(b){b.onclick=function(){
    copyA(items[+b.dataset.fbcopy].text)}});
   body().querySelectorAll('[data-fbdel]').forEach(function(b){b.onclick=function(){
    if(!confirm('删除这条留言？'))return;
    var keep=items.filter(function(_,i){return i!==+b.dataset.fbdel}).reverse();
-   postJson(BASE+'feedback',{items:keep}).then(function(){toastA('留言已删除');render()})
+   postJson(BASE+'feedback',{items:keep}).then(function(){lsSet('adm-cache-feedback',{items:keep});toastA('留言已删除');render()})
     .catch(function(e){toastA('删除失败：'+e.message)});
   }});
- }).catch(function(e){body().innerHTML='<div class="adm-card"><p class="adm-muted">留言拉取失败：'+esc(e.message)+'，联网后重新打开管理中心。</p></div>'});
+ }
+ paint(lsGet('adm-cache-feedback',{items:[]}));
+ getJson(BASE+'feedback').then(function(d){
+  if(cur!=='feedback')return;
+  var _st=body().scrollTop,_q=($('admFbSearch')||{}).value||'';
+  paint(d);body().scrollTop=_st;
+  var fs2=$('admFbSearch');if(fs2&&_q){fs2.value=_q;fs2.oninput&&fs2.oninput.call(fs2)}
+ }).catch(function(e){if(cur==='feedback')toastA('留言拉新失败，先看本机已存的，联网后自动再拉')});
 }
 function renderVisits(){
- loading();
- getJson(BASE+'log').then(function(d){
+ /* 直接显示:先用本机缓存(没有就先显示板块框架),后台再拉新,不等拉取 */
+ function paint(d){
+  lsSet('adm-cache-visits',d);
   var items=(d&&Array.isArray(d.items))?d.items.slice().reverse():[];
   var today=new Date().toDateString();
   var todayN=items.filter(function(m){return new Date(m.t).toDateString()===today}).length;
@@ -7115,15 +7126,23 @@ function renderVisits(){
   var vc=$('admVisitCopy');if(vc)vc.onclick=function(){
    copyA(items.map(function(m){return fmtT(m.t)+' '+(m.ip||'')+' '+(m.geo||'')+' '+(m.device||'')}).join('\n'))};
   $('admVisitClear').onclick=function(){if(!confirm('清空全部访问记录？'))return;
-   postJson(BASE+'log',{items:[]}).then(function(){toastA('访问记录已清空');render()})
+   postJson(BASE+'log',{items:[]}).then(function(){lsSet('adm-cache-visits',{items:[]});toastA('访问记录已清空');render()})
     .catch(function(e){toastA('清空失败：'+e.message)})};
- }).catch(function(e){body().innerHTML='<div class="adm-card"><p class="adm-muted">访问记录拉取失败：'+esc(e.message)+'</p></div>'});
+ }
+ paint(lsGet('adm-cache-visits',{items:[]}));
+ getJson(BASE+'log').then(function(d){
+  if(cur!=='visits')return;
+  var _st=body().scrollTop,_q=($('admVisitSearch')||{}).value||'';
+  paint(d);body().scrollTop=_st;
+  var vs2=$('admVisitSearch');if(vs2&&_q){vs2.value=_q;vs2.oninput&&vs2.oninput.call(vs2)}
+ }).catch(function(e){if(cur==='visits')toastA('访问记录拉新失败，先看本机已存的，联网后自动再拉')});
 }
 
 /* ---------- 加功能 ---------- */
 function renderFeatures(){
- loading();
- getJson(BASE+'feature-requests').then(function(d){
+ /* 直接显示:先用本机缓存(没有就先显示板块框架),后台再拉新,不等拉取 */
+ function paint(d){
+  lsSet('adm-cache-features',d);
   var items=(d&&Array.isArray(d.items))?d.items:[];
   body().innerHTML='<div class="adm-card"><h3>加功能（这项依赖 Muse）</h3>'+
   '<p class="adm-muted">明说：新增板块、新技能、接口增删这类要写代码的功能，只能生成指令发给 Muse 开发；万一以后 Muse 用不了，这项就不能新增功能。内容管理不受影响：公开提示词、语录、示范、留言、访问记录、模板、历史、关于、备份都在管理中心直接改，不依赖 Muse。</p>'+
@@ -7142,7 +7161,7 @@ function renderFeatures(){
     '<button class="adm-btn" data-fdone="'+real+'">标记已完成</button>'+
     '<button class="adm-btn danger" data-fdel="'+real+'">删除</button></div></div>'}).join('')
    :'<p class="adm-muted">暂无功能需求。</p>')+'</div>';
-  function save(list,msg){postJson(BASE+'feature-requests',{items:list}).then(function(){toastA(msg);render()})
+  function save(list,msg){postJson(BASE+'feature-requests',{items:list}).then(function(){lsSet('adm-cache-features',{items:list});toastA(msg);render()})
    .catch(function(e){toastA('保存失败：'+e.message)})}
   var fb=$('admFeatBackup');if(fb)fb.onclick=function(){admGo('backup')};
   var fa=$('admFeatAddr');if(fa)fa.onclick=function(){copyA('仓库 https://github.com/lkm800/video-prompt 公版 https://lkm800.github.io/video-prompt/ 语录分享版 https://lkm800.github.io/video-prompt/yulu.html')};
@@ -7159,7 +7178,15 @@ function renderFeatures(){
    items[+b.dataset.fdone].status='已完成';save(items,'已标记完成')}});
   body().querySelectorAll('[data-fdel]').forEach(function(b){b.onclick=function(){
    if(!confirm('删除这条功能需求？'))return;items.splice(+b.dataset.fdel,1);save(items,'已删除')}});
- }).catch(function(e){body().innerHTML='<div class="adm-card"><p class="adm-muted">功能需求拉取失败：'+esc(e.message)+'</p></div>'});
+ }
+ paint(lsGet('adm-cache-features',{items:[]}));
+ getJson(BASE+'feature-requests').then(function(d){
+  if(cur!=='features')return;
+  var _st=body().scrollTop,_t=($('admFTitle')||{}).value||'',_x=($('admFText')||{}).value||'';
+  paint(d);body().scrollTop=_st;
+  if($('admFTitle'))$('admFTitle').value=_t;
+  if($('admFText'))$('admFText').value=_x;
+ }).catch(function(e){if(cur==='features')toastA('功能需求拉新失败，先看本机已存的，联网后自动再拉')});
 }
 
 /* ---------- 备份与设置 ---------- */
