@@ -512,6 +512,9 @@ window.zmApiToggle=function(k,el){var d=document.getElementById('zmApiDetail');v
 <style>.upd-day{border:1px solid #c4b5fd;border-radius:12px;background:#12165c;margin:8px 0;overflow:hidden}.upd-head{width:100%;display:flex;align-items:center;gap:8px;padding:11px 12px;font-size:15px;font-weight:700;color:#c4b5fd;background:#171c52;border:none;border-radius:0;text-align:left;min-height:44px}.upd-head .upd-cnt{font-size:12px;font-weight:400;color:#c4b5fd;background:#171c52;border:1px solid #c4b5fd;border-radius:99px;padding:2px 9px}.upd-head .upd-arrow{margin-left:auto;color:#8b5cf6;font-size:15px}.upd-day ul{margin:0;padding:8px 14px 10px 30px}.upd-day li{font-size:14px;line-height:1.65;color:#c4b5fd;margin:6px 0}</style>
 <div class="card" id="updHistory"><div class="secttl">最近更新</div>
 <p class="muted" style="margin:4px 2px 6px">按日期分组，最新在前；点日期可折叠/展开，默认只展开最新一天。</p>
+<div class="upd-day"><button type="button" class="upd-head" aria-expanded="true" onclick="updToggle(this)">2027-01-02<span class="upd-cnt">共 1 条</span></button><ul>
+<li>语录日期字数与同步线路：语录每条的日期和字数移到文案右下方（按钮上面），每条都显示添加日期（同步时自动补齐），复制次数空间版、公版、软件版三版互通，复制次数颜色换成跟深蓝紫协调的蓝紫渐变，不再用黄色；首页删掉「灵感 · 创作 · 一触即达」，软件名换回之前的专属动态（奶盖/工坊白到淡紫、AI青蓝流动、名下细线），不跟其他文字一样；首页和关于页在线接口、离线模型、自动同步线路三排对齐显示，同步线路输入管理员密码才能点进去看；管理中心数据管理→数据同步里自动同步线路和每个分类都能点进去看具体线路并逐条检测，正常/失效整齐分类显示，失效记录失效天数并有删掉按钮；空间版、公版、软件版三版一样。</li>
+</ul></div>
 <div class="upd-day"><button type="button" class="upd-head" aria-expanded="true" onclick="updToggle(this)">2027-01-01<span class="upd-cnt">共 10 条</span></button><ul>
 <li>全文字渐变与框框动态：所有板块只要是文字全部循环渐变色动态（标题、正文、说明、按钮、标签、列表、记录、弹窗一个不落，输入框文字同步变色），每个板块里面的卡片、框框、按钮框全部加炫酷动态边框流光发光呼吸；语录文案每条复制后面加删除按钮、随机文案复制后面也加删除按钮，删除按钮只有登录管理员密码后才显示，删除同步云端三版不复活；空间版、公版、软件版三版一样。</li><li>各板块炫酷动态：反推、提示词库、语录、图片处理、技能入口、文件传输、管理中心、关于每个板块里面都加入动态效果，卡片流光发光、按钮扫光呼吸、图标浮动；文字不做太炫，只做循环渐变色流动，标题、说明、标签、按钮文字慢慢变色，输入框和长结果保持清楚好读；空间版、公版、软件版三版一样。</li><li>数据管理卡片照首页动态：管理中心「数据管理」卡和里面十六张卡全部换成跟首页一模一样的卡片样式和动态效果（浮动发光、扫光、编号脉动、文字五彩流动、右上角小球闪烁、右下角双虚线圈小星球绕圈）；软件版启动页顶部颜色跟启动图统一成深蓝紫，正在加载和进度条透明无底图无底框、只保留一层去掉下面影子。</li><li>管理中心数据管理归类：管理中心打开先显示跟首页一样的一张「数据管理」卡片，总览、反推模板、反推历史、公开提示词、提示词库、语录文案、示范池、技能入口、图片处理、关于内容、留言建议、访问记录、加功能、同步发布、数据同步、备份与设置十六个功能全部归到数据管理里面；点数据管理进去十六张卡全部照原来两列显示，点哪张进哪个功能；数据管理页和功能页上面都有「返回上一页」「返回首页」两个按钮对齐并排等宽，方便以后加功能归类。</li>
 <li>管理中心布局重新设计：打开管理中心只显示功能卡片（跟首页一样两列大卡），下面不再显示内容，点哪张卡就进哪个功能里面；管理中心顶部有「返回首页」，进功能后顶部「返回上一页」和「返回首页」两个按钮对齐并排等宽；顶部三个空框删掉。访问记录空间版、公版、软件版三版都记录、同一份显示并标来源版本，主线路限流自动切备用线路，不再显示0条。</li>
@@ -6281,7 +6284,7 @@ window.__zmZeroOnline={editCount:EDIT.length,expandCount:10};
    页面每60秒+回到前台+联网恢复查version.json(相对+公版绝对地址,cache no-store),发现新构建先保存当前状态再自动刷新到最新版,不用手动点同步更新;
    同一build只刷一次(sessionStorage记已尝试,防刷新循环),查不到不刷。软件WebView(loadDataWithBaseURL)里走AndroidBridge.syncUpdate原生拉远程最新页并更新缓存,
    不靠location.reload;公版浏览器同源刷新保本机数据,file://才跳公版绝对地址。 */
-window.__PAGE_BUILD='b6644f7a0d991f73';
+window.__PAGE_BUILD='8d3ce2a04cd7ca8a';
 (function(){
  var checking=false;
  function saveState(){
@@ -11245,6 +11248,425 @@ new MutationObserver(function(muts){
 }).observe(document.body,{childList:true,subtree:true,characterData:true});
 setInterval(function(){ensureDel();schedule()},1600);
 window.__zmAllGradBoxDel={run:run,ensureDel:ensureDel,applyTomb:applyTomb};
+})();
+</script>
+<style id="zm-20270102-style">
+/* 2027-01-02用户定:删灵感标语/软件名专属动态/语录日期字数右移复制次数换色三版互通/同步线路三排+分类检测 */
+.zm-hero-tag{display:none!important}
+.zm-hero-title .zm-name-cn .zm-gt,.zm-about-name .zm-name-cn .zm-gt{background-image:linear-gradient(100deg,#ffffff 0%,#eef2ff 28%,#c4b5fd 52%,#f5f3ff 76%,#ffffff 100%)!important;background-size:220% 100%!important;animation:zmSpaceNameFlowV2 5s linear infinite!important}
+.zm-hero-title .zm-name-ai .zm-gt,.zm-about-name .zm-name-ai .zm-gt{background-image:linear-gradient(100deg,#a5f3fc 0%,#22d3ee 30%,#38bdf8 52%,#818cf8 78%,#a5f3fc 100%)!important;background-size:220% 100%!important;animation:zmSpaceNameFlowV2 4.2s linear infinite reverse!important}
+.zm-hero-title .zm-title-ver .zm-gt{background:none!important;color:#c4b5fd!important;-webkit-text-fill-color:#c4b5fd!important;animation:none!important}
+.zm-hero-pills{display:flex!important;flex-wrap:nowrap!important;gap:6px!important;width:100%!important;box-sizing:border-box;padding:0 2px}
+.zm-hero-pills>span{flex:1 1 0!important;min-width:0!important;text-align:center!important;padding:8px 2px!important;font-size:12.5px!important;white-space:nowrap!important;box-sizing:border-box}
+#about .zm-about-stats3{display:flex!important;gap:6px!important;width:100%!important;box-sizing:border-box}
+#about .zm-about-stats3>.demo-badge{flex:1 1 0!important;min-width:0!important;margin-left:0!important;border-radius:10px!important;padding:6px 1px!important;text-align:center!important;white-space:nowrap!important;font-size:11.5px!important;box-sizing:border-box;cursor:pointer}
+#quote .qitem{padding-bottom:84px!important}
+#quote .qtoday{padding-bottom:84px!important}
+#quote .qmeta-bl{left:auto!important;right:14px!important;bottom:50px!important;max-width:72%!important;text-align:right!important;font-size:12px!important;color:#a5b4fc!important}
+#quote .qrand-count,#quote .qitem-count-br{color:#7dd3fc!important;text-shadow:0 0 10px rgba(56,189,248,.65),0 1px 3px rgba(0,0,0,.8)!important}
+#quote .qrand-count .zm-gt,#quote .qitem-count-br .zm-gt{background-image:linear-gradient(90deg,#bae6fd,#7dd3fc,#a5b4fc,#f0abfc,#bae6fd)!important}
+.zm-hero-pills span span .zm-lock-badge,#about .demo-badge span .zm-lock-badge{display:none!important}
+.adm-stat.zm-route-cat{cursor:pointer}
+.adm-stat.zm-route-cat:active{transform:scale(.98)}
+.adm-stat .zm-route-sub{display:block;font-size:10.5px;margin-top:3px;color:#a5b4fc;line-height:1.45}
+#zmRouteModal{position:fixed;inset:0;z-index:100002;background:rgba(3,5,26,.9);display:none;align-items:flex-end;justify-content:center;padding:0;box-sizing:border-box}
+#zmRouteModal.open{display:flex}
+#zmRouteModal .sheet{width:min(640px,100%);height:min(92dvh,92vh);overflow:auto;background:linear-gradient(165deg,#171c52,#070a2a 70%);border:1px solid rgba(167,139,250,.75);border-bottom:0;border-radius:20px 20px 0 0;padding:14px 14px calc(18px + env(safe-area-inset-bottom,0px));color:#eef2ff;box-sizing:border-box}
+#zmRouteModal h3{text-align:center;margin:2px 0 4px;font-size:18px}
+#zmRouteModal .sub{text-align:center;color:#a5b4fc;font-size:12.5px;line-height:1.6;margin-bottom:10px}
+#zmRouteModal .cats{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+#zmRouteModal .cats button{flex:1 1 30%;min-width:0;padding:8px 2px;border-radius:99px;border:1px solid rgba(129,140,248,.65);background:rgba(23,27,82,.9);color:#dbe4ff;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+#zmRouteModal .cats button.on{background:linear-gradient(90deg,#6d28d9,#2563eb);color:#fff;border-color:transparent}
+#zmRouteModal .tools{display:flex;gap:6px;margin:8px 0}
+#zmRouteModal .tools input,#zmRouteModal .tools select{flex:1 1 0;min-width:0;box-sizing:border-box;border:1px solid rgba(129,140,248,.65);border-radius:99px;background:#0a0f38;color:#fff;padding:9px 12px;font-size:13px}
+#zmRouteModal .tools select{flex:0 0 104px}
+#zmRouteModal .bigbtn{width:100%;padding:12px;margin:6px 0;border-radius:99px;background:linear-gradient(90deg,#6d28d9,#2563eb);color:#fff;font-weight:800;border:0;cursor:pointer;font-size:15px}
+#zmRouteModal .bigbtn:disabled{opacity:.6}
+#zmRouteModal .ghost{background:rgba(23,27,82,.95)!important;border:1px solid rgba(129,140,248,.7)!important}
+#zmRouteModal .prog{height:8px;border-radius:99px;background:rgba(129,140,248,.25);overflow:hidden;margin:8px 0;display:none}
+#zmRouteModal .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#22d3ee,#818cf8,#e879f9);transition:width .25s}
+#zmRouteModal .grp{margin:14px 0 6px;font-size:13px;font-weight:800;color:#c4b5fd}
+#zmRouteModal .row{border:1px solid rgba(129,140,248,.45);border-radius:13px;padding:9px 11px;margin:6px 0;background:rgba(13,16,64,.72)}
+#zmRouteModal .row .u{font-size:11.5px;color:#dbe4ff;word-break:break-all;line-height:1.5}
+#zmRouteModal .row .m{font-size:11.5px;color:#a5b4fc;margin-top:4px;line-height:1.6}
+#zmRouteModal .ok{color:#6ee7b7;font-weight:800}#zmRouteModal .bad{color:#fda4af;font-weight:800}#zmRouteModal .unk{color:#a5b4fc;font-weight:700}
+#zmRouteModal .del{float:right;padding:5px 13px;border-radius:99px;border:1px solid rgba(248,113,113,.9);background:rgba(69,10,10,.9);color:#fff;font-size:12px;font-weight:800;cursor:pointer;margin-left:8px}
+#zmRouteModal .pager{display:flex;gap:8px;align-items:center;margin:12px 0}
+#zmRouteModal .pager button{flex:1;padding:10px;border-radius:99px;border:1px solid rgba(129,140,248,.7);background:rgba(23,27,82,.95);color:#fff;font-weight:700;cursor:pointer}
+#zmRouteModal .pager span{font-size:12.5px;color:#a5b4fc;white-space:nowrap}
+</style>
+<script id="zm-20270102-js">(function(){
+'use strict';
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/[&<>\"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function lsGet(k,d){try{var v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function authed(){try{return !!(window.__naigaiAdminAuth&&typeof window.__naigaiAdminAuth.valid==='function'&&window.__naigaiAdminAuth.valid())||document.body.classList.contains('zm-admin-authed')}catch(e){return document.body.classList.contains('zm-admin-authed')}}
+function gate(cb){if(authed()){cb();return}if(typeof window.checkPin==='function'){window.checkPin(cb);return}if(window.toast)toast('输入管理员密码后才能看同步线路详细')}
+
+/* ===== 同步线路:分类/计数/检测/失效天数/删除 ===== */
+var CATS=['仓库文件同步','语录文案','公开提示词','反推示范池','删除标记','接口池','操作日志','留言建议','图片处理数据'];
+function deletedSet(){var a=lsGet('zmSyncRouteDeletedV1',[]);var o={};(Array.isArray(a)?a:[]).forEach(function(u){o[u]=1});return o}
+function classify(url){
+ var m=String(url).match(/^https:\/\/mantledb\.sh\/v2\/([A-Za-z0-9_-]+)\/([A-Za-z0-9_-]+)$/);
+ if(m){var ns=m[1],key=m[2],cat='其他云端数据';
+  if(key==='quotes')cat='语录文案';
+  else if(key.indexOf('custom-prompts')===0)cat='公开提示词';
+  else if(key.indexOf('douyin-examples')===0||key.indexOf('image-examples')===0)cat='反推示范池';
+  else if(key==='sync-deleted'||key==='ids')cat='删除标记';
+  else if(key==='extra-interfaces')cat='接口池';
+  else if(key==='operation-log')cat='操作日志';
+  else if(key==='feedback')cat='留言建议';
+  else if(key==='image-data')cat='图片处理数据';
+  return{url:url,cat:cat,sub:key+' · 线路池 '+ns};}
+ var file=String(url).split('?')[0].split('/').pop()||'仓库文件';
+ var host='';try{host=new URL(url).hostname}catch(e){}
+ return{url:url,cat:'仓库文件同步',sub:file+' · '+host};
+}
+function allRoutes(){
+ var raw=(window.__zmSyncRoutes1000&&Array.isArray(window.__zmSyncRoutes1000.routes))?window.__zmSyncRoutes1000.routes:[];
+ var del=deletedSet(),seen={},out=[];
+ raw.forEach(function(u){if(!u||seen[u]||del[u])return;seen[u]=1;out.push(classify(u))});
+ return out;
+}
+function routeCount(){return allRoutes().length}
+function health(){var h=lsGet('zmSyncRouteHealthV1',{});return(h&&typeof h==='object')?h:{}}
+function failDays(h){if(!h||h.ok||!h.firstFailAt)return 0;return Math.max(0,Math.floor((Date.now()-h.firstFailAt)/86400000))}
+function catStats(routes){
+ var h=health(),st={};
+ routes.forEach(function(r){if(!st[r.cat])st[r.cat]={total:0,ok:0,bad:0,unk:0};
+  var s=st[r.cat];s.total++;var x=h[r.url];
+  if(!x)s.unk++;else if(x.ok)s.ok++;else s.bad++;});
+ return st;
+}
+function spliceDeleted(){
+ var del=deletedSet(),o=window.__zmSyncRoutes1000;
+ if(o&&Array.isArray(o.routes)){for(var i=o.routes.length-1;i>=0;i--){if(del[o.routes[i]])o.routes.splice(i,1)}o.count=o.routes.length}
+}
+function deleteRoute(url){
+ var a=lsGet('zmSyncRouteDeletedV1',[]);if(!Array.isArray(a))a=[];
+ if(a.indexOf(url)<0)a.push(url);lsSet('zmSyncRouteDeletedV1',a.slice(-2000));
+ var extra=lsGet('zmSyncExtraRoutesV1',null);
+ if(extra&&Array.isArray(extra.routes)){extra.routes=extra.routes.filter(function(u){return u!==url});lsSet('zmSyncExtraRoutesV1',extra)}
+ var h=health();delete h[url];lsSet('zmSyncRouteHealthV1',h);
+ spliceDeleted();paintCounts();enhanceDataSync();
+ if(window.toast)toast('这条失效线路已删掉，总数已更新');
+}
+
+/* ===== 首页/关于三排:在线/离线/同步线路 ===== */
+function paintCounts(){
+ spliceDeleted();
+ document.querySelectorAll('.zm-hero-pills > span,#about .demo-badge').forEach(function(el){
+  var locks=el.querySelectorAll(':scope > .zm-lock-badge');
+  locks.forEach(function(b,i){if(i>0)b.remove()});
+  el.querySelectorAll('span .zm-lock-badge,b .zm-lock-badge').forEach(function(b){b.remove()});
+ });
+ var n=routeCount();
+ document.querySelectorAll('.zm-hero-tag').forEach(function(e){e.remove()});
+ document.querySelectorAll('.zm-hero-pills').forEach(function(p){
+  var spans=p.querySelectorAll(':scope > span');
+  var sync=null;
+  spans.forEach(function(s){if(s.dataset.zmSyncPill)sync=s});
+  if(!sync){sync=document.createElement('span');sync.dataset.zmSyncPill='1';p.appendChild(sync)}
+  var html='● 同步 <b class="s">'+n+'</b> 条线路';
+  if(sync.dataset.zmN!=String(n)){sync.innerHTML=html;sync.dataset.zmN=String(n)}
+  sync.title='输入管理员密码后点开看同步线路详细';
+ });
+ document.querySelectorAll('#about .demo-badge').forEach(function(el){
+  var t=el.textContent||'';
+  if(/在线接口总共|离线总共/.test(t)){
+   var row=el.parentElement;
+   if(row&&!row.querySelector('[data-zm-sync-badge]')){
+    row.classList.add('zm-about-stats3');
+    var b=document.createElement('span');b.className='demo-badge';b.dataset.zmSyncBadge='1';
+    b.title='输入管理员密码后点开看同步线路详细';row.appendChild(b);
+   }
+  }
+ });
+ document.querySelectorAll('#about [data-zm-sync-badge]').forEach(function(b){
+  if(b.dataset.zmN!=String(n)){b.innerHTML='同步总共 <b>'+n+'</b> 条线路';b.dataset.zmN=String(n)}
+ });
+}
+
+/* ===== 线路详细弹窗:分类/搜索/筛选/分页/检测 ===== */
+var modal=null,curCat='全部',curFilter='all',curQuery='',curPage=0,checking=false,stopCheck=false;
+var PAGE=50;
+function ensureModal(){
+ if(modal)return modal;
+ modal=document.createElement('div');modal.id='zmRouteModal';
+ modal.innerHTML='<div class="sheet"><h3>自动同步线路详细</h3><div class="sub" id="zmRouteSub"></div>'
+ +'<div class="cats" id="zmRouteCats"></div>'
+ +'<div class="tools"><input id="zmRouteSearch" type="search" placeholder="搜线路地址 / 文件 / 线路池">'
+ +'<select id="zmRouteFilter"><option value="all">全部</option><option value="ok">只看正常</option><option value="bad">只看失效</option><option value="unk">只看未检测</option></select></div>'
+ +'<button type="button" class="bigbtn" id="zmRouteCheck">检测本类线路（正常 / 失效）</button>'
+ +'<div class="prog" id="zmRouteProg"><i></i></div><div class="sub" id="zmRouteCheckMsg"></div>'
+ +'<div id="zmRouteList"></div>'
+ +'<div class="pager"><button type="button" id="zmRoutePrev">上一页</button><span id="zmRoutePageInfo"></span><button type="button" id="zmRouteNext">下一页</button></div>'
+ +'<button type="button" class="bigbtn ghost" id="zmRouteClose">关闭</button></div>';
+ document.body.appendChild(modal);
+ modal.addEventListener('click',function(e){if(e.target===modal)closeModal()});
+ $('zmRouteClose').onclick=closeModal;
+ $('zmRouteSearch').oninput=function(){curQuery=this.value.trim().toLowerCase();curPage=0;renderList()};
+ $('zmRouteFilter').onchange=function(){curFilter=this.value;curPage=0;renderList()};
+ $('zmRoutePrev').onclick=function(){if(curPage>0){curPage--;renderList();modal.querySelector('.sheet').scrollTop=0}};
+ $('zmRouteNext').onclick=function(){curPage++;renderList();modal.querySelector('.sheet').scrollTop=0};
+ $('zmRouteCheck').onclick=function(){if(checking){stopCheck=true;this.textContent='正在停止检测…'}else checkCurrent()};
+ $('zmRouteList').addEventListener('click',function(e){
+  var b=e.target.closest?e.target.closest('[data-del-route]'):null;
+  if(b){deleteRoute(b.dataset.delRoute);renderList()}
+ });
+ return modal;
+}
+function closeModal(){if(modal)modal.classList.remove('open')}
+function filtered(){
+ var h=health();
+ return allRoutes().filter(function(r){
+  if(curCat!=='全部'&&r.cat!==curCat)return false;
+  if(curQuery&&(r.url+' '+r.cat+' '+r.sub).toLowerCase().indexOf(curQuery)<0)return false;
+  var x=h[r.url];
+  if(curFilter==='ok'&&!(x&&x.ok))return false;
+  if(curFilter==='bad'&&!(x&&!x.ok))return false;
+  if(curFilter==='unk'&&x)return false;
+  return true;
+ });
+}
+function fmtTime(ts){if(!ts)return '';var d=new Date(ts);function p(n){return(n<10?'0':'')+n}
+ return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())}
+function renderList(){
+ ensureModal();
+ var routes=allRoutes(),st=catStats(routes),h=health();
+ var totOk=0,totBad=0,totUnk=0;
+ Object.keys(st).forEach(function(k){totOk+=st[k].ok;totBad+=st[k].bad;totUnk+=st[k].unk});
+ $('zmRouteSub').textContent='共 '+routes.length+' 条 · 已检测正常 '+totOk+' 条 · 失效 '+totBad+' 条 · 未检测 '+totUnk+' 条。点分类看这一类的具体线路，点检测逐条探活；失效的记录失效天数，可直接删掉。';
+ var cats=['全部'].concat(CATS.filter(function(c){return st[c]}));
+ Object.keys(st).forEach(function(c){if(cats.indexOf(c)<0)cats.push(c)});
+ $('zmRouteCats').innerHTML=cats.map(function(c){
+  var n=c==='全部'?routes.length:(st[c]?st[c].total:0);
+  var extra=c==='全部'?'':(st[c]&&st[c].bad?' · 失效'+st[c].bad:'');
+  return '<button type="button" data-cat="'+esc(c)+'" class="'+(curCat===c?'on':'')+'">'+esc(c)+' '+n+'条'+extra+'</button>';
+ }).join('');
+ $('zmRouteCats').querySelectorAll('[data-cat]').forEach(function(b){
+  b.onclick=function(){curCat=b.dataset.cat;curPage=0;renderList()};
+ });
+ var list=filtered();
+ var pages=Math.max(1,Math.ceil(list.length/PAGE));
+ if(curPage>=pages)curPage=pages-1;if(curPage<0)curPage=0;
+ var pageItems=list.slice(curPage*PAGE,curPage*PAGE+PAGE);
+ var html='',lastSub='';
+ if(!pageItems.length)html='<div class="sub">这一类暂时没有符合条件的线路。</div>';
+ pageItems.forEach(function(r){
+  var grp=r.cat+' · '+r.sub.split(' · ')[0];
+  if(grp!==lastSub){html+='<div class="grp">'+esc(grp)+'</div>';lastSub=grp}
+  var x=h[r.url],status,meta='';
+  if(!x)status='<span class="unk">未检测</span>';
+  else if(x.ok){status='<span class="ok">正常</span>';meta='上次检测 '+fmtTime(x.at)+(x.status?' · HTTP '+x.status:'')}
+  else{var d=failDays(x);status='<span class="bad">失效</span>';
+   meta='已失效 '+d+' 天'+(d===0?'（今天发现）':'')+' · 首次发现 '+fmtTime(x.firstFailAt)+' · 上次检测 '+fmtTime(x.at)+(x.error?' · '+esc(x.error):'')}
+  html+='<div class="row">'+(x&&!x.ok?'<button type="button" class="del" data-del-route="'+esc(r.url)+'">删掉</button>':'')
+   +'<div class="u">'+esc(r.url)+'</div><div class="m">'+status+' · '+esc(r.sub)+(meta?' · '+meta:'')+'</div></div>';
+ });
+ $('zmRouteList').innerHTML=html;
+ $('zmRoutePageInfo').textContent='第 '+(curPage+1)+' / '+pages+' 页 · 共 '+list.length+' 条';
+ $('zmRoutePrev').disabled=curPage<=0;$('zmRouteNext').disabled=curPage>=pages-1;
+}
+function openRoutes(cat){ensureModal();curCat=cat||'全部';curPage=0;renderList();modal.classList.add('open');modal.querySelector('.sheet').scrollTop=0}
+window.__zmOpenSyncRoutes=function(cat){gate(function(){openRoutes(cat)})};
+
+function probeOne(url){
+ return new Promise(function(resolve){
+  function attempt(method,cb){
+   var x=new XMLHttpRequest();var done=false;
+   var timer=setTimeout(function(){if(!done){done=true;try{x.abort()}catch(e){}cb({ok:false,error:'超时'})}},7000);
+   x.open(method,url,true);
+   if(method==='GET'){try{x.setRequestHeader('Range','bytes=0-1023')}catch(e){}}
+   x.onreadystatechange=function(){if(x.readyState!==4||done)return;done=true;clearTimeout(timer);
+    cb({ok:x.status>=200&&x.status<400,status:x.status,error:x.status?'HTTP '+x.status:'连不上'})};
+   x.onerror=function(){if(done)return;done=true;clearTimeout(timer);cb({ok:false,error:'连不上'})};
+   try{x.send()}catch(e){if(!done){done=true;clearTimeout(timer);cb({ok:false,error:'连不上'})}}
+  }
+  attempt('HEAD',function(r){
+   if(r.status===405||r.status===501)attempt('GET',resolve);
+   else resolve(r);
+  });
+ });
+}
+async function checkCurrent(){
+ var list=allRoutes().filter(function(r){return curCat==='全部'||r.cat===curCat});
+ if(!list.length)return;
+ checking=true;stopCheck=false;
+ var btn=$('zmRouteCheck'),prog=$('zmRouteProg'),bar=prog.querySelector('i'),msg=$('zmRouteCheckMsg');
+ btn.textContent='停止检测';prog.style.display='block';bar.style.width='0%';
+ var h=health(),done=0,ok=0,bad=0,idx=0;
+ msg.textContent='正在检测'+(curCat==='全部'?'全部':curCat)+' '+list.length+' 条线路…';
+ async function worker(){
+  while(idx<list.length&&!stopCheck){
+   var r=list[idx++];
+   var res=await probeOne(r.url);
+   var old=h[r.url];
+   if(res.ok){ok++;h[r.url]={ok:true,at:Date.now(),status:res.status||200}}
+   else{bad++;h[r.url]={ok:false,at:Date.now(),status:res.status||0,error:res.error||'连不上',
+    firstFailAt:(old&&!old.ok&&old.firstFailAt)?old.firstFailAt:Date.now()}}
+   done++;
+   if(done%5===0||done===list.length){lsSet('zmSyncRouteHealthV1',h);
+    bar.style.width=Math.round(done/list.length*100)+'%';
+    msg.textContent='检测中 '+done+' / '+list.length+' · 正常 '+ok+' · 失效 '+bad;}
+  }
+ }
+ var workers=[];for(var i=0;i<Math.min(10,list.length);i++)workers.push(worker());
+ await Promise.all(workers);
+ lsSet('zmSyncRouteHealthV1',h);
+ checking=false;btn.textContent='检测本类线路（正常 / 失效）';
+ msg.textContent=(stopCheck?'已停止检测':'检测完成')+'：共检 '+done+' 条 · 正常 '+ok+' 条 · 失效 '+bad+' 条。失效的在下面标了失效天数，可点删掉。';
+ renderList();enhanceDataSync();
+}
+
+/* ===== 数据管理→数据同步:每类可点开查/检测 ===== */
+function enhanceDataSync(){
+ var body=$('admBody');if(!body)return;
+ var routes=allRoutes(),st=catStats(routes);
+ body.querySelectorAll('.adm-card').forEach(function(card){
+  var h3=card.querySelector('h3');if(!h3)return;
+  var title=h3.textContent.trim();
+  if(title==='数据同步分类'){
+   card.querySelectorAll('.adm-grid > .adm-stat').forEach(function(el){
+    var label=(el.textContent||'').replace(/[0-9]/g,'');
+    var cat=CATS.filter(function(c){return label.indexOf(c)>-1})[0];
+    if(!cat||!st[cat])return;
+    el.classList.add('zm-route-cat');el.dataset.zmCat=cat;el.title='点开查看/检测'+cat+'线路';
+    var b=el.querySelector('b');if(b&&b.textContent!=String(st[cat].total))b.textContent=st[cat].total;
+    var sub=el.querySelector('.zm-route-sub');
+    var txt='点开查看/检测 ›'+(st[cat].ok||st[cat].bad?' · 正常'+st[cat].ok+' 失效'+st[cat].bad:'');
+    if(!sub){sub=document.createElement('small');sub.className='zm-route-sub';el.appendChild(sub)}
+    if(sub.textContent!==txt)sub.textContent=txt;
+    if(!el.dataset.zmBound){el.dataset.zmBound='1';
+     el.addEventListener('click',function(){openRoutes(el.dataset.zmCat)});}
+   });
+  }
+  if(title==='数据同步'){
+   var first=card.querySelector('.adm-grid > .adm-stat');
+   if(first){first.classList.add('zm-route-cat');first.title='点开查看/检测全部同步线路';
+    var bb=first.querySelector('b');if(bb&&bb.textContent!=String(routes.length))bb.textContent=routes.length;
+    if(!first.querySelector('.zm-route-sub')){var s2=document.createElement('small');s2.className='zm-route-sub';s2.textContent='点开查看/检测全部 ›';first.appendChild(s2)}
+    if(!first.dataset.zmBound){first.dataset.zmBound='1';
+     first.addEventListener('click',function(){openRoutes('全部')});}}
+  }
+ });
+}
+
+/* ===== 语录:日期字数右移(样式已定)+每条有添加日期+复制次数三版互通 ===== */
+var COUNTS_URLS=['https://mantledb.sh/v2/yulu-8c0f6d7c228f/quote-copy-counts',
+ 'https://mantledb.sh/v2/vp-visits-211686c5f9b3/quote-copy-counts'];
+function todayStr(){var d=new Date();function p(n){return(n<10?'0':'')+n}
+ return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())}
+function dateOf(v){
+ if(!v)return '';
+ var s=String(v);
+ if(/^\d{4}-\d{2}-\d{2}/.test(s)&&s.indexOf('T')<0)return s.slice(0,10);
+ var d=new Date(s);if(isNaN(d.getTime()))return '';
+ function p(n){return(n<10?'0':'')+n}
+ return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());
+}
+function mergeDatesFrom(list){
+ if(!Array.isArray(list))return false;
+ var added=lsGet('quoteAddedDates',{}),changed=false;
+ list.forEach(function(q){
+  if(q&&typeof q==='object'&&q.text){
+   var d=dateOf(q.createdAt||q.addedAt||q.date);
+   if(d&&added[q.text]!==d){added[q.text]=d;changed=true}
+  }});
+ if(changed)lsSet('quoteAddedDates',added);
+ return changed;
+}
+function mergeCounts(cloud){
+ if(!cloud||typeof cloud!=='object')return false;
+ var local=lsGet('quoteCopyCounts',{}),changed=false;
+ Object.keys(cloud).forEach(function(t){
+  var n=parseInt(cloud[t],10)||0;
+  if(n>(local[t]||0)){local[t]=n;changed=true}});
+ if(changed)lsSet('quoteCopyCounts',local);
+ return changed;
+}
+function fetchJson(url){return fetch(url,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()})}
+var quoteSyncBusy=false;
+function pullQuoteMeta(){
+ if(quoteSyncBusy)return Promise.resolve();quoteSyncBusy=true;
+ var jobs=[
+  fetchJson('yulu-quotes.json?t='+Date.now()).then(function(d){return mergeDatesFrom(d&&d.quotes)}).catch(function(){return false}),
+  fetchJson('https://mantledb.sh/v2/yulu-8c0f6d7c228f/quotes').then(function(d){
+   var ch=mergeDatesFrom(d&&d.quotes);
+   var counts={};(d&&d.quotes||[]).forEach(function(q){
+    if(q&&typeof q==='object'&&q.text&&(q.copyCount||q.copyCounts))counts[q.text]=q.copyCount||q.copyCounts});
+   return mergeCounts(counts)||ch;
+  }).catch(function(){return false})
+ ];
+ COUNTS_URLS.forEach(function(u){
+  jobs.push(fetchJson(u).then(function(d){return mergeCounts((d&&d.counts)||d)}).catch(function(){return false}));
+ });
+ return Promise.all(jobs).then(function(rs){
+  quoteSyncBusy=false;
+  if(rs.some(Boolean)){fixQuoteMeta();
+   if(typeof window.renderQuotes==='function'){var y=window.scrollY;try{renderQuotes()}catch(e){}window.scrollTo(0,y);fixQuoteMeta()}}
+ }).catch(function(){quoteSyncBusy=false});
+}
+function pushCounts(){
+ var counts=lsGet('quoteCopyCounts',{});
+ var body=JSON.stringify({counts:counts,updatedAt:new Date().toISOString()});
+ COUNTS_URLS.forEach(function(u){
+  fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:body}).catch(function(){});
+ });
+}
+function fixQuoteMeta(){
+ var added=lsGet('quoteAddedDates',{}),changed=false;
+ document.querySelectorAll('#quote .qitem').forEach(function(item){
+  var p=item.querySelector('.qitem-main p')||item.querySelector('p');
+  var meta=item.querySelector(':scope > .qmeta-bl');
+  if(!p)return;
+  var text=p.textContent.trim();
+  if(!added[text]){added[text]=todayStr();changed=true}
+  var want=Array.from(text).length+'字 · '+added[text];
+  if(!meta){meta=document.createElement('div');meta.className='qmeta-bl';item.appendChild(meta)}
+  if(meta.textContent!==want)meta.textContent=want;
+ });
+ var qt=$('qText'),tm=$('qTodayMeta');
+ if(qt&&tm){var t=qt.textContent.trim();
+  if(t){if(!added[t]){added[t]=todayStr();changed=true}
+   var want2=Array.from(t).length+'字 · '+added[t];
+   if(tm.textContent!==want2)tm.textContent=want2;}}
+ if(changed)lsSet('quoteAddedDates',added);
+}
+/* 复制后把次数推云端,三版打开自动合并(取较大,不丢次数) */
+var origCopy=window.copyQuoteText;
+if(typeof origCopy==='function'&&!origCopy._zmCountsSync){
+ window.copyQuoteText=function(text){
+  var r=origCopy.apply(this,arguments);
+  setTimeout(function(){
+   pullQuoteMeta().then(function(){
+    var local=lsGet('quoteCopyCounts',{});
+    /* 本机刚复制已+1;云端若有别处次数已合并进来,取大后推回 */
+    pushCounts();fixQuoteMeta();
+    if(typeof window.renderQuotes==='function'){var y=window.scrollY;try{renderQuotes()}catch(e){}window.scrollTo(0,y);fixQuoteMeta()}
+   });
+  },600);
+  return r;
+ };
+ window.copyQuoteText._zmCountsSync=1;
+}
+
+/* ===== 入口点击:首页/关于同步胶囊(管理员才进) ===== */
+document.addEventListener('click',function(e){
+ var el=e.target&&e.target.closest?e.target.closest('[data-zm-sync-pill],[data-zm-sync-badge]'):null;
+ if(!el)return;
+ e.preventDefault();e.stopPropagation();
+ gate(function(){openRoutes('全部')});
+},true);
+
+function run(){try{paintCounts();enhanceDataSync();fixQuoteMeta()}catch(e){}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+setInterval(run,1500);
+setTimeout(pullQuoteMeta,1200);
+setInterval(function(){if(!document.hidden)pullQuoteMeta()},60000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)pullQuoteMeta()});
+window.__zm20270102={openRoutes:openRoutes,allRoutes:allRoutes,routeCount:routeCount,pullQuoteMeta:pullQuoteMeta,fixQuoteMeta:fixQuoteMeta};
 })();
 </script>
 </body></html>
