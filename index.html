@@ -4269,7 +4269,7 @@ function cpMergeIntoPrompts(arr){
   }
  });
  if(window.__syncDeletePrune)__syncDeletePrune();
- if(changed){updSyncCounts();if(typeof renderPrompts==='function')try{renderPrompts()}catch(e){}updSyncCounts()}
+ if(changed){updSyncCounts();if(typeof renderPrompts==='function')try{var _py=window.scrollY;renderPrompts();window.scrollTo(0,_py)}catch(e){}updSyncCounts()}
  return added;
 }
 /* 每个来源单独超时(2026-12-28修复:此前无超时+等全部来源齐了才合并,云端或相对路径在手机网络挂起时,
@@ -6263,7 +6263,7 @@ window.__zmZeroOnline={editCount:EDIT.length,expandCount:10};
    页面每60秒+回到前台+联网恢复查version.json(相对+公版绝对地址,cache no-store),发现新构建先保存当前状态再自动刷新到最新版,不用手动点同步更新;
    同一build只刷一次(sessionStorage记已尝试,防刷新循环),查不到不刷。软件WebView(loadDataWithBaseURL)里走AndroidBridge.syncUpdate原生拉远程最新页并更新缓存,
    不靠location.reload;公版浏览器同源刷新保本机数据,file://才跳公版绝对地址。 */
-window.__PAGE_BUILD='bde185cb7fc7eac3';
+window.__PAGE_BUILD='cbc822f4178c1296';
 (function(){
  var checking=false;
  function saveState(){
@@ -6292,16 +6292,14 @@ window.__PAGE_BUILD='bde185cb7fc7eac3';
    return fetch(urls[i],opts).then(function(r){clearTimeout(timer);if(!r.ok)throw 0;return r.json()}).then(function(d){
     checking=false;
     var build=(d&&d.pageBuild)?String(d.pageBuild):'';
-    if(build&&build!==window.__PAGE_BUILD){refreshToLatest(build);return true}
+    if(build&&build!==window.__PAGE_BUILD){window.__zmPageBuildPending=build;return true} /* 2027-01-01用户定:不要自动刷新跳转,有新版只记下,点顶部同步更新才更新 */
     return false;
    }).catch(function(){clearTimeout(timer);return next(i+1)});
   }
   return next(0);
  }
  window.__zmCheckPageBuild=check;
- setTimeout(check,3000);setInterval(check,60000);
- document.addEventListener('visibilitychange',function(){if(!document.hidden)check()});
- window.addEventListener('online',function(){check()});
+ /* 不再定时/回前台/联网自动检查刷新,避免正在看页面时跳首页或别的地方 */
 })();
 </script><style>/* 选图后紧凑显示+换按钮常驻(2026-12-28 16:56用户定,16:57补充换按钮加长、在线离线缩短、全部板块统一):反推全部板块+图片处理各板块,换按钮一直显示在在线/离线那一排紧挨离线框旁边,不等上传后才出现;没上传「待上传」禁用半透明点不动,上传后「换一张/换一个视频/换几张」可点;按钮加宽76px固定、与离线行同高,在线/离线框相应缩短,整排不溢出,上传前后位置尺寸不变不跳动;选中后按原比例居中、无整宽大框,隐藏大块上传框,未选图仍原上传框整块可点;点图片全屏、视频可播放保留 */
 .upload.zm-has{border:none!important;background:transparent!important;padding:2px 0!important;cursor:default}
@@ -6602,6 +6600,12 @@ var css=document.createElement('style');css.textContent=
 '.adm-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}'+
 '.adm-item{border-top:1px dashed #171c52;padding:10px 0}.adm-item:first-of-type{border-top:none}'+
 '.adm-item b{font-size:14px}.adm-item p{margin:4px 0;font-size:13px;line-height:1.6;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere}'+
+'.adm-date-fold{border:1px solid rgba(129,140,248,.55);border-radius:15px;background:rgba(10,15,56,.72);margin:9px 0;overflow:hidden}'+
+'.adm-date-fold>summary{cursor:pointer;list-style:none;padding:12px 13px;font-weight:800;color:#eef2ff;background:linear-gradient(90deg,rgba(76,29,149,.75),rgba(23,27,82,.9));display:flex;justify-content:space-between;gap:8px;align-items:center}'+
+'.adm-date-fold>summary::-webkit-details-marker{display:none}.adm-date-fold>summary small{color:#c4b5fd;font-weight:700;text-align:right}'+
+'.adm-date-body{padding:2px 13px 8px}.adm-kind-grid{display:grid;grid-template-columns:1fr;gap:8px;margin-top:8px}'+
+'.adm-kind-box{border:1px solid rgba(129,140,248,.5);border-radius:13px;padding:9px 11px;background:rgba(23,27,82,.66)}'+
+'.adm-kind-box b{color:#c4b5fd}.adm-kind-box.off b{color:#7dd3fc}.adm-kind-box p{color:#dbe4ff}'+
 '.adm-input,.adm-ta,.adm-sel{width:100%;box-sizing:border-box;border:1px solid #E0CFA3;border-radius:13px;padding:10px;font-size:14px;background:#0a0f38;color:#4A3517;margin-top:8px;outline:none}'+
 '.adm-input:focus,.adm-ta:focus,.adm-sel:focus{border-color:#8b5cf6;box-shadow:0 0 0 3px rgba(195,161,95,.20)}'+
 '.adm-ta{min-height:90px;line-height:1.6;resize:vertical}'+
@@ -6711,7 +6715,7 @@ function syncAll(manual){
  try{if(window.__media&&__media.process)jobs.push(__media.process())}catch(e){} /* 原图/原视频分片续传 */
  Promise.all(jobs.map(function(p){return Promise.resolve(p).catch(function(){})})).then(function(){
   try{admLogSync('all')}catch(e){} if(manual)toastA('已全部同步：公开提示词、示范池、语录、删除标记、原图原视频续传');
-  if(panel.classList.contains('open'))render();
+  if(manual&&panel.classList.contains('open')){var _admSt=body().scrollTop;render();body().scrollTop=_admSt;requestAnimationFrame(function(){body().scrollTop=_admSt});}
  });
 }
 
@@ -7825,9 +7829,9 @@ function admIfaceDerivedRecords(){
  var groups={};
  ['online','offline'].forEach(function(kind){admExtraList(kind).forEach(function(it){
   var at=it.addedAt||'';var key=at.slice(0,16)+'|'+(it.board||'');
-  if(!groups[key])groups[key]={id:'derived-'+key,at:at||new Date().toISOString(),board:it.board||'all',kind:'all',added:0,onlineAdded:0,offlineAdded:0,names:[],derived:true};
+  if(!groups[key])groups[key]={id:'derived-'+key,at:at||new Date().toISOString(),board:it.board||'all',kind:'all',added:0,onlineAdded:0,offlineAdded:0,names:[],onlineNames:[],offlineNames:[],derived:true};
   groups[key].added++;if(kind==='online')groups[key].onlineAdded++;else groups[key].offlineAdded++;
-  if(groups[key].names.length<30)groups[key].names.push(it.name);
+  if(groups[key].names.length<60)groups[key].names.push(it.name);if(kind==='online')groups[key].onlineNames.push(it.name);else groups[key].offlineNames.push(it.name);
  })});
  return Object.keys(groups).map(function(k){return groups[k]}).sort(function(a,b){return String(a.at).localeCompare(String(b.at))});
 }
@@ -7836,14 +7840,54 @@ function admIfaceAllRecords(){
  if(!recs.length)recs=admIfaceDerivedRecords();
  return recs.slice().sort(function(a,b){return String(b.at).localeCompare(String(a.at))});
 }
+function admDateKey(at){
+ var d=new Date(at);if(isNaN(d.getTime()))return '未知日期';
+ function pad(n){return (n<10?'0':'')+n}
+ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+}
+function admGroupByDate(list){
+ var groups=[],map={};
+ (list||[]).forEach(function(r){var k=admDateKey(r.at);if(!map[k]){map[k]={date:k,items:[]};groups.push(map[k])}map[k].items.push(r)});
+ return groups;
+}
+function admSplitRecordNames(r){
+ if(Array.isArray(r.onlineNames)||Array.isArray(r.offlineNames))
+  return{online:r.onlineNames||[],offline:r.offlineNames||[]};
+ var names=Array.isArray(r.names)?r.names:[];
+ if(r.kind==='online')return{online:names,offline:[]};
+ if(r.kind==='offline')return{online:[],offline:names};
+ var onN=Math.max(0,Math.min(names.length,r.onlineAdded||0));
+ return{online:names.slice(0,onN),offline:names.slice(onN)};
+}
 function admIfaceRecordHtml(){
- var recs=admIfaceAllRecords().slice(0,20);
+ var recs=admIfaceAllRecords();
  if(!recs.length)return '<p class="adm-muted">还没有接口加入记录，点上面按钮加入第一批，每次加入都会记录在这里。</p>';
- return recs.map(function(r){
-  var kindLabel=r.kind==='online'?'在线接口':r.kind==='offline'?'离线模型':'在线+离线';
-  var totals=(r.totalOn!=null&&r.totalOff!=null)?(' · 加入后在线共 '+esc(r.totalOn)+' 个、离线共 '+esc(r.totalOff)+' 个'):'';
-  var names=(r.names&&r.names.length)?('<p>加入：'+esc(r.names.slice(0,12).join('、'))+(r.names.length>12?' 等 '+esc(r.names.length)+' 个':'')+'</p>'):'';
-  return '<div class="adm-item"><b>'+esc(fmtT(r.at))+'</b><p>'+esc(admIfaceBoardLabel(r.board))+' · '+esc(kindLabel)+' · 本次加入 '+esc(r.added||0)+' 个（在线 '+esc(r.onlineAdded||0)+'、离线 '+esc(r.offlineAdded||0)+'）'+totals+'</p>'+names+'</div>';
+ return admGroupByDate(recs).map(function(g,gi){
+  var dayOn=0,dayOff=0;
+  g.items.forEach(function(r){dayOn+=r.onlineAdded||0;dayOff+=r.offlineAdded||0});
+  var body=g.items.map(function(r){
+   var kindLabel=r.kind==='online'?'在线接口':r.kind==='offline'?'离线模型':'在线+离线';
+   var totals=(r.totalOn!=null&&r.totalOff!=null)?(' · 加入后在线共 '+esc(r.totalOn)+' 个、离线共 '+esc(r.totalOff)+' 个'):'';
+   var split=admSplitRecordNames(r);
+   function kindBox(cls,title,names,count){
+    return '<div class="adm-kind-box '+cls+'"><b>'+title+'（'+esc(count||0)+' 个）</b>'+
+     (names.length?'<p>'+esc(names.join('、'))+'</p>':'<p class="adm-muted">这次没有加入'+title+'。</p>')+'</div>';
+   }
+   return '<div class="adm-item"><b>'+esc(fmtT(r.at))+'</b><p>'+esc(admIfaceBoardLabel(r.board))+' · '+esc(kindLabel)+' · 本次加入 '+esc(r.added||0)+' 个'+totals+'</p>'+
+    (r.error?'<p>失败：'+esc(r.error)+'</p>':'')+
+    '<div class="adm-kind-grid">'+kindBox('on','在线接口',split.online,r.onlineAdded)+kindBox('off','离线模型',split.offline,r.offlineAdded)+'</div></div>';
+  }).join('');
+  return '<details class="adm-date-fold"'+(gi===0?' open':'')+'><summary><span>'+esc(g.date)+'</span><small>'+g.items.length+' 次 · 在线 '+dayOn+' 个 · 离线 '+dayOff+' 个 · 点开/收起</small></summary><div class="adm-date-body">'+body+'</div></details>';
+ }).join('');
+}
+function admSyncBatchRecordHtml(batches){
+ if(!batches.length)return '<p class="adm-muted">还没有自己增加过，点上面按钮增加第一批100条。</p>';
+ return admGroupByDate(batches).map(function(g,gi){
+  var dayCount=0;g.items.forEach(function(b){dayCount+=b.count||0});
+  var body=g.items.map(function(b){
+   return '<div class="adm-item"><b>'+esc(fmtT(b.at))+'</b><p>自动增加 '+esc(b.count)+' 条 · 增加后共 '+esc(b.total)+' 条</p></div>';
+  }).join('');
+  return '<details class="adm-date-fold"'+(gi===0?' open':'')+'><summary><span>'+esc(g.date)+'</span><small>'+g.items.length+' 次 · 增加 '+dayCount+' 条 · 点开/收起</small></summary><div class="adm-date-body">'+body+'</div></details>';
  }).join('');
 }
 async function admPushExtraCloud(){
@@ -7892,7 +7936,7 @@ async function admAddInterfaces(board,kind,btn){
   var rec={id:'iface-'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),at:new Date().toISOString(),board:board,kind:kind,added:totalAdded,
    onlineAdded:addedItems.filter(function(x){return x.kind==='online'}).length,
    offlineAdded:addedItems.filter(function(x){return x.kind==='offline'}).length,
-   names:addedItems.map(function(x){return x.name}),totalOn:c0.on,totalOff:c0.off,
+   names:addedItems.map(function(x){return x.name}),onlineNames:addedItems.filter(function(x){return x.kind==='online'}).map(function(x){return x.name}),offlineNames:addedItems.filter(function(x){return x.kind==='offline'}).map(function(x){return x.name}),totalOn:c0.on,totalOff:c0.off,
    syncRoutes:(window.__zmSyncRoutes1000&&window.__zmSyncRoutes1000.count)||1000};
   var recs=admIfaceRecords();recs.push(rec);admIfaceRecordsSave(recs);
   await admPushExtraCloud();
@@ -7904,7 +7948,7 @@ async function admAddInterfaces(board,kind,btn){
    recs2.push({id:'iface-'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),at:new Date().toISOString(),board:board,kind:kind,added:totalAdded,
     onlineAdded:addedItems.filter(function(x){return x.kind==='online'}).length,
     offlineAdded:addedItems.filter(function(x){return x.kind==='offline'}).length,
-    names:addedItems.map(function(x){return x.name}),totalOn:c1.on,totalOff:c1.off,error:addErr});
+    names:addedItems.map(function(x){return x.name}),onlineNames:addedItems.filter(function(x){return x.kind==='online'}).map(function(x){return x.name}),offlineNames:addedItems.filter(function(x){return x.kind==='offline'}).map(function(x){return x.name}),totalOn:c1.on,totalOff:c1.off,error:addErr});
    admIfaceRecordsSave(recs2);}catch(e2){}
   toastA('加入失败，网络恢复后再点一次')}
  admAddingIface=false;
@@ -7915,7 +7959,7 @@ async function admAddInterfaces(board,kind,btn){
 function renderDataSync(keepScroll){
  var _st=keepScroll?body().scrollTop:0;/* 加入后不跳转:记住滚动位置,重渲染后恢复 */
  var extra=admSyncExtra(),total=admSyncTotal(extra);
- var batches=extra.batches.slice().reverse().slice(0,10);
+ var batches=extra.batches.slice().reverse();
  /* 数据同步分类:各分类线路数相加正好等于总数,每增加100条(10个新线路池)
     语录/公开提示词/接口池/操作日志/留言/图片数据各+10,示范池/删除标记各+20 */
  var nsN=extra.namespaces.length;
@@ -7938,17 +7982,12 @@ function renderDataSync(keepScroll){
  ADM_IFACE_BOARDS.map(function(b){return '<div class="adm-item"><b>'+esc(b[1])+'</b><div class="adm-row" style="margin-top:6px"><button class="adm-btn" data-adm-iface="'+b[0]+':online" style="flex:1">加入在线接口</button><button class="adm-btn" data-adm-iface="'+b[0]+':offline" style="flex:1">加入离线模型</button></div></div>'}).join('')+
  '<p class="adm-muted" id="admIfaceInfo">在线只加免登录免绑卡、探活可用的真实接口；离线只加这台设备真支持的本机能力，不拿假的充数。接口加入需要同步线路：加入的接口和记录通过自动同步线路镜像到其他版本和设备。</p>'+
  '<h3 style="margin-top:14px">接口加入记录</h3>'+admIfaceRecordHtml()+'</div>'+
- '<div class="adm-card"><h3>自动同步线路增加记录</h3>'+
- (batches.length?batches.map(function(b){return '<div class="adm-item"><b>'+esc(fmtT(b.at))+'</b><p>自动增加 '+esc(b.count)+' 条 · 增加后共 '+esc(b.total)+' 条</p></div>'}).join('')
-  :'<p class="adm-muted">还没有自己增加过，点上面按钮增加第一批100条。</p>')+'</div>';
+ '<div class="adm-card"><h3>自动同步线路增加记录</h3>'+admSyncBatchRecordHtml(batches)+'</div>';
  $('admAddSyncRoutes100').onclick=admAddSyncRoutes100;
  body().querySelectorAll('[data-adm-iface]').forEach(function(b){b.onclick=function(){var p=b.dataset.admIface.split(':');admAddInterfaces(p[0],p[1],b)}});
  if(keepScroll){body().scrollTop=_st;requestAnimationFrame(function(){body().scrollTop=_st});setTimeout(function(){body().scrollTop=_st},60)}
- if(window.__zmRefreshSyncRouteRegistry){
-  Promise.resolve(window.__zmRefreshSyncRouteRegistry()).then(function(changed){
-   if(changed&&cur==='datasync'&&!admAddingSyncRoutes&&!admAddingIface)renderDataSync(true);
-  }).catch(function(){});
- }
+ /* 不自动刷新当前页:线路注册表后台更新只更新数据,下次手动进数据同步再显示,避免看记录时跳走 */
+ if(window.__zmRefreshSyncRouteRegistry){Promise.resolve(window.__zmRefreshSyncRouteRegistry()).catch(function(){});}
 }
 function admAddSyncRoutes100(){
  if(admAddingSyncRoutes)return;admAddingSyncRoutes=true;
@@ -8453,7 +8492,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <script id="zm-pull-refresh-v2">
 /* 公版/软件版下拉刷新:只在顶部下拉一大段触发,永不preventDefault,不拦截上滑 */
 (function(){var y0=null;
-document.addEventListener('touchstart',function(e){y0=(window.scrollY<=0&&e.touches&&e.touches[0])?e.touches[0].clientY:null;},{passive:true});
+document.addEventListener('touchstart',function(e){var blocked=document.querySelector('#admPanel.open,#admLogin.open,.revhist-modal:not(.hide)')||!document.body.classList.contains('zm-home');y0=(!blocked&&window.scrollY<=0&&e.touches&&e.touches[0])?e.touches[0].clientY:null;},{passive:true});
 document.addEventListener('touchend',function(e){if(y0===null)return;var y1=e.changedTouches&&e.changedTouches[0]?e.changedTouches[0].clientY:y0;var dy=y1-y0;y0=null;
  if(dy>110&&window.scrollY<=0){try{if(window.AndroidBridge&&AndroidBridge.syncUpdate)AndroidBridge.syncUpdate();else location.reload();}catch(err){}}},{passive:true});
 })();
@@ -10733,11 +10772,11 @@ window.syncQuotes=function(manual){
   var list=[];(cloud||[]).concat(repo||[]).forEach(function(q){if(list.indexOf(q)<0)list.push(q)});
   var pending=[];try{pending=JSON.parse(localStorage.getItem('quotePendingOwn')||'[]')}catch(e){}
   pending=(Array.isArray(pending)?pending:[]).filter(function(q){return q&&list.indexOf(q)<0});
-  window.quotes=pending.concat(list);
+  var _oldQ=JSON.stringify(window.quotes||[]);window.quotes=pending.concat(list);var _qChanged=_oldQ!==JSON.stringify(window.quotes);
   try{localStorage.setItem('quotes',JSON.stringify(window.quotes));
       localStorage.setItem('quotesSynced',JSON.stringify(list));
       localStorage.setItem('quotePendingOwn',JSON.stringify(pending))}catch(e){}
-  if(typeof window.renderQuotes==='function')renderQuotes();
+  if(_qChanged&&typeof window.renderQuotes==='function'){var _qy=window.scrollY;renderQuotes();window.scrollTo(0,_qy)}
   window.__quoteSyncMsg='语录已同步 · '+new Date().toLocaleTimeString('zh-CN',{hour12:false});
   if(window.__zmRefreshSyncLines)__zmRefreshSyncLines();
   if(manual&&window.toast)toast('语录已同步，共 '+window.quotes.length+' 条');
