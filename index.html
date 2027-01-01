@@ -5953,7 +5953,7 @@ window.__zmZeroOnline={editCount:EDIT.length,expandCount:10};
    页面每60秒+回到前台+联网恢复查version.json(相对+公版绝对地址,cache no-store),发现新构建先保存当前状态再自动刷新到最新版,不用手动点同步更新;
    同一build只刷一次(sessionStorage记已尝试,防刷新循环),查不到不刷。软件WebView(loadDataWithBaseURL)里走AndroidBridge.syncUpdate原生拉远程最新页并更新缓存,
    不靠location.reload;公版浏览器同源刷新保本机数据,file://才跳公版绝对地址。 */
-window.__PAGE_BUILD='48b7fb7fbfbb5b5a';
+window.__PAGE_BUILD='d3bd0b37c6716f97';
 (function(){
  var checking=false;
  function saveState(){
@@ -9561,4 +9561,25 @@ setInterval(syncHero,300);
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',syncHero);else syncHero();
 })();
 </script>
+<style id="zm-dash-entry-align">
+/* 文件传输网页版字体对齐,全屏操作放标题下面(2027-01-01用户) 三版一样 */
+#zmDashWeb{flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important;gap:16px!important;overflow:hidden!important;box-sizing:border-box!important}
+#zmDashWeb h3{flex:0 0 auto!important;width:100%!important;text-align:center!important;white-space:normal!important}
+#zmDashFullBtn{flex:0 0 auto!important;width:min(340px,100%)!important;max-width:100%!important;text-align:center!important;box-sizing:border-box!important}
+</style>
+<style id="zm-dash-entry-dynamic">
+/* 公版软件动态效果跟空间一样:文件传输入口发光呼吸+标题流光+按钮脉冲 */
+@keyframes zmDashGlow{0%,100%{box-shadow:0 0 22px rgba(56,189,248,.45),0 0 14px rgba(99,102,241,.5)}50%{box-shadow:0 0 38px rgba(56,189,248,.85),0 0 26px rgba(217,70,239,.65)}}
+@keyframes zmDashTitleFlow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes zmDashBtnPulse{0%,100%{transform:scale(1);box-shadow:0 0 20px rgba(99,102,241,.75)}50%{transform:scale(1.03);box-shadow:0 0 34px rgba(56,189,248,.95)}}
+#zmDashWeb{animation:zmDashGlow 3s ease-in-out infinite!important}
+#zmDashWeb h3{background:linear-gradient(90deg,#7dd3fc,#a78bfa,#f472b6,#7dd3fc)!important;background-size:220% auto!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;animation:zmDashTitleFlow 4s linear infinite!important}
+#zmDashFullBtn{animation:zmDashBtnPulse 2.6s ease-in-out infinite!important}
+@media(prefers-reduced-motion:reduce){#zmDashWeb,#zmDashWeb h3,#zmDashFullBtn{animation:none!important}}
+</style>
+<style id="zm-topbar-transparent-final">
+/* 顶部公版软件透明跟空间一样(2027-01-01用户) */
+#zmTopAlways,.zm-topbar,#zmTopAlways>*,.zm-topbar>*{background:transparent!important;background-color:transparent!important;background-image:none!important;border-color:transparent!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#zmTopAlways button,.zm-topbar button{background:rgba(37,32,120,.55)!important}
+</style>
 </body></html>
