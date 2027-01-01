@@ -512,10 +512,11 @@ window.zmApiToggle=function(k,el){var d=document.getElementById('zmApiDetail');v
 <style>.upd-day{border:1px solid #c4b5fd;border-radius:12px;background:#12165c;margin:8px 0;overflow:hidden}.upd-head{width:100%;display:flex;align-items:center;gap:8px;padding:11px 12px;font-size:15px;font-weight:700;color:#c4b5fd;background:#171c52;border:none;border-radius:0;text-align:left;min-height:44px}.upd-head .upd-cnt{font-size:12px;font-weight:400;color:#c4b5fd;background:#171c52;border:1px solid #c4b5fd;border-radius:99px;padding:2px 9px}.upd-head .upd-arrow{margin-left:auto;color:#8b5cf6;font-size:15px}.upd-day ul{margin:0;padding:8px 14px 10px 30px}.upd-day li{font-size:14px;line-height:1.65;color:#c4b5fd;margin:6px 0}</style>
 <div class="card" id="updHistory"><div class="secttl">最近更新</div>
 <p class="muted" style="margin:4px 2px 6px">按日期分组，最新在前；点日期可折叠/展开，默认只展开最新一天。</p>
-<div class="upd-day"><button type="button" class="upd-head" aria-expanded="true" onclick="updToggle(this)">2027-01-02<span class="upd-cnt">共 13 条</span></button><ul>
+<div class="upd-day"><button type="button" class="upd-head" aria-expanded="true" onclick="updToggle(this)">2027-01-02<span class="upd-cnt">共 14 条</span></button><ul>
+<li>注册邮箱验证码：注册时填邮箱，点「发送验证码」收 6 位验证码，填对才能注册；手机号不收验证码，也不做手机注册。验证码 10 分钟有效、只能用一次；公版、软件版一样。</li>
 <li>登录注册不用手机号：登录界面只显示账号/邮箱，注册只填账号和邮箱，不显示手机、不做手机注册；公版、软件版一样。</li>
 <li>登录注册记录卡片：数据管理里面单独加一张「登录注册记录」卡，普通登录、注册和管理员登录的记录都在里面看，可按全部/登录/注册/管理员分类和搜索账号；注册和登录都记账号、IP、日期和设备，账号打码显示；密码只在本机存不可逆哈希，绝不记录或显示明文；空间版、公版、软件版同一份记录。</li>
-<li>登录注册界面（第二张效果图）：公版和软件版打开先登录，粉紫青星空、奶盖杯图标、玻璃卡片，登录/注册两个页签，登录框只显示账号/邮箱、两种都能登录，注册只填账号和邮箱、不用手机号，记住登录、显示密码都有，注册和忘记密码都在登录页面内操作不跳转：注册后显示一次找回码，忘记密码填找回码和新密码就在本页重置；下面金色描边管理员登录按钮，右边没有箭头，点它输管理员密码直接进入，没有游客进入。宇宙环和三颗小球都有动态效果，小球跟着各自环线转圈，到背面钻到图标后面、到正面从图标前面过。普通账号保存在本机，关于页能退出登录。</li><li>语录字数日期改到每张文案卡片左上角：随机文案和文案库每条都一样，完整显示在左边，不再压猫咪底图；空间版、公版、软件版三版一样。</li><li>锁不闪修复：首页和关于在线、离线、同步三个框与关于五个小框右上角的锁改成完全静态，不闪、不呼吸、不发光；框内文字渐变动态保留。公版、软件版一样。</li><li>语录字数日期移到每张文案卡片右上角：随机文案和文案库每条都一样，不再压在右下角猫咪底图上；空间版、公版、软件版三版一样。</li><li>语录文案底图恢复空间版同款深蓝紫星空猫咪卡：从1000张里随机抽100张不重复的保存到仓库，同一份打包进软件；公版显示用仓库的图，软件版用打包进去的图，同一条文案在公版和软件版显示同一张底图，保存图片也用同一张。</li><li>退出管理移到管理中心右上角小按钮，下面大红条删掉；语录每条重复的字数、日期和复制次数删掉只保留一个，字数日期放到下载图片/保存图片上面右边显示，不再乱七八糟重叠；空间版、公版、软件版三版一样。</li>
+<li>登录注册界面（第二张效果图）：公版和软件版打开先登录，粉紫青星空、与软件图标同一张的图标、玻璃卡片，登录/注册两个页签，登录框只显示账号/邮箱、两种都能登录，注册只填账号和邮箱、不用手机号，记住登录、显示密码都有，注册和忘记密码都在登录页面内操作不跳转：注册后显示一次找回码，忘记密码填找回码和新密码就在本页重置；下面金色描边管理员登录按钮，右边没有箭头，点它输管理员密码直接进入，没有游客进入。宇宙环和三颗小球都有动态效果，小球跟着各自环线转圈，到背面钻到图标后面、到正面从图标前面过。普通账号保存在本机，关于页能退出登录。</li><li>语录字数日期改到每张文案卡片左上角：随机文案和文案库每条都一样，完整显示在左边，不再压猫咪底图；空间版、公版、软件版三版一样。</li><li>锁不闪修复：首页和关于在线、离线、同步三个框与关于五个小框右上角的锁改成完全静态，不闪、不呼吸、不发光；框内文字渐变动态保留。公版、软件版一样。</li><li>语录字数日期移到每张文案卡片右上角：随机文案和文案库每条都一样，不再压在右下角猫咪底图上；空间版、公版、软件版三版一样。</li><li>语录文案底图恢复空间版同款深蓝紫星空猫咪卡：从1000张里随机抽100张不重复的保存到仓库，同一份打包进软件；公版显示用仓库的图，软件版用打包进去的图，同一条文案在公版和软件版显示同一张底图，保存图片也用同一张。</li><li>退出管理移到管理中心右上角小按钮，下面大红条删掉；语录每条重复的字数、日期和复制次数删掉只保留一个，字数日期放到下载图片/保存图片上面右边显示，不再乱七八糟重叠；空间版、公版、软件版三版一样。</li>
 <li>语录日期字数移到复制那一排：随机文案和每条文案的日期、字数都和复制次数、复制/保存图片按钮同一排显示，字号自适应完整显示不溢出框外；空间版、公版、软件版三版一样。</li><li>今日一句标签修复单层底色亮字看得清；首页与管理中心卡片光影换成视频同款斜向柔光从左扫到右，只动光影、顺滑不卡；空间版、公版、软件版三版一样。</li>
 <li>检测页彻底修复：删除旧在线/离线合一弹窗和旧同步线路弹窗的点击拦截，首页、关于在线/离线/同步三框登录管理员后分别进各自检测页，正常/失效/失效超过30天/未检测分类显示，失效标天数可删掉，自己增加的线路和数据同步分类都能点开，检测页上下都有返回上一页、返回首页和更新数据线路。</li><li>保留动态解决卡顿：首页和各板块文字、框框动态全部保留；只给屏幕上看得见的文字和框框跑动画，隐藏板块打开时再处理，滚动更顺；空间版、公版、软件版三版一样。</li><li>语录日期字数与同步线路：语录每条的日期和字数移到文案右下方（按钮上面），每条都显示添加日期（同步时自动补齐），复制次数空间版、公版、软件版三版互通，复制次数颜色换成跟深蓝紫协调的蓝紫渐变，不再用黄色；首页删掉「灵感 · 创作 · 一触即达」，软件名换回之前的专属动态（奶盖/工坊白到淡紫、AI青蓝流动、名下细线），不跟其他文字一样；首页和关于页在线接口、离线模型、自动同步线路三排对齐显示，同步线路输入管理员密码才能点进去看；管理中心数据管理→数据同步里自动同步线路和每个分类都能点进去看具体线路并逐条检测，正常/失效整齐分类显示，失效记录失效天数并有删掉按钮；空间版、公版、软件版三版一样。</li><li>在线、离线、自动同步线路分开点开检测：正常、失效、失效超过30天、未检测分类整齐显示，失效标天数可删掉；检测页顶部有返回上一页、返回首页和更新数据线路按钮，关于三框与首页同名同字号对齐，自己增加的线路也能点开查看检测。</li>
 </ul></div>
@@ -6288,7 +6289,7 @@ window.__zmZeroOnline={editCount:EDIT.length,expandCount:10};
    页面每60秒+回到前台+联网恢复查version.json(相对+公版绝对地址,cache no-store),发现新构建先保存当前状态再自动刷新到最新版,不用手动点同步更新;
    同一build只刷一次(sessionStorage记已尝试,防刷新循环),查不到不刷。软件WebView(loadDataWithBaseURL)里走AndroidBridge.syncUpdate原生拉远程最新页并更新缓存,
    不靠location.reload;公版浏览器同源刷新保本机数据,file://才跳公版绝对地址。 */
-window.__PAGE_BUILD='9c462fa97c102e84';
+window.__PAGE_BUILD='__PAGE_BUILD__';
 (function(){
  var checking=false;
  function saveState(){
@@ -12335,7 +12336,7 @@ body.zm-scrolling *:not(.zm-orbit):not(.zm-orbit *),body.zm-scrolling *::before,
 @media(max-width:360px){#quote .qmeta-bl{font-size:11px!important}}
 </style>
 <style id="zm-login-gate-style">
-/* 2027-01-02用户选第二张效果图:公版/软件登录注册界面,粉紫青星空+奶盖杯图标+玻璃卡片,
+/* 2027-01-02用户选第二张效果图:公版/软件登录注册界面,粉紫青星空+软件同款图标+玻璃卡片,
    管理员登录金色描边按钮且右边不要箭头,不要游客进入;宇宙环和球都要动态,球跟着环线转圈 */
 #zmLoginGate{position:fixed!important;inset:0!important;z-index:9500!important;overflow-y:auto!important;overflow-x:hidden!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:radial-gradient(120% 70% at 85% -10%,rgba(124,58,237,.55),transparent 55%),radial-gradient(90% 60% at -10% 38%,rgba(219,39,119,.34),transparent 55%),radial-gradient(100% 65% at 110% 78%,rgba(14,165,233,.36),transparent 55%),linear-gradient(180deg,#03041c 0%,#070a2e 42%,#0a0d38 72%,#050824 100%)!important;color:#eef2ff!important;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif!important;opacity:1;transition:opacity .35s ease}
 #zmLoginGate.zlg-hide{opacity:0;pointer-events:none}
@@ -12358,8 +12359,8 @@ body.zm-scrolling *:not(.zm-orbit):not(.zm-orbit *),body.zm-scrolling *::before,
 .zlg-ring.r2{width:85%;height:99px;border:1.5px solid rgba(129,140,248,.85);box-shadow:0 0 15px rgba(99,102,241,.60),inset 0 0 14px rgba(56,189,248,.28);animation:zlgRingGlow 6.5s ease-in-out infinite alternate-reverse}
 .zlg-ring.r3{width:69%;height:80px;border:1.5px solid rgba(56,189,248,.88);box-shadow:0 0 14px rgba(34,211,238,.58),inset 0 0 12px rgba(232,121,249,.25);animation:zlgRingGlow 7.5s ease-in-out infinite alternate}
 @keyframes zlgRingGlow{from{filter:brightness(.86)}to{filter:brightness(1.28)}}
-.zlg-icon{position:absolute;left:50%;top:50%;width:108px;height:108px;transform:translate(-50%,-50%);border-radius:27px;z-index:3;overflow:hidden;background:linear-gradient(145deg,#312e81,#171c52);border:1.5px solid rgba(196,181,253,.85);box-shadow:0 0 0 4px rgba(99,102,241,.16),0 0 34px rgba(139,92,246,.78),0 14px 34px rgba(2,6,32,.62)}
-.zlg-icon img{width:100%!important;height:100%!important;object-fit:cover;display:block}
+.zlg-icon{position:absolute;left:50%;top:50%;width:108px;height:108px;transform:translate(-50%,-50%);border-radius:27px;z-index:3;overflow:hidden;background:transparent;border:0;box-shadow:0 0 34px rgba(139,92,246,.55),0 14px 34px rgba(2,6,32,.45)}
+.zlg-icon img{width:100%!important;height:100%!important;object-fit:contain;display:block;background:transparent}
 .zlg-icon-fallback{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:900;color:#fff;background:radial-gradient(circle at 50% 28%,#f5d0fe,#8b5cf6 52%,#1e1b4b)}
 .zlg-ball{position:absolute;left:0;top:0;border-radius:50%;pointer-events:none;will-change:transform}
 .zlg-ball.b1{width:17px;height:17px;background:radial-gradient(circle at 32% 28%,#fff,#f0abfc 34%,#22d3ee 82%);box-shadow:0 0 14px rgba(232,121,249,.95),0 0 26px rgba(34,211,238,.65)}
@@ -12388,8 +12389,12 @@ body.zm-scrolling *:not(.zm-orbit):not(.zm-orbit *),body.zm-scrolling *::before,
 .zlg-field input::placeholder{color:#8f9ad6!important;-webkit-text-fill-color:#8f9ad6!important;opacity:1!important}
 .zlg-eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:40px;height:40px;padding:7px!important;border:none!important;background:transparent!important;color:#aab3e8!important;cursor:pointer;z-index:1}
 .zlg-eye svg{width:100%;height:100%;display:block}
-.zlg-confirm,.zlg-recovery,.zlg-email{display:none}
-#zmLoginGate[data-mode="register"] .zlg-email{display:block}
+.zlg-confirm,.zlg-recovery,.zlg-email,.zlg-email-code{display:none}
+#zmLoginGate[data-mode="register"] .zlg-email,#zmLoginGate[data-mode="register"] .zlg-email-code{display:block}
+.zlg-email-code input{padding-right:132px!important;letter-spacing:3px}
+.zlg-send-code{position:absolute;right:7px;top:50%;transform:translateY(-50%);height:42px;padding:0 13px!important;border-radius:12px!important;border:1px solid rgba(103,232,249,.78)!important;background:linear-gradient(90deg,rgba(8,47,73,.88),rgba(76,29,149,.88))!important;color:#cffafe!important;font-size:14px!important;font-weight:900!important;cursor:pointer;z-index:2;white-space:nowrap}
+.zlg-send-code:disabled{opacity:.62;cursor:wait}
+.zlg-code-note{margin:-5px 3px 13px;color:#aab3e8!important;font-size:13px;line-height:1.5}
 #zmLoginGate[data-mode="register"] .zlg-confirm,#zmLoginGate[data-mode="forgot"] .zlg-confirm,#zmLoginGate[data-mode="forgot"] .zlg-recovery{display:block}
 .zlg-recovery-box{display:none;text-align:center;padding:6px 2px 2px}
 #zmLoginGate[data-mode="recovery"] .zlg-recovery-box{display:block}
@@ -12443,6 +12448,8 @@ body.zm-scrolling *:not(.zm-orbit):not(.zm-orbit *),body.zm-scrolling *::before,
 (function(){
  if(window.__zmLoginGate)return;window.__zmLoginGate=true;
  var ACCT_KEY='zmAccountsV1',SESS_KEY='zmLoginSessionV1';
+ var EMAIL_OTP_BASE='https://naigai-email-otp.lkm800.workers.dev';
+ var emailOtpChallenge=null,emailOtpTimer=null;
  function $(id){return document.getElementById(id)}
  function lsGet(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
  function ssGet(k){try{return JSON.parse(sessionStorage.getItem(k)||'null')}catch(e){return null}}
@@ -12508,7 +12515,9 @@ body.zm-scrolling *:not(.zm-orbit):not(.zm-orbit *),body.zm-scrolling *::before,
    '<div class="zlg-card">'+
     '<div class="zlg-tabs"><div class="zlg-tab-ind"></div><button type="button" class="zlg-tab on" id="zlgTabLogin">登录</button><button type="button" class="zlg-tab" id="zlgTabRegister">注册</button></div>'+
     '<div class="zlg-field"><svg class="zlg-ficon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.4 3.8-5 7-5s5.8 1.6 7 5"/></svg><input id="zlgAccount" type="text" placeholder="账号/邮箱" autocomplete="username" autocapitalize="none" spellcheck="false"></div>'+
-    '<div class="zlg-field zlg-email"><svg class="zlg-ficon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.4"/><path d="m4.5 7 7.5 6 7.5-6"/></svg><input id="zlgEmail" type="email" placeholder="邮箱（找回密码和登录可用）" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false"></div>'+
+    '<div class="zlg-field zlg-email"><svg class="zlg-ficon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.4"/><path d="m4.5 7 7.5 6 7.5-6"/></svg><input id="zlgEmail" type="email" placeholder="邮箱（注册验证码发到这里）" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false"></div>'+
+    '<div class="zlg-field zlg-email-code"><svg class="zlg-ficon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3.2 19 5.6v5.2c0 4.7-2.9 8-7 9.9-4.1-1.9-7-5.2-7-9.9V5.6Z"/><path d="m8.8 12 2.1 2.1 4.3-4.5"/></svg><input id="zlgEmailCode" type="text" placeholder="邮箱验证码（6位）" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocapitalize="none" spellcheck="false"><button type="button" class="zlg-send-code" id="zlgSendCode">发送验证码</button></div>'+
+    '<div class="zlg-code-note zlg-email-code">验证码只发到邮箱，10 分钟有效。</div>'+
      '<div class="zlg-field zlg-recovery"><svg class="zlg-ficon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="15" r="4.5"/><path d="m11.2 11.8 8.3-8.3M16 7l3 3M13.5 9.5l2.5 2.5"/></svg><input id="zlgRecovery" type="text" placeholder="找回码（注册时保存的）" autocomplete="off" autocapitalize="characters" spellcheck="false"></div>'+
     '<div class="zlg-field pw"><svg class="zlg-ficon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.4"/><path d="M8.2 10.5V8a3.8 3.8 0 0 1 7.6 0v2.5"/><circle cx="12" cy="15.2" r="1.35" fill="currentColor" stroke="none"/></svg><input id="zlgPassword" type="password" placeholder="密码" autocomplete="current-password"><button type="button" class="zlg-eye" id="zlgEye" aria-label="显示或隐藏密码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2.8 12S6 5.4 12 5.4 21.2 12 21.2 12 18 18.6 12 18.6 2.8 12 2.8 12Z"/><circle cx="12" cy="12" r="3.1"/></svg></button></div>'+
     '<div class="zlg-field pw zlg-confirm"><svg class="zlg-ficon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.4"/><path d="M8.2 10.5V8a3.8 3.8 0 0 1 7.6 0v2.5"/><circle cx="12" cy="15.2" r="1.35" fill="currentColor" stroke="none"/></svg><input id="zlgConfirm" type="password" placeholder="再次输入密码" autocomplete="new-password"></div>'+
@@ -12519,19 +12528,27 @@ body.zm-scrolling *:not(.zm-orbit):not(.zm-orbit *),body.zm-scrolling *::before,
     '<div class="zlg-switch"><span id="zlgSwitchText">还没有账号？</span><button type="button" id="zlgSwitch">立即注册</button></div>'+
    '</div>'+
    '<button type="button" class="zlg-admin" id="zlgAdmin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3.2 19 5.6v5.2c0 4.7-2.9 8-7 9.9-4.1-1.9-7-5.2-7-9.9V5.6Z"/><path d="m8.4 10.2 1.8-2.5 1.8 2 1.8-2 1.8 2.5-.7 4.4H9.1Z" fill="currentColor" stroke="none" opacity=".92"/></svg><span>管理员登录</span></button>'+
-   '<div class="zlg-foot">登录即代表同意《用户协议》与《隐私政策》<br>登录/注册会记录账号、IP、日期与设备，站长在数据管理里查看；密码只存不可逆哈希，不记录明文</div>'+
+   '<div class="zlg-foot">登录即代表同意《用户协议》与《隐私政策》<br>注册验证码只发到邮箱；登录/注册会记录账号、IP、日期与设备，站长在数据管理里查看；密码只存不可逆哈希，不记录明文</div>'+
   '</div>';
  document.body.appendChild(gate);
  /* 星星 */
  (function(){var box=$('zlgStars');if(!box)return;var html='';for(var i=0;i<72;i++){var sz=(Math.random()*2.1+0.8).toFixed(1);html+='<span class="zlg-star" style="left:'+(Math.random()*100).toFixed(2)+'%;top:'+(Math.random()*100).toFixed(2)+'%;width:'+sz+'px;height:'+sz+'px;animation-delay:-'+(Math.random()*3).toFixed(2)+'s;animation-duration:'+(2.1+Math.random()*2.6).toFixed(2)+'s"></span>'}box.innerHTML=html})();
- /* 图标复用页面已有软件图标,和首页/关于同款 */
+ /* 登录图标与软件图标同一张:直接复用关于页/首页的软件图标原图,不再用奶盖杯图或AI兜底图冒充 */
  (function(){
   var img=$('zlgIcon'),fb=$('zlgIconFallback');
-  var src='';
-  var candidates=document.querySelectorAll('#about img,.zm-hero img,img[alt*="图标"]');
-  for(var i=0;i<candidates.length;i++){var c=candidates[i];if(c!==img&&c.src&&c.src.indexOf('data:image')===0&&c.src.length>2000){src=c.src;break}}
-  if(src){img.src=src;img.onerror=function(){img.style.display='none';fb.style.display='flex'}}
-  else{img.style.display='none';fb.style.display='flex'}
+  function syncIcon(){
+   var about=document.getElementById('zmAboutIcon');
+   var src=about&&about.src&&about.src.indexOf('data:image')===0?about.src:'';
+   if(!src){var c=document.querySelector('.zm-ring-ico img');if(c&&c.src&&c.src.indexOf('data:image')===0)src=c.src}
+   if(src){
+    if(img.src!==src)img.src=src;
+    img.style.display='block';fb.style.display='none';
+    img.onerror=function(){setTimeout(syncIcon,300)};
+    return true;
+   }
+   return false;
+  }
+  if(!syncIcon()){var n=0,timer=setInterval(function(){n++;if(syncIcon()||n>40)clearInterval(timer)},250)}
  })();
  /* 宇宙环小球沿椭圆环线转圈:三球三环不同速度,到背面钻到图标后面,到正面从图标前面过 */
  var rafId=null;
@@ -12563,7 +12580,7 @@ body.zm-scrolling *:not(.zm-orbit):not(.zm-orbit *),body.zm-scrolling *::before,
   gate.dataset.mode=mode;
   $('zlgTabLogin').classList.toggle('on',mode==='login'||mode==='forgot'||mode==='recovery');
   $('zlgTabRegister').classList.toggle('on',mode==='register');
-  $('zlgMain').textContent=mode==='login'?'登录':(mode==='register'?'注册并登录':(mode==='forgot'?'重置密码并登录':'我已保存，进入'));
+  $('zlgMain').textContent=mode==='login'?'登录':(mode==='register'?'验证邮箱并注册':(mode==='forgot'?'重置密码并登录':'我已保存，进入'));
   $('zlgSwitchText').textContent=mode==='login'?'还没有账号？':(mode==='register'?'已有账号？':'想起密码了？');
   $('zlgSwitch').textContent=mode==='login'?'立即注册':'返回登录';
   $('zlgAccount').placeholder=mode==='register'?'账号':'账号/邮箱';
@@ -12620,6 +12637,42 @@ body.zm-scrolling *:not(.zm-orbit):not(.zm-orbit *),body.zm-scrolling *::before,
  window.__zmShowLogin=showGate;
  window.__zmLoginSession=session;
  function busy(on){var b=$('zlgMain');if(b)b.disabled=!!on}
+ function otpPost(path,data){
+  return fetch(EMAIL_OTP_BASE+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+   .then(function(r){return r.json().catch(function(){return{}}).then(function(j){j._status=r.status;return j})})
+   .catch(function(){throw new Error('邮箱验证码服务还没开通或网络不通，暂时不能注册，请联系站长。')});
+ }
+ function sendEmailCode(){
+  var email=(($('zlgEmail')||{}).value||'').trim().toLowerCase();
+  var btn=$('zlgSendCode');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){msg('请先填写正确的邮箱，验证码会发到这个邮箱。');$('zlgEmail').focus();return}
+  if(btn)btn.disabled=true;
+  msg('正在发送邮箱验证码…',true);
+  otpPost('/send',{email:email}).then(function(j){
+   if(!j.ok||!j.challengeId)throw new Error(j.message||'验证码没发出去，请稍后再试。');
+   emailOtpChallenge={id:j.challengeId,email:email,expiresAt:Date.now()+(Number(j.expiresIn)||600)*1000};
+   msg(j.message||'验证码已发送到邮箱，请查收。',true);
+   var left=Math.max(1,Number(j.retryAfter)||60);
+   if(btn){btn.textContent=left+'秒后重发';if(emailOtpTimer)clearInterval(emailOtpTimer);
+    emailOtpTimer=setInterval(function(){left--;if(left<=0){clearInterval(emailOtpTimer);emailOtpTimer=null;btn.disabled=false;btn.textContent='重新发送'}else btn.textContent=left+'秒后重发'},1000)}
+   var codeInput=$('zlgEmailCode');if(codeInput)codeInput.focus();
+  }).catch(function(e){
+   if(btn){btn.disabled=false;btn.textContent='发送验证码'}
+   msg(e&&e.message?e.message:'验证码没发出去，请检查网络或稍后再试。');
+  });
+ }
+ function verifyEmailCode(email){
+  var code=(($('zlgEmailCode')||{}).value||'').trim();
+  if(!emailOtpChallenge||emailOtpChallenge.email!==email||emailOtpChallenge.expiresAt<Date.now()){
+   return Promise.reject(new Error('请先点「发送验证码」，再填邮箱收到的验证码。'));
+  }
+  if(!/^\d{6}$/.test(code))return Promise.reject(new Error('请输入邮箱收到的 6 位验证码。'));
+  return otpPost('/verify',{email:email,challengeId:emailOtpChallenge.id,code:code}).then(function(j){
+   if(!j.ok)throw new Error(j.message||'验证码不对，再检查一下。');
+   emailOtpChallenge=null;
+   return true;
+  });
+ }
  function submit(){
   var mode=gate.dataset.mode;
   var raw=($('zlgAccount').value||'').trim();
@@ -12642,11 +12695,13 @@ body.zm-scrolling *:not(.zm-orbit):not(.zm-orbit *),body.zm-scrolling *::before,
    if(all[acct]){busy(false);msg('这个账号已经注册过了，直接登录就可以。');setMode('login');return}
    for(var ek in all){if(all[ek]&&String(all[ek].email||'').toLowerCase()===email){busy(false);msg('这个邮箱已经注册过了，直接用邮箱登录就可以。');setMode('login');$('zlgAccount').value=email;return}}
    var s=salt(),rs=salt(),code=makeRecoveryCode();
-   Promise.all([hashPw(s,acct,pw),hashPw(rs,acct+'|recovery',normCode(code))]).then(function(hs){
-    all[acct]={name:raw,email:email,salt:s,hash:hs[0],algo:'pbkdf2',recoverySalt:rs,recoveryHash:hs[1],recoveryAlgo:'pbkdf2',created:Date.now()};
+   verifyEmailCode(email).then(function(){
+    return Promise.all([hashPw(s,acct,pw),hashPw(rs,acct+'|recovery',normCode(code))]);
+   }).then(function(hs){
+    all[acct]={name:raw,email:email,emailVerified:true,salt:s,hash:hs[0],algo:'pbkdf2',recoverySalt:rs,recoveryHash:hs[1],recoveryAlgo:'pbkdf2',created:Date.now()};
     saveAccounts(all);busy(false);
     showRecovery(code,setSession(acct,raw,'user',remember));
-   }).catch(function(){busy(false);msg('注册没成功，再试一次。')});
+   }).catch(function(e){busy(false);msg(e&&e.message?e.message:'注册没成功，再试一次。')});
   }else if(mode==='forgot'){
    var frec=all[acct],codeIn=normCode($('zlgRecovery').value),fcf=$('zlgConfirm').value||'';
    if(!frec){busy(false);msg('这个账号还没注册，先在这个页面点注册建一个账号。');return}
@@ -12684,7 +12739,13 @@ body.zm-scrolling *:not(.zm-orbit):not(.zm-orbit *),body.zm-scrolling *::before,
   p.type=show?'text':'password';if(c)c.type=show?'text':'password';
  };
  $('zlgForgot').onclick=function(){$('zlgPassword').value='';$('zlgConfirm').value='';setMode('forgot');msg('就在这个页面重置：填账号、注册时保存的找回码和新密码，不用跳转。',true);var r=$('zlgRecovery');if(r)r.focus()};
- ['zlgAccount','zlgEmail','zlgRecovery','zlgPassword','zlgConfirm'].forEach(function(id){
+ $('zlgSendCode').onclick=sendEmailCode;
+ $('zlgEmail').addEventListener('input',function(){
+  var email=(($('zlgEmail')||{}).value||'').trim().toLowerCase();
+  if(emailOtpChallenge&&emailOtpChallenge.email!==email)emailOtpChallenge=null;
+ });
+ $('zlgEmailCode').addEventListener('input',function(){this.value=this.value.replace(/\D/g,'').slice(0,6)});
+ ['zlgAccount','zlgEmail','zlgEmailCode','zlgRecovery','zlgPassword','zlgConfirm'].forEach(function(id){
   var el=$(id);if(el)el.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();submit()}});
  });
  $('zlgAdmin').onclick=function(){
