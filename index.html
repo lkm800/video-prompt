@@ -512,7 +512,8 @@ window.zmApiToggle=function(k,el){var d=document.getElementById('zmApiDetail');v
 <style>.upd-day{border:1px solid #c4b5fd;border-radius:12px;background:#12165c;margin:8px 0;overflow:hidden}.upd-head{width:100%;display:flex;align-items:center;gap:8px;padding:11px 12px;font-size:15px;font-weight:700;color:#c4b5fd;background:#171c52;border:none;border-radius:0;text-align:left;min-height:44px}.upd-head .upd-cnt{font-size:12px;font-weight:400;color:#c4b5fd;background:#171c52;border:1px solid #c4b5fd;border-radius:99px;padding:2px 9px}.upd-head .upd-arrow{margin-left:auto;color:#8b5cf6;font-size:15px}.upd-day ul{margin:0;padding:8px 14px 10px 30px}.upd-day li{font-size:14px;line-height:1.65;color:#c4b5fd;margin:6px 0}</style>
 <div class="card" id="updHistory"><div class="secttl">最近更新</div>
 <p class="muted" style="margin:4px 2px 6px">按日期分组，最新在前；点日期可折叠/展开，默认只展开最新一天。</p>
-<div class="upd-day"><button type="button" class="upd-head" aria-expanded="true" onclick="updToggle(this)">2027-01-01<span class="upd-cnt">共 5 条</span></button><ul>
+<div class="upd-day"><button type="button" class="upd-head" aria-expanded="true" onclick="updToggle(this)">2027-01-01<span class="upd-cnt">共 6 条</span></button><ul>
+<li>管理中心布局重新设计：打开管理中心只显示功能卡片（跟首页一样两列大卡），下面不再显示内容，点哪张卡就进哪个功能里面；管理中心顶部有「返回首页」，进功能后顶部「返回上一页」和「返回首页」两个按钮对齐并排等宽；顶部三个空框删掉。访问记录空间版、公版、软件版三版都记录、同一份显示并标来源版本，主线路限流自动切备用线路，不再显示0条。</li>
 <li>数据中心接口加入：管理中心「数据同步」新增各板块接口加入按钮，反推、AI改图、扩图、画质修复、涂抹修复、美颜、语录改写每个板块都有「加入在线接口」「加入离线模型」，还有全部板块一键正式加入，每次20个左右；点了扫描真实可用免费接口和本机离线能力并正式加入，不用确认，加入后同步其他版本设备、总数和接口详情马上更新，以后 Muse 用不了也能自己手动加；每次加入在按钮下面留记录（时间、板块、在线/离线加入数、名称、加入后总数），接口和记录走自动同步线路镜像到其他版本；管理中心数字框颜色统一深蓝紫UI；加入接口/线路后停在原位置不跳转。</li>
 <li>管理中心新增「数据同步」板块：点「自动增加100条自动同步线路」直接增加100条，不弹确认框、不用去任何地方确认，以后 Muse 用不了也能在管理端自己加；新线路自动同步到公版、软件版和其他设备并真正参与镜像与失败切换。</li>
  <li>语录底图与同步线路：公版与软件版语录文案卡通底图背景全部删掉，底色改用UI深蓝紫自然协调，保存图片同UI底色；语录文案空间版、公版、软件版三处打通同步到仓库显示一致，自动同步线路用到所有板块，1000条不重复自动同步线路（34个实测仓库镜像入口×20个仓库文件680条，加云端20个线路池×16个板块数据320条，失败8秒自动切下一条），部署后自动同步不用确认。</li>
@@ -2535,12 +2536,28 @@ fetch('https://ip-api.com/json/?lang=zh-CN').then(function(r){return r.json()}).
 fetch('https://freeipapi.com/api/json').then(function(r){return r.json()}).then(function(g){if(!g||!g.ipAddress)throw 0;return{ip:g.ipAddress,geo:[g.countryName,g.regionName,g.cityName].filter(Boolean).join(' · ')||null}}),
 fetch('https://api.db-ip.com/v2/free/self').then(function(r){return r.json()}).then(function(g){if(!g||!g.ipAddress)throw 0;return{ip:g.ipAddress,geo:[g.countryName,g.stateProv,g.city].filter(Boolean).join(' · ')||null}}),
 fetch('https://ipinfo.io/json').then(function(r){return r.json()}).then(function(g){if(!g||!g.ip)throw 0;return{ip:g.ip,geo:[g.country,g.region,g.city,g.org].filter(Boolean).join(' · ')||null}}),
-fetch('https://api.ipify.org?format=json').then(function(r){return r.json()}).then(function(g){if(!g||!g.ip)throw 0;return{ip:g.ip,geo:null}})
-]).catch(function(){return{ip:null,geo:null}})
-.then(function(g){var rec={t:new Date().toISOString(),ip:g.ip,geo:g.geo,device:dev()};
-return fetch(LOG).then(function(r){return r.ok?r.json():{items:[]}}).catch(function(){return{items:[]}}).then(function(old){
-var items=Array.isArray(old.items)?old.items:[];items.push(rec);
-return fetch(LOG,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:items.slice(-500)})})})}).catch(function(){});
+fetch('https://api.ipify.org?format=json').then(function(r){return r.json()}).then(function(g){if(!g||!g.ip)throw 0;return{ip:g.ip,geo:null}})]).catch(function(){return{ip:null,geo:null}})
+.then(function(g){/* 访问记录三版都记(2027-01-01用户定):公版/软件版/空间版同一份记录,标来源;
+   主线路限流时自动切备用线路读写,不再显示0条;本机先存一份立刻能在管理中心看到 */
+var rec={t:new Date().toISOString(),ip:g.ip,geo:g.geo,device:dev(),src:(window.AndroidBridge?'软件版':'公版')};
+try{var cache=JSON.parse(localStorage.getItem('adm-cache-visits')||'{"items":[]}');
+ if(!Array.isArray(cache.items))cache.items=[];cache.items.push(rec);
+ localStorage.setItem('adm-cache-visits',JSON.stringify({items:cache.items.slice(-500)}))}catch(e){}
+var routes=['vp-visits-211686c5f9b3','vp-sync-b01-7a1c9e42','vp-sync-b02-3f8d2b61','vp-sync-b03-9c4a7e05','vp-sync-b04-5e2b8d93','vp-sync-b05-1a6f4c78','vp-sync-b06-8d3e5a20','vp-sync-b07-4b9c1f36','vp-sync-b08-6e7a2d84'];
+function url(ns){return 'https://mantledb.sh/v2/'+ns+'/log'}
+function readAt(i){if(i>=routes.length)return Promise.resolve(null);
+ return fetch(url(routes[i]),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+  if(d&&Array.isArray(d.items))return{i:i,items:d.items};return readAt(i+1)}).catch(function(){return readAt(i+1)})}
+return readAt(0).then(function(found){
+ var items=found?found.items.slice():[];items.push(rec);items=items.slice(-500);
+ var start=found?found.i:0,order=routes.slice(start).concat(routes.slice(0,start));
+ function writeAt(j){if(j>=order.length)return Promise.resolve(false);
+  return fetch(url(order[j]),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:items})})
+   .then(function(r){return r.json().catch(function(){return{}}).then(function(d){
+     if(r.ok&&!(d&&d.error)){/* 写成一条再镜像下两条备用 */[1,2].forEach(function(k){
+       if(order[j+k])fetch(url(order[j+k]),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:items})}).catch(function(){})});
+      return true}return writeAt(j+1)})}).catch(function(){return writeAt(j+1)})}
+ return writeAt(0)})}).catch(function(){});
 }catch(e){}})();</script><style id="zm-bottom-space">/*底部两排与空间一模一样: 子板块横滑排+六主页签排*/
 .tabs{position:fixed!important;top:auto!important;bottom:0;left:0;right:0;height:calc(60px + env(safe-area-inset-bottom,0px));z-index:999;background:#12165c;border-top:1px solid #171c52;display:grid;grid-template-columns:repeat(6,1fr);gap:2px;padding:4px 6px calc(4px + env(safe-area-inset-bottom,0px));margin:0!important;box-sizing:border-box}
 .tabs button{background:transparent;border:none;border-radius:16px;color:#6F5B3E;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:2px 0;font-size:10px;letter-spacing:0;white-space:nowrap;min-width:0;overflow:hidden;cursor:pointer}
@@ -6263,7 +6280,7 @@ window.__zmZeroOnline={editCount:EDIT.length,expandCount:10};
    页面每60秒+回到前台+联网恢复查version.json(相对+公版绝对地址,cache no-store),发现新构建先保存当前状态再自动刷新到最新版,不用手动点同步更新;
    同一build只刷一次(sessionStorage记已尝试,防刷新循环),查不到不刷。软件WebView(loadDataWithBaseURL)里走AndroidBridge.syncUpdate原生拉远程最新页并更新缓存,
    不靠location.reload;公版浏览器同源刷新保本机数据,file://才跳公版绝对地址。 */
-window.__PAGE_BUILD='ef685e632786f426';
+window.__PAGE_BUILD='3a8ac2ef85a7df3a';
 (function(){
  var checking=false;
  function saveState(){
@@ -6470,14 +6487,14 @@ var SYNC_BACKUP_ROUTES=['vp-sync-b01-7a1c9e42','vp-sync-b02-3f8d2b61','vp-sync-b
 window.__syncLineCount=1+SYNC_BACKUP_ROUTES.length;
 function syncMirrorUrl(url,route){return url.replace('vp-visits-211686c5f9b3',route)}
 function getJson(url){
- function one(u){return fetchT(u).then(function(r){if(r.status===404)return null;if(!r.ok)throw new Error('服务器 '+r.status);return r.json()})}
+ function one(u){return fetchT(u).then(function(r){if(r.status===404)return null;if(!r.ok)throw new Error('服务器 '+r.status);return r.json()}).then(function(d){if(d&&d.error)throw new Error(d.error);return d})}
  if(url.indexOf('vp-visits-211686c5f9b3')<0)return one(url);
  var routes=[url].concat(SYNC_BACKUP_ROUTES.map(function(r){return syncMirrorUrl(url,r)}));
  function tryAt(i){return one(routes[i]).then(function(d){if(d!=null||i>=routes.length-1)return d;return tryAt(i+1)}).catch(function(e){if(i>=routes.length-1)throw e;return tryAt(i+1)})}
  return tryAt(0);
 }
 function postJson(url,body){
- function one(u){return fetchT(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){if(!r.ok)throw new Error('服务器 '+r.status);return true})}
+ function one(u){return fetchT(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json().catch(function(){return{}}).then(function(d){if(!r.ok||(d&&d.error))throw new Error((d&&d.error)||('服务器 '+r.status));return true})})}
  if(url.indexOf('vp-visits-211686c5f9b3')<0)return one(url);
  var routes=[url].concat(SYNC_BACKUP_ROUTES.map(function(r){return syncMirrorUrl(url,r)}));
  function tryAt(i){return one(routes[i]).then(function(){
@@ -7102,6 +7119,12 @@ function renderFeedback(){
 function renderVisits(){
  /* 直接显示:先用本机缓存(没有就先显示板块框架),后台再拉新,不等拉取 */
  function paint(d){
+  var _local=lsGet('adm-cache-visits',{items:[]});
+  if((!d||!Array.isArray(d.items)||!d.items.length)&&_local&&Array.isArray(_local.items)&&_local.items.length)d=_local;
+  else if(d&&Array.isArray(d.items)&&_local&&Array.isArray(_local.items)){
+   var _seen={};d.items.forEach(function(m){_seen[m.t+'|'+(m.ip||'')]=1});
+   _local.items.forEach(function(m){if(!_seen[m.t+'|'+(m.ip||'')])d.items.push(m)});
+   d.items.sort(function(a,b){return new Date(a.t)-new Date(b.t)});d.items=d.items.slice(-500)}
   lsSet('adm-cache-visits',d);
   var items=(d&&Array.isArray(d.items))?d.items.slice().reverse():[];
   var today=new Date().toDateString();
@@ -7112,12 +7135,12 @@ function renderVisits(){
   function topList(o){return Object.keys(o).sort(function(a,b){return o[b]-o[a]}).slice(0,5)
    .map(function(k){return k+' '+o[k]+'次'}).join('、')||'未获取'}
   body().innerHTML='<div class="adm-card"><h3>访问记录（最近 '+items.length+' 条，今日 '+todayN+' 条）</h3>'+
-  '<p class="adm-muted">打开公版页面会记录访问时间、IP、归属地与设备，关于页底部有提示。</p>'+
+  '<p class="adm-muted">空间版、公版、软件版打开都会记录访问时间、IP、归属地、设备与来源版本，三版同一份记录，关于页底部有提示。</p>'+
   '<p class="adm-muted">归属地前五：'+esc(topList(geoCnt))+'<br>设备前五：'+esc(topList(devCnt))+'</p>'+
   '<input class="adm-input" id="admVisitSearch" placeholder="搜索IP、归属地或设备">'+
   '<div class="adm-row"><button class="adm-btn" id="admVisitCopy">复制导出全部记录</button></div>'+
   (items.length?items.slice(0,200).map(function(m){
-    return '<div class="adm-item" data-vtext="'+esc((m.ip||'')+' '+(m.geo||'')+' '+(m.device||''))+'"><span class="adm-muted">'+esc(fmtT(m.t))+'</span><p>'+esc(m.ip||'未知IP')+' · '+esc(m.geo||'未知归属地')+'<br>'+esc(m.device||'未知设备')+'</p></div>'}).join('')
+    return '<div class="adm-item" data-vtext="'+esc((m.ip||'')+' '+(m.geo||'')+' '+(m.device||''))+'"><span class="adm-muted">'+esc(fmtT(m.t))+'</span><p>'+esc(m.ip||'未知IP')+' · '+esc(m.geo||'未知归属地')+'<br>'+esc(m.device||'未知设备')+' · '+esc(m.src||'公版')+'</p></div>'}).join('')
    :'<p class="adm-muted">暂无访问记录。</p>')+
   '<div class="adm-row"><button class="adm-btn danger" id="admVisitClear">清空访问记录</button></div></div>';
   var vs=$('admVisitSearch');if(vs)vs.oninput=function(){var k=this.value.trim();
@@ -10844,5 +10867,118 @@ function paint(){var on=119+n('online'),off=83+n('offline');
   if(/在线接口总共/.test(t))el.innerHTML='在线接口总共 <b>'+on+'</b> 个';
   if(/离线总共/.test(t))el.innerHTML='离线总共 <b>'+off+'</b> 个模型/方法';});}
 paint();setInterval(paint,3000);document.addEventListener('click',function(){setTimeout(paint,300)},true);})();
+</script>
+
+<style id="zm-admin-layout-v2">
+/* 管理中心布局重新设计(2027-01-01用户定):打开只显示功能卡片跟首页一样,下面不显示内容,
+   点卡进功能里面;顶部返回首页,功能内返回上一页+返回首页对齐并排;顶部空框删掉 */
+#admSyncAll,#admExit,#admClose{display:none!important}
+#zmAdmChangelog{display:none!important}
+#admPanel .adm-head{padding:14px 14px 4px}
+#admBackBar{display:flex;gap:10px;padding:8px 12px 4px}
+#admBackBar button{flex:1 1 0;min-width:0;padding:12px 6px;border-radius:99px;border:1px solid rgba(167,139,250,.75)!important;
+ background:linear-gradient(90deg,rgba(109,40,217,.9),rgba(37,99,235,.9))!important;color:#fff!important;
+ font-size:15px;font-weight:800;cursor:pointer;white-space:nowrap;box-shadow:0 6px 18px rgba(99,102,241,.45)}
+#admBackBar button:active{transform:scale(.97)}
+#admPanel.adm-menu-mode #admBody{display:none!important}
+#admPanel.adm-menu-mode #admTabs{flex:1;overflow-y:auto;margin:6px 12px 12px;padding:12px}
+#admPanel.adm-section-mode #admTabs{display:none!important}
+#admPanel .adm-nav-grid{grid-template-columns:1fr 1fr!important;gap:11px!important}
+#admPanel .adm-nav-grid button{position:relative;text-align:left;min-height:98px;padding:15px 13px 12px 15px!important;
+ border-radius:18px!important;overflow:hidden;box-sizing:border-box;
+ background:linear-gradient(150deg,rgba(28,32,92,.96),rgba(7,10,42,.97) 58%,rgba(20,14,64,.97))!important;
+ border:1px solid rgba(167,139,250,.6)!important;box-shadow:0 10px 24px rgba(2,6,32,.5),0 0 18px rgba(99,102,241,.3)!important}
+#admPanel .adm-nav-grid button:active{transform:scale(.97)}
+#admPanel .adm-nav-grid button .adm-card-num{position:absolute;left:0;top:0;padding:3px 13px 3px 9px;border-radius:0 0 13px 0;
+ background:linear-gradient(90deg,#6d28d9,#2563eb);color:#fff;font-size:12px;font-weight:900}
+#admPanel .adm-nav-grid button i{display:block;font-style:normal;font-size:21px;color:#c4b5fd;margin:13px 0 3px}
+#admPanel .adm-nav-grid button .adm-card-name{display:block;font-size:17px;font-weight:900;color:#fff;line-height:1.3}
+#admPanel .adm-nav-grid button .adm-card-desc{display:block;font-size:11.5px;color:#aab3e8;line-height:1.5;margin-top:3px}
+#admExitRow{margin-top:12px}
+#admExitRow button{width:100%;padding:12px;border-radius:99px;border:1px solid rgba(253,164,175,.7)!important;
+ background:linear-gradient(135deg,rgba(127,29,61,.9),rgba(190,18,60,.9))!important;color:#fff!important;font-size:14px;font-weight:800;cursor:pointer}
+</style>
+<script id="zm-admin-layout-v2-js">
+(function(){
+var DESC={home:'全部数据一眼看清',templates:'正常/酒窝固定模板',history:'三区历史查看删除',
+prompts:'公开提示词增删改',library:'396条库与四仓库',quotes:'语录增删改复制记录',
+examples:'抖音/图片示范池',skills:'五技能更新与需求',image:'十七板块接口模型',
+about:'作者链接介绍统计',feedback:'访客留言查看删除',visits:'三版访问时间IP设备',
+features:'新功能需求提交',sync:'同步对账发布指令',datasync:'线路与接口一键加入',
+backup:'备份恢复密码设置'};
+function panel(){return document.getElementById('admPanel')}
+function goHome(){
+ var p=panel();if(p)p.classList.remove('open','adm-section-mode');p&&p.classList.add('adm-menu-mode');
+ try{if(window.__naigaiAdminClose)__naigaiAdminClose()}catch(e){}
+ try{if(window.__zmGoHome)__zmGoHome()}catch(e){document.body.classList.add('zm-home')}
+ window.scrollTo(0,0);
+}
+function setMode(mode){
+ var p=panel();if(!p)return;
+ p.classList.toggle('adm-menu-mode',mode==='menu');
+ p.classList.toggle('adm-section-mode',mode==='section');
+ var prev=document.getElementById('admBackPrev');
+ if(prev)prev.style.display=(mode==='section')?'':'none';
+ var nav=document.getElementById('admTabs');if(nav&&mode==='menu')nav.scrollTop=0;
+ var body=document.getElementById('admBody');if(body&&mode==='section')body.scrollTop=0;
+}
+function build(){
+ var p=panel();if(!p)return false;
+ if(!document.getElementById('admBackBar')){
+  var bar=document.createElement('div');bar.id='admBackBar';
+  bar.innerHTML='<button type="button" id="admBackPrev">← 返回上一页</button>'+
+                '<button type="button" id="admBackHome">⌂ 返回首页</button>';
+  var head=p.querySelector('.adm-head');
+  if(head&&head.nextSibling)p.insertBefore(bar,head.nextSibling);else p.insertBefore(bar,p.firstChild);
+  bar.querySelector('#admBackPrev').onclick=function(){setMode('menu')};
+  bar.querySelector('#admBackHome').onclick=goHome;
+ }
+ var grid=p.querySelector('.adm-nav-grid');
+ if(grid&&!grid.dataset.cards){
+  grid.dataset.cards='1';
+  grid.querySelectorAll('button').forEach(function(b,i){
+   var name=(b.textContent||'').replace(/^[^\u4e00-\u9fa5]+/,'').trim()||b.dataset.k;
+   var icon=b.querySelector('i');var ic=icon?icon.textContent:'◆';
+   b.innerHTML='<span class="adm-card-num">'+('0'+(i+1)).slice(-2)+'</span><i>'+ic+'</i>'+
+     '<span class="adm-card-name">'+name+'</span>'+
+     '<span class="adm-card-desc">'+(DESC[b.dataset.k]||'')+'</span>';
+  });
+  var nav=document.getElementById('admTabs');
+  if(nav&&!document.getElementById('admExitRow')){
+   var row=document.createElement('div');row.id='admExitRow';
+   row.innerHTML='<button type="button" id="admExit2">退出管理（下次重新输密码）</button>';
+   nav.appendChild(row);
+   row.querySelector('#admExit2').onclick=function(){
+    var old=document.getElementById('admExit');if(old)old.click();else goHome();};
+  }
+ }
+ if(!p.classList.contains('adm-menu-mode')&&!p.classList.contains('adm-section-mode'))setMode('menu');
+ return true;
+}
+/* 点功能卡进功能里面:原按钮处理器照常渲染对应区,这里只切显示 */
+document.addEventListener('click',function(e){
+ var b=e.target&&e.target.closest?e.target.closest('#admTabs .adm-nav-grid button'):null;
+ if(b){build();setMode('section');return}
+ var g=e.target&&e.target.closest?e.target.closest('#admBody [data-go]'):null;
+ if(g)setMode('section');
+},true);
+/* 打开管理中心先显示功能卡片;从各板块管理操作栏直达的进对应功能 */
+var wasOpen=false,goSection=false;
+var origGo=window.__naigaiAdminGo;
+if(origGo&&!origGo._layoutV2){
+ window.__naigaiAdminGo=function(k){goSection=true;origGo(k);
+  setTimeout(function(){build();setMode('section');goSection=false},60);};
+ window.__naigaiAdminGo._layoutV2=1;
+}
+setInterval(function(){
+ var p=panel();if(!p)return;
+ build();
+ var open=p.classList.contains('open');
+ if(open&&!wasOpen&&!goSection)setMode('menu');
+ wasOpen=open;
+},400);
+build();
+window.__zmAdminLayoutV2={setMode:setMode,goHome:goHome};
+})();
 </script>
 </body></html>
