@@ -268,9 +268,9 @@ h1 .ticon{width:28px!important;height:28px!important;vertical-align:-6px;margin-
 #quote .qadd-meta span:first-child{flex:1;min-width:0}
 #quote .qadd-meta span:last-child{flex:0 0 auto;white-space:nowrap;color:#a5b4fc}
 #quote .qadd-rewrite-row{display:flex;align-items:center;gap:14px;margin:0 0 16px}
-#quote .qadd-mode-row{display:flex;gap:10px;margin:0 0 14px}
+#quote .qadd-mode-row{display:flex;gap:8px;margin:0 0 14px}
 #quote .qadd-mode{flex:1 1 0;min-width:0;border:1px solid rgba(99,102,241,.5);border-radius:13px;background:rgba(20,26,80,.65);color:#9aa7e8;padding:9px 6px 8px;cursor:pointer;text-align:center;box-sizing:border-box}
-#quote .qadd-mode b{display:block;font-size:15px;font-weight:700;color:#c7d2fe;white-space:nowrap}
+#quote .qadd-mode b{display:block;font-size:14.5px;font-weight:700;color:#c7d2fe;white-space:nowrap}
 #quote .qadd-mode small{display:block;font-size:11px;margin-top:2px;color:#7c86c4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #quote .qadd-mode.on{background:linear-gradient(135deg,#4f46e5,#7c3aed);border-color:#a78bfa;box-shadow:0 0 16px rgba(124,58,237,.55)}
 #quote .qadd-mode.on b{color:#fff}#quote .qadd-mode.on small{color:#ddd6fe}
@@ -299,7 +299,7 @@ h1 .ticon{width:28px!important;height:28px!important;vertical-align:-6px;margin-
 <div class="qtools"><button type="button" onclick="syncQuotes(true)">同步语录</button><button type="button" onclick="copyText('https://lkm800.github.io/video-prompt/yulu.html');toast('已复制语录分享网址，粘贴发给别人即可')">复制分享网址</button></div>
 <div class="qseg" role="tablist" aria-label="语录分类"><button type="button" data-qview="today" onclick="setQuoteView('today',this)">今日上新</button><button type="button" class="on" data-qview="lib" onclick="setQuoteView('lib',this)">语录库</button><button type="button" data-qview="record" onclick="setQuoteView('record',this)">复制记录</button></div>
 <button type="button" class="qadd-toggle" id="qAddToggle" onclick="toggleQuoteAdd()">+ 添加文案</button>
-<div class="qadd hide" id="qAddBox"><div class="qadd-title">添加一句文案</div><label class="qadd-label" for="qNew">文案内容</label><textarea id="qNew" placeholder="比如：山高路远，看世界，也找自己" oninput="qUpdateNewCount()"></textarea><div class="qadd-meta"><span>抖音标题建议 25-60 字，你自己写的不限字数</span><span id="qNewCount">0 字 · 不限字数</span></div><div class="qadd-mode-row" role="tablist" aria-label="改写方式"><button type="button" class="qadd-mode on" id="qRewriteOnline" onclick="setQuoteRewriteMode('online')"><b>在线改写</b><small>联网 · 免费接口加满轮换</small></button><button type="button" class="qadd-mode" id="qRewriteOffline" onclick="setQuoteRewriteMode('offline')"><b>离线改写</b><small>不联网 · 三种本地改法</small></button></div><div class="qadd-sub-row hide" id="qOfflineStyles"><button type="button" class="qadd-sub on" data-qstyle="syn" onclick="setQuoteOfflineStyle('syn')">换说法</button><button type="button" class="qadd-sub" data-qstyle="struct" onclick="setQuoteOfflineStyle('struct')">换句式</button><button type="button" class="qadd-sub" data-qstyle="literary" onclick="setQuoteOfflineStyle('literary')">文艺版</button></div><div class="qadd-rewrite-row"><button type="button" class="qadd-rewrite" id="qRewriteBtn" onclick="rewriteQuote()">改写</button><span class="qadd-rewrite-hint">不想用别人的原句？点改写，换个说法再保存</span></div><div class="qadd-actions"><button type="button" onclick="addQuote()">保存</button><button type="button" onclick="cancelQuoteAdd()">取消</button></div></div>
+<div class="qadd hide" id="qAddBox"><div class="qadd-title">添加一句文案</div><label class="qadd-label" for="qNew">文案内容</label><textarea id="qNew" placeholder="比如：山高路远，看世界，也找自己" oninput="qUpdateNewCount()"></textarea><div class="qadd-meta"><span>抖音标题建议 25-60 字，你自己写的不限字数</span><span id="qNewCount">0 字 · 不限字数</span></div><div class="qadd-mode-row" role="tablist" aria-label="改写方式"><button type="button" class="qadd-mode" id="qRewriteLocal" onclick="setQuoteRewriteMode('local')"><b>本地改写</b><small>不联网 · 换说法</small></button><button type="button" class="qadd-mode on" id="qRewriteOnline" onclick="setQuoteRewriteMode('online')"><b>在线改写</b><small>联网 · 接口加满轮换</small></button><button type="button" class="qadd-mode" id="qRewriteOffline" onclick="setQuoteRewriteMode('offline')"><b>离线改写</b><small>不联网 · 换句式文艺版</small></button></div><div class="qadd-sub-row hide" id="qOfflineStyles"><button type="button" class="qadd-sub on" data-qstyle="struct" onclick="setQuoteOfflineStyle('struct')">换句式</button><button type="button" class="qadd-sub" data-qstyle="literary" onclick="setQuoteOfflineStyle('literary')">文艺版</button></div><div class="qadd-rewrite-row"><button type="button" class="qadd-rewrite" id="qRewriteBtn" onclick="rewriteQuote()">改写</button><span class="qadd-rewrite-hint">不想用别人的原句？点改写，换个说法再保存</span></div><div class="qadd-actions"><button type="button" onclick="addQuote()">保存</button><button type="button" onclick="cancelQuoteAdd()">取消</button></div></div>
 <div id="qList"></div>
 </section>
 
@@ -493,7 +493,7 @@ window.zmApiToggle=function(k,el){var d=document.getElementById('zmApiDetail');v
 <div class="card" id="updHistory"><div class="secttl">最近更新</div>
 <p class="muted" style="margin:4px 2px 6px">按日期分组，最新在前；点日期可折叠/展开，默认只展开最新一天。</p>
 <div class="upd-day"><button type="button" class="upd-head" aria-expanded="true" onclick="updToggle(this)">2027-01-01<span class="upd-cnt">共 2 条</span></button><ul>
-<li>语录添加文案照空间版：公版与软件版语录页添加文案改成空间版样式，深蓝卡里添加一句文案、文案内容大输入框、抖音标题建议与字数提示，新增改写功能且在线离线可选多加（在线联网免费接口加满轮换、失败只报错不自动转离线，离线不联网有换说法/换句式/文艺版三种本地改法），不想用别人的原句点改写换个说法再保存，保存与取消两按钮，字数不限不变。</li>
+<li>语录添加文案照空间版：公版与软件版语录页添加文案改成空间版样式，深蓝卡里添加一句文案、文案内容大输入框、抖音标题建议与字数提示，新增改写功能，本地/在线/离线三按钮一排可选多加（本地不联网换说法，在线联网免费接口加满轮换、失败只报错不自动转离线，离线不联网有换句式/文艺版两种改法），不想用别人的原句点改写换个说法再保存，保存与取消两按钮，字数不限不变。</li>
 <li>接口自动更新加入：在线接口与离线模型详情顶部新增「自动更新加入接口」按钮，点了自动扫描公开免费接口和本机离线能力并直接加入，不用确认；添加后自动同步到别人，别人不用确认不用密码就能用到，管理中心操作日志同步记录并同步仓库不用确认。</li>
 </ul></div>
 <div class="upd-day"><button type="button" class="upd-head" aria-expanded="true" aria-label="2026-12-31 更新，共 7 条，收起" onclick="updToggle(this)">2026-12-31<span class="upd-cnt">共 7 条</span><span class="upd-arrow" aria-hidden="true">▾</span></button>
@@ -1801,11 +1801,11 @@ function rewriteQuoteOffline(){var t=$('qNew');if(!t)return;var v=t.value.trim()
  else{r=qSynRewrite(v,round)}
  if(!r.changed||r.out===v){toast('这句没找到可换的说法，换一种离线改法或改几个字再试');return}
  t.value=r.out;qUpdateNewCount();t.focus();
- toast('已离线改写（'+({syn:'换说法',struct:'换句式',literary:'文艺版'}[qOfflineStyle])+'），检查一下再保存')}
+ toast('已'+(qOfflineStyle==='syn'?'本地':'离线')+'改写（'+({syn:'换说法',struct:'换句式',literary:'文艺版'}[qOfflineStyle])+'），检查一下再保存')}
 /* 离线改写多加(2027-01-01用户追加):同义词库扩充+换句式+文艺版三种本地改法 */
 Object.assign(Q_REWRITE_MAP,{'清晨':['清早','晨光里'],'黄昏':['傍晚','暮色里'],'夜晚':['夜里','深夜'],'白天':['白日','日间'],'春天':['春日','阳春'],'夏天':['夏日','盛夏'],'秋天':['秋日','深秋'],'冬天':['冬日','寒冬'],'下雨':['落雨','雨落'],'下雪':['落雪','雪落'],'刮风':['起风','风起'],'云朵':['云','白云'],'河流':['江河','流水'],'大海':['沧海','汪洋'],'高山':['青山','山峦'],'城市':['城里','都市'],'乡村':['乡间','村里'],'街道':['长街','街巷'],'灯火':['灯光','万家灯火'],'烟火气':['人间烟火','生活气息'],'人间烟火':['烟火气','人间气息'],'柴米油盐':['一日三餐','平凡日子'],'一日三餐':['三餐四季','柴米油盐'],'三餐四季':['一日三餐','四季三餐'],'平凡':['平淡','普通'],'普通':['平凡','寻常'],'寻常':['平常','普通'],'热闹':['喧闹','热火朝天'],'冷清':['清冷','冷寂'],'温暖':['暖意','温热'],'寒冷':['冰冷','严寒'],'明亮':['透亮','光亮'],'黑暗':['暗处','黑夜'],'光明':['光亮','亮光'],'影子':['身影','倒影'],'脚步':['步子','步伐'],'方向':['去向','前方'],'终点':['尽头','终点站'],'起点':['开始','出发点'],'开始':['起头','开端'],'结束':['落幕','终了'],'相逢':['相遇','重逢'],'重逢':['再见','相逢'],'告别':['道别','离别'],'离别':['分别','告别'],'相守':['守候','相伴'],'相伴':['相守','陪伴'],'相爱':['相恋','彼此喜欢'],'相恋':['相爱','恋爱'],'心动':['动心','心跳漏拍'],'心痛':['心疼','心碎'],'心碎':['心痛','心都碎了'],'心酸':['酸楚','心头一酸'],'心安':['安心','踏实'],'安心':['心安','放心'],'放心':['安心','宽心'],'宽心':['放心','安心'],'释然':['想开','放下'],'坦然':['从容','坦荡'],'淡然':['淡定','平静'],'淡定':['从容','淡然'],'坚定':['笃定','坚决'],'笃定':['坚定','确信'],'迷茫时':['看不清路时','茫然时'],'低谷':['低潮','最难的时候'],'高峰':['巅峰','最高处'],'巅峰':['高峰','顶峰'],'顺境':['顺的时候','好时候'],'逆境':['难的时候','困境'],'困境':['难关','逆境'],'难关':['关卡','困境'],'关卡':['难关','坎'],'坎':['难关','关卡'],'风雨':['风风雨雨','雨雪风霜'],'风浪':['波浪','风雨'],'波折':['曲折','坎坷'],'坎坷':['曲折','不平坦'],'曲折':['坎坷','弯弯绕绕'],'平坦':['顺畅','平顺'],'顺畅':['顺遂','通顺'],'顺遂':['顺心','顺畅'],'如意':['顺心','称心'],'称心':['如意','顺心'],'圆满':['美满','圆满无缺'],'美满':['圆满','幸福美满'],'缺憾':['遗憾','不圆满'],'不圆满':['有缺憾','不完美'],'不完美':['不圆满','有缺憾'],'完美':['圆满','无缺'],'缺口':['缺憾','空缺'],'空缺':['空位','缺口'],'填满':['填补','补满'],'补满':['填满','补齐'],'治愈':['疗愈','治好'],'疗愈':['治愈','抚平'],'抚平':['抹平','抚慰'],'抚慰':['安慰','抚平'],'安慰':['宽慰','抚慰'],'宽慰':['安慰','劝慰'],'鼓励':['打气','激励'],'激励':['鼓舞','鼓励'],'鼓舞':['激励','振奋'],'振奋':['提气','鼓舞'],'提气':['振奋','打气'],'打气':['鼓劲','加油'],'加油':['鼓劲','打气'],'努力活着':['认真活着','好好活着'],'好好活着':['认真活着','用力活着'],'认真活着':['好好活着','用心活着'],'活着':['活下去','过日子'],'活下去':['撑下去','活着'],'撑下去':['熬下去','坚持下去'],'坚持下去':['撑下去','走下去'],'走下去':['往前走','继续走'],'往前走':['向前走','往前赶'],'向前走':['往前走','继续向前'],'回头':['回望','转身'],'回望':['回头看','望回去'],'转身':['回头','转过身'],'停留':['停下','驻足'],'驻足':['停留','停下脚步'],'停下':['停住','驻足'],'出发':['启程','动身'],'启程':['出发','上路'],'上路':['启程','出发'],'归途':['回家的路','归程'],'归程':['归途','回程'],'旅途':['旅程','路上'],'旅程':['旅途','行程'],'路上':['途中','旅途中'],'途中':['路上','半路'],'半路':['途中','半道'],'半道':['半路','途中'],'终会':['总会','终究会'],'总会':['终会','迟早会'],'迟早':['早晚','总有一天'],'早晚':['迟早','总有一天'],'总有一天':['迟早有一天','终有一天'],'终有一天':['总有一天','迟早有一天'],'有一天':['某一天','终有一天'],'某一天':['有一天','某日'],'某日':['某一天','那一天'],'那一天':['那日','某一天'],'那日':['那一天','当日'],'当日':['那天','那日'],'那天':['那一天','当日'],'这一天':['今日','这一日'],'这一日':['这一天','今日'],'此刻':['此时','这一刻'],'此时':['此刻','这时候'],'这一刻':['此刻','这一瞬'],'一瞬间':['一刹那','转眼间'],'转眼':['转眼间','一转眼'],'转眼间':['一转眼','眨眼间'],'眨眼间':['转眼间','一眨眼'],'一眨眼':['眨眼间','转眼间'],'瞬间':['刹那','一瞬'],'刹那':['瞬间','一刹那'],'长久':['长长久久','久久'],'久久':['长久','很久很久'],'很久':['好久','许久'],'许久':['很久','好久'],'好久':['许久','很久'],'短暂':['短短','转瞬即逝'],'漫长':['长长','漫漫'],'漫漫':['漫长','长长'],'长长':['漫长','长长的'],'短短':['短暂','短短的']});
-var qOfflineStyle='syn';
-try{qOfflineStyle=['syn','struct','literary'].indexOf(localStorage.getItem('qOfflineStyle'))>=0?localStorage.getItem('qOfflineStyle'):'syn'}catch(e){}
+var qOfflineStyle='struct';
+try{qOfflineStyle=['struct','literary'].indexOf(localStorage.getItem('qOfflineStyle'))>=0?localStorage.getItem('qOfflineStyle'):'struct'}catch(e){}
 function setQuoteOfflineStyle(st){qOfflineStyle=['syn','struct','literary'].indexOf(st)>=0?st:'syn';
  try{localStorage.setItem('qOfflineStyle',qOfflineStyle)}catch(e){}
  document.querySelectorAll('#qOfflineStyles .qadd-sub').forEach(function(b){b.classList.toggle('on',b.dataset.qstyle===qOfflineStyle)});
@@ -1845,14 +1845,12 @@ function qLiteraryRewrite(v,round){
  return{out:out,changed:r.changed+(out!==r.out?1:0)}}
 /* 改写在线/离线可选(2027-01-01用户追加):在线走既有免费接口轮换,失败只报错不自动转离线;离线本地同义词换说法 */
 var qRewriteMode='online';
-try{qRewriteMode=localStorage.getItem('qRewriteMode')==='offline'?'offline':'online'}catch(e){}
-function setQuoteRewriteMode(m){qRewriteMode=m==='offline'?'offline':'online';try{localStorage.setItem('qRewriteMode',qRewriteMode)}catch(e){}
- var on=$('qRewriteOnline'),off=$('qRewriteOffline');
- if(on)on.classList.toggle('on',qRewriteMode==='online');
- if(off)off.classList.toggle('on',qRewriteMode==='offline');
- if(typeof qOfflineApplyStyle==='function')qOfflineApplyStyle();
- toast(qRewriteMode==='online'?'已选在线改写，点改写联网换说法':'已选离线改写，点改写本地换说法不联网')}
-function qRewriteApplyMode(){var on=$('qRewriteOnline'),off=$('qRewriteOffline');
+try{var _qm=localStorage.getItem('qRewriteMode');qRewriteMode=(_qm==='offline'||_qm==='local')?_qm:'online'}catch(e){}
+function setQuoteRewriteMode(m){qRewriteMode=(m==='offline'||m==='local')?m:'online';try{localStorage.setItem('qRewriteMode',qRewriteMode)}catch(e){}
+ qRewriteApplyMode();
+ toast(qRewriteMode==='online'?'已选在线改写，点改写联网换说法':qRewriteMode==='local'?'已选本地改写，点改写本地换说法不联网':'已选离线改写，选换句式或文艺版再点改写')}
+function qRewriteApplyMode(){var loc=$('qRewriteLocal'),on=$('qRewriteOnline'),off=$('qRewriteOffline');
+ if(loc)loc.classList.toggle('on',qRewriteMode==='local');
  if(on)on.classList.toggle('on',qRewriteMode==='online');
  if(off)off.classList.toggle('on',qRewriteMode==='offline');
  if(typeof qOfflineApplyStyle==='function')qOfflineApplyStyle()}
@@ -1892,7 +1890,10 @@ async function rewriteQuoteOnline(){
   toast('在线改写没成功（'+lastErr+'），等一会儿再点，或切离线改写');
  }finally{if(btn){btn.disabled=false;btn.textContent='改写'}}
 }
-function rewriteQuote(){if(qRewriteMode==='offline')return rewriteQuoteOffline();return rewriteQuoteOnline()}
+function rewriteQuote(){
+ if(qRewriteMode==='local'){var _keep=qOfflineStyle;qOfflineStyle='syn';var r=rewriteQuoteOffline();qOfflineStyle=_keep;return r}
+ if(qRewriteMode==='offline'){if(qOfflineStyle==='syn')qOfflineStyle='struct';return rewriteQuoteOffline()}
+ return rewriteQuoteOnline()}
 function addQuote(){var v=$('qNew').value.trim();if(!v)return;if(quotes.indexOf(v)<0)quotes.unshift(v);try{var _po=quotePendingOwn();if(_po.indexOf(v)<0){_po.unshift(v);localStorage.setItem('quotePendingOwn',JSON.stringify(_po))}}catch(e){}pushQuoteCloud(v);var added=qStore('quoteAddedDates',{});added[v]=qTodayStr();try{localStorage.setItem('quotes',JSON.stringify(quotes));localStorage.setItem('quoteAddedDates',JSON.stringify(added))}catch(e){}$('qNew').value='';if(typeof qUpdateNewCount==='function')qUpdateNewCount();var _qb=$('qAddBox');if(_qb)_qb.classList.add('hide');$('qText').textContent=v;qPaintToday();setQuoteView('today');if(typeof curTab!=='undefined'&&curTab==='quote')updateTitle();toast('已添加')}
 function saveQuoteImage(){var text=$('qText').textContent.trim();if(!text){toast('先随机一条语录再保存图片');return}/* 语录字数不限:保存图片按全文自动加高画布完整显示不截断;底图与空间版卡片同款深色星空睡猫 */
 var meas=document.createElement('canvas').getContext('2d');
@@ -6095,7 +6096,7 @@ window.__zmZeroOnline={editCount:EDIT.length,expandCount:10};
    页面每60秒+回到前台+联网恢复查version.json(相对+公版绝对地址,cache no-store),发现新构建先保存当前状态再自动刷新到最新版,不用手动点同步更新;
    同一build只刷一次(sessionStorage记已尝试,防刷新循环),查不到不刷。软件WebView(loadDataWithBaseURL)里走AndroidBridge.syncUpdate原生拉远程最新页并更新缓存,
    不靠location.reload;公版浏览器同源刷新保本机数据,file://才跳公版绝对地址。 */
-window.__PAGE_BUILD='166a44666528fb90';
+window.__PAGE_BUILD='3639acc6492abb18';
 (function(){
  var checking=false;
  function saveState(){
