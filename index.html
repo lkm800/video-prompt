@@ -512,8 +512,10 @@ window.zmApiToggle=function(k,el){var d=document.getElementById('zmApiDetail');v
 <style>.upd-day{border:1px solid #c4b5fd;border-radius:12px;background:#12165c;margin:8px 0;overflow:hidden}.upd-head{width:100%;display:flex;align-items:center;gap:8px;padding:11px 12px;font-size:15px;font-weight:700;color:#c4b5fd;background:#171c52;border:none;border-radius:0;text-align:left;min-height:44px}.upd-head .upd-cnt{font-size:12px;font-weight:400;color:#c4b5fd;background:#171c52;border:1px solid #c4b5fd;border-radius:99px;padding:2px 9px}.upd-head .upd-arrow{margin-left:auto;color:#8b5cf6;font-size:15px}.upd-day ul{margin:0;padding:8px 14px 10px 30px}.upd-day li{font-size:14px;line-height:1.65;color:#c4b5fd;margin:6px 0}</style>
 <div class="card" id="updHistory"><div class="secttl">最近更新</div>
 <p class="muted" style="margin:4px 2px 6px">按日期分组，最新在前；点日期可折叠/展开，默认只展开最新一天。</p>
-<div class="upd-day"><button type="button" class="upd-head" aria-expanded="true" onclick="updToggle(this)">2027-01-02<span class="upd-cnt">共 10 条</span></button><ul>
-<li>语录字数日期改到每张文案卡片左上角：随机文案和文案库每条都一样，完整显示在左边，不再压猫咪底图；空间版、公版、软件版三版一样。</li><li>锁不闪修复：首页和关于在线、离线、同步三个框与关于五个小框右上角的锁改成完全静态，不闪、不呼吸、不发光；框内文字渐变动态保留。公版、软件版一样。</li><li>语录字数日期移到每张文案卡片右上角：随机文案和文案库每条都一样，不再压在右下角猫咪底图上；空间版、公版、软件版三版一样。</li><li>语录文案底图恢复空间版同款深蓝紫星空猫咪卡：从1000张里随机抽100张不重复的保存到仓库，同一份打包进软件；公版显示用仓库的图，软件版用打包进去的图，同一条文案在公版和软件版显示同一张底图，保存图片也用同一张。</li><li>退出管理移到管理中心右上角小按钮，下面大红条删掉；语录每条重复的字数、日期和复制次数删掉只保留一个，字数日期放到下载图片/保存图片上面右边显示，不再乱七八糟重叠；空间版、公版、软件版三版一样。</li>
+<div class="upd-day"><button type="button" class="upd-head" aria-expanded="true" onclick="updToggle(this)">2027-01-02<span class="upd-cnt">共 13 条</span></button><ul>
+<li>登录注册不用手机号：登录界面只显示账号/邮箱，注册只填账号和邮箱，不显示手机、不做手机注册；公版、软件版一样。</li>
+<li>登录注册记录卡片：数据管理里面单独加一张「登录注册记录」卡，普通登录、注册和管理员登录的记录都在里面看，可按全部/登录/注册/管理员分类和搜索账号；注册和登录都记账号、IP、日期和设备，账号打码显示；密码只在本机存不可逆哈希，绝不记录或显示明文；空间版、公版、软件版同一份记录。</li>
+<li>登录注册界面（第二张效果图）：公版和软件版打开先登录，粉紫青星空、奶盖杯图标、玻璃卡片，登录/注册两个页签，登录框只显示账号/邮箱、两种都能登录，注册只填账号和邮箱、不用手机号，记住登录、显示密码都有，注册和忘记密码都在登录页面内操作不跳转：注册后显示一次找回码，忘记密码填找回码和新密码就在本页重置；下面金色描边管理员登录按钮，右边没有箭头，点它输管理员密码直接进入，没有游客进入。宇宙环和三颗小球都有动态效果，小球跟着各自环线转圈，到背面钻到图标后面、到正面从图标前面过。普通账号保存在本机，关于页能退出登录。</li><li>语录字数日期改到每张文案卡片左上角：随机文案和文案库每条都一样，完整显示在左边，不再压猫咪底图；空间版、公版、软件版三版一样。</li><li>锁不闪修复：首页和关于在线、离线、同步三个框与关于五个小框右上角的锁改成完全静态，不闪、不呼吸、不发光；框内文字渐变动态保留。公版、软件版一样。</li><li>语录字数日期移到每张文案卡片右上角：随机文案和文案库每条都一样，不再压在右下角猫咪底图上；空间版、公版、软件版三版一样。</li><li>语录文案底图恢复空间版同款深蓝紫星空猫咪卡：从1000张里随机抽100张不重复的保存到仓库，同一份打包进软件；公版显示用仓库的图，软件版用打包进去的图，同一条文案在公版和软件版显示同一张底图，保存图片也用同一张。</li><li>退出管理移到管理中心右上角小按钮，下面大红条删掉；语录每条重复的字数、日期和复制次数删掉只保留一个，字数日期放到下载图片/保存图片上面右边显示，不再乱七八糟重叠；空间版、公版、软件版三版一样。</li>
 <li>语录日期字数移到复制那一排：随机文案和每条文案的日期、字数都和复制次数、复制/保存图片按钮同一排显示，字号自适应完整显示不溢出框外；空间版、公版、软件版三版一样。</li><li>今日一句标签修复单层底色亮字看得清；首页与管理中心卡片光影换成视频同款斜向柔光从左扫到右，只动光影、顺滑不卡；空间版、公版、软件版三版一样。</li>
 <li>检测页彻底修复：删除旧在线/离线合一弹窗和旧同步线路弹窗的点击拦截，首页、关于在线/离线/同步三框登录管理员后分别进各自检测页，正常/失效/失效超过30天/未检测分类显示，失效标天数可删掉，自己增加的线路和数据同步分类都能点开，检测页上下都有返回上一页、返回首页和更新数据线路。</li><li>保留动态解决卡顿：首页和各板块文字、框框动态全部保留；只给屏幕上看得见的文字和框框跑动画，隐藏板块打开时再处理，滚动更顺；空间版、公版、软件版三版一样。</li><li>语录日期字数与同步线路：语录每条的日期和字数移到文案右下方（按钮上面），每条都显示添加日期（同步时自动补齐），复制次数空间版、公版、软件版三版互通，复制次数颜色换成跟深蓝紫协调的蓝紫渐变，不再用黄色；首页删掉「灵感 · 创作 · 一触即达」，软件名换回之前的专属动态（奶盖/工坊白到淡紫、AI青蓝流动、名下细线），不跟其他文字一样；首页和关于页在线接口、离线模型、自动同步线路三排对齐显示，同步线路输入管理员密码才能点进去看；管理中心数据管理→数据同步里自动同步线路和每个分类都能点进去看具体线路并逐条检测，正常/失效整齐分类显示，失效记录失效天数并有删掉按钮；空间版、公版、软件版三版一样。</li><li>在线、离线、自动同步线路分开点开检测：正常、失效、失效超过30天、未检测分类整齐显示，失效标天数可删掉；检测页顶部有返回上一页、返回首页和更新数据线路按钮，关于三框与首页同名同字号对齐，自己增加的线路也能点开查看检测。</li>
 </ul></div>
@@ -6286,7 +6288,7 @@ window.__zmZeroOnline={editCount:EDIT.length,expandCount:10};
    页面每60秒+回到前台+联网恢复查version.json(相对+公版绝对地址,cache no-store),发现新构建先保存当前状态再自动刷新到最新版,不用手动点同步更新;
    同一build只刷一次(sessionStorage记已尝试,防刷新循环),查不到不刷。软件WebView(loadDataWithBaseURL)里走AndroidBridge.syncUpdate原生拉远程最新页并更新缓存,
    不靠location.reload;公版浏览器同源刷新保本机数据,file://才跳公版绝对地址。 */
-window.__PAGE_BUILD='__PAGE_BUILD__';
+window.__PAGE_BUILD='9c462fa97c102e84';
 (function(){
  var checking=false;
  function saveState(){
@@ -7241,7 +7243,7 @@ function renderBackup(){
                getJson(BASE+'feature-requests').catch(function(){return null}),
                getJson(BASE+'log').catch(function(){return null}),
                getJson(BASE+'sync-deleted').catch(function(){return null})]).then(function(rs){
-   var ls={};try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k!==ADM_LOGIN_KEY)ls[k]=localStorage.getItem(k)}}catch(e){}
+   var ls={};try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k!==ADM_LOGIN_KEY&&k!=='zmLoginSessionV1')ls[k]=localStorage.getItem(k)}}catch(e){}
    var aboutText='';try{var ab=$('about');if(ab)aboutText=ab.textContent.replace(/\s+/g,' ').trim()}catch(e){}
    var data={app:'奶盖AI工坊',backupVersion:2,exportedAt:new Date().toISOString(),
     publicPrompts:publicPrompts(),
@@ -12332,4 +12334,598 @@ body.zm-scrolling *:not(.zm-orbit):not(.zm-orbit *),body.zm-scrolling *::before,
 @media(max-width:420px){#quote .qmeta-bl{top:9px!important;left:12px!important;font-size:11.5px!important}}
 @media(max-width:360px){#quote .qmeta-bl{font-size:11px!important}}
 </style>
+<style id="zm-login-gate-style">
+/* 2027-01-02用户选第二张效果图:公版/软件登录注册界面,粉紫青星空+奶盖杯图标+玻璃卡片,
+   管理员登录金色描边按钮且右边不要箭头,不要游客进入;宇宙环和球都要动态,球跟着环线转圈 */
+#zmLoginGate{position:fixed!important;inset:0!important;z-index:9500!important;overflow-y:auto!important;overflow-x:hidden!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:radial-gradient(120% 70% at 85% -10%,rgba(124,58,237,.55),transparent 55%),radial-gradient(90% 60% at -10% 38%,rgba(219,39,119,.34),transparent 55%),radial-gradient(100% 65% at 110% 78%,rgba(14,165,233,.36),transparent 55%),linear-gradient(180deg,#03041c 0%,#070a2e 42%,#0a0d38 72%,#050824 100%)!important;color:#eef2ff!important;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif!important;opacity:1;transition:opacity .35s ease}
+#zmLoginGate.zlg-hide{opacity:0;pointer-events:none}
+#zmLoginGate.zlg-gone{display:none!important}
+#zmLoginGate{scrollbar-width:none}/*zlg-no-scrollbar*/#zmLoginGate::-webkit-scrollbar{display:none}
+#zmLoginGate *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+.zlg-nebula{position:absolute;border-radius:50%;filter:blur(38px);pointer-events:none;opacity:.75}
+.zlg-nebula.n1{width:280px;height:190px;left:-110px;top:24%;background:radial-gradient(circle,rgba(236,72,153,.55),transparent 68%);animation:zlgDrift 11s ease-in-out infinite alternate}
+.zlg-nebula.n2{width:320px;height:210px;right:-130px;top:56%;background:radial-gradient(circle,rgba(34,211,238,.48),transparent 68%);animation:zlgDrift 13s ease-in-out infinite alternate-reverse}
+.zlg-nebula.n3{width:260px;height:170px;right:-70px;top:-60px;background:radial-gradient(circle,rgba(167,139,250,.55),transparent 68%);animation:zlgDrift 12s ease-in-out infinite alternate}
+@keyframes zlgDrift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(26px,-18px,0) scale(1.12)}}
+.zlg-star{position:absolute;border-radius:50%;background:#fff;pointer-events:none;box-shadow:0 0 7px rgba(191,219,254,.95);animation:zlgTwinkle 2.8s ease-in-out infinite alternate}
+@keyframes zlgTwinkle{from{opacity:.18;transform:scale(.7)}to{opacity:1;transform:scale(1.35)}}
+.zlg-wave{position:absolute;left:-12%;right:-12%;bottom:-26px;height:118px;pointer-events:none;opacity:.85;animation:zlgWave 9s ease-in-out infinite alternate}
+@keyframes zlgWave{from{transform:translateX(-14px)}to{transform:translateX(14px)}}
+.zlg-scroll{position:relative;z-index:2;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px 18px 26px;max-width:480px;margin:0 auto;width:100%}
+.zlg-orbit{position:relative;width:min(352px,90vw);height:178px;flex:0 0 auto;margin-top:2px}
+.zlg-ring{position:absolute;left:50%;top:50%;border-radius:50%;transform:translate(-50%,-50%) rotate(-16deg);pointer-events:none}
+.zlg-ring.r1{width:100%;height:118px;border:1.6px solid rgba(232,121,249,.82);box-shadow:0 0 16px rgba(217,70,239,.55),inset 0 0 16px rgba(99,102,241,.30);animation:zlgRingGlow 5.5s ease-in-out infinite alternate}
+.zlg-ring.r2{width:85%;height:99px;border:1.5px solid rgba(129,140,248,.85);box-shadow:0 0 15px rgba(99,102,241,.60),inset 0 0 14px rgba(56,189,248,.28);animation:zlgRingGlow 6.5s ease-in-out infinite alternate-reverse}
+.zlg-ring.r3{width:69%;height:80px;border:1.5px solid rgba(56,189,248,.88);box-shadow:0 0 14px rgba(34,211,238,.58),inset 0 0 12px rgba(232,121,249,.25);animation:zlgRingGlow 7.5s ease-in-out infinite alternate}
+@keyframes zlgRingGlow{from{filter:brightness(.86)}to{filter:brightness(1.28)}}
+.zlg-icon{position:absolute;left:50%;top:50%;width:108px;height:108px;transform:translate(-50%,-50%);border-radius:27px;z-index:3;overflow:hidden;background:linear-gradient(145deg,#312e81,#171c52);border:1.5px solid rgba(196,181,253,.85);box-shadow:0 0 0 4px rgba(99,102,241,.16),0 0 34px rgba(139,92,246,.78),0 14px 34px rgba(2,6,32,.62)}
+.zlg-icon img{width:100%!important;height:100%!important;object-fit:cover;display:block}
+.zlg-icon-fallback{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:900;color:#fff;background:radial-gradient(circle at 50% 28%,#f5d0fe,#8b5cf6 52%,#1e1b4b)}
+.zlg-ball{position:absolute;left:0;top:0;border-radius:50%;pointer-events:none;will-change:transform}
+.zlg-ball.b1{width:17px;height:17px;background:radial-gradient(circle at 32% 28%,#fff,#f0abfc 34%,#22d3ee 82%);box-shadow:0 0 14px rgba(232,121,249,.95),0 0 26px rgba(34,211,238,.65)}
+.zlg-ball.b2{width:13px;height:13px;background:radial-gradient(circle at 32% 28%,#fff,#c4b5fd 38%,#6366f1 85%);box-shadow:0 0 12px rgba(167,139,250,.95),0 0 22px rgba(99,102,241,.62)}
+.zlg-ball.b3{width:11px;height:11px;background:radial-gradient(circle at 32% 28%,#fff,#a5f3fc 38%,#0ea5e9 85%);box-shadow:0 0 11px rgba(34,211,238,.95),0 0 20px rgba(56,189,248,.62)}
+.zlg-title{margin:2px 0 0;font-size:39px;line-height:1.18;font-weight:900;letter-spacing:2px;color:#fff!important;text-align:center;text-shadow:0 0 24px rgba(139,92,246,.85)}
+.zlg-title .zlg-ai{background:linear-gradient(90deg,#f0abfc,#a78bfa,#22d3ee,#f0abfc)!important;background-size:220% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;animation:zlgFlow 5s linear infinite}
+@keyframes zlgFlow{from{background-position:0% 50%}to{background-position:220% 50%}}
+.zlg-line{width:min(290px,72vw);height:2px;margin:9px auto 8px;border-radius:99px;background:linear-gradient(90deg,transparent,#e879f9,#818cf8,#22d3ee,transparent);box-shadow:0 0 13px rgba(167,139,250,.85);animation:zlgLinePulse 3.6s ease-in-out infinite alternate}
+@keyframes zlgLinePulse{from{opacity:.55;transform:scaleX(.94)}to{opacity:1;transform:scaleX(1)}}
+.zlg-tag{font-size:14.5px;letter-spacing:5px;color:#c7d2fe!important;text-align:center;margin:0 0 17px;text-indent:5px}
+.zlg-card{position:relative;width:100%;max-width:408px;padding:19px 19px 17px;border-radius:26px;background:linear-gradient(165deg,rgba(49,46,129,.58),rgba(10,14,52,.72) 58%,rgba(23,27,82,.62))!important;border:1px solid rgba(167,139,250,.58)!important;box-shadow:0 22px 52px rgba(2,6,32,.58),0 0 30px rgba(99,102,241,.30),inset 0 1px 0 rgba(255,255,255,.16);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:hidden}
+.zlg-card:before{content:"";position:absolute;top:0;bottom:0;width:44%;left:-58%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.13),transparent);transform:skewX(-18deg);animation:zlgShine 6.5s ease-in-out infinite;pointer-events:none}
+@keyframes zlgShine{0%,58%{left:-58%}88%,100%{left:118%}}
+.zlg-tabs{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:99px;background:rgba(5,8,36,.62)!important;border:1px solid rgba(129,140,248,.42)!important;margin-bottom:17px}
+.zlg-tab-ind{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:99px;background:linear-gradient(90deg,#d946ef,#8b5cf6 52%,#22d3ee)!important;background-size:180% 100%!important;box-shadow:0 7px 22px rgba(168,85,247,.55),0 0 18px rgba(34,211,238,.42);transition:transform .34s cubic-bezier(.65,0,.25,1);animation:zlgFlow 6s linear infinite}
+#zmLoginGate[data-mode="register"] .zlg-tab-ind{transform:translateX(100%)}
+.zlg-tab{position:relative;z-index:1;border:none!important;background:transparent!important;color:#aab3e8!important;font-size:17px!important;font-weight:800!important;padding:11px 0!important;border-radius:99px!important;cursor:pointer;letter-spacing:2px}
+.zlg-tab.on{color:#fff!important;text-shadow:0 1px 10px rgba(2,6,32,.55)}
+.zlg-field{position:relative;margin-bottom:13px}
+.zlg-field .zlg-ficon{position:absolute;left:15px;top:50%;width:23px;height:23px;transform:translateY(-50%);color:#22d3ee;pointer-events:none;z-index:1}
+.zlg-field.pw .zlg-ficon{color:#e879f9}
+.zlg-field.zlg-email .zlg-ficon{color:#f0abfc}
+.zlg-field input{width:100%!important;height:56px!important;margin:0!important;padding:0 48px 0 49px!important;border-radius:16px!important;border:1px solid rgba(129,140,248,.52)!important;background:rgba(5,8,36,.58)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;caret-color:#f0abfc;font-size:16.5px!important;outline:none!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.07);animation:none!important;transition:border-color .2s,box-shadow .2s}
+.zlg-field input:focus{border-color:rgba(232,121,249,.92)!important;box-shadow:0 0 0 3px rgba(168,85,247,.22),0 0 20px rgba(99,102,241,.42)!important}
+.zlg-field input::placeholder{color:#8f9ad6!important;-webkit-text-fill-color:#8f9ad6!important;opacity:1!important}
+.zlg-eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:40px;height:40px;padding:7px!important;border:none!important;background:transparent!important;color:#aab3e8!important;cursor:pointer;z-index:1}
+.zlg-eye svg{width:100%;height:100%;display:block}
+.zlg-confirm,.zlg-recovery,.zlg-email{display:none}
+#zmLoginGate[data-mode="register"] .zlg-email{display:block}
+#zmLoginGate[data-mode="register"] .zlg-confirm,#zmLoginGate[data-mode="forgot"] .zlg-confirm,#zmLoginGate[data-mode="forgot"] .zlg-recovery{display:block}
+.zlg-recovery-box{display:none;text-align:center;padding:6px 2px 2px}
+#zmLoginGate[data-mode="recovery"] .zlg-recovery-box{display:block}
+#zmLoginGate[data-mode="recovery"] .zlg-tabs,#zmLoginGate[data-mode="recovery"] .zlg-field,#zmLoginGate[data-mode="recovery"] .zlg-row,#zmLoginGate[data-mode="recovery"] .zlg-switch{display:none!important}
+.zlg-recovery-title{font-size:19px;font-weight:900;color:#fff;margin:4px 0 8px}
+.zlg-recovery-tip{font-size:14px;line-height:1.65;color:#c7d2fe;margin:0 0 14px}
+.zlg-recovery-code{font-size:25px;font-weight:900;letter-spacing:2px;color:#fde68a;background:rgba(5,8,36,.68);border:1.5px dashed rgba(251,191,36,.85);border-radius:16px;padding:16px 8px;margin-bottom:13px;word-break:break-all;user-select:all}
+.zlg-copy-code{border:1px solid rgba(103,232,249,.75)!important;background:rgba(8,47,73,.55)!important;color:#a5f3fc!important;border-radius:99px!important;padding:9px 20px!important;font-size:14.5px!important;font-weight:800!important;cursor:pointer;margin-bottom:15px}
+.zlg-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:2px 2px 15px;font-size:14.5px}
+.zlg-remember{display:flex;align-items:center;gap:8px;color:#dbeafe!important;cursor:pointer;user-select:none}
+.zlg-remember input{appearance:none;-webkit-appearance:none;width:21px!important;height:21px!important;margin:0!important;padding:0!important;border-radius:6px!important;border:1.5px solid rgba(167,139,250,.9)!important;background:rgba(5,8,36,.65)!important;cursor:pointer;position:relative;flex:0 0 auto;animation:none!important}
+.zlg-remember input:checked{background:linear-gradient(135deg,#a855f7,#2563eb)!important;box-shadow:0 0 13px rgba(139,92,246,.72)}
+.zlg-remember input:checked:after{content:"";position:absolute;left:6px;top:2.5px;width:5px;height:10px;border:solid #fff;border-width:0 2.4px 2.4px 0;transform:rotate(43deg)}
+.zlg-forgot{border:none!important;background:transparent!important;color:#67e8f9!important;font-size:14.5px!important;padding:4px 0!important;cursor:pointer}
+#zmLoginGate[data-mode="register"] .zlg-forgot,#zmLoginGate[data-mode="forgot"] .zlg-forgot{visibility:hidden}
+.zlg-msg{display:none;margin:-4px 2px 13px;padding:10px 12px;border-radius:13px;font-size:14px;line-height:1.55;background:rgba(69,10,10,.52)!important;border:1px solid rgba(248,113,113,.62)!important;color:#fecdd3!important}
+.zlg-msg.ok{background:rgba(6,60,44,.52)!important;border-color:rgba(52,211,153,.62)!important;color:#a7f3d0!important}
+.zlg-msg.show{display:block}
+.zlg-main{width:100%!important;height:58px!important;border:none!important;border-radius:17px!important;background:linear-gradient(90deg,#ec4899,#a855f7 48%,#06b6d4,#ec4899)!important;background-size:220% 100%!important;color:#fff!important;font-size:19px!important;font-weight:900!important;letter-spacing:5px;text-indent:5px;cursor:pointer;box-shadow:0 13px 32px rgba(168,85,247,.50),0 0 24px rgba(34,211,238,.36);animation:zlgFlow 6s linear infinite;transition:transform .15s,filter .15s}
+.zlg-main:active{transform:scale(.985);filter:brightness(1.12)}
+.zlg-main:disabled{opacity:.68;cursor:wait}
+.zlg-switch{text-align:center;margin:15px 0 2px;font-size:15px;color:#c7d2fe!important}
+.zlg-switch button{border:none!important;background:transparent!important;padding:2px!important;font-size:15px!important;font-weight:900!important;cursor:pointer;background-image:linear-gradient(90deg,#f0abfc,#67e8f9)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important}
+.zlg-admin{width:min(352px,88vw)!important;height:56px!important;margin-top:19px!important;border-radius:99px!important;border:1.6px solid rgba(251,191,36,.92)!important;background:linear-gradient(180deg,rgba(69,44,4,.46),rgba(20,14,4,.62))!important;color:#fde68a!important;font-size:18px!important;font-weight:900!important;letter-spacing:3px;text-indent:3px;cursor:pointer;display:flex!important;align-items:center;justify-content:center;gap:10px;box-shadow:0 0 22px rgba(245,158,11,.34),inset 0 0 18px rgba(245,158,11,.12);animation:zlgAdminGlow 4.2s ease-in-out infinite alternate;transition:transform .15s,filter .15s}
+.zlg-admin:active{transform:scale(.985);filter:brightness(1.16)}
+.zlg-admin svg{width:25px;height:25px;flex:0 0 auto;color:#fbbf24}
+@keyframes zlgAdminGlow{from{box-shadow:0 0 13px rgba(245,158,11,.24),inset 0 0 12px rgba(245,158,11,.08)}to{box-shadow:0 0 29px rgba(245,158,11,.52),inset 0 0 21px rgba(245,158,11,.18)}}
+.zlg-foot{margin-top:19px;text-align:center;font-size:12.5px;line-height:1.6;color:rgba(199,210,254,.78)!important}
+@media(max-height:760px){.zlg-orbit{height:148px}.zlg-icon{width:92px;height:92px;border-radius:24px}.zlg-title{font-size:34px}.zlg-tag{margin-bottom:13px}.zlg-card{padding:16px}.zlg-field input{height:52px!important}.zlg-main{height:54px!important}.zlg-admin{height:52px!important;margin-top:15px!important}.zlg-foot{margin-top:14px}}
+@media(max-width:360px){.zlg-title{font-size:34px}.zlg-tag{font-size:13px;letter-spacing:3.5px}.zlg-card{padding:16px 14px 14px}.zlg-field input{font-size:15.5px!important;padding-left:45px!important}}
+@media(prefers-reduced-motion:reduce){#zmLoginGate .zlg-nebula,#zmLoginGate .zlg-star,#zmLoginGate .zlg-wave,#zmLoginGate .zlg-ring,#zmLoginGate .zlg-card:before{animation:none!important}}
+/* 照第二张定色:标题奶盖工坊白字AI渐变,主按钮白字,管理员金字,眼睛/忘记/立即注册不要深色小框 */
+#zmLoginGate .zlg-title .zm-gt{background:none!important;color:#fff!important;-webkit-text-fill-color:#fff!important;animation:none!important}
+#zmLoginGate .zlg-title .zlg-ai .zm-gt{background:linear-gradient(90deg,#f0abfc,#a78bfa,#22d3ee,#f0abfc)!important;background-size:220% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;animation:zlgFlow 5s linear infinite!important}
+#zmLoginGate .zlg-main .zm-gt,#zmLoginGate .zlg-tab.on .zm-gt{background:none!important;color:#fff!important;-webkit-text-fill-color:#fff!important;animation:none!important}
+#zmLoginGate .zlg-admin .zm-gt{background:none!important;color:#fde68a!important;-webkit-text-fill-color:#fde68a!important;animation:none!important}
+#zmLoginGate .zlg-admin svg{color:#fbbf24!important}
+#zmLoginGate .zlg-eye,#zmLoginGate .zlg-forgot,#zmLoginGate .zlg-switch button{border:none!important;box-shadow:none!important;animation:none!important}
+#zmLoginGate .zlg-eye{background:transparent!important}
+#zmLoginGate .zlg-forgot{background:transparent!important}
+/* 关于页账号栏:退出登录/切换账号 */
+#zmAccountBar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0;padding:12px 14px;border-radius:16px;background:linear-gradient(145deg,rgba(23,27,82,.92),rgba(7,10,42,.94));border:1px solid rgba(167,139,250,.62);box-shadow:0 0 18px rgba(99,102,241,.30);color:#e0e7ff;font-size:14.5px}
+#zmAccountBar b{color:#fff}
+#zmAccountBar .zab-role{padding:2px 9px;border-radius:99px;background:rgba(99,102,241,.32);border:1px solid rgba(167,139,250,.72);color:#ddd6fe;font-size:12px;font-weight:800}
+#zmAccountBar button{margin-left:auto;border-radius:99px!important;padding:8px 16px!important;border:1px solid rgba(248,113,113,.82)!important;background:rgba(69,10,10,.72)!important;color:#fecdd3!important;font-size:14px!important;font-weight:800!important;cursor:pointer}
+</style>
+<script id="zm-login-gate-js">
+/* 2027-01-02用户选第二张:公版/软件登录注册+管理员登录,不要游客,管理员按钮无箭头,
+   宇宙环小球沿环线转圈。普通账号只保存在本机(密码存摘要),不上传公开云端;
+   管理员登录走原管理员密码校验(checkPin),通过后直接进入并带管理员状态。 */
+(function(){
+ if(window.__zmLoginGate)return;window.__zmLoginGate=true;
+ var ACCT_KEY='zmAccountsV1',SESS_KEY='zmLoginSessionV1';
+ function $(id){return document.getElementById(id)}
+ function lsGet(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
+ function ssGet(k){try{return JSON.parse(sessionStorage.getItem(k)||'null')}catch(e){return null}}
+ function accounts(){var a=lsGet(ACCT_KEY);return a&&typeof a==='object'?a:{}}
+ function saveAccounts(a){try{localStorage.setItem(ACCT_KEY,JSON.stringify(a))}catch(e){}}
+ function session(){
+  var s=lsGet(SESS_KEY)||ssGet(SESS_KEY);
+  if(!s||!s.account||!s.exp||Date.now()>s.exp)return null;
+  return s;
+ }
+ function adminValid(){try{return !!(window.__naigaiAdminAuth&&window.__naigaiAdminAuth.valid&&window.__naigaiAdminAuth.valid())}catch(e){return false}}
+ function setSession(account,name,role,remember){
+  var s={account:account,name:name||account,role:role||'user',exp:Date.now()+(role==='admin'?7:30)*24*3600*1000};
+  try{localStorage.removeItem(SESS_KEY)}catch(e){}
+  try{sessionStorage.removeItem(SESS_KEY)}catch(e){}
+  try{(remember?localStorage:sessionStorage).setItem(SESS_KEY,JSON.stringify(s))}catch(e){}
+  return s;
+ }
+ function clearSession(){
+  try{localStorage.removeItem(SESS_KEY)}catch(e){}
+  try{sessionStorage.removeItem(SESS_KEY)}catch(e){}
+ }
+ function salt(){
+  try{var a=new Uint8Array(12);crypto.getRandomValues(a);return Array.prototype.map.call(a,function(x){return ('0'+x.toString(16)).slice(-2)}).join('')}catch(e){return String(Date.now())+Math.random().toString(16).slice(2)}
+ }
+ function fallbackHash(text){
+  var h1=0xdeadbeef,h2=0x41c6ce57;
+  for(var r=0;r<600;r++){
+   for(var i=0;i<text.length;i++){var ch=text.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}
+   h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);
+   h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);
+  }
+  return 'f'+(h2>>>0).toString(16)+(h1>>>0).toString(16);
+ }
+ function hashPw(s,acct,pw,algo){
+  /* 密码只存不可逆哈希:PBKDF2-SHA256 12万轮+随机盐,只存本机,绝不记录/显示/上传明文或哈希到云端 */
+  var text=s+'|'+acct+'|'+pw;
+  function hex(buf){return Array.prototype.map.call(new Uint8Array(buf),function(x){return ('0'+x.toString(16)).slice(-2)}).join('')}
+  if(window.crypto&&crypto.subtle&&window.TextEncoder){
+   var enc=new TextEncoder();
+   if(algo!=='sha256'&&crypto.subtle.importKey&&crypto.subtle.deriveBits){
+    return crypto.subtle.importKey('raw',enc.encode(text),'PBKDF2',false,['deriveBits']).then(function(key){
+     return crypto.subtle.deriveBits({name:'PBKDF2',salt:enc.encode(s),iterations:120000,hash:'SHA-256'},key,256);
+    }).then(function(buf){return 'p'+hex(buf)}).catch(function(){return fallbackHash(text)});
+   }
+   if(crypto.subtle.digest){
+    return crypto.subtle.digest('SHA-256',enc.encode(text)).then(function(buf){return 's'+hex(buf)}).catch(function(){return fallbackHash(text)});
+   }
+  }
+  return Promise.resolve(fallbackHash(text));
+ }
+ var gate=document.createElement('div');
+ gate.id='zmLoginGate';gate.setAttribute('role','dialog');gate.setAttribute('aria-modal','true');gate.setAttribute('aria-label','奶盖AI工坊登录');gate.dataset.mode='login';
+ gate.innerHTML=
+  '<div class="zlg-nebula n1"></div><div class="zlg-nebula n2"></div><div class="zlg-nebula n3"></div><div id="zlgStars"></div>'+
+  '<svg class="zlg-wave" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="zlgWaveG" x1="0" x2="1"><stop offset="0" stop-color="#7c3aed" stop-opacity=".12"/><stop offset=".45" stop-color="#d946ef" stop-opacity=".42"/><stop offset=".75" stop-color="#2563eb" stop-opacity=".48"/><stop offset="1" stop-color="#22d3ee" stop-opacity=".18"/></linearGradient></defs><path d="M0,78 C110,34 190,104 300,72 C410,40 490,96 600,58 L600,120 L0,120 Z" fill="url(#zlgWaveG)"/><path d="M0,92 C130,58 230,112 340,84 C450,56 520,100 600,78" fill="none" stroke="rgba(165,243,252,.55)" stroke-width="1.6"/></svg>'+
+  '<div class="zlg-scroll">'+
+   '<div class="zlg-orbit" id="zlgOrbit" aria-hidden="true"><div class="zlg-ring r1"></div><div class="zlg-ring r2"></div><div class="zlg-ring r3"></div>'+
+    '<div class="zlg-icon"><img id="zlgIcon" alt="奶盖AI工坊图标"><div class="zlg-icon-fallback" id="zlgIconFallback" style="display:none">AI</div></div>'+
+    '<div class="zlg-ball b1"></div><div class="zlg-ball b2"></div><div class="zlg-ball b3"></div></div>'+
+   '<div class="zlg-title">奶盖<span class="zlg-ai">AI</span>工坊</div><div class="zlg-line"></div>'+
+   '<div class="zlg-tag">灵感 · 创作 · 无限可能</div>'+
+   '<div class="zlg-card">'+
+    '<div class="zlg-tabs"><div class="zlg-tab-ind"></div><button type="button" class="zlg-tab on" id="zlgTabLogin">登录</button><button type="button" class="zlg-tab" id="zlgTabRegister">注册</button></div>'+
+    '<div class="zlg-field"><svg class="zlg-ficon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.4 3.8-5 7-5s5.8 1.6 7 5"/></svg><input id="zlgAccount" type="text" placeholder="账号/邮箱" autocomplete="username" autocapitalize="none" spellcheck="false"></div>'+
+    '<div class="zlg-field zlg-email"><svg class="zlg-ficon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.4"/><path d="m4.5 7 7.5 6 7.5-6"/></svg><input id="zlgEmail" type="email" placeholder="邮箱（找回密码和登录可用）" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false"></div>'+
+     '<div class="zlg-field zlg-recovery"><svg class="zlg-ficon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="15" r="4.5"/><path d="m11.2 11.8 8.3-8.3M16 7l3 3M13.5 9.5l2.5 2.5"/></svg><input id="zlgRecovery" type="text" placeholder="找回码（注册时保存的）" autocomplete="off" autocapitalize="characters" spellcheck="false"></div>'+
+    '<div class="zlg-field pw"><svg class="zlg-ficon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.4"/><path d="M8.2 10.5V8a3.8 3.8 0 0 1 7.6 0v2.5"/><circle cx="12" cy="15.2" r="1.35" fill="currentColor" stroke="none"/></svg><input id="zlgPassword" type="password" placeholder="密码" autocomplete="current-password"><button type="button" class="zlg-eye" id="zlgEye" aria-label="显示或隐藏密码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2.8 12S6 5.4 12 5.4 21.2 12 21.2 12 18 18.6 12 18.6 2.8 12 2.8 12Z"/><circle cx="12" cy="12" r="3.1"/></svg></button></div>'+
+    '<div class="zlg-field pw zlg-confirm"><svg class="zlg-ficon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.4"/><path d="M8.2 10.5V8a3.8 3.8 0 0 1 7.6 0v2.5"/><circle cx="12" cy="15.2" r="1.35" fill="currentColor" stroke="none"/></svg><input id="zlgConfirm" type="password" placeholder="再次输入密码" autocomplete="new-password"></div>'+
+    '<div class="zlg-row"><label class="zlg-remember"><input type="checkbox" id="zlgRemember" checked>记住登录</label><button type="button" class="zlg-forgot" id="zlgForgot">忘记密码</button></div>'+
+     '<div class="zlg-recovery-box"><div class="zlg-recovery-title">保存好你的找回码</div><p class="zlg-recovery-tip">忘记密码时，在这个登录页面输入找回码就能重置。找回码只显示这一次，请截图或复制保存，不要发给别人。</p><div class="zlg-recovery-code" id="zlgRecoveryCode"></div><button type="button" class="zlg-copy-code" id="zlgCopyCode">复制找回码</button></div>'+
+    '<div class="zlg-msg" id="zlgMsg" role="alert"></div>'+
+    '<button type="button" class="zlg-main" id="zlgMain">登录</button>'+
+    '<div class="zlg-switch"><span id="zlgSwitchText">还没有账号？</span><button type="button" id="zlgSwitch">立即注册</button></div>'+
+   '</div>'+
+   '<button type="button" class="zlg-admin" id="zlgAdmin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3.2 19 5.6v5.2c0 4.7-2.9 8-7 9.9-4.1-1.9-7-5.2-7-9.9V5.6Z"/><path d="m8.4 10.2 1.8-2.5 1.8 2 1.8-2 1.8 2.5-.7 4.4H9.1Z" fill="currentColor" stroke="none" opacity=".92"/></svg><span>管理员登录</span></button>'+
+   '<div class="zlg-foot">登录即代表同意《用户协议》与《隐私政策》<br>登录/注册会记录账号、IP、日期与设备，站长在数据管理里查看；密码只存不可逆哈希，不记录明文</div>'+
+  '</div>';
+ document.body.appendChild(gate);
+ /* 星星 */
+ (function(){var box=$('zlgStars');if(!box)return;var html='';for(var i=0;i<72;i++){var sz=(Math.random()*2.1+0.8).toFixed(1);html+='<span class="zlg-star" style="left:'+(Math.random()*100).toFixed(2)+'%;top:'+(Math.random()*100).toFixed(2)+'%;width:'+sz+'px;height:'+sz+'px;animation-delay:-'+(Math.random()*3).toFixed(2)+'s;animation-duration:'+(2.1+Math.random()*2.6).toFixed(2)+'s"></span>'}box.innerHTML=html})();
+ /* 图标复用页面已有软件图标,和首页/关于同款 */
+ (function(){
+  var img=$('zlgIcon'),fb=$('zlgIconFallback');
+  var src='';
+  var candidates=document.querySelectorAll('#about img,.zm-hero img,img[alt*="图标"]');
+  for(var i=0;i<candidates.length;i++){var c=candidates[i];if(c!==img&&c.src&&c.src.indexOf('data:image')===0&&c.src.length>2000){src=c.src;break}}
+  if(src){img.src=src;img.onerror=function(){img.style.display='none';fb.style.display='flex'}}
+  else{img.style.display='none';fb.style.display='flex'}
+ })();
+ /* 宇宙环小球沿椭圆环线转圈:三球三环不同速度,到背面钻到图标后面,到正面从图标前面过 */
+ var rafId=null;
+ function orbitTick(now){
+  var orbit=$('zlgOrbit');
+  if(!orbit||gate.classList.contains('zlg-gone')){rafId=null;return}
+  var rings=orbit.querySelectorAll('.zlg-ring'),balls=orbit.querySelectorAll('.zlg-ball');
+  var periods=[7500,9500,11500],phases=[0.4,2.5,4.4],tilt=-16*Math.PI/180,cosT=Math.cos(tilt),sinT=Math.sin(tilt);
+  var cx=orbit.clientWidth/2,cy=orbit.clientHeight/2;
+  for(var i=0;i<3;i++){
+   var a=rings[i].offsetWidth/2,b=rings[i].offsetHeight/2;
+   var t=phases[i]+now/periods[i]*Math.PI*2;
+   var ex=a*Math.cos(t),ey=b*Math.sin(t);
+   var x=cx+ex*cosT-ey*sinT,y=cy+ex*sinT+ey*cosT;
+   var depth=(Math.sin(t)+1)/2;
+   balls[i].style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) translate(-50%,-50%) scale('+(0.82+depth*0.36).toFixed(3)+')';
+   balls[i].style.zIndex=Math.sin(t)<0?'1':'6';
+   balls[i].style.opacity=(0.72+depth*0.28).toFixed(3);
+  }
+  rafId=requestAnimationFrame(orbitTick);
+ }
+ function orbitStart(){if(rafId==null&&!gate.classList.contains('zlg-gone'))rafId=requestAnimationFrame(orbitTick)}
+ function msg(text,ok){
+  var m=$('zlgMsg');if(!m)return;
+  m.textContent=text||'';m.className='zlg-msg'+(text?' show':'')+(ok?' ok':'');
+ }
+ var pendingSession=null;
+ function setMode(mode){
+  gate.dataset.mode=mode;
+  $('zlgTabLogin').classList.toggle('on',mode==='login'||mode==='forgot'||mode==='recovery');
+  $('zlgTabRegister').classList.toggle('on',mode==='register');
+  $('zlgMain').textContent=mode==='login'?'登录':(mode==='register'?'注册并登录':(mode==='forgot'?'重置密码并登录':'我已保存，进入'));
+  $('zlgSwitchText').textContent=mode==='login'?'还没有账号？':(mode==='register'?'已有账号？':'想起密码了？');
+  $('zlgSwitch').textContent=mode==='login'?'立即注册':'返回登录';
+  $('zlgAccount').placeholder=mode==='register'?'账号':'账号/邮箱';
+  $('zlgPassword').placeholder=mode==='forgot'?'新密码':'密码';
+  $('zlgPassword').setAttribute('autocomplete',mode==='login'?'current-password':'new-password');
+  msg('');
+ }
+ function makeRecoveryCode(){
+  var chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',out='';
+  try{var a=new Uint8Array(12);crypto.getRandomValues(a);for(var i=0;i<12;i++)out+=chars[a[i]%chars.length]}
+  catch(e){for(var j=0;j<12;j++)out+=chars[Math.floor(Math.random()*chars.length)]}
+  return out.slice(0,4)+'-'+out.slice(4,8)+'-'+out.slice(8,12);
+ }
+ function normCode(v){return String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'')}
+ function showRecovery(code,sess){
+  pendingSession=sess;
+  $('zlgRecoveryCode').textContent=code;
+  setMode('recovery');
+  gate.scrollTop=0;
+ }
+ function accountBar(){
+  var about=$('about');if(!about)return;
+  var s=session();var isAdmin=adminValid()||(s&&s.role==='admin');
+  var bar=$('zmAccountBar');
+  if(!s&&!isAdmin){if(bar)bar.remove();return}
+  if(!bar){
+   bar=document.createElement('div');bar.id='zmAccountBar';
+   bar.innerHTML='<span>当前账号</span><b id="zabName"></b><span class="zab-role" id="zabRole"></span><button type="button" id="zabLogout">退出登录</button>';
+   var anchor=about.querySelector('.card')||about.firstChild;
+   if(anchor&&anchor.parentNode===about)about.insertBefore(bar,anchor);else about.appendChild(bar);
+   $('zabLogout').onclick=function(){
+    clearSession();
+    try{if(window.__naigaiAdminAuth&&window.__naigaiAdminAuth.clear)window.__naigaiAdminAuth.clear()}catch(e){}
+    document.body.classList.remove('zm-admin-authed');
+    if(bar)bar.remove();
+    showGate();
+    if(typeof toast==='function')toast('已退出登录');
+   };
+  }
+  var nameEl=$('zabName'),roleEl=$('zabRole');
+  if(nameEl)nameEl.textContent=isAdmin?'管理员':(s.name||s.account);
+  if(roleEl)roleEl.textContent=isAdmin?'管理员':'普通用户';
+ }
+ function enterApp(s,quiet){
+  gate.classList.add('zlg-hide');
+  setTimeout(function(){gate.classList.add('zlg-gone');gate.classList.remove('zlg-hide')},360);
+  accountBar();
+  if(!quiet&&typeof toast==='function')toast(s&&s.role==='admin'?'管理员登录成功':'登录成功，欢迎回来');
+ }
+ function showGate(){
+  gate.classList.remove('zlg-gone');gate.classList.remove('zlg-hide');
+  setMode('login');orbitStart();gate.scrollTop=0;
+ }
+ window.__zmShowLogin=showGate;
+ window.__zmLoginSession=session;
+ function busy(on){var b=$('zlgMain');if(b)b.disabled=!!on}
+ function submit(){
+  var mode=gate.dataset.mode;
+  var raw=($('zlgAccount').value||'').trim();
+  var acct=raw.toLowerCase();
+  var email=(($('zlgEmail')||{}).value||'').trim().toLowerCase();
+  var pw=$('zlgPassword').value||'';
+  var remember=$('zlgRemember').checked;
+  if(mode==='recovery'){var ps=pendingSession;pendingSession=null;if(ps)enterApp(ps);else setMode('login');return}
+  if(raw.length<3){msg('账号至少要 3 个字，可以用账号或注册邮箱。');$('zlgAccount').focus();return}
+  if(pw.length<6){msg('密码至少要 6 位。');$('zlgPassword').focus();return}
+  var all=accounts();
+  if(mode!=='register'&&!all[acct]&&acct.indexOf('@')>0){
+   for(var k in all){if(all[k]&&String(all[k].email||'').toLowerCase()===acct){acct=k;break}}
+  }
+  busy(true);
+  if(mode==='register'){
+   var cf=$('zlgConfirm').value||'';
+   if(cf!==pw){busy(false);msg('两次输入的密码不一样，再检查一下。');$('zlgConfirm').focus();return}
+   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){busy(false);msg('请填写正确的邮箱，注册要用邮箱。');$('zlgEmail').focus();return}
+   if(all[acct]){busy(false);msg('这个账号已经注册过了，直接登录就可以。');setMode('login');return}
+   for(var ek in all){if(all[ek]&&String(all[ek].email||'').toLowerCase()===email){busy(false);msg('这个邮箱已经注册过了，直接用邮箱登录就可以。');setMode('login');$('zlgAccount').value=email;return}}
+   var s=salt(),rs=salt(),code=makeRecoveryCode();
+   Promise.all([hashPw(s,acct,pw),hashPw(rs,acct+'|recovery',normCode(code))]).then(function(hs){
+    all[acct]={name:raw,email:email,salt:s,hash:hs[0],algo:'pbkdf2',recoverySalt:rs,recoveryHash:hs[1],recoveryAlgo:'pbkdf2',created:Date.now()};
+    saveAccounts(all);busy(false);
+    showRecovery(code,setSession(acct,raw,'user',remember));
+   }).catch(function(){busy(false);msg('注册没成功，再试一次。')});
+  }else if(mode==='forgot'){
+   var frec=all[acct],codeIn=normCode($('zlgRecovery').value),fcf=$('zlgConfirm').value||'';
+   if(!frec){busy(false);msg('这个账号还没注册，先在这个页面点注册建一个账号。');return}
+   if(fcf!==pw){busy(false);msg('两次输入的新密码不一样，再检查一下。');$('zlgConfirm').focus();return}
+   if(!frec.recoveryHash){busy(false);msg('这个旧账号还没有找回码，没法在这里重置。可以重新注册一个新账号，或者用下面管理员登录进入。');return}
+   if(codeIn.length<12){busy(false);msg('请输入注册时保存的 12 位找回码。');$('zlgRecovery').focus();return}
+   hashPw(frec.recoverySalt,acct+'|recovery',codeIn,frec.recoveryAlgo||'sha256').then(function(rh){
+    if(rh!==frec.recoveryHash){busy(false);msg('找回码不对，再检查一下。');$('zlgRecovery').focus();return null}
+    var ns=salt(),nrs=salt(),ncode=makeRecoveryCode();
+    return Promise.all([hashPw(ns,acct,pw),hashPw(nrs,acct+'|recovery',normCode(ncode))]).then(function(hs){
+     frec.salt=ns;frec.hash=hs[0];frec.algo='pbkdf2';frec.recoverySalt=nrs;frec.recoveryHash=hs[1];frec.recoveryAlgo='pbkdf2';frec.resetAt=Date.now();
+     all[acct]=frec;saveAccounts(all);busy(false);
+     showRecovery(ncode,setSession(acct,frec.name||raw,'user',remember));
+     msg('密码已经重置好了，这是新的找回码，旧找回码已经作废。',true);
+    });
+   }).catch(function(){busy(false);msg('重置没成功，再试一次。')});
+  }else{
+   var rec=all[acct];
+   if(!rec){busy(false);msg('这个账号还没注册，先在这个页面点注册建一个账号。');return}
+   hashPw(rec.salt,acct,pw,rec.algo||'sha256').then(function(h){
+    busy(false);
+    if(h!==rec.hash){msg('密码不对，再检查一下。');$('zlgPassword').focus();return}
+    enterApp(setSession(acct,rec.name||raw,'user',remember));
+   }).catch(function(){busy(false);msg('登录没成功，再试一次。')});
+  }
+ }
+ $('zlgTabLogin').onclick=function(){setMode('login')};
+ $('zlgTabRegister').onclick=function(){setMode('register')};
+ $('zlgSwitch').onclick=function(){setMode(gate.dataset.mode==='login'?'register':'login')};
+ $('zlgCopyCode').onclick=function(){var code=$('zlgRecoveryCode').textContent||'';if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(code).then(function(){msg('找回码已复制，保存好再点进入。',true)}).catch(function(){msg('复制没成功，请截图保存找回码。')});else msg('请截图保存找回码。')};
+ $('zlgMain').onclick=submit;
+ $('zlgEye').onclick=function(){
+  var p=$('zlgPassword'),c=$('zlgConfirm');
+  var show=p.type==='password';
+  p.type=show?'text':'password';if(c)c.type=show?'text':'password';
+ };
+ $('zlgForgot').onclick=function(){$('zlgPassword').value='';$('zlgConfirm').value='';setMode('forgot');msg('就在这个页面重置：填账号、注册时保存的找回码和新密码，不用跳转。',true);var r=$('zlgRecovery');if(r)r.focus()};
+ ['zlgAccount','zlgEmail','zlgRecovery','zlgPassword','zlgConfirm'].forEach(function(id){
+  var el=$(id);if(el)el.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();submit()}});
+ });
+ $('zlgAdmin').onclick=function(){
+  msg('');
+  if(typeof window.checkPin==='function'){
+   window.checkPin(function(){
+    document.body.classList.add('zm-admin-authed');
+    enterApp(setSession('admin','管理员','admin',true));
+   });
+  }else{
+   msg('管理员登录还没加载好，等几秒再点一次。');
+  }
+ };
+ /* 打开先判断:管理员7天内已登录或普通账号记住登录,直接进;否则显示登录页(无游客进入) */
+ function boot(){
+  if(adminValid()){
+   gate.classList.add('zlg-gone');
+   if(!session())setSession('admin','管理员','admin',true);
+   accountBar();return;
+  }
+  var s=session();
+  if(s){gate.classList.add('zlg-gone');accountBar();return}
+  showGate();
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+ setInterval(accountBar,4000);
+})();
+</script>
+<style id="zm-auth-records-style">
+/* 2027-01-02用户定:登录记录跟注册记录放到数据管理板块单独一张卡片,公版软件一样 */
+#admPanel .adm-nav-grid button#admAuthCard{--zc:#f472b6}
+.zar-filters{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+.zar-filters button{flex:1 1 auto;min-width:64px;padding:9px 8px!important;border-radius:99px!important;font-size:13.5px!important;font-weight:800!important;cursor:pointer}
+.zar-filters button.on{background:linear-gradient(90deg,#db2777,#7c3aed,#2563eb)!important;color:#fff!important;border-color:transparent!important}
+.zar-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:10px 0}
+.zar-stats div{padding:10px 4px;border-radius:14px;text-align:center;background:rgba(23,27,82,.88);border:1px solid rgba(167,139,250,.55)}
+.zar-stats b{display:block;font-size:19px;color:#fff}
+.zar-stats span{font-size:11.5px;color:#aab3e8}
+.zar-tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:900;margin-right:7px}
+.zar-tag.login{background:rgba(37,99,235,.4);color:#bfdbfe;border:1px solid rgba(96,165,250,.8)}
+.zar-tag.register{background:rgba(219,39,119,.38);color:#fbcfe8;border:1px solid rgba(244,114,182,.85)}
+.zar-tag.admin{background:rgba(245,158,11,.34);color:#fde68a;border:1px solid rgba(251,191,36,.9)}
+.zar-ok{color:#6ee7b7;font-weight:800}.zar-fail{color:#fca5a5;font-weight:800}.zar-sub{color:#fcd34d;font-weight:800}
+@media(max-width:380px){.zar-stats{grid-template-columns:repeat(2,1fr)}}
+</style>
+<script id="zm-auth-records-js">
+/* 登录/注册/管理员记录(2027-01-02用户定):数据管理里单独一张卡片。
+   注册/登录记打码账号、IP、日期时间、结果、来源版本和设备;绝不记录密码(密码只在本机存不可逆哈希)。
+   本机先存,云端同步三版同一份;账号打码后才同步。 */
+(function(){
+ if(window.__zmAuthRecords)return;window.__zmAuthRecords=true;
+ var KEY='zm_auth_records_v1';
+ var ROUTES=['vp-visits-211686c5f9b3','vp-sync-b01-7a1c9e42','vp-sync-b02-3f8d2b61'];
+ function url(ns){return 'https://mantledb.sh/v2/'+ns+'/auth-records'}
+ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+ function mask(a){
+  a=String(a||'').trim();if(!a)return'未填写账号';
+  if(a==='admin'||a==='管理员')return'管理员';
+  if(/^1\d{10}$/.test(a))return a.slice(0,3)+'****'+a.slice(-4);
+  if(a.indexOf('@')>0){var p=a.split('@');return p[0].slice(0,1)+'***@'+p[1]}
+  if(a.length<=2)return a.slice(0,1)+'*';
+  return a.slice(0,1)+'***'+a.slice(-1);
+ }
+ function device(){
+  var ua=navigator.userAgent||'';
+  if(/iPhone/.test(ua))return'iPhone';if(/iPad/.test(ua))return'iPad';
+  if(/Android/i.test(ua)){var m=/Android [^;)]*;\s*([^;)]+?)(?:\s+Build\/|\))/.exec(ua);return((m&&m[1].trim()!=='K'?m[1].trim()+' · ':'')+'安卓').slice(0,80)}
+  if(/Windows/.test(ua))return'Windows 电脑';if(/Macintosh/.test(ua))return'Mac 电脑';
+  return'未知设备';
+ }
+ function load(){try{var a=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
+ function save(a){try{localStorage.setItem(KEY,JSON.stringify(a.slice(-500)))}catch(e){}}
+ function merge(a,b){
+  var seen={},out=[];
+  (a||[]).concat(b||[]).forEach(function(r){if(r&&r.id&&!seen[r.id]){seen[r.id]=1;out.push(r)}});
+  out.sort(function(x,y){return(x.t||0)-(y.t||0)});return out.slice(-500);
+ }
+ function cloudRead(i){
+  if(i>=ROUTES.length)return Promise.resolve(null);
+  return fetch(url(ROUTES[i]),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+   if(d&&Array.isArray(d.items))return d.items;return cloudRead(i+1);
+  }).catch(function(){return cloudRead(i+1)});
+ }
+ function cloudWrite(items){
+  function at(i){
+   if(i>=ROUTES.length)return Promise.resolve(false);
+   return fetch(url(ROUTES[i]),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:items})})
+    .then(function(r){return r.json().catch(function(){return{}}).then(function(d){
+     if(r.ok&&!(d&&d.error)){ROUTES.slice(i+1,i+3).forEach(function(ns){
+       fetch(url(ns),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:items})}).catch(function(){})});
+      return true}
+     return at(i+1)})}).catch(function(){return at(i+1)});
+  }
+  return at(0);
+ }
+ var lastKey='',lastAt=0,ipCache='',ipAt=0;
+ function fetchIp(){
+  if(ipCache&&Date.now()-ipAt<600000)return Promise.resolve(ipCache);
+  function one(u){return fetch(u,{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){return d&&(d.ip||d.query)||''})}
+  return one('https://api.ipify.org?format=json').catch(function(){return one('https://ipapi.co/json/')}).then(function(ip){
+   ip=String(ip||'').slice(0,45);if(ip){ipCache=ip;ipAt=Date.now()}return ip;
+  }).catch(function(){return ''});
+ }
+ function record(type,account,ok,email){
+  type=(type==='register'||type==='admin')?type:'login';
+  var acct=mask(account),now=Date.now();
+  var dedupe=type+'|'+acct+'|'+String(ok);
+  if(dedupe===lastKey&&now-lastAt<3000)return null;
+  lastKey=dedupe;lastAt=now;
+  var rec={id:now.toString(36)+Math.random().toString(36).slice(2,8),type:type,account:acct,email:(email?mask(email):''),
+   ok:(ok===true?true:(ok===false?false:null)),t:now,ip:'',
+   src:(window.AndroidBridge?'软件版':'公版'),device:device()};
+  var items=merge(load(),[rec]);save(items);
+  fetchIp().then(function(ip){
+   if(ip){rec.ip=ip;items=merge(load().map(function(r){return r.id===rec.id?rec:r}),[rec]);save(items)}
+   return cloudRead(0);
+  }).then(function(remote){
+   var merged=merge(items,remote||[]);save(merged);return cloudWrite(merged);
+  }).catch(function(){});
+  return rec;
+ }
+ window.__zmAuthRecord=record;
+ window.__zmRecordAuth=record;
+ document.addEventListener('zm-auth',function(e){
+  var d=e&&e.detail||{};record(d.type,d.account,d.ok,d.email);
+ });
+ /* 自动记现有登录页:点主按钮后看结果提示/是否进入,成功失败都记,密码不碰 */
+ document.addEventListener('click',function(e){
+  var t=e.target;if(!t||!t.closest)return;
+  if(t.closest('#zlgMain')){
+   var gate=document.getElementById('zmLoginGate');
+   var rawMode=gate?gate.dataset.mode:'login';
+   if(rawMode!=='login'&&rawMode!=='register')return; /* 找回码确认/重置不重复记登录 */
+   var mode=rawMode;
+   var acct=(document.getElementById('zlgAccount')||{}).value||'';
+   var email=(document.getElementById('zlgEmail')||{}).value||'';
+   setTimeout(function(){
+    var msgEl=document.getElementById('zlgMsg');
+    var msg=msgEl&&msgEl.classList.contains('show')?(msgEl.textContent||''):'';
+    var entered=gate&&(gate.classList.contains('zlg-gone')||gate.classList.contains('zlg-hide'));
+    record(mode,acct,(entered||(mode==='register'&&gate.dataset.mode==='recovery'))?true:(msg?false:null),mode==='register'?email:'');
+   },900);
+   return;
+  }
+  if(t.closest('#admLoginGo')){
+   setTimeout(function(){
+    var ov=document.getElementById('admLogin');
+    var err=(document.getElementById('admLoginErr')||{}).textContent||'';
+    var entered=!ov||!ov.classList.contains('open');
+    record('admin','管理员',entered&&!err?true:false);
+   },500);
+  }
+ },true);
+ /* 数据管理单独卡片 */
+ var filter='all',query='';
+ function fmt(t){
+  var d=new Date(t);function p(n){return(n<10?'0':'')+n}
+  return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds());
+ }
+ function typeName(t){return t==='register'?'注册':(t==='admin'?'管理员登录':'登录')}
+ function render(){
+  var body=document.getElementById('admBody');if(!body)return;
+  var items=load().slice().reverse();
+  var today=new Date().toDateString();
+  var todayN=items.filter(function(r){return new Date(r.t).toDateString()===today}).length;
+  var loginN=items.filter(function(r){return r.type==='login'}).length;
+  var regN=items.filter(function(r){return r.type==='register'}).length;
+  var admN=items.filter(function(r){return r.type==='admin'}).length;
+  var shown=items.filter(function(r){
+   if(filter!=='all'&&r.type!==filter)return false;
+   if(query&&(String(r.account||'')+' '+String(r.email||'')+' '+String(r.ip||'')+' '+typeName(r.type)+' '+(r.src||'')+' '+(r.device||'')).indexOf(query)<0)return false;
+   return true;
+  });
+  function fbtn(k,label){return '<button type="button" data-zar-filter="'+k+'" class="'+(filter===k?'on':'')+'">'+label+'</button>'}
+  body.innerHTML='<div class="adm-card"><h3>登录注册记录（共 '+items.length+' 条，今日 '+todayN+' 条）</h3>'+
+   '<p class="adm-muted">普通登录、注册和管理员登录都在这里看，空间版、公版、软件版同一份记录。注册和登录都记账号、IP、日期和设备，账号打码显示；密码只在本机存不可逆哈希，绝不记录或显示明文。</p>'+
+   '<div class="zar-stats"><div><b>'+items.length+'</b><span>全部记录</span></div>'+
+   '<div><b>'+loginN+'</b><span>登录</span></div><div><b>'+regN+'</b><span>注册</span></div>'+
+   '<div><b>'+admN+'</b><span>管理员</span></div></div>'+
+   '<div class="zar-filters">'+fbtn('all','全部')+fbtn('login','登录')+fbtn('register','注册')+fbtn('admin','管理员')+'</div>'+
+   '<input class="adm-input" id="zarSearch" placeholder="搜索账号、IP、来源或设备" value="'+esc(query)+'">'+
+   '<div class="adm-row"><button class="adm-btn" id="zarRefresh">刷新记录</button>'+
+   '<button class="adm-btn" id="zarCopy">复制导出</button></div>'+
+   (shown.length?shown.slice(0,300).map(function(r){
+     var st=r.ok===true?'<span class="zar-ok">成功</span>':(r.ok===false?'<span class="zar-fail">失败</span>':'<span class="zar-sub">已提交</span>');
+     return '<div class="adm-item"><span class="zar-tag '+esc(r.type)+'">'+typeName(r.type)+'</span>'+
+      '<b>'+esc(r.account||'未填写账号')+'</b>'+(r.email?' <span class="adm-muted">'+esc(r.email)+'</span>':'')+' '+st+
+      '<p><span class="adm-muted">'+esc(fmt(r.t))+' · IP '+(r.ip?esc(r.ip):'未获取')+' · '+esc(r.src||'公版')+' · '+esc(r.device||'未知设备')+'</span></p></div>';
+    }).join(''):'<p class="adm-muted">暂无记录。有人登录或注册后，这里会自动显示。</p>')+
+   '<div class="adm-row"><button class="adm-btn danger" id="zarClear">清空登录注册记录</button></div></div>';
+  body.querySelectorAll('[data-zar-filter]').forEach(function(b){
+   b.onclick=function(){filter=b.dataset.zarFilter;render()};
+  });
+  var s=document.getElementById('zarSearch');
+  if(s)s.oninput=function(){query=this.value.trim();var pos=this.selectionStart;render();
+   var s2=document.getElementById('zarSearch');if(s2){s2.focus();try{s2.setSelectionRange(pos,pos)}catch(e){}}};
+  var rf=document.getElementById('zarRefresh');
+  if(rf)rf.onclick=function(){refresh(true)};
+  var cp=document.getElementById('zarCopy');
+  if(cp)cp.onclick=function(){
+   var text=items.map(function(r){return fmt(r.t)+' '+typeName(r.type)+' '+r.account+(r.email?' '+r.email:'')+' IP '+(r.ip||'未获取')+' '+(r.ok===true?'成功':(r.ok===false?'失败':'已提交'))+' '+(r.src||'')+' '+(r.device||'')}).join('\n');
+   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(function(){if(window.toast)toast('登录注册记录已复制')});
+  };
+  var cl=document.getElementById('zarClear');
+  if(cl)cl.onclick=function(){
+   if(!confirm('清空全部登录注册记录？'))return;
+   save([]);cloudWrite([]).then(function(){render();if(window.toast)toast('登录注册记录已清空')});
+  };
+ }
+ function refresh(manual){
+  render();
+  cloudRead(0).then(function(remote){
+   if(remote){save(merge(load(),remote));render()}
+   if(manual&&window.toast)toast('登录注册记录已刷新');
+  }).catch(function(){if(manual&&window.toast)toast('拉新失败，先看本机已存的记录')});
+ }
+ function build(){
+  var grid=document.querySelector('#admPanel .adm-nav-grid');
+  if(!grid)return;
+  var desc=document.querySelector('#admDataCard .adm-card-desc');
+  if(desc&&desc.textContent.indexOf('十六')>=0)desc.textContent='十七个功能全部归类在这里';
+  if(document.getElementById('admAuthCard'))return;
+  var b=document.createElement('button');
+  b.type='button';b.id='admAuthCard';b.dataset.k='authrecords';b.title='运营';
+  b.innerHTML='<span class="adm-card-num">17</span><i>👥</i>'+
+   '<span class="adm-card-name">登录注册记录</span>'+
+   '<span class="adm-card-desc">登录注册管理员记录</span>';
+  grid.appendChild(b);
+ }
+ document.addEventListener('click',function(e){
+  var t=e.target;
+  if(t&&t.closest&&t.closest('#admAuthCard')){
+   var p=document.getElementById('admPanel');
+   if(p){p.classList.remove('adm-menu-mode','adm-data-mode');p.classList.add('adm-section-mode')}
+   document.querySelectorAll('#admTabs .adm-nav-grid button').forEach(function(b){b.classList.toggle('on',b.id==='admAuthCard')});
+   refresh(false);
+   var body=document.getElementById('admBody');if(body)body.scrollTop=0;
+  }
+ },true);
+ build();setInterval(build,800);
+ window.__zmAuthRecordsUI={render:render,refresh:refresh};
+})();
+</script>
 </body></html>
