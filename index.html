@@ -6297,7 +6297,7 @@ window.__zmZeroOnline={editCount:EDIT.length,expandCount:10};
    页面每60秒+回到前台+联网恢复查version.json(相对+公版绝对地址,cache no-store),发现新构建先保存当前状态再自动刷新到最新版,不用手动点同步更新;
    同一build只刷一次(sessionStorage记已尝试,防刷新循环),查不到不刷。软件WebView(loadDataWithBaseURL)里走AndroidBridge.syncUpdate原生拉远程最新页并更新缓存,
    不靠location.reload;公版浏览器同源刷新保本机数据,file://才跳公版绝对地址。 */
-window.__PAGE_BUILD='3d58854be0885b11';
+window.__PAGE_BUILD='88bf8ac6b903dd55';
 (function(){
  var checking=false;
  function saveState(){
@@ -9850,12 +9850,13 @@ ov.innerHTML='<div class="ot-wrap">'
 +'<div class="ot-top"><button type="button" id="otBack">← 返回</button><div class="ot-title">文件传输<div class="ot-subtitle">点对点直传 · 不用账号不用云盘</div></div><button type="button" id="otClose">关闭 ✕</button></div>'
 +'<div class="ot-tabs"><button type="button" id="otTabSend" class="on">发送</button><button type="button" id="otTabRecv">接收</button></div>'
 +'<div id="otSendPane">'
-+'<div class="ot-drop" id="otDrop"><div class="ot-drop-inner" id="otDropInner"><div class="ot-arrow">⇪</div><b>点这里选择文件，或把文件拖进来</b><span>文件直接在两台设备之间传，不上传云盘。<br>选好后生成传输码，发给对方。</span></div><div class="ot-files" id="otFiles"></div></div>'
++'<div class="ot-drop" id="otDrop"><div class="ot-drop-inner" id="otDropInner"><div class="ot-arrow">⇪</div><b>点这里选文件（可多选），或把文件拖进来</b><span>图片、视频、文件都能传，选好后在框里九宫格显示，<br>继续添加不删旧的，超过九个在框里往下滑看。</span></div><div class="ot-files" id="otFiles"></div></div>'
 +'<input type="file" id="otFile" multiple style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden"><input type="file" id="otAlbum" accept="image/*,video/*" multiple style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden"><input type="file" id="otFolder" multiple webkitdirectory style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden"><div class="ot-entry-row"><button type="button" class="ot-entry" id="otBrowseFiles">进入相册</button><button type="button" class="ot-entry" id="otBrowseFolder">浏览文件夹</button><button type="button" class="ot-entry" id="otSendText">发送文本</button></div>'
-+'<div class="ot-card"><h3>第一步：生成传输码</h3><div class="ot-row"><button class="ot-btn" id="otMakeOffer" disabled>生成传输码</button><button class="ot-btn sub" id="otCopyOffer" disabled>复制传输码</button></div><textarea id="otOffer" readonly placeholder="传输码会显示在这里"></textarea>'
-+'<h3 style="margin-top:18px">第二步：粘贴对方回码</h3><textarea id="otAnswerIn" placeholder="把对方生成的回码粘贴到这里"></textarea><div class="ot-row"><button class="ot-btn" id="otConnect" disabled>连接并发送</button></div>'
-+'<p class="ot-note">说明：这是奶盖AI工坊自设计的点对点传输，需要双方交换传输码和回码；两台设备网络互通时可直连，个别网络可能连接失败，那就换同一 Wi-Fi 再试。</p></div></div>'
-+'<div id="otRecvPane" style="display:none"><div class="ot-card" style="margin-top:0"><h3>粘贴对方的传输码</h3><textarea id="otOfferIn" placeholder="把发送方给你的传输码粘贴到这里"></textarea><div class="ot-row"><button class="ot-btn" id="otMakeAnswer">生成回码</button><button class="ot-btn sub" id="otCopyAnswer" disabled>复制回码</button></div><textarea id="otAnswer" readonly placeholder="回码会显示在这里，发回给发送方"></textarea><p class="ot-note">发送方粘贴回码并连接后，文件会自动传到这里，传完点下载保存。</p><div id="otDownloads"></div></div></div>'
++'<div class="ot-card"><p class="ot-steps">①生成传输码发给对方　②对方生成回码　③粘贴回码连接直传</p><button class="ot-btn ot-big" id="otMakeOffer" disabled>生成传输码</button>'
++'<div class="ot-code-row" id="otCodeRow" hidden><textarea id="otOffer" readonly placeholder="传输码会显示在这里"></textarea><button class="ot-btn sub ot-code-btn" id="otCopyOffer" disabled>复制传输码</button></div>'
++'<div class="ot-code-row" id="otAnswerRow" hidden><textarea id="otAnswerIn" placeholder="把对方生成的回码粘贴到这里"></textarea><button class="ot-btn ot-code-btn" id="otConnect" disabled>连接并发送</button></div>'
++'<p class="ot-note">需要双方交换传输码和回码；网络太严可能连不上，同一 Wi-Fi 成功率最高。这是奶盖AI工坊自设计传输，不能和 DashBeam 应用互传。</p></div></div>'
++'<div id="otRecvPane" style="display:none"><div class="ot-card" style="margin-top:0"><p class="ot-steps">①粘贴对方的传输码　②生成回码发回去　③等对方连接直传</p><textarea id="otOfferIn" placeholder="把发送方给你的传输码粘贴到这里"></textarea><button class="ot-btn ot-big" id="otMakeAnswer">生成回码</button><div class="ot-code-row" id="otRecvCodeRow" hidden><textarea id="otAnswer" readonly placeholder="回码会显示在这里，发回给发送方"></textarea><button class="ot-btn sub ot-code-btn" id="otCopyAnswer" disabled>复制回码</button></div><p class="ot-note">发送方粘贴回码并连接后，文件会自动传到这里，传完点下载保存；同一 Wi-Fi 成功率最高。</p><div id="otDownloads"></div></div></div>'
 +'<div class="ot-status" id="otStatus"></div><div class="ot-bar" id="otBar"><i></i></div>'
 +'</div>';
 document.body.appendChild(ov);
@@ -9915,14 +9916,15 @@ function showFiles(){
  box.innerHTML='<div class="ot-thumbs-head"><span>已选 '+files.length+' 个文件 · 共 '+fmt(total)+'</span><span class="ot-head-btns"><button type="button" class="ot-addmore" id="otAddMore">+ 继续添加</button><button type="button" class="ot-clear" id="otClearFiles">清空</button></span></div><div class="ot-thumbs'+(files.length===1?' one':'')+'">'
  +files.map(function(f,i){var url=URL.createObjectURL(f);thumbUrls.push(url);
   return '<div class="ot-thumb">'+mediaHtml(f.name,f.type,url)+'<button type="button" class="ot-rm" data-i="'+i+'" title="去掉这个文件" aria-label="去掉 '+esc(f.name)+'">✕</button><div class="ot-tname" title="'+esc(f.name)+'">'+esc(f.name)+'</div><div class="ot-tsize">'+fmt(f.size)+'</div></div>'}).join('')
- +'</div>';
+ +'<button type="button" class="ot-addcell" id="otAddCell"><span class="ot-addplus">＋</span><span class="ot-addtxt">继续添加</span><span class="ot-addsub">可多选</span></button></div><div class="ot-grid-note">图片 · 视频 · 文件　添加不删旧的</div>';
  bindMedia(box);
  box.querySelectorAll('.ot-rm').forEach(function(b){b.onclick=function(e){e.stopPropagation();files.splice(+b.getAttribute('data-i'),1);showFiles();status(files.length?'已去掉一个，还剩 '+files.length+' 个文件。':'已清空，请重新选择文件。')}});
  var cl=$('otClearFiles');if(cl)cl.onclick=function(e){e.stopPropagation();files=[];showFiles();status('已清空，请重新选择文件。')};
  var am=$('otAddMore');if(am)am.onclick=function(e){e.stopPropagation();$('otFile').click()};
+ var ac=$('otAddCell');if(ac)ac.onclick=function(e){e.stopPropagation();$('otFile').click()};
 }
 /* 继续添加追加不删旧(2027-01-02用户真机):多选/继续添加/拖放都合并进九宫格,同名同大小同修改时间视为同一文件不重复加 */
-function addFiles(list){var incoming=Array.prototype.slice.call(list||[]);if(!incoming.length)return;var seen={};files.forEach(function(f){seen[f.name+'|'+f.size+'|'+(f.lastModified||0)+'|'+(f.type||'')]=1});var added=0,dup=0;incoming.forEach(function(f){var k=f.name+'|'+f.size+'|'+(f.lastModified||0)+'|'+(f.type||'');if(seen[k]){dup++;return}seen[k]=1;files.push(f);added++});showFiles();status('已选 '+files.length+' 个文件'+(added?'，本次添加 '+added+' 个':'')+(dup?'，'+dup+' 个重复已跳过':'')+'，点生成传输码。')}
+function addFiles(list){var incoming=Array.prototype.slice.call(list||[]);if(!incoming.length)return;var seen={};files.forEach(function(f){seen[f.name+'|'+f.size+'|'+(f.lastModified||0)+'|'+(f.type||'')]=1});var added=0,dup=0;incoming.forEach(function(f){var k=f.name+'|'+f.size+'|'+(f.lastModified||0)+'|'+(f.type||'');if(seen[k]){dup++;return}seen[k]=1;files.push(f);added++});showFiles();status('已选 '+files.length+' 个文件'+(added?'，本次添加 '+added+' 个':'')+(dup?'，'+dup+' 个重复已跳过':'')+'，在上面九宫格显示，点生成传输码发给对方。')}
 $('otDrop').onclick=function(e){if(e.target.closest&&e.target.closest('#otFiles'))return;$('otFile').click()};
 $('otFile').onchange=function(e){var picked=Array.prototype.slice.call(e.target.files||[]);e.target.value='';addFiles(picked)};
 $('otAlbum').onchange=function(e){var picked=Array.prototype.slice.call(e.target.files||[]);e.target.value='';addFiles(picked)};
@@ -9948,7 +9950,8 @@ $('otMakeOffer').onclick=async function(){
   var offer=await sendPc.createOffer();await sendPc.setLocalDescription(offer);await iceDone(sendPc);
   var code=enc({k:'offer',sdp:sendPc.localDescription});
   $('otOffer').value=code;$('otCopyOffer').disabled=false;$('otConnect').disabled=false;
-  status('传输码已生成，复制发给对方；对方生成回码后粘贴到下面。');
+   $('otCodeRow').hidden=false;$('otAnswerRow').hidden=false;
+  status('传输码已生成，点复制传输码发给对方；对方生成回码后粘贴到下面连接。');
  }catch(e){status('生成失败：'+e.message)}
 };
 $('otCopyOffer').onclick=function(){copyText($('otOffer').value,'传输码已复制，发给对方。')};
@@ -9984,7 +9987,7 @@ $('otMakeAnswer').onclick=async function(){
    }};
   recvPc.onconnectionstatechange=function(){if(recvPc.connectionState==='failed')status('连接失败：请换同一 Wi-Fi，或让对方重新生成传输码。')};
   await recvPc.setRemoteDescription(o.sdp);var ans=await recvPc.createAnswer();await recvPc.setLocalDescription(ans);await iceDone(recvPc);
-  $('otAnswer').value=enc({k:'answer',sdp:recvPc.localDescription});$('otCopyAnswer').disabled=false;
+  $('otAnswer').value=enc({k:'answer',sdp:recvPc.localDescription});$('otCopyAnswer').disabled=false;$('otRecvCodeRow').hidden=false;
   status('回码已生成，复制发回给发送方。');
  }catch(e){status('生成回码失败：'+e.message)}
 };
@@ -13512,4 +13515,67 @@ html,body{background:#050824!important}
  setInterval(sync,500);sync();
 })();
 </script>
+<style id="zm-20270102-transfer-compact-home-cards">
+/* 2027-01-02用户视频:公版/软件版文件传输照空间版紧凑一屏(发送/接收页签、虚线九宫格一排三个带+继续添加格、
+   框下进入相册/浏览文件夹/发送文本一排、一行说明、整排大按钮生成传输码、底部小字说明);
+   生成后复制传输码/粘贴回码连接以紧凑行展开,不丢功能。首页卡片两列等宽等高,内容长短不撑高。只作用点名处 */
+body #zmOwnTransfer .ot-wrap{padding:calc(env(safe-area-inset-top,0px) + 10px) 14px calc(env(safe-area-inset-bottom,0px) + 10px)!important}
+body #zmOwnTransfer .ot-top{margin-bottom:8px!important}
+body #zmOwnTransfer .ot-top button{padding:8px 14px!important;font-size:14px!important}
+body #zmOwnTransfer .ot-title{font-size:19px!important;line-height:1.25!important}
+body #zmOwnTransfer .ot-subtitle{font-size:11px!important;margin-top:1px!important}
+body #zmOwnTransfer .ot-tabs{margin-bottom:10px!important;padding:4px!important}
+body #zmOwnTransfer .ot-tabs button{padding:9px!important;font-size:15px!important}
+body #zmOwnTransfer #otSendPane:not([style*="none"]),body #zmOwnTransfer #otRecvPane:not([style*="none"]){gap:10px!important}
+body #zmOwnTransfer .ot-drop{flex:1 1 auto!important;min-height:0!important;padding:14px!important;gap:8px!important;border-radius:22px!important}
+body #zmOwnTransfer .ot-drop:has(.ot-files.has){display:flex!important;flex-direction:column!important;justify-content:flex-start!important;padding:12px!important}
+body #zmOwnTransfer .ot-arrow{font-size:44px!important;line-height:1.1!important}
+body #zmOwnTransfer .ot-drop b{font-size:16px!important}
+body #zmOwnTransfer .ot-drop span{font-size:12.5px!important;line-height:1.55!important}
+body #zmOwnTransfer .ot-files.has{flex:1 1 auto!important;min-height:0!important;display:flex!important;flex-direction:column!important;width:100%!important;max-height:none!important;overflow:hidden!important;margin:0!important}
+body #zmOwnTransfer .ot-thumbs-head{flex:0 0 auto!important;margin:0 0 8px!important;font-size:13px!important;flex-wrap:nowrap!important}
+body #zmOwnTransfer .ot-addmore{padding:6px 12px!important;font-size:12px!important;white-space:nowrap!important}
+body #zmOwnTransfer .ot-clear{padding:6px 12px!important;font-size:12px!important;white-space:nowrap!important}
+body #zmOwnTransfer .ot-thumbs,body #zmOwnTransfer .ot-thumbs.one{grid-auto-rows:max-content!important;flex:1 1 auto!important;min-height:0!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;max-height:none!important;overflow-y:auto!important;overflow-x:hidden!important;padding:2px!important;align-content:start!important;box-sizing:border-box!important}
+body #zmOwnTransfer .ot-thumb{padding:5px!important;border-radius:12px!important}
+body #zmOwnTransfer .ot-media{flex:0 0 auto!important;width:100%!important;height:auto!important;aspect-ratio:1/1!important}
+body #zmOwnTransfer .ot-tname{font-size:10px!important;line-height:1.25!important;height:25px!important;min-height:0!important;margin-top:4px!important}
+body #zmOwnTransfer .ot-tsize{font-size:10px!important;line-height:1.25!important;margin-top:1px!important}
+body #zmOwnTransfer .ot-addcell{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;min-height:0!important;padding:8px 4px!important;border:1.5px dashed rgba(125,211,252,.75)!important;border-radius:12px!important;background:#0a0e3a!important;color:#bae6fd!important;cursor:pointer!important;box-sizing:border-box!important}
+body #zmOwnTransfer .ot-addplus{font-size:26px!important;line-height:1!important;font-weight:900!important}
+body #zmOwnTransfer .ot-addtxt{font-size:13px!important;font-weight:900!important}
+body #zmOwnTransfer .ot-addsub{font-size:10px!important;color:#aab3e8!important}
+body #zmOwnTransfer .ot-grid-note{flex:0 0 auto!important;margin-top:8px!important;text-align:center!important;font-size:11px!important;color:#aab3e8!important}
+body #zmOwnTransfer .ot-entry-row{display:flex!important;gap:8px!important;margin:0!important;flex:0 0 auto!important}
+body #zmOwnTransfer .ot-entry{flex:1 1 0!important;padding:11px 4px!important;font-size:15px!important}
+body #zmOwnTransfer .ot-card{flex:0 0 auto!important;margin:0!important;padding:12px 14px!important;border-radius:18px!important}
+body #zmOwnTransfer #otRecvPane .ot-card{flex:1 1 auto!important;min-height:0!important;display:flex!important;flex-direction:column!important;overflow:hidden!important}
+body #zmOwnTransfer .ot-steps{margin:0 0 10px!important;text-align:center!important;font-size:clamp(10px,2.9vw,11.5px)!important;letter-spacing:-.3px!important;line-height:1.5!important;color:#c7cdf5!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+body #zmOwnTransfer .ot-btn.ot-big{flex:0 0 auto!important;display:block!important;width:100%!important;padding:13px 16px!important;font-size:16px!important;border-radius:99px!important}
+body #zmOwnTransfer .ot-code-row{display:flex!important;gap:8px!important;margin-top:8px!important;align-items:stretch!important}
+body #zmOwnTransfer .ot-code-row[hidden]{display:none!important}
+body #zmOwnTransfer .ot-code-row textarea{flex:1 1 auto!important;min-width:0!important;width:auto!important;height:40px!important;min-height:40px!important;padding:9px 10px!important;font-size:12px!important;border-radius:12px!important;resize:none!important}
+body #zmOwnTransfer .ot-code-btn{flex:0 0 104px!important;padding:0 6px!important;font-size:14px!important;border-radius:99px!important}
+body #zmOwnTransfer #otRecvPane textarea#otOfferIn{height:44px!important;min-height:44px!important;padding:10px!important;font-size:12.5px!important;border-radius:12px!important;resize:none!important;margin-bottom:10px!important}
+body #zmOwnTransfer .ot-card p.ot-note{margin:9px 0 0!important;font-size:11px!important;line-height:1.55!important;color:#aab3e8!important}
+body #zmOwnTransfer #otDownloads{flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important}
+body #zmOwnTransfer .ot-status{flex:0 0 auto!important;margin-top:8px!important;min-height:18px!important;font-size:12.5px!important;line-height:1.45!important}
+body #zmOwnTransfer .ot-bar{flex:0 0 auto!important;margin-top:4px!important}
+@media(max-height:700px){
+ body #zmOwnTransfer .ot-top{margin-bottom:6px!important}
+ body #zmOwnTransfer .ot-tabs{margin-bottom:8px!important}
+ body #zmOwnTransfer .ot-tabs button{padding:7px!important}
+ body #zmOwnTransfer #otSendPane:not([style*="none"]),body #zmOwnTransfer #otRecvPane:not([style*="none"]){gap:8px!important}
+ body #zmOwnTransfer .ot-entry{padding:9px 4px!important;font-size:14px!important}
+ body #zmOwnTransfer .ot-card{padding:10px 12px!important}
+ body #zmOwnTransfer .ot-steps{margin-bottom:8px!important;font-size:11.5px!important}
+ body #zmOwnTransfer .ot-btn.ot-big{padding:11px 14px!important}
+ body #zmOwnTransfer .ot-arrow{font-size:34px!important}
+}
+/* 首页卡片统一等宽等高:两列同宽、所有行同高,标题一行省略、说明最多两行,内容长短不撑高 */
+body .zm-navcards{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:1fr!important;align-items:stretch!important}
+body .zm-navcard{height:100%!important;min-height:118px!important;padding:14px 12px 12px 14px!important;box-sizing:border-box!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important}
+body .zm-navcard .nt{margin-top:12px!important;max-width:100%!important;display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important;line-height:1.25!important}
+body .zm-navcard .ns{display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important;line-height:1.45!important}
+</style>
 </body></html>
