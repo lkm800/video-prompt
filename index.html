@@ -1810,8 +1810,8 @@ if(mode==='video'&&vidSub==='img'){copyText('视频图片版同步反推：我�
 if(mode==='video'){copyText('视频版反推：请识别我附上的视频，先每秒抽一帧、动作变化处加帧，做成帧率参考图逐帧看清细节。人物、服装、背景、动作、运镜全部按视频本身反推，并把人物外貌发型妆容服装配饰、场景道具光线都用文字写清进提示词。每个不同动作单独成段（可细到0.5秒），头部视线、表情、左右臂、掌心手指、躯干腰胯、双腿双脚、重心、幅度节奏、头发衣摆摆动、道具位置逐项写清。用途：'+purpose+'。脸锁定不变，相似度100%。输出顺序固定：【细节拆解】（只供查看）、【逐秒时间轴】（只供查看）、【中文完整提示词】只一份、【英文完整提示词】中文版完整翻译。'+VIDEO_FULL_SPEC+extra);return}
 if(mode==='image'){copyText(IMAGE_REVERSE_FORMULA+'\n\n输出分四段：第一段【中文完整提示词】按上面公式写成完整中文正向提示词，结果按段落分开，段落之间不空行、每段单独一行，语言自然连贯，不要十段标题式拆解、不要多余解释，顺序固定为：第一段写人物外貌、脸型、五官、表情、发型、肤色；第二段写服装配饰细节；第三段写姿势动作手势；第四段写背景环境；第五段写构图比例、人物位置、机位、光线、色彩、摄影风格；最后一段不再带「镜头与画质：」标题，直接写按图自动识别推断的一个具体等效焦距（焦距必须根据这张图的透视自动识别推断、只写一个具体等效焦段：近距离自拍/手臂前伸/广角透视写约24mm等效焦距，全身或环境人像/背景细节保留多写约35mm等效焦距，半身标准人像写约50mm等效焦距，面部特写/背景强虚化/空间压缩感写约85mm等效焦距，远距离长焦压缩写约135mm等效焦距；禁止写35mm至50mm这类范围焦段，禁止照抄示范词或固定模板里的焦距，每张图按实际透视、拍摄距离、景别和虚化程度判断）、景深、虚化、8K超高清、皮肤发丝面料质感等，中文段保留9:16、35mm、8K、T恤这类数字与单位原样写法，不要写九比十六、三十五毫米、八千级，除这类数字单位外不要混英文句子，六段之间不空行，不输出细节拆解、反向提示词、负面提示词及多余解释说明，不用抖音专区固定模板；第二段【中文精简提示词】根据中文完整版内容精简出来，段落顺序一致、明显更短，同样保留9:16、35mm、8K、T恤等数字单位原样，段间不空行；第三段【英文完整提示词】是中文完整版的完整英译，保持同样的六段结构、段落之间不空行每段单独一行，最后一段不带标题直接写焦距景深画质，英文段不要有中文；第四段【英文精简提示词】根据中文精简版翻译，英文段不要有中文。'+extra+imageExamplesText());return}
 try{await Promise.race([__refreshDemoPool(),new Promise(function(r){setTimeout(r,1500)})])}catch(e){}copyText('请按下面反推词识别我附上的图片所有细节，反推结果分两段：【中文完整提示词】照结果范文一整段、固定结构保留在中文段，整体关键词不要改变，只换识别到的姿势、发型、服装、背景、光线细节，只要一份一整段、不要第二份完整提示词、不要负面混进正文，增加的摄影反推与8K直出固定内容自动生成进结果，AI、37D、8K、9:16、35mm、50mm、T恤、V领、1:1原样保留禁止转中文说法；【英文完整提示词】是中文一整段的完整英译，英文段不要有中文。'+extra+'\n\n【反推词】\n'+($('tplBox').value||curTpl())+'\n\n【结果范文】\n'+curFan()+douyinExamplesText())}
-let quotes=(function(){let saved=[];try{saved=JSON.parse(localStorage.getItem('quotes')||'[]')||[]}catch(e){}if(!Array.isArray(saved))saved=[];let merged=[];saved.concat(QUOTES0).forEach(function(q){if(q&&!merged.includes(q))merged.push(q)});try{localStorage.setItem('quotes',JSON.stringify(merged))}catch(e){}return merged})();
-let quoteView='lib';
+var quotes=(function(){let saved=[];try{saved=JSON.parse(localStorage.getItem('quotes')||'[]')||[]}catch(e){}if(!Array.isArray(saved))saved=[];let merged=[];saved.concat(QUOTES0).forEach(function(q){if(q&&!merged.includes(q))merged.push(q)});try{localStorage.setItem('quotes',JSON.stringify(merged))}catch(e){}return merged})();
+var quoteView='lib';
 function qTodayStr(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function qStore(k,def){try{var v=JSON.parse(localStorage.getItem(k)||'null');return v==null?def:v}catch(e){return def}}
 
@@ -1873,9 +1873,10 @@ function randQuote(){if(!quotes.length)return;var cur=$('qText').textContent,q=c
 function renderQuotes(){var k=($('qSearch').value||'').trim(),counts=qStore('quoteCopyCounts',{}),items=[];
 qPaintToday();
 if(quoteView==='record'){items=qStore('quoteCopyHistory',[]).map(function(h,i){return{text:h.text,time:h.time||'',hist:i}}).filter(function(x){return!k||x.text.includes(k)})}
-else{var added=qStore('quoteAddedDates',{}),today=qTodayStr();items=quotes.map(function(q,i){return{text:q,idx:i,date:added[q]||''}}).filter(function(x){return(quoteView!=='today'||added[x.text]===today)&&(!k||x.text.includes(k))});
+else{var added=qStore('quoteAddedDates',{}),today=qTodayStr();var _all=[];quotePendingOwn().concat(quotes,qStore('quotes',[])).forEach(function(q){if(q&&_all.indexOf(q)<0)_all.push(q)});quotes=_all;items=_all.map(function(q,i){return{text:q,idx:i,date:added[q]||''}}).filter(function(x){return(quoteView!=='today'||added[x.text]===today)&&(!k||x.text.includes(k))});
 /* 最新添加排最上(2027-01-02用户定):按精确添加时间quoteAddedAt降序;无时间戳的旧条目保持原顺序排在后面,不乱序 */
 var _qat=qStore('quoteAddedAt',{});items=items.map(function(x,i){x._i=i;x._ts=+_qat[x.text]||0;return x}).sort(function(a,b){return(b._ts-a._ts)||(a._i-b._i)})}
+var _sig=quoteView+'|'+k+'|'+items.map(function(x){return x.text+'#'+(counts[x.text]||0)}).join('\u0001');if(window.__qRenderSig===_sig&&$('qList').children.length)return;window.__qRenderSig=_sig;
 if(!items.length){$('qList').innerHTML='<div class="qempty">'+(k?'没有搜到这句语录，换个关键词试试。':quoteView==='today'?'今日暂无上新，在下面添加自己的文案后会显示在这里。':quoteView==='record'?'暂无复制记录，点语录的「复制」后会记录在这里。':'暂无语录，点「同步语录」拉取最新。')+'</div>';return}
 $('qList').innerHTML=items.map(function(x){
  var btn=x.hist!==undefined?'copyQuoteHistory('+x.hist+')':'copyQuoteByIndex('+x.idx+')';
@@ -1893,7 +1894,8 @@ function toggleQuoteAdd(){var b=$('qAddBox');if(!b)return;b.classList.toggle('hi
 function cancelQuoteAdd(){var t=$('qNew');if(t)t.value='';qUpdateNewCount();if(typeof qClearRewriteResult==='function')qClearRewriteResult();var b=$('qAddBox');if(b)b.classList.add('hide')}
 function quotePendingOwn(){var v=qStore('quotePendingOwn',[]);return Array.isArray(v)?v.filter(function(q){return typeof q==='string'&&q}):[]}
 function addQuote(){var t=$('qNew');if(!t)return;var v=t.value.trim();if(!v){toast('先写一句文案再保存');t.focus();return}
- if(quotes.indexOf(v)>-1){toast('这句文案已经有了，不用重复保存');return}
+ var _qs=$('qSearch');if(_qs)_qs.value='';var _dead=qStore('quoteDeletedTexts',[]);if(Array.isArray(_dead)&&_dead.indexOf(v)>-1){try{localStorage.setItem('quoteDeletedTexts',JSON.stringify(_dead.filter(function(x){return x!==v})))}catch(e){}}
+ if(quotes.indexOf(v)>-1){var _ad=qStore('quoteAddedDates',{});_ad[v]=qTodayStr();var _at=qStore('quoteAddedAt',{});_at[v]=Date.now();try{localStorage.setItem('quoteAddedDates',JSON.stringify(_ad));localStorage.setItem('quoteAddedAt',JSON.stringify(_at))}catch(e){}quoteView='today';document.querySelectorAll('#quote .qseg button').forEach(function(x){x.classList.toggle('on',x.dataset.qview==='today')});var _qt=$('qText');if(_qt)_qt.textContent=v;window.__qRenderSig='';renderQuotes();toast('这句文案已经有了，已显示在今日上新');return}
  quotes.unshift(v);
  var pending=quotePendingOwn();if(pending.indexOf(v)<0)pending.unshift(v);
  var added=qStore('quoteAddedDates',{});added[v]=qTodayStr();
@@ -1902,7 +1904,7 @@ function addQuote(){var t=$('qNew');if(!t)return;var v=t.value.trim();if(!v){toa
  try{localStorage.setItem('quotes',JSON.stringify(quotes));localStorage.setItem('quotePendingOwn',JSON.stringify(pending));localStorage.setItem('quoteAddedDates',JSON.stringify(added));localStorage.setItem('zmQuoteBg1000',JSON.stringify(bg))}catch(e){toast('保存失败，本机存储不够，清理后再试');return}
  t.value='';qUpdateNewCount();qClearRewriteResult();var b=$('qAddBox');if(b)b.classList.add('hide');
  quoteView='today';document.querySelectorAll('#quote .qseg button').forEach(function(x){x.classList.toggle('on',x.dataset.qview==='today')});
- var qt=$('qText');if(qt)qt.textContent=v;renderQuotes();toast('文案已保存');
+ var qt=$('qText');if(qt)qt.textContent=v;window.__qRenderSig='';renderQuotes();if($('qList').textContent.indexOf(v)<0){window.__qRenderSig='';renderQuotes()}toast('文案已保存');
  if(window.__zmQuoteOp)__zmQuoteOp({type:'add',text:v,ts:Date.now()});else toast('文案已保存在本机，联网后自动同步');
 }
 
@@ -6373,7 +6375,7 @@ window.__zmZeroOnline={editCount:EDIT.length,expandCount:10};
    页面每60秒+回到前台+联网恢复查version.json(相对+公版绝对地址,cache no-store),发现新构建先保存当前状态再自动刷新到最新版,不用手动点同步更新;
    同一build只刷一次(sessionStorage记已尝试,防刷新循环),查不到不刷。软件WebView(loadDataWithBaseURL)里走AndroidBridge.syncUpdate原生拉远程最新页并更新缓存,
    不靠location.reload;公版浏览器同源刷新保本机数据,file://才跳公版绝对地址。 */
-window.__PAGE_BUILD='f800828c5133c8dc';
+window.__PAGE_BUILD='7833c8fdd5e1c718';
 (function(){
  var checking=false;
  function saveState(){
@@ -13986,7 +13988,7 @@ function applyDoc(d){
  var _qat3=ls('quoteAddedAt',{}),_now3=Date.now(),_qatChanged=false;
  list.forEach(function(t,i){var want=_created[t]||(_prevQ[t]?0:_now3-i);if(want&&want>(+_qat3[t]||0)){_qat3[t]=want;_qatChanged=true}});
  if(_qatChanged)set('quoteAddedAt',_qat3);
- var pending=ls('quotePendingOwn',[]);pending=(Array.isArray(pending)?pending:[]).filter(function(q){return q&&list.indexOf(q)<0&&dead[q]==null});
+ var pending=ls('quotePendingOwn',[]);pending=(Array.isArray(pending)?pending:[]).filter(function(q){return q&&list.indexOf(q)<0});
  set('quotePendingOwn',pending);
  var next=pending.concat(list);
  var changed=JSON.stringify(window.quotes||[])!==JSON.stringify(next);
@@ -14932,7 +14934,7 @@ function convertQuotePending(){
   var pend=ls('quotePendingOwn',[]),synced=ls('quotesSynced',[]),dead=ls('quoteDeletedTexts',[]),ops=ls('zmQuoteOpsV3',[]);
   var opTexts={};(Array.isArray(ops)?ops:[]).forEach(function(o){if(o&&o.text)opTexts[o.text]=1});
   (Array.isArray(pend)?pend:[]).forEach(function(t){
-   if(t&&synced.indexOf(t)<0&&dead.indexOf(t)<0&&!opTexts[t])window.__zmQuoteOp({type:'add',text:t,ts:Date.now()});
+   if(t&&synced.indexOf(t)<0&&!opTexts[t])window.__zmQuoteOp({type:'add',text:t,ts:Date.now()});
   });
  }catch(e){}
 }
