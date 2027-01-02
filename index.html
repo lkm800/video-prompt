@@ -6375,7 +6375,7 @@ window.__zmZeroOnline={editCount:EDIT.length,expandCount:10};
    页面每60秒+回到前台+联网恢复查version.json(相对+公版绝对地址,cache no-store),发现新构建先保存当前状态再自动刷新到最新版,不用手动点同步更新;
    同一build只刷一次(sessionStorage记已尝试,防刷新循环),查不到不刷。软件WebView(loadDataWithBaseURL)里走AndroidBridge.syncUpdate原生拉远程最新页并更新缓存,
    不靠location.reload;公版浏览器同源刷新保本机数据,file://才跳公版绝对地址。 */
-window.__PAGE_BUILD='7833c8fdd5e1c718';
+window.__PAGE_BUILD='0fdf79822372f28e';
 (function(){
  var checking=false;
  function saveState(){
@@ -15171,4 +15171,415 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden){rec
 window.addEventListener('online',function(){reconcileSources();flush()});
 })();
 </script>
+<script id="zm-quote-copy-records-v4">/* 语录复制记录v4(2027-01-03用户六项,公版/软件为主改,空间主库复制记录作参考对齐权限):
+ 1点添加文案自动滚到文案内容输入框(图一位置)不被输入法挡;2添加不记复制新文案0次(epoch+云端清旧基数/旧事件);
+ 3普通用户名只看自己复制记录和次数;4复制事件带账号/IP/归属地/设备/时间/来源写云端quotes.copyEvents三版合并;
+ 5管理员看全部含普通用户IP位置设备时间;6记录页照空间主库:我用过的/分享版复制/保存图片三切换,保存图片不算复制。
+ 真因:v3事件只有id/text/ts/src,记录页与管理中心只读本机quoteCopyHistory,云端事件从未进记录显示;
+ applyDoc只有文案列表变才重渲染,次数变了列表不刷;新文案同文继承copyBase/旧事件次数。 */
+(function(){
+'use strict';
+if(window.__zmQuoteCopyV4)return;window.__zmQuoteCopyV4=true;
+var CLOUD='https://mantledb.sh/v2/vp-cp01-9c227b9d/quotes';
+var sessionEvents={},sessionZero={};/* 本次会话复制/清零:整文档最后写入者覆盖时看门狗补回 */
+function ls(k,d){try{var v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}}
+function set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function fmt(ts){var d=new Date(+ts||Date.parse(ts)||0);if(isNaN(d)||!+d)return String(ts||'');function p(x){return(x<10?'0':'')+x}
+ return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds())}
+function identity(){
+ var s=null;try{s=JSON.parse(localStorage.getItem('zmLoginSessionV1')||'null')||JSON.parse(sessionStorage.getItem('zmLoginSessionV1')||'null')}catch(e){}
+ if(s&&(!s.exp||Date.now()>s.exp))s=null;
+ var adm=false;try{adm=!!(window.__naigaiAdminAuth&&window.__naigaiAdminAuth.valid&&window.__naigaiAdminAuth.valid())}catch(e){}
+ if(!adm&&document.body&&document.body.classList.contains('zm-admin-authed'))adm=true;
+ if(s&&s.role==='admin')adm=true;
+ if(adm)return{account:'admin',name:'管理员',role:'admin',admin:true};
+ if(s&&s.account)return{account:String(s.account),name:String(s.name||s.account),role:'user',admin:false};
+ return{account:'',name:'未登录',role:'guest',admin:false};
+}
+function device(){
+ var ua=navigator.userAgent||'',a=[];
+ if(/iPhone/.test(ua))a.push('iPhone');else if(/iPad/.test(ua))a.push('iPad');
+ else if(/Android/i.test(ua)){var m=/Android [^;)]*;\s*([^;)]+?)(?:\s+Build\/|\))/.exec(ua);if(m&&m[1].trim()!=='K')a.push(m[1].trim());a.push('安卓')}
+ else if(/Windows/.test(ua))a.push('Windows 电脑');else if(/Macintosh/.test(ua))a.push('Mac 电脑');
+ if(/MicroMessenger/i.test(ua))a.push('微信内打开');else if(/aweme|Bytedance/i.test(ua))a.push('抖音内打开');
+ if(!a.length&&window.AndroidBridge)a.push('安卓');
+ if(!a.length&&navigator.userAgentData&&navigator.userAgentData.platform)a.push(navigator.userAgentData.platform);
+ return a.length?a.join(' · ').slice(0,120):'未知设备';
+}
+/* IP/归属地:与访问记录同一批免费接口,预取缓存10分钟,复制时直接带上;取不到如实留空不编造 */
+var netCache=ls('zmQuoteNetV4',null),netPromise=null;
+function fetchNet(){
+ if(netCache&&netCache.ip&&Date.now()-(netCache.at||0)<600000)return Promise.resolve(netCache);
+ if(netPromise)return netPromise;
+ function one(u,fn){var ctl=null,t=null,opts={cache:'no-store'};
+  try{if(window.AbortController){ctl=new AbortController();opts.signal=ctl.signal}}catch(e){}
+  var p=fetch(u,opts).then(function(r){if(!r.ok)throw 0;return r.json()}).then(fn);
+  var to=new Promise(function(_,rej){t=setTimeout(function(){try{ctl&&ctl.abort()}catch(e){}rej(0)},4500)});
+  return Promise.race([p,to]).then(function(v){clearTimeout(t);return v},function(e){clearTimeout(t);throw e})}
+ var jobs=[
+  one('https://ipwho.is/?lang=zh-CN',function(g){if(!g||g.success!==true||!g.ip)throw 0;var c=g.connection||{};
+   return{ip:g.ip,geo:[g.country,g.region,g.city,c.isp||c.org].filter(Boolean).join(' · ')}}),
+  one('https://ipapi.co/json/',function(g){if(!g||!g.ip)throw 0;
+   return{ip:g.ip,geo:[g.country_name,g.region,g.city,g.org].filter(Boolean).join(' · ')}}),
+  one('https://api.ip.sb/geoip',function(g){if(!g||!g.ip)throw 0;
+   return{ip:g.ip,geo:[g.country,g.region,g.city,g.isp].filter(Boolean).join(' · ')}}),
+  one('https://api.ipify.org?format=json',function(g){if(!g||!g.ip)throw 0;return{ip:g.ip,geo:''}})];
+ netPromise=(Promise.any?Promise.any(jobs):jobs[0]).then(function(g){
+  netCache={ip:String(g.ip||'').slice(0,45),geo:String(g.geo||'').slice(0,120),at:Date.now()};
+  set('zmQuoteNetV4',netCache);netPromise=null;return netCache;
+ }).catch(function(){netPromise=null;return netCache||{ip:'',geo:'',at:0}});
+ return netPromise;
+}
+fetchNet();
+/* ---- 云端quotes文档定向修补(只改copyBase/copyEvents对应项,读回核实,竞态重试) ---- */
+function cloudGet(){return fetch(CLOUD,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})}
+function cloudPatch(mutator,verify,attempt){
+ attempt=attempt||0;
+ return cloudGet().then(function(d){
+  if(!d||!Array.isArray(d.quotes))throw new Error('bad doc');
+  d.copyBase=(d.copyBase&&typeof d.copyBase==='object')?d.copyBase:{};
+  d.copyEvents=Array.isArray(d.copyEvents)?d.copyEvents:[];
+  if(mutator(d)===false)return verify(d);
+  d.updatedAt=new Date().toISOString();
+  return fetch(CLOUD,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})
+   .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return cloudGet()})
+   .then(function(back){if(verify(back))return true;
+    if(attempt<2)return cloudPatch(mutator,verify,attempt+1);return false});
+ }).catch(function(){if(attempt<2)return new Promise(function(res){setTimeout(res,1200)}).then(function(){return cloudPatch(mutator,verify,attempt+1)});return false});
+}
+function enrichCloudEvent(id,fields){
+ function mut(d){var e=null;d.copyEvents.forEach(function(x){if(x&&x.id===id)e=x});
+  if(!e)return false;Object.keys(fields).forEach(function(k){if(fields[k])e[k]=fields[k]});return true}
+ function ver(d){var e=null;(d.copyEvents||[]).forEach(function(x){if(x&&x.id===id)e=x});
+  return !!(e&&e.account===fields.account&&(!fields.ip||e.ip===fields.ip))}
+ setTimeout(function(){cloudPatch(mut,ver)},1500);
+ setTimeout(function(){cloudGet().then(function(d){if(!ver(d))cloudPatch(mut,ver)}).catch(function(){})},7000);
+}
+function zeroCloudCopy(text,epoch){
+ function mut(d){var changed=false;
+  if(d.copyBase[text]!=null){delete d.copyBase[text];changed=true}
+  var before=d.copyEvents.length;
+  d.copyEvents=d.copyEvents.filter(function(e){return !(e&&e.text===text&&(+e.ts||0)<epoch)});
+  if(d.copyEvents.length!==before)changed=true;
+  return changed}
+ function ver(d){return d.copyBase[text]==null&&!(d.copyEvents||[]).some(function(e){return e&&e.text===text&&(+e.ts||0)<epoch})}
+ setTimeout(function(){cloudPatch(mut,ver)},1800);
+ setTimeout(function(){cloudGet().then(function(d){if(!ver(d))cloudPatch(mut,ver)}).catch(function(){})},7000);
+}
+/* ---- 次数口径:copyBase(无epoch)+epoch之后事件,去重;写回quoteCopyCounts供各处显示 ---- */
+function epochs(){var e=ls('quoteCopyEpochV4',{});return(e&&typeof e==='object')?e:{}}
+function allEvents(){
+ var seen={},out=[];
+ ls('quoteCopyEventsV2',[]).concat(ls('quoteCopyPendingV2',[])).forEach(function(e){
+  if(e&&e.id&&e.text&&!seen[e.id]){seen[e.id]=1;out.push(e)}});
+ return out.sort(function(a,b){return(+b.ts||0)-(+a.ts||0)});
+}
+function totals(){
+ var ep=epochs(),base=ls('quoteCopyBaseV2',null),tot={};
+ if(!base||typeof base!=='object'){base=ls('quoteCopyCounts',{});set('quoteCopyBaseV2',base)}
+ Object.keys(base).forEach(function(t){if(!ep[t])tot[t]=parseInt(base[t],10)||0});
+ allEvents().forEach(function(e){if(ep[e.text]&&(+e.ts||0)<ep[e.text])return;tot[e.text]=(tot[e.text]||0)+1});
+ return tot;
+}
+function fixCounts(){
+ try{
+  var tot=totals(),cur=ls('quoteCopyCounts',{});
+  if(JSON.stringify(cur)!==JSON.stringify(tot))set('quoteCopyCounts',tot);
+  var qt=document.getElementById('qText'),t=qt?qt.textContent.trim():'';
+  document.querySelectorAll('#quote .qrand-count').forEach(function(c){
+   var v='复制 '+(tot[t]||0)+' 次';if(c.textContent!==v)c.textContent=v});
+  document.querySelectorAll('#quote .qitem').forEach(function(item){
+   var p=item.querySelector('.qitem-main p')||item.querySelector('p');
+   var c=item.querySelector('.qitem-count-br');if(!p||!c)return;
+   var v='复制 '+(tot[p.textContent.trim()]||0)+' 次';if(c.textContent!==v)c.textContent=v});
+ }catch(e){}
+}
+/* ---- 1 添加文案:展开后滚到图一位置(添加按钮近顶部,标题/文案内容/输入框在键盘上方) ---- */
+function scrollAddIntoPlace(){
+ var box=document.getElementById('qAddBox'),tog=document.getElementById('qAddToggle'),ta=document.getElementById('qNew');
+ if(!box||box.classList.contains('hide'))return;
+ var anchor=tog||box,rect=anchor.getBoundingClientRect();
+ var top=Math.max(0,(window.scrollY||window.pageYOffset||0)+rect.top-64);
+ try{window.scrollTo({top:top,behavior:'smooth'})}catch(e){window.scrollTo(0,top)}
+ if(ta&&document.activeElement!==ta){try{ta.focus({preventScroll:true})}catch(e){ta.focus()}}
+}
+var _origToggle=window.toggleQuoteAdd;
+if(typeof _origToggle==='function'){
+ window.toggleQuoteAdd=function(){
+  var r=_origToggle.apply(this,arguments);
+  var box=document.getElementById('qAddBox');
+  if(box&&!box.classList.contains('hide')){
+   [60,320,650].forEach(function(ms){setTimeout(scrollAddIntoPlace,ms)});
+  }
+  return r;
+ };
+}
+document.addEventListener('focusin',function(e){
+ if(e.target&&e.target.id==='qNew'){[80,350].forEach(function(ms){setTimeout(scrollAddIntoPlace,ms)})}
+},true);
+if(window.visualViewport){
+ var vvTimer=null;
+ window.visualViewport.addEventListener('resize',function(){
+  var ta=document.getElementById('qNew');
+  if(ta&&document.activeElement===ta){clearTimeout(vvTimer);vvTimer=setTimeout(scrollAddIntoPlace,60)}
+ });
+}
+/* ---- 2 添加不记复制:新文案epoch清零(本机+云端旧基数/旧事件),不写复制历史 ---- */
+function zeroNewQuote(text){
+ var epoch=Date.now(),ep=epochs();ep[text]=epoch;set('quoteCopyEpochV4',ep);sessionZero[text]=epoch;
+ var counts=ls('quoteCopyCounts',{});delete counts[text];set('quoteCopyCounts',counts);
+ var base=ls('quoteCopyBaseV2',{});if(base&&typeof base==='object'){delete base[text];set('quoteCopyBaseV2',base)}
+ set('quoteCopyHistory',ls('quoteCopyHistory',[]).filter(function(h){return h&&h.text!==text}));
+ set('quoteCopyEventsV2',ls('quoteCopyEventsV2',[]).filter(function(e){return !(e&&e.text===text&&(+e.ts||0)<epoch)}));
+ set('quoteCopyPendingV2',ls('quoteCopyPendingV2',[]).filter(function(e){return !(e&&e.text===text&&(+e.ts||0)<epoch)}));
+ zeroCloudCopy(text,epoch);fixCounts();
+}
+var _origAdd=window.addQuote;
+if(typeof _origAdd==='function'){
+ window.addQuote=function(){
+  var inp=document.getElementById('qNew'),v=inp?inp.value.trim():'';
+  var isNew=!!v&&(!Array.isArray(window.quotes)||window.quotes.indexOf(v)<0);
+  var r=_origAdd.apply(this,arguments);
+  if(isNew&&Array.isArray(window.quotes)&&window.quotes.indexOf(v)>=0)zeroNewQuote(v);
+  return r;
+ };
+}
+var _origOp=window.__zmQuoteOp;
+if(typeof _origOp==='function'){
+ window.__zmQuoteOp=function(op){
+  var dead=ls('quoteDeletedTexts',[]);
+  var r=_origOp.apply(this,arguments);
+  try{
+   if(op&&op.type==='add'&&op.text&&dead.indexOf(op.text)>=0)zeroNewQuote(op.text);
+   else if(op&&op.type==='edit'&&op.text&&op.oldText&&op.text!==op.oldText)zeroNewQuote(op.text);
+  }catch(e){}
+  return r;
+ };
+}
+/* ---- 4 复制事件富化:账号/角色/IP/归属地/设备随事件进云端;本机历史同补 ---- */
+var _origCopyEvent=window.__zmQuoteCopyEvent;
+if(typeof _origCopyEvent==='function'){
+ window.__zmQuoteCopyEvent=function(text){
+  var before=ls('quoteCopyPendingV2',[]).map(function(e){return e&&e.id});
+  var r=_origCopyEvent.apply(this,arguments);
+  try{
+   var idn=identity(),net=netCache||{ip:'',geo:''};
+   var fields={account:idn.account,name:idn.name,role:idn.role,ip:net.ip||'',geo:net.geo||'',device:device()};
+   var pend=ls('quoteCopyPendingV2',[]),ev=null;
+   pend.forEach(function(e){if(e&&e.text===text&&before.indexOf(e.id)<0)ev=e});
+   if(!ev&&pend.length)ev=pend[pend.length-1];
+   if(ev){
+    Object.keys(fields).forEach(function(k){ev[k]=fields[k]});
+    set('quoteCopyPendingV2',pend);sessionEvents[ev.id]=ev;
+    var evs=ls('quoteCopyEventsV2',[]);evs.forEach(function(e){if(e&&e.id===ev.id)Object.keys(fields).forEach(function(k){e[k]=fields[k]})});
+    set('quoteCopyEventsV2',evs);
+    /* 本机历史:copyQuoteText已加一条则补字段,管理中心复制没加则补一条,不重复记 */
+    var hist=ls('quoteCopyHistory',[]),now=Date.now();
+    var recent=hist[0]&&hist[0].text===text&&(!hist[0].t||now-hist[0].t<3000||!hist[0].eventId);
+    var entry=recent?hist[0]:{text:text};
+    entry.time=fmt(now);entry.t=now;entry.eventId=ev.id;
+    Object.keys(fields).forEach(function(k){entry[k]=fields[k]});
+    entry.src=ev.src||(window.AndroidBridge?'软件版':'公版');
+    if(!recent)hist.unshift(entry);
+    set('quoteCopyHistory',hist.slice(0,100));
+    enrichCloudEvent(ev.id,fields);
+    if(!fields.ip)fetchNet().then(function(g){
+     if(!g||!g.ip)return;
+     var f2={account:fields.account,name:fields.name,role:fields.role,ip:g.ip,geo:g.geo||'',device:fields.device};
+     var p2=ls('quoteCopyPendingV2',[]);p2.forEach(function(e){if(e&&e.id===ev.id){e.ip=g.ip;e.geo=g.geo||''}});
+     set('quoteCopyPendingV2',p2);enrichCloudEvent(ev.id,f2);
+    });
+   }
+  }catch(e){}
+  fixCounts();
+  return r;
+ };
+}
+/* ---- 保存图片:只记保存记录(带账号/IP/设备),绝不写复制事件/次数 ---- */
+var _origSave=window.saveQuoteImage;
+if(typeof _origSave==='function'){
+ window.saveQuoteImage=function(){
+  var beforeCounts=JSON.stringify(ls('quoteCopyCounts',{}));
+  var _saveText=(document.getElementById('qText')||{}).textContent||'';
+  var r=_origSave.apply(this,arguments);
+  var patchSaveLog=function(){
+  try{
+   var idn=identity(),net=netCache||{ip:'',geo:''};
+   var log=ls('admin_quote_save_log_v1',[]);
+   if(log[0]&&log[0].text===_saveText.trim()&&!log[0].account){
+    log[0].account=idn.account;log[0].name=idn.name;log[0].role=idn.role;
+    log[0].ip=net.ip||'';log[0].geo=net.geo||'';log[0].device=device();
+    log[0].src=window.AndroidBridge?'软件版':'公版';
+    if(!log[0].t)log[0].t=Date.now();
+    set('admin_quote_save_log_v1',log.slice(0,100));
+   }
+   if(JSON.stringify(ls('quoteCopyCounts',{}))!==beforeCounts)fixCounts();
+  }catch(e){}};
+  patchSaveLog();[400,1200,3000].forEach(function(ms){setTimeout(patchSaveLog,ms)});
+  return r;
+ };
+}
+/* ---- 3/5/6 记录页:照空间主库三切换,普通只看自己,管理员看全部 ---- */
+var recTab='mine';
+function visibleEvents(){
+ var idn=identity(),ep=epochs();
+ return allEvents().filter(function(e){return !(ep[e.text]&&(+e.ts||0)<ep[e.text])})
+  .map(function(e){return{id:e.id,text:e.text,ts:+e.ts||0,account:e.account||'',name:e.name||'',
+   role:e.role||'',ip:e.ip||'',geo:e.geo||'',device:e.device||'',src:e.src||''}});
+}
+function legacyHistory(idn){
+ var ids={};visibleEvents().forEach(function(e){ids[e.id]=1});
+ var evs=visibleEvents();
+ return ls('quoteCopyHistory',[]).filter(function(h){
+  if(!h||!h.text||(h.eventId&&ids[h.eventId]))return false;
+  var ht=+h.t||Date.parse(h.time)||0;
+  return !evs.some(function(e){return e.text===h.text&&Math.abs(e.ts-ht)<6000})})
+  .map(function(h){return{id:h.eventId||'',text:h.text,ts:+h.t||Date.parse(h.time)||0,
+   account:h.account||idn.account,name:h.name||idn.name,role:h.role||idn.role,
+   ip:h.ip||'',geo:h.geo||'',device:h.device||'',src:h.src||'本机旧记录',legacy:!h.account}});
+}
+function recordRows(tab){
+ var idn=identity(),evs=visibleEvents(),rows;
+ if(tab==='save'){
+  rows=ls('admin_quote_save_log_v1',[]).map(function(h){return{text:h.text,ts:+h.t||Date.parse(h.time)||0,
+   account:h.account||'',name:h.name||'',role:h.role||'',ip:h.ip||'',geo:h.geo||'',
+   device:h.device||'',src:h.src||'',save:true}});
+  if(!idn.admin)rows=rows.filter(function(r){return r.account&&r.account===idn.account});
+ }else if(tab==='share'){
+  rows=evs.filter(function(e){return String(e.src).indexOf('分享')>=0});
+  if(!idn.admin)rows=rows.filter(function(r){return r.account&&r.account===idn.account});
+ }else{
+  rows=evs.concat(legacyHistory(idn));
+  if(!idn.admin)rows=rows.filter(function(r){return r.account&&r.account===idn.account});
+ }
+ var seen={},out=[];
+ rows.sort(function(a,b){return b.ts-a.ts}).forEach(function(r){
+  var k=(r.id||'')+'|'+r.text+'|'+r.ts;if(seen[k])return;seen[k]=1;out.push(r)});
+ return out;
+}
+function whoLine(r,idn){
+ var who=r.name||r.account||'未记录账号(旧记录)';
+ if(r.account&&r.name&&r.account!==r.name)who+='('+r.account+')';
+ if(r.role==='admin'||r.account==='admin')who='管理员';
+ var parts=[fmt(r.ts),who];
+ if(idn.admin){
+  parts.push('IP '+(r.ip||'未记录'));
+  parts.push(r.geo||'位置未记录');
+  parts.push(r.device||'设备未记录');
+ }
+ if(r.src)parts.push(r.src);
+ return parts.join(' · ');
+}
+function renderRecord(){
+ var list=document.getElementById('qList');if(!list)return;
+ var idn=identity(),k=((document.getElementById('qSearch')||{}).value||'').trim();
+ var rows=recordRows(recTab).filter(function(r){return !k||r.text.indexOf(k)>=0});
+ var tot=totals(),totalAll=0;(Array.isArray(window.quotes)&&window.quotes.length?window.quotes:Object.keys(tot)).forEach(function(t){totalAll+=tot[t]||0});
+ var mineN=recordRows('mine').length;
+ var summary=idn.admin
+  ?'全部复制共 '+totalAll+' 次 · 复制事件 '+visibleEvents().length+' 条(含普通用户,含IP/位置/设备/时间)'
+  :'我的复制共 '+mineN+' 次 · 只看自己('+(idn.name||idn.account||'未登录')+')的记录和次数';
+ var tabs=[['mine',idn.admin?'全部复制':'我用过的'],['share','分享版复制'],['save','保存图片']];
+ var html='<div class="qseg" role="tablist" aria-label="复制记录分类" style="margin:0 0 10px">'
+  +tabs.map(function(t){return '<button type="button" data-qrectab="'+t[0]+'" class="'+(recTab===t[0]?'on':'')+'">'+t[1]+'</button>'}).join('')
+  +'</div><div class="qempty" style="text-align:left;padding:12px 16px">'+esc(summary)
+  +(recTab==='save'?'<br>保存图片单独记录,不计复制次数。':'')+'</div>';
+ if(!rows.length){
+  html+='<div class="qempty">'+(k?'没有搜到这句语录，换个关键词试试。'
+   :recTab==='save'?'暂无保存图片记录，点「保存图片」后会记录在这里，不算复制。'
+   :recTab==='share'?'暂无分享版复制记录。'
+   :'暂无复制记录，点语录的「复制」后会记录在这里。')+'</div>';
+ }else{
+  html+=rows.slice(0,200).map(function(r,i){
+   return '<div class="qitem"><div class="qitem-main"><p>'+esc(r.text)+'</p></div>'
+    +'<div class="qmeta-bl">'+Array.from(r.text).length+'字 · '+esc(whoLine(r,idn))+'</div>'
+    +'<div class="qitem-br"><span class="qitem-count-br">复制 '+(tot[r.text]||0)+' 次</span>'
+    +'<button type="button" data-qreccopy="'+i+'">复制</button>'
+    +'<button type="button" class="qdl" data-qrecdl="'+i+'">↓ 下载图片</button></div></div>';
+  }).join('');
+ }
+ list.innerHTML=html;
+ list.querySelectorAll('[data-qrectab]').forEach(function(b){b.onclick=function(){recTab=b.dataset.qrectab;renderRecord()}});
+ list.querySelectorAll('[data-qreccopy]').forEach(function(b){b.onclick=function(){
+  var r=rows[+b.dataset.qreccopy];if(r&&window.copyQuoteText)copyQuoteText(r.text)}});
+ list.querySelectorAll('[data-qrecdl]').forEach(function(b){b.onclick=function(){
+  var r=rows[+b.dataset.qrecdl];if(r&&window.downloadQuoteText)downloadQuoteText(r.text)}});
+ window.__qRenderSig='';
+}
+var _origRender=window.renderQuotes;
+if(typeof _origRender==='function'){
+ window.renderQuotes=function(){
+  if(window.quoteView==='record'){try{if(window.qPaintToday)qPaintToday()}catch(e){}renderRecord();fixCounts();return}
+  var r=_origRender.apply(this,arguments);fixCounts();return r;
+ };
+}
+/* ---- 管理中心语录页:复制/保存记录卡换成云端全部事件(含普通用户IP/位置/设备/时间) ---- */
+function adminCardHtml(kind){
+ var idn=identity();if(!idn.admin)return null;
+ var rows=kind==='save'?recordRows('save'):recordRows('mine');
+ var tot=totals(),totalAll=0;(Array.isArray(window.quotes)&&window.quotes.length?window.quotes:Object.keys(tot)).forEach(function(t){totalAll+=tot[t]||0});
+ var title=kind==='save'?('保存图片记录（'+rows.length+' 条，不计复制次数）')
+  :('复制记录（全部 '+rows.length+' 条，累计复制 '+totalAll+' 次，含普通用户）');
+ var bodyHtml=rows.length?rows.slice(0,100).map(function(r){
+   return '<div class="adm-item"><span class="adm-muted">'+esc(whoLine(r,idn))+'</span><p>'+esc(r.text)+'</p></div>'}).join('')
+  :'<p class="adm-muted">暂无记录。</p>';
+ return '<h3>'+esc(title)+'</h3>'+bodyHtml;
+}
+function patchAdminCards(){
+ try{
+  var panel=document.getElementById('admBody');if(!panel)return;
+  panel.querySelectorAll('.adm-card').forEach(function(card){
+   var h=card.querySelector('h3');if(!h)return;
+   var kind=h.textContent.indexOf('复制记录（')===0?'copy'
+    :h.textContent.indexOf('保存图片记录（')===0?'save':null;
+   if(!kind)return;
+   var html=adminCardHtml(kind);if(!html)return;
+   if(card.__qv4html===html)return;
+   card.innerHTML=html;card.__qv4html=html;
+  });
+ }catch(e){}
+}
+
+/* 看门狗:三版整文档POST竞态会覆盖刚写的复制事件/清零基数且本机队列已清不再重试;
+ 本次会话事件被覆盖就补回(文案已删除写墓碑的不补),清零基数复活就再清 */
+function watchdog(){
+ var ids=Object.keys(sessionEvents),zeros=Object.keys(sessionZero);
+ if(!ids.length&&!zeros.length)return;
+ cloudGet().then(function(d){
+  var inCloud={},folded={};(d.copyEvents||[]).forEach(function(e){if(e&&e.id)inCloud[e.id]=e});
+  (d.copyFoldedIds||[]).forEach(function(id){folded[id]=1});
+  var dead={};(d.deleted||[]).forEach(function(x){var t=typeof x==='string'?x:x&&x.text;if(t)dead[t]=typeof x==='string'?0:(+x.ts||0)});
+  var missing=ids.map(function(id){return sessionEvents[id]}).filter(function(e){
+   return e&&!folded[e.id]&&(!inCloud[e.id]||(e.account&&inCloud[e.id].account!==e.account))
+    &&!(dead[e.text]!=null&&dead[e.text]>(+e.ts||0))});
+  var resurrect=zeros.filter(function(t){return d.copyBase&&d.copyBase[t]!=null});
+  if(!missing.length&&!resurrect.length)return;
+  cloudPatch(function(doc){
+   var have={};doc.copyEvents.forEach(function(e){if(e&&e.id)have[e.id]=e});
+   missing.forEach(function(e){
+    if(have[e.id])Object.keys(e).forEach(function(k){if(e[k])have[e.id][k]=e[k]});
+    else doc.copyEvents.push(e)});
+   resurrect.forEach(function(t){delete doc.copyBase[t];
+    doc.copyEvents=doc.copyEvents.filter(function(e){return !(e&&e.text===t&&(+e.ts||0)<sessionZero[t])})});
+   return true;
+  },function(doc){
+   var have={};(doc.copyEvents||[]).forEach(function(e){if(e&&e.id)have[e.id]=e});
+   return missing.every(function(e){return have[e.id]&&have[e.id].account===e.account})
+    &&resurrect.every(function(t){return !doc.copyBase||doc.copyBase[t]==null});
+  });
+ }).catch(function(){});
+}
+setInterval(watchdog,15000);setTimeout(watchdog,12000);
+window.__zmQuoteCopyV4Api={identity:identity,totals:totals,recordRows:recordRows,visibleEvents:visibleEvents,
+ fixCounts:fixCounts,scrollAddIntoPlace:scrollAddIntoPlace,fetchNet:fetchNet,cloudGet:cloudGet};
+fixCounts();
+setInterval(function(){fixCounts();patchAdminCards()},1500);
+document.addEventListener('visibilitychange',function(){if(!document.hidden){fixCounts();fetchNet()}});
+})();
+</script>
+<style id="zm-quote-copy-records-v4-style">
+#quote #qAddBox,#quote #qNew{scroll-margin-top:76px}
+#quote .qitem .qmeta-bl{word-break:break-all;line-height:1.6}
+</style>
 </body></html>
