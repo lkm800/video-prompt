@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style id="zm-auth-boot-style">/* 冷启动登录门(2027-01-02修复):head内同步判定,未登录主内容第一帧起不可见,只露登录页;旧底部导航.tabs第一帧起隐藏,点卡靠程序点击隐藏页签照常 */html{background:#050824!important}body{background:#050824}.tabs{display:none!important}html.zm-auth-pending,html.zm-auth-pending body{overflow:hidden!important}html.zm-auth-pending body>*:not(#zmLoginGate){visibility:hidden!important}html.zm-auth-pending #zmLoginGate{visibility:visible!important}html.zm-auth-pending::after{content:"奶盖AI工坊 · 正在打开登录页";position:fixed;inset:0;z-index:9400;display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 70% at 85% -10%,rgba(124,58,237,.55),transparent 55%),linear-gradient(180deg,#03041c,#070a2e 55%,#050824);color:#eef2ff;font:700 17px system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:1px}html.zm-auth-pending:has(#zmLoginGate)::after{display:none!important}</style><script id="zm-auth-boot-js">/* 同步判定登录状态(与登录脚本session/adminValid同口径):普通账号记住登录或管理员7天内且版本对得上才放行,其余一律先登录页 */(function(){var ok=false;try{var now=Date.now();function rd(store,k){try{var v=store.getItem(k);return v?JSON.parse(v):null}catch(e){return null}}var s=rd(localStorage,'zmLoginSessionV1')||rd(sessionStorage,'zmLoginSessionV1');if(s&&s.account&&s.exp&&now<=s.exp)ok=true;if(!ok){var a=rd(localStorage,'admin_login_v2');if(a&&a.exp&&now<=a.exp){var ver='';try{if(window.AndroidBridge&&AndroidBridge.getVersionCode)ver='vc'+AndroidBridge.getVersionCode()}catch(e){}if(!ver){try{if(window.AndroidBridge&&AndroidBridge.getVersionName)ver='vn'+AndroidBridge.getVersionName()}catch(e){}}if(ver)ok=(a.ver===ver);else ok=(a.ver==='web1.0.3.7'||a.ver==='web');}}}catch(e){ok=false}window.__zmAuthBootOk=ok;document.documentElement.classList.add(ok?'zm-auth-ok':'zm-auth-pending');})();</script>
 <title>奶盖AI工坊</title><link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22><rect x=%221.6%22 y=%221.6%22 width=%2220.8%22 height=%2220.8%22 rx=%226%22 fill=%22%23FFFDF8%22 stroke=%22%23B9975B%22 stroke-width=%222%22/><path d=%22M10 8.2v7.6L16.8 12z%22 fill=%22%23B9975B%22/></svg>"><style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#050824;color:#c4b5fd}
 .wrap{position:relative;max-width:900px;margin:0 auto;padding:12px 14px}h1{clear:both;text-align:center;font-size:24px;line-height:24px;margin:8px 6px 10px;white-space:nowrap;color:#c4b5fd}h1 small{font-size:13px;color:#c4b5fd;font-weight:400}.wrap>.zm-clock{position:absolute;left:14px;top:12px;float:none;background:transparent!important;border:none!important;padding:0;margin:0;font-size:11px;line-height:1.4;color:#c4b5fd!important;text-align:center;white-space:nowrap;pointer-events:none}.zm-clock b{font-size:12px;color:#c4b5fd;font-weight:600}
@@ -6294,7 +6294,7 @@ window.__zmZeroOnline={editCount:EDIT.length,expandCount:10};
    页面每60秒+回到前台+联网恢复查version.json(相对+公版绝对地址,cache no-store),发现新构建先保存当前状态再自动刷新到最新版,不用手动点同步更新;
    同一build只刷一次(sessionStorage记已尝试,防刷新循环),查不到不刷。软件WebView(loadDataWithBaseURL)里走AndroidBridge.syncUpdate原生拉远程最新页并更新缓存,
    不靠location.reload;公版浏览器同源刷新保本机数据,file://才跳公版绝对地址。 */
-window.__PAGE_BUILD='5fa9ed4bc3d4fe5c';
+window.__PAGE_BUILD='32d9e422ff1aeb30';
 (function(){
  var checking=false;
  function saveState(){
@@ -12623,12 +12623,15 @@ body.zm-scrolling *:not(.zm-orbit):not(.zm-orbit *),body.zm-scrolling *::before,
   if(roleEl)roleEl.textContent=isAdmin?'管理员':'普通用户';
  }
  function enterApp(s,quiet){
+  document.documentElement.classList.remove('zm-auth-pending');document.documentElement.classList.add('zm-auth-ok');
+  if(window.__zmGoHome)window.__zmGoHome(); /* 登录后先进首页卡片,不进反推 */
   gate.classList.add('zlg-hide');
   setTimeout(function(){gate.classList.add('zlg-gone');gate.classList.remove('zlg-hide')},360);
   accountBar();
   if(!quiet&&typeof toast==='function')toast(s&&s.role==='admin'?'管理员登录成功':'登录成功，欢迎回来');
  }
  function showGate(){
+  document.documentElement.classList.add('zm-auth-pending');document.documentElement.classList.remove('zm-auth-ok');
   gate.classList.remove('zlg-gone');gate.classList.remove('zlg-hide');
   setMode('login');orbitStart();gate.scrollTop=0;
  }
@@ -12723,12 +12726,14 @@ body.zm-scrolling *:not(.zm-orbit):not(.zm-orbit *),body.zm-scrolling *::before,
  /* 打开先判断:管理员7天内已登录或普通账号记住登录,直接进;否则显示登录页(无游客进入) */
  function boot(){
   if(adminValid()){
+   document.documentElement.classList.remove('zm-auth-pending');document.documentElement.classList.add('zm-auth-ok');
+   if(window.__zmGoHome)window.__zmGoHome();
    gate.classList.add('zlg-gone');
    if(!session())setSession('admin','管理员','admin',true);
    accountBar();return;
   }
   var s=session();
-  if(s){gate.classList.add('zlg-gone');accountBar();return}
+  if(s){document.documentElement.classList.remove('zm-auth-pending');document.documentElement.classList.add('zm-auth-ok');if(window.__zmGoHome)window.__zmGoHome();gate.classList.add('zlg-gone');accountBar();return}
   showGate();
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
@@ -13253,6 +13258,106 @@ window.addEventListener('scroll',function(){
  clearTimeout(scrollTimer);
  scrollTimer=setTimeout(function(){document.body.classList.remove('zm-scrolling');},140);
 },{passive:true});
+})();
+</script>
+<style id="zm-20270102-coldstart-fix">
+/* 2027-01-02冷启动修复定版覆盖(公版/软件同模板):
+   双层文字真因=父级(p/h/nt等)渐变裁字与子级.zm-gt渐变裁字叠两层且相位不同,WebView里成重影;
+   只保留子级一层,父级退回普通底,文字阴影删。登录按钮去超宽渐变位移扫光。 */
+body .tabs{display:none!important}
+body :is(h1,h2,h3,h4,p,li,label,small,summary,figcaption,dt,dd,td,th,.nt,.ns,.ptitle,.secttl,.zm-hero-title,.zm-about-name,.head,.sktitle,.revhist-title,.ot-title,.skflow-title,.qtoday-head,.pm-head,.upd-head):has(.zm-gt){background-image:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:inherit;-webkit-text-fill-color:inherit;text-shadow:none!important}
+body .zm-gt{text-shadow:none!important;filter:none!important}
+body .zm-gt .zm-gt{background:none!important;color:inherit!important;-webkit-text-fill-color:inherit!important;animation:none!important}
+/* 登录主按钮:100%宽静态渐变,无背景位移/扫光/半边粉撕裂;页签指示同理 */
+body #zmLoginGate .zlg-main{background:linear-gradient(90deg,#db2777,#7c3aed 52%,#0891b2)!important;background-size:100% 100%!important;background-position:0 0!important;animation:none!important;transition:transform .15s,filter .15s!important}
+body #zmLoginGate .zlg-main::before,body #zmLoginGate .zlg-main::after,body #zmLoginGate .zlg-admin::before,body #zmLoginGate .zlg-admin::after{content:none!important;display:none!important;animation:none!important}
+body #zmLoginGate .zlg-tab-ind{background-size:100% 100%!important;background-position:0 0!important;animation:none!important}
+body #zmLoginGate .zlg-card::before{content:none!important;display:none!important;animation:none!important}
+/* 占位字与输入字分开:占位淡紫低透明,聚焦更淡,输入后原生消失;输入字纯白不动画不混淆 */
+body #zmLoginGate .zlg-field input{animation:none!important;color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;caret-color:#f0abfc!important}
+body #zmLoginGate .zlg-field input::placeholder{color:#8f9ad6!important;-webkit-text-fill-color:#8f9ad6!important;opacity:.55!important}
+body #zmLoginGate .zlg-field input:focus::placeholder{opacity:.25!important}
+/* 键盘弹起:登录门按可视视口收紧,轨道图收起,管理员登录与协议一屏可见可点,门内可滚兜底 */
+#zmLoginGate.zm-kb{overflow-y:auto!important}
+#zmLoginGate.zm-kb .zlg-scroll{min-height:100%!important;justify-content:flex-start!important;padding:10px 18px 16px!important}
+#zmLoginGate.zm-kb .zlg-orbit,#zmLoginGate.zm-kb .zlg-tag,#zmLoginGate.zm-kb .zlg-line{display:none!important}
+#zmLoginGate.zm-kb .zlg-title{display:none!important}
+#zmLoginGate.zm-kb .zlg-card{padding:11px 15px 10px!important}
+#zmLoginGate.zm-kb .zlg-tabs{margin-bottom:9px!important}
+#zmLoginGate.zm-kb .zlg-tab{padding:8px 0!important}
+#zmLoginGate.zm-kb .zlg-field{margin-bottom:7px!important}
+#zmLoginGate.zm-kb .zlg-field input{height:44px!important}
+#zmLoginGate.zm-kb .zlg-row{margin:2px 0 8px!important}
+#zmLoginGate.zm-kb .zlg-main{height:46px!important}
+#zmLoginGate.zm-kb .zlg-switch{display:none!important}
+#zmLoginGate.zm-kb .zlg-admin{height:44px!important;margin-top:9px!important}
+#zmLoginGate.zm-kb .zlg-foot{margin-top:8px!important;font-size:11px!important;line-height:1.45!important}
+</style>
+<script id="zm-20270102-coldstart-fix-js">
+(function(){
+'use strict';
+/* 去重:重复注入的同id style/script只留第一份;嵌套.zm-gt拆掉内层;登录门不挂框框动态 */
+function dedupe(){
+ try{
+  var seen={};
+  document.querySelectorAll('style[id],script[id]').forEach(function(el){
+   if(seen[el.id])el.remove();else seen[el.id]=1;
+  });
+  document.querySelectorAll('.zm-gt .zm-gt').forEach(function(el){
+   var p=el.parentNode;while(el.firstChild)p.insertBefore(el.firstChild,el);el.remove();
+  });
+  document.querySelectorAll('#zmLoginGate .zm-box-dyn').forEach(function(el){el.classList.remove('zm-box-dyn')});
+  var tabs=document.querySelector('.tabs');if(tabs)tabs.style.setProperty('display','none','important');
+ }catch(e){}
+}
+/* 键盘/可视视口:门高跟随visualViewport,聚焦时上移并保证管理员+协议可达 */
+function gate(){return document.getElementById('zmLoginGate')}
+function fitViewport(){
+ var g=gate();if(!g||g.classList.contains('zlg-gone'))return;
+ var vv=window.visualViewport;
+ var h=vv?vv.height:window.innerHeight;
+ /* 安卓adjustResize时innerHeight与visualViewport一起变小,按与见过的最大高度落差判键盘 */
+ if(!document.body.classList.contains('zm-typing'))window.__zmMaxH=Math.max(window.__zmMaxH||0,window.innerHeight);
+ var maxH=window.__zmMaxH||window.innerHeight;
+ var kb=h<maxH-80||(document.body.classList.contains('zm-typing')&&h<maxH-40);
+ g.classList.toggle('zm-kb',!!kb);
+ if(vv){g.style.height=h+'px';g.style.top=(vv.offsetTop||0)+'px';g.style.bottom='auto';}
+ else{g.style.height='';g.style.top='';g.style.bottom='';}
+}
+function revealFocus(){
+ var g=gate(),a=document.activeElement;
+ if(!g||!a||!g.contains(a))return;
+ fitViewport();
+ try{a.scrollIntoView({block:'center',behavior:'auto'})}catch(e){}
+ /* 聚焦框下方的管理员登录/协议尽量同屏:门内滚动到能同时看到聚焦框与底部 */
+ setTimeout(function(){
+  var foot=g.querySelector('.zlg-foot'),admin=g.querySelector('.zlg-admin');
+  if(!foot||!admin)return;
+  var vh=(window.visualViewport?window.visualViewport.height:window.innerHeight);
+  var fr=foot.getBoundingClientRect(),ar=a.getBoundingClientRect();
+  if(fr.bottom>vh&&ar.top>70){g.scrollTop+=Math.min(fr.bottom-vh+8,ar.top-70);}
+ },60);
+}
+document.addEventListener('focusin',function(e){
+ if(e.target&&/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)&&e.target.closest&&e.target.closest('#zmLoginGate')){ /* 只输入框聚焦才收紧,按钮聚焦不跳版 */
+  document.body.classList.add('zm-typing');
+  var g=gate();if(g)g.classList.add('zm-kb'); /* 聚焦即收紧,键盘动画期间管理员/协议不被挡 */
+  setTimeout(revealFocus,80);setTimeout(revealFocus,320);
+ }
+});
+document.addEventListener('focusout',function(){
+ setTimeout(function(){
+  var a=document.activeElement;
+  if(!a||!/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)){document.body.classList.remove('zm-typing');fitViewport();}
+ },120);
+});
+if(window.visualViewport){visualViewport.addEventListener('resize',fitViewport);visualViewport.addEventListener('scroll',fitViewport);}
+window.addEventListener('resize',fitViewport);
+window.addEventListener('orientationchange',function(){setTimeout(fitViewport,200)});
+function run(){dedupe();fitViewport();}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+setInterval(function(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return;dedupe();},2500);
+window.__zmColdstartFix={dedupe:dedupe,fitViewport:fitViewport};
 })();
 </script>
 </body></html>
