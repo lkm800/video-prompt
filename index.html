@@ -9,7 +9,7 @@ button.on{background:#8b5cf6;color:#fff;border-color:#8b5cf6}.mode{padding:14px;
 input,textarea,select{width:100%;padding:8px;border:1px solid #c4b5fd;border-radius:10px;background:#0a0f38;font-size:14px;margin:5px 0}
 textarea{min-height:90px}.row{display:flex;gap:6px;flex-wrap:wrap}.row button{flex:1}.onerow{flex-wrap:nowrap}.onerow button{font-size:13px;padding:7px 2px;white-space:nowrap;min-width:0}.muted{color:#c4b5fd;font-size:12px;line-height:1.5}
 .badge{display:inline-block;padding:2px 8px;border-radius:99px;background:#171c52;font-size:12px;margin-right:6px}.demo-badge{display:inline-block;vertical-align:2px;margin-left:8px;padding:2px 10px;border-radius:99px;background:#8b5cf6;border:1px solid #8b5cf6;color:#fff;font-size:12.5px;font-weight:700;line-height:1.5;white-space:nowrap;letter-spacing:.5px}.demo-badge b{font-size:14px}
-.hide{display:none!important}#tplCard{padding:8px 9px;margin:8px 0}#tplCard .grid{gap:6px}#tplCard button{padding:5px 4px;font-size:13px;border-radius:9px}#tplCard small{font-size:10px}#tplCard .muted{margin:2px 0 6px}.quote{font-size:16px;line-height:1.7;font-weight:600}/* 同步/提示弹窗重排版(2026-12-28):顶部长条,文字两三行,2.5秒消失 */.toast{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 10px);background:linear-gradient(135deg,rgba(74,51,25,.97),rgba(122,84,32,.97));color:#e0e7ff;padding:12px 18px;border:1px solid rgba(212,175,105,.65);border-radius:16px;display:none;z-index:9998;box-sizing:border-box;text-align:center;font-size:14.5px;line-height:1.55;letter-spacing:.02em;box-shadow:0 10px 30px rgba(61,44,20,.32);pointer-events:none;white-space:normal;word-break:break-word;max-height:calc(14.5px * 1.55 * 3 + 24px);overflow:hidden;animation:toastTopIn .28s ease-out}@keyframes toastTopIn{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:translateY(0)}}
+.hide{display:none!important}#tplCard{padding:8px 9px;margin:8px 0}#tplCard .grid{gap:6px}#tplCard button{padding:5px 4px;font-size:13px;border-radius:9px}#tplCard small{font-size:10px}#tplCard .muted{margin:2px 0 6px}.quote{font-size:16px;line-height:1.7;font-weight:600}/* 同步/提示弹窗重排版(2026-12-28):顶部长条,文字两三行,2.5秒消失 */.toast{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 10px);background:linear-gradient(135deg,rgba(23,27,82,.97),rgba(49,24,110,.97));color:#eef2ff;padding:12px 18px;border:1px solid rgba(167,139,250,.75);border-radius:16px;display:none;z-index:9998;box-sizing:border-box;text-align:center;font-size:14.5px;line-height:1.55;letter-spacing:.02em;box-shadow:0 10px 30px rgba(61,44,20,.32);pointer-events:none;white-space:normal;word-break:break-word;max-height:calc(14.5px * 1.55 * 3 + 24px);overflow:hidden;animation:toastTopIn .28s ease-out}@keyframes toastTopIn{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:translateY(0)}}
 .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:8px}@media(max-width:380px){.pgrid{gap:7px}}
 .pcard{background:#171c52;border:1px solid #c4b5fd;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
 .pthumb{position:relative;aspect-ratio:4/5;background:linear-gradient(150deg,#171c52,#c4b5fd);overflow:hidden}
@@ -26,7 +26,7 @@ textarea{min-height:90px}.row{display:flex;gap:6px;flex-wrap:wrap}.row button{fl
 .pprev{margin:2px 0 6px;color:#c4b5fd;font-size:12px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .pbody .copybtn{width:100%;padding:9px 4px;font-weight:600}
 .pbody .row{margin-top:auto}.pbody .row button{font-size:13px;padding:7px 2px;white-space:nowrap}
-.pmodal{position:fixed;inset:0;background:rgba(40,26,6,.55);z-index:9990;display:flex;align-items:flex-end;justify-content:center}
+.pmodal{position:fixed;inset:0;background:rgba(2,4,26,.68);z-index:9990;display:flex;align-items:flex-end;justify-content:center}
 .pmodal .box{background:#171c52;border-radius:16px 16px 0 0;max-width:900px;width:100%;max-height:92dvh;overflow:auto;padding:0 14px 14px;box-sizing:border-box}
 .pm-head{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;background:#171c52;padding:12px 0 10px;margin:0 -2px 4px;border-bottom:1px solid #171c52}
 .pm-head b{flex:1;min-width:0;font-size:17px;line-height:1.35;word-break:break-word}
@@ -195,7 +195,7 @@ h1 .ticon{width:28px!important;height:28px!important;vertical-align:-6px;margin-
 .revhist-cal-foot button{flex:1;padding:8px;border-radius:99px;border:1px solid #c4b5fd;background:#171c52;color:#c4b5fd;font-weight:700;cursor:pointer}
 .revhist-cal-foot button.go{background:#8b5cf6;color:#fff;border-color:#8b5cf6}
 #revHistFindMsg{margin:4px 2px 0;font-size:12.5px;color:#c4b5fd}
-.revhist-modal{position:fixed;inset:0;background:rgba(40,26,6,.55);z-index:9000;display:flex;align-items:flex-end;justify-content:center}
+.revhist-modal{position:fixed;inset:0;background:rgba(2,4,26,.68);z-index:9000;display:flex;align-items:flex-end;justify-content:center}
 .revhist-modal-box{background:#171c52;border-radius:16px 16px 0 0;max-width:900px;width:100%;max-height:88dvh;display:flex;flex-direction:column;padding:14px;box-sizing:border-box}
 .revhist-modal-text{white-space:pre-wrap;word-break:break-word;overflow-y:auto;-webkit-overflow-scrolling:touch;font-size:14px;line-height:1.65;margin:8px 0;padding:10px;border:1px solid #c4b5fd;border-radius:12px;background:#12165c;min-height:120px;font-family:inherit}
 .revhist-langrow button.on{background:#8b5cf6;color:#fff;border-color:#8b5cf6}
@@ -208,7 +208,7 @@ h1 .ticon{width:28px!important;height:28px!important;vertical-align:-6px;margin-
 .revhist-modal-sheet{margin:6px 0}
 .revhist-modal-sheet .revhist-sheet-scroll{max-height:38dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;border:1px solid #c4b5fd;border-radius:10px;background:#111}
 .revhist-modal-sheet img{display:block;width:100%;height:auto;cursor:zoom-in}
-.revhist-sheet-light{position:fixed;inset:0;background:rgba(20,12,2,.92);z-index:9500;display:flex;flex-direction:column}
+.revhist-sheet-light{position:fixed;inset:0;background:rgba(2,4,26,.94);z-index:9500;display:flex;flex-direction:column}
 .revhist-sheet-light .revhist-sheet-scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .revhist-sheet-light img{display:block;width:100%;height:auto}
 .revhist-sheet-light .row{padding:10px;background:#171c52}
@@ -1118,7 +1118,7 @@ function saveTpl(){localStorage.setItem('tpl_v20261230_'+ver,$('tplBox').value);
 function saveFan(){localStorage.setItem('fan_v2_'+ver,$('fanBox').value);toast('已保存')} function resetFan(){localStorage.removeItem('fan_v2_'+ver);loadBoxes();toast('已恢复默认')}
 function customs(){return JSON.parse(localStorage.getItem('custom_'+ver)||'[]')}
 function renderCustom(){let s=$('customSel');s.innerHTML='<option value="">固定模板</option>'+customs().map((c,i)=>`<option value="${i}">${c.name}</option>`).join('')}
-function addCustom(){let name=prompt('自定义反推词名称');if(!name)return;let a=customs();a.push({name,text:curTpl()});localStorage.setItem('custom_'+ver,JSON.stringify(a));renderCustom();toast('已添加，选中后在反推词框编辑保存')}
+async function addCustom(){let name=await window.zmPrompt('自定义反推词名称');if(!name)return;let a=customs();a.push({name,text:curTpl()});localStorage.setItem('custom_'+ver,JSON.stringify(a));renderCustom();toast('已添加，选中后在反推词框编辑保存')}
 function useCustom(){let i=$('customSel').value;if(i!==''){$('tplBox').value=customs()[i].text;$('tplBox').classList.remove('hide')}}
 let mode='douyin',selFile=null,selRef=null,vidSub='video',purpose='复刻这段视频',curFrames=[],fvIdx=0;
 /* 抖音专区/图片/视频反推统一:在线版与离线版并排一排显示,不隐藏在线按钮 */
@@ -1725,9 +1725,9 @@ if(mode==='video')return '这是视频版反推。下面是同一个视频每秒
 return '【图片视觉反推通用公式·固定】\n'+IMAGE_REVERSE_FORMULA+'\n\n严格按上面公式反推这张图片。输出分四段，顺序固定：第一段以【中文完整提示词】开头，紧跟按公式写成的完整中文正向提示词，结果按段落分开，段落之间不空行、每段单独一行，语言自然连贯，不要十段标题式拆解、不要多余解释，顺序固定为：第一段写人物外貌、脸型、五官、表情、发型、肤色；第二段写服装配饰细节；第三段写姿势动作手势；第四段写背景环境；第五段写构图比例、人物位置、机位、光线、色彩、摄影风格；最后一段不再带「镜头与画质：」标题，直接写按图自动识别推断的一个具体等效焦距（焦距必须根据这张图的透视自动识别推断、只写一个具体等效焦段：近距离自拍/手臂前伸/广角透视写约24mm等效焦距，全身或环境人像/背景细节保留多写约35mm等效焦距，半身标准人像写约50mm等效焦距，面部特写/背景强虚化/空间压缩感写约85mm等效焦距，远距离长焦压缩写约135mm等效焦距；禁止写35mm至50mm这类范围焦段，禁止照抄示范词或固定模板里的焦距，每张图按实际透视、拍摄距离、景别和虚化程度判断）、景深、虚化、8K超高清、皮肤发丝面料质感等；中文段保留9:16、35mm、8K、T恤这类数字与单位原样写法，画幅比例写9:16不要写九比十六，焦距写35mm不要写三十五毫米，画质写8K不要写八千级，除这类数字单位外中文段不要混英文句子，六段之间不空行；严格以原图实际内容为唯一依据，不擅自添加、删除或修改任何画面内容，不套用固定的人物形象、服装、动作及摄影风格，不用抖音专区固定模板，不加梨型身材固定段；不输出细节拆解、反向提示词、负面提示词及多余解释说明。第二段以【中文精简提示词】开头，根据中文完整版内容精简出来，保留人物、服装、姿势、背景、构图光线和镜头画质的核心信息，段落顺序与完整版一致、明显更短，同样保留9:16、35mm、8K、T恤等数字单位原样，除此之外不要混英文句子，段间不空行。第三段以【英文完整提示词】开头，是中文完整版的完整英文翻译，保持同样的六段结构、段落之间不空行每段单独一行，最后一段不带标题直接写焦距景深画质，细节一句不漏，英文段绝对不要出现中文。第四段以【英文精简提示词】开头，根据中文精简版翻译，段落顺序与精简中文版一致，英文段绝对不要出现中文。'+extra+imageExamplesText()}
 function respText(r){let c=r&&r.message?r.message.content:r;if(Array.isArray(c))return c.map(x=>x.text||'').join('');return String(c||'')}
 /* 在线失败统一弹窗(2026-12-28):所有板块在线功能失败都弹窗显示原失败原因;有离线对应时确认直接切离线版生成,取消关闭弹窗停留;不静默自动转离线 */
-function onlineFailPopup(title,reason,offlineAction){var r=String(reason||'未知原因');var head=title+'失败：\n'+(r.length>800?r.slice(0,800)+'…(完整原因见页面提示)':r);
- if(typeof offlineAction==='function'){if(confirm(head+'\n\n是否改用离线版直接生成？\n点「确定」切到离线版并继续生成，点「取消」关闭弹窗停留当前页（不会自动转离线）。'))offlineAction();}
- else alert(head+'\n\n这个在线功能没有离线对应版，点确定或取消关闭弹窗停留当前页，可检查网络后重试。');}
+async function onlineFailPopup(title,reason,offlineAction){var r=String(reason||'未知原因');var head=title+'失败：\n'+(r.length>800?r.slice(0,800)+'…(完整原因见页面提示)':r);
+ if(typeof offlineAction==='function'){if(await window.zmConfirm(head+'\n\n是否改用离线版直接生成？\n点「确定」切到离线版并继续生成，点「取消」关闭弹窗停留当前页（不会自动转离线）。'))offlineAction();}
+ else await window.zmAlert(head+'\n\n这个在线功能没有离线对应版，点确定或取消关闭弹窗停留当前页，可检查网络后重试。');}
 window.onlineFailPopup=onlineFailPopup;
 async function startReverse(){if(!selFile){toast('先上传'+(mode==='video'?'视频':'图片'));document.getElementById('file').click();return}
 let b=$('revBtn'),msg=$('revMsg'),failReason=null;let _hb=mode,_hs=(mode==='douyin'?ver:(mode==='video'?vidSub:''));b.disabled=true;b.textContent='在线版识别中…';
@@ -2086,7 +2086,7 @@ async function rewriteQuoteRealModel(){
  var mid=qIsRealModel(qOfflineStyle)?qOfflineStyle:'qwen05',meta=Q_REAL_MODELS[mid];
  var btn=$('qRewriteOffline');if(btn&&btn.disabled)return;
  var ready=false;try{ready=localStorage.getItem('qRealModelReady_'+mid)==='1'||(mid==='qwen05'&&localStorage.getItem('qRealModelReady')==='1')}catch(e){}
- if(!qRealModelPipes[mid]&&!ready&&!confirm('真实小模型 '+meta.name+' 首次使用需下载'+meta.mb+'到本机缓存，下载后离线可用。建议连Wi-Fi下载，现在开始吗？')){toast('已取消下载，本地改写和在线改写照常可用');return}
+ if(!qRealModelPipes[mid]&&!ready&&!await window.zmConfirm('真实小模型 '+meta.name+' 首次使用需下载'+meta.mb+'到本机缓存，下载后离线可用。建议连Wi-Fi下载，现在开始吗？')){toast('已取消下载，本地改写和在线改写照常可用');return}
  if(btn){btn.disabled=true;btn.textContent='模型加载中'}
  try{
   if(!qRealModelPipes[mid]){
@@ -2662,7 +2662,7 @@ init();
 (function(){
 if(window.__offlineRev)return;window.__offlineRev=1;
 function $(id){return document.getElementById(id);}
-function toast2(s){try{if(typeof toast==='function'){toast(s);return;}}catch(e){} alert(s);}
+function toast2(s){try{if(typeof toast==='function'){toast(s);return;}}catch(e){} if(window.zmAlert)zmAlert(s);}
 function curMode(){try{return mode;}catch(e){return 'douyin';}}
 function curVer(){try{return ver;}catch(e){return 'normal';}}
 function clean(s){return s.replace(/(无水印及多余文字|无多余文字与水印|无水印和多余文字|无多余文字和水印|无多余文字|无水印)[，。；、]?/g,'');}
@@ -6311,7 +6311,7 @@ window.__zmZeroOnline={editCount:EDIT.length,expandCount:10};
    页面每60秒+回到前台+联网恢复查version.json(相对+公版绝对地址,cache no-store),发现新构建先保存当前状态再自动刷新到最新版,不用手动点同步更新;
    同一build只刷一次(sessionStorage记已尝试,防刷新循环),查不到不刷。软件WebView(loadDataWithBaseURL)里走AndroidBridge.syncUpdate原生拉远程最新页并更新缓存,
    不靠location.reload;公版浏览器同源刷新保本机数据,file://才跳公版绝对地址。 */
-window.__PAGE_BUILD='edf5dab96f024d10';
+window.__PAGE_BUILD='0a20f4687690b971';
 (function(){
  var checking=false;
  function saveState(){
@@ -6649,7 +6649,7 @@ window.checkPin=checkPin;window.showAdmLogin=showAdmLogin; /* 关于在线离线
 var css=document.createElement('style');css.textContent=
 '.tabs{grid-template-columns:repeat(7,minmax(0,1fr))!important}'+
 '#admLogin{position:fixed;inset:0;z-index:100002!important;background:linear-gradient(160deg,#F7EBCB,#171c52 55%,#171c52);display:none;align-items:center;justify-content:center;padding:22px;box-sizing:border-box;font-family:sans-serif;color:#4A3517}'+
-'#admLogin.open{display:flex}.adm-login-box{width:100%;max-width:340px;background:linear-gradient(180deg,#12165c,#FFF8E8);border:1px solid #E7D3A4;border-radius:24px;padding:26px 20px;box-shadow:0 18px 44px rgba(122,90,28,.28)}'+
+'#admLogin.open{display:flex}.adm-login-box{width:100%;max-width:340px;background:linear-gradient(180deg,#171c52,#070a2a);border:1px solid rgba(167,139,250,.7);border-radius:24px;padding:26px 20px;box-shadow:0 18px 44px rgba(2,6,32,.55)}'+
 '.adm-login-ttl{font-size:21px;font-weight:800;text-align:center;margin-bottom:8px;letter-spacing:1px}'+
 '#admLoginPw{width:100%;box-sizing:border-box;border:1px solid #E0CFA3;border-radius:14px;padding:13px;font-size:16px;background:#0a0f38;color:#4A3517;margin-top:10px;text-align:center;outline:none}#admLoginPw:focus{border-color:#8b5cf6;box-shadow:0 0 0 3px rgba(195,161,95,.22)}'+
 '.adm-login-err{color:#B3261E;font-size:13px;min-height:18px;text-align:center;margin:8px 0 0}'+
@@ -6701,7 +6701,7 @@ var css=document.createElement('style');css.textContent=
 '.adm-map button small{display:block;color:#aab3e8;font-size:11px;line-height:1.5;margin-top:3px}'+
 '.adm-map button em{font-style:normal;float:right;background:#171c52;color:#c4b5fd;border-radius:99px;padding:1px 8px;font-size:11px;font-weight:700}'+
 '.adm-badge{display:inline-block;background:#171c52;color:#c4b5fd;border-radius:99px;padding:1px 8px;font-size:11px;font-weight:700;margin-left:5px}'+
-'#admToast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(160px + env(safe-area-inset-bottom,0px));z-index:100001!important;pointer-events:none;background:rgba(60,45,20,.92);color:#fff;border-radius:99px;padding:9px 18px;font-size:13px;display:none;max-width:88vw;text-align:center}';
+'#admToast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(160px + env(safe-area-inset-bottom,0px));z-index:100001!important;pointer-events:none;background:linear-gradient(135deg,rgba(23,27,82,.96),rgba(49,24,110,.96));color:#eef2ff;border:1px solid rgba(167,139,250,.75);border-radius:99px;padding:9px 18px;font-size:13px;display:none;max-width:88vw;text-align:center}';
 document.head.appendChild(css);
 /* 管理中心入口在最下面一排第七格(2026-12-30用户定:右下悬浮按钮不要了) */
 var lastTap=0,admPrevTab=null;
@@ -6886,9 +6886,9 @@ function renderPromptsAdmin(){
    :'<p class="adm-muted">没有公开提示词，反推后会自动同步进来，也可在上面手动添加。</p>';
   $('admPList').querySelectorAll('[data-copy]').forEach(function(b){b.onclick=function(){var p=list.filter(function(x){return x.id===b.dataset.copy})[0];if(p)copyA(p.text)}});
   $('admPList').querySelectorAll('[data-psheet]').forEach(function(b){b.onclick=function(){var p=list.filter(function(x){return x.id===b.dataset.psheet})[0];if(p&&window.savePromptSheet)savePromptSheet(p);else toastA('帧率参考图保存功能还没准备好，稍等再点')}});
-  $('admPList').querySelectorAll('[data-del]').forEach(function(b){b.onclick=function(){
+  $('admPList').querySelectorAll('[data-del]').forEach(function(b){b.onclick=async function(){
    var p=list.filter(function(x){return x.id===b.dataset.del})[0];if(!p)return;
-   if(!confirm('删除「'+(p.title||'未命名')+'」？空间、公版、软件版会同步删除。'))return;
+   if(!await window.zmConfirm('删除「'+(p.title||'未命名')+'」？空间、公版、软件版会同步删除。'))return;
    var _marker=tombFor(p.id,p.text,p.kind||'');
    writeTombstone(_marker).then(function(){
     try{if(window.__cpQueueTombstone)__cpQueueTombstone(_marker);
@@ -6973,13 +6973,13 @@ function renderQuotesAdmin(){
   '<div class="adm-card"><h3>分享版同步状态</h3><p class="adm-muted" id="admQShareInfo">拉取中…</p>'+
   '<div class="adm-row"><button class="adm-btn" id="admQShareCopy">复制分享网址</button>'+
   '<button class="adm-btn" id="admQShareSyncCopy">复制分享版同步指令</button></div></div>';
-  var cc=$('admQCopyClear');if(cc)cc.onclick=function(){
-   if(!confirm('清空语录复制记录？'))return;
+  var cc=$('admQCopyClear');if(cc)cc.onclick=async function(){
+   if(!await window.zmConfirm('清空语录复制记录？'))return;
    lsSet('quoteCopyHistory',[]);lsSet('quoteCopyCounts',{});
    writeTombstones([idMarker('quote-copy-clear','all')]).catch(function(){});
    toastA('复制记录已清空');render();};
-  var sc=$('admQSaveClear');if(sc)sc.onclick=function(){
-   if(!confirm('清空保存图片记录？'))return;
+  var sc=$('admQSaveClear');if(sc)sc.onclick=async function(){
+   if(!await window.zmConfirm('清空保存图片记录？'))return;
    lsSet('admin_quote_save_log_v1',[]);
    writeTombstones([idMarker('quote-save-clear','all')]).catch(function(){});
    toastA('保存记录已清空');render();};
@@ -7009,8 +7009,8 @@ function renderQuotesAdmin(){
   if(quotes.indexOf(v)<0)quotes.unshift(v);if(window.__zmQuoteOp)__zmQuoteOp({type:'add',text:v});saveQuotes('语录已添加')};
  $('admQSync').onclick=function(){try{syncQuotes(true)}catch(e){}setTimeout(render,1200)};
  body().querySelectorAll('[data-qcopy]').forEach(function(b){b.onclick=function(){var q=quotes[+b.dataset.qcopy];copyA(q);if(window.__zmQuoteCopyEvent)window.__zmQuoteCopyEvent(q)}});
- body().querySelectorAll('[data-qdel]').forEach(function(b){b.onclick=function(){
-  var q=quotes[+b.dataset.qdel];if(!confirm('删除这条语录？\n'+q))return;
+ body().querySelectorAll('[data-qdel]').forEach(function(b){b.onclick=async function(){
+  var q=quotes[+b.dataset.qdel];if(!await window.zmConfirm('删除这条语录？\n'+q))return;
   quotes.splice(+b.dataset.qdel,1);if(window.__zmQuoteOp)__zmQuoteOp({type:'del',text:q});writeTombstones([idMarker('quote-del','')]).catch(function(){});saveQuotes('语录已删除')}});
  body().querySelectorAll('[data-qedit]').forEach(function(b){b.onclick=function(){
   var i=+b.dataset.qedit,box=$('admQEdit-'+i);
@@ -7082,8 +7082,8 @@ function renderExamples(){
    if(window.__pushDemoCloud)Promise.resolve(__pushDemoCloud()).then(done,done);else done();
   };}});
  body().querySelectorAll('[data-excopy]').forEach(function(b){b.onclick=function(){copyA(list[+b.dataset.excopy].text)}});
- body().querySelectorAll('[data-exdel]').forEach(function(b){b.onclick=function(){
-  var x=list[+b.dataset.exdel];if(!confirm('删除这条示范？三方同步删除。'))return;
+ body().querySelectorAll('[data-exdel]').forEach(function(b){b.onclick=async function(){
+  var x=list[+b.dataset.exdel];if(!await window.zmConfirm('删除这条示范？三方同步删除。'))return;
   writeTombstone(tombFor(x.id,x.text,'douyin')).then(function(){
    lsSet('douyin_examples_v1',demoList().filter(function(y){return y.id!==x.id}));
    try{window.__demoRefreshCount&&__demoRefreshCount()}catch(e){}
@@ -7122,8 +7122,8 @@ function renderExamples(){
    if(window.__pushImageDemoCloud)Promise.resolve(__pushImageDemoCloud()).then(done,done);else done();
   };}});
  body().querySelectorAll('[data-imgexcopy]').forEach(function(b){b.onclick=function(){copyA(imgList[+b.dataset.imgexcopy].text)}});
- body().querySelectorAll('[data-imgexdel]').forEach(function(b){b.onclick=function(){
-  var x=imgList[+b.dataset.imgexdel];if(!confirm('删除这条图片反推示范？三方同步删除。'))return;
+ body().querySelectorAll('[data-imgexdel]').forEach(function(b){b.onclick=async function(){
+  var x=imgList[+b.dataset.imgexdel];if(!await window.zmConfirm('删除这条图片反推示范？三方同步删除。'))return;
   writeTombstone(tombFor(x.id,x.text,'image')).then(function(){
    lsSet('image_examples_v1',imageDemoList().filter(function(y){return y.id!==x.id}));
    try{window.__imageDemoRefreshCount&&__imageDemoRefreshCount()}catch(e){}
@@ -7153,14 +7153,14 @@ function renderFeedback(){
     el.style.display=(!k||el.dataset.fbtext.indexOf(k)>=0)?'':'none'})};
   var fc=$('admFbCopyAll');if(fc)fc.onclick=function(){
    copyA(items.map(function(m){return fmtT(m.t)+' '+m.text}).join('\n'))};
-  var fcl=$('admFbClear');if(fcl)fcl.onclick=function(){
-   if(!confirm('清空全部 '+items.length+' 条留言？'))return;
+  var fcl=$('admFbClear');if(fcl)fcl.onclick=async function(){
+   if(!await window.zmConfirm('清空全部 '+items.length+' 条留言？'))return;
    postJson(BASE+'feedback',{items:[]}).then(function(){lsSet('adm-cache-feedback',{items:[]});toastA('留言已清空');render()})
     .catch(function(e){toastA('清空失败：'+e.message)})};
   body().querySelectorAll('[data-fbcopy]').forEach(function(b){b.onclick=function(){
    copyA(items[+b.dataset.fbcopy].text)}});
-  body().querySelectorAll('[data-fbdel]').forEach(function(b){b.onclick=function(){
-   if(!confirm('删除这条留言？'))return;
+  body().querySelectorAll('[data-fbdel]').forEach(function(b){b.onclick=async function(){
+   if(!await window.zmConfirm('删除这条留言？'))return;
    var keep=items.filter(function(_,i){return i!==+b.dataset.fbdel}).reverse();
    postJson(BASE+'feedback',{items:keep}).then(function(){lsSet('adm-cache-feedback',{items:keep});toastA('留言已删除');render()})
     .catch(function(e){toastA('删除失败：'+e.message)});
@@ -7206,7 +7206,7 @@ function renderVisits(){
     el.style.display=(!k||el.dataset.vtext.indexOf(k)>=0)?'':'none'})};
   var vc=$('admVisitCopy');if(vc)vc.onclick=function(){
    copyA(items.map(function(m){return fmtT(m.t)+' '+(m.ip||'')+' '+(m.geo||'')+' '+(m.device||'')}).join('\n'))};
-  $('admVisitClear').onclick=function(){if(!confirm('清空全部访问记录？'))return;
+  $('admVisitClear').onclick=async function(){if(!await window.zmConfirm('清空全部访问记录？'))return;
    postJson(BASE+'log',{items:[]}).then(function(){lsSet('adm-cache-visits',{items:[]});toastA('访问记录已清空');render()})
     .catch(function(e){toastA('清空失败：'+e.message)})};
  }
@@ -7257,8 +7257,8 @@ function renderFeatures(){
    copyA('奶盖AI工坊加功能：'+(m.title||'')+'。'+(m.text||'')+' 空间、公版、软件版同步改，显示跟空间一模一样，做好后问我打包推送。')}});
   body().querySelectorAll('[data-fdone]').forEach(function(b){b.onclick=function(){
    items[+b.dataset.fdone].status='已完成';save(items,'已标记完成')}});
-  body().querySelectorAll('[data-fdel]').forEach(function(b){b.onclick=function(){
-   if(!confirm('删除这条功能需求？'))return;items.splice(+b.dataset.fdel,1);save(items,'已删除')}});
+  body().querySelectorAll('[data-fdel]').forEach(function(b){b.onclick=async function(){
+   if(!await window.zmConfirm('删除这条功能需求？'))return;items.splice(+b.dataset.fdel,1);save(items,'已删除')}});
  }
  paint(lsGet('adm-cache-features',{items:[]}));
  getJson(BASE+'feature-requests').then(function(d){
@@ -7329,12 +7329,12 @@ function renderBackup(){
   r.onerror=function(){toastA('备份文件读取失败')};r.readAsText(f);
  };
 
- $('admImport').onclick=function(){
+ $('admImport').onclick=async function(){
   var raw=$('admBackupText').value.trim();
   if(!raw){toastA('先把备份文本粘贴到框里');return}
   var data;try{data=JSON.parse(raw)}catch(e){toastA('备份文本不是有效 JSON，没导入');return}
   if(!data||typeof data!=='object'){toastA('备份格式不对，没导入');return}
-  if(!confirm('导入恢复这份备份？会合并到现有数据并同步云端。'))return;
+  if(!await window.zmConfirm('导入恢复这份备份？会合并到现有数据并同步云端。'))return;
   var jobs=[],notes=[];
   if(Array.isArray(data.quotes)&&data.quotes.length&&typeof quotes!=='undefined'){
    data.quotes.forEach(function(t){if(t&&quotes.indexOf(t)<0)quotes.push(t)});
@@ -7413,8 +7413,8 @@ function renderBackup(){
   var si=$('admStoreInfo');
   if(si)si.textContent='本机管理数据共 '+keys+' 项，约 '+(bytes/1024).toFixed(1)+' KB。';
  })();
- $('admClearCache').onclick=function(){
-  if(!confirm('清理本机缓存记录？公开提示词、语录、示范、历史不动。'))return;
+ $('admClearCache').onclick=async function(){
+  if(!await window.zmConfirm('清理本机缓存记录？公开提示词、语录、示范、历史不动。'))return;
   ['quoteCopyHistory','quoteCopyCounts','admin_quote_save_log_v1','admin_sync_log_v1'].forEach(function(k){
    try{localStorage.removeItem(k)}catch(e){}});
   toastA('本机缓存记录已清理');render();};
@@ -7548,9 +7548,9 @@ function renderTemplates(){
  body().querySelectorAll('[data-cuscopy]').forEach(function(b){b.onclick=function(){
   var p=b.dataset.cuscopy.split(':'),a=lsGet('custom_'+p[0],[]);
   if(a[+p[1]])copyA(a[+p[1]].text);}});
- body().querySelectorAll('[data-cusdel]').forEach(function(b){b.onclick=function(){
+ body().querySelectorAll('[data-cusdel]').forEach(function(b){b.onclick=async function(){
   var p=b.dataset.cusdel.split(':'),a=lsGet('custom_'+p[0],[]),c=a[+p[1]];if(!c)return;
-  if(!confirm('删除自定义反推词「'+(c.name||'未命名')+'」？'))return;
+  if(!await window.zmConfirm('删除自定义反推词「'+(c.name||'未命名')+'」？'))return;
   a.splice(+p[1],1);lsSet('custom_'+p[0],a);
   writeTombstones([idMarker('template-custom',c.name||'')]).catch(function(){});
   tplPushCloud('自定义反推词已删除');}});
@@ -7627,18 +7627,18 @@ function renderHistory(){
   panel.classList.remove('open');admNativePanel(false);admJumpTab('rev');
   setTimeout(function(){if(window.__revHistRestore)__revHistRestore(x);else toastA('恢复功能还没准备好，稍等再点')},60);
  }});
- body().querySelectorAll('[data-hdel]').forEach(function(b){b.onclick=function(){
+ body().querySelectorAll('[data-hdel]').forEach(function(b){b.onclick=async function(){
   var x=all[+b.dataset.hdel];if(!x)return;
-  if(!confirm('删除这条反推历史？三方同步删除。'))return;
+  if(!await window.zmConfirm('删除这条反推历史？三方同步删除。'))return;
   writeTombstones([tombFor(x.id,x.text,x.board||'')]).then(function(){
    lsSet('rev_history_v1',lsGet('rev_history_v1',[]).filter(function(y){return y!==x&&y.id!==x.id}));
    if(x.id&&window.__revHistSheetDelete)__revHistSheetDelete([x.id]); /* 删历史连本机帧率参考图一起删 */
    afterHist('历史已删除并同步');
   }).catch(function(e){toastA('删除失败：'+e.message+'，联网后重试')});
  }});
- function clearHist(target,label){
+ async function clearHist(target,label){
   if(!target.length){toastA('没有可清空的历史');return}
-  if(!confirm('清空'+label+' '+target.length+' 条反推历史？三方同步删除。'))return;
+  if(!await window.zmConfirm('清空'+label+' '+target.length+' 条反推历史？三方同步删除。'))return;
   var markers=target.map(function(x){return tombFor(x.id,x.text,x.board||'')});
   writeTombstones(markers).then(function(){
    var ids={};target.forEach(function(x){if(x.id)ids[x.id]=1});
@@ -7707,8 +7707,8 @@ function renderLibrary(){
   lsSet('lib_favs',lsGet('lib_favs',[]).filter(function(x){return x!==v}));
   writeTombstones([idMarker('fav-clear','one')]).catch(function(){});
   toastA('已取消收藏');render();}});
- var fc=$('admFavClear');if(fc)fc.onclick=function(){
-  if(!confirm('清空全部收藏？'))return;
+ var fc=$('admFavClear');if(fc)fc.onclick=async function(){
+  if(!await window.zmConfirm('清空全部收藏？'))return;
   lsSet('lib_favs',[]);
   writeTombstones([idMarker('fav-clear','all')]).catch(function(){});
   toastA('收藏已清空');render();};
@@ -7756,7 +7756,7 @@ function renderSkills(){
  $('admSkJump').onclick=function(){admJumpTab('skill')};
  var ska=$('admSkCustomAdd');if(ska)ska.onclick=function(){var n=$('admSkCustomName').value.trim(),t=$('admSkCustomText').value.trim();if(!n&&!t){toastA('先写技能名称或说明');return}var list=lsGet('adm_custom_skills',[]);list.unshift({name:n,text:t,t:Date.now()});lsSet('adm_custom_skills',list);postJson(BASE+'custom-skills',{items:list,deleted:lsGet('adm_custom_skills_deleted',[])}).then(function(){toastA('我的技能已保存并上传云端');render()}).catch(function(){toastA('已保存本机，云端上传失败');render()})};
  body().querySelectorAll('[data-skccopy]').forEach(function(b){b.onclick=function(){var m=lsGet('adm_custom_skills',[])[+b.dataset.skccopy];if(m)copyA((m.name||'')+' '+(m.text||''))}});
- body().querySelectorAll('[data-skcdel]').forEach(function(b){b.onclick=function(){if(!confirm('删除这个我的技能？'))return;var list=lsGet('adm_custom_skills',[]);var _del=list.splice(+b.dataset.skcdel,1)[0];lsSet('adm_custom_skills',list);var _dead=lsGet('adm_custom_skills_deleted',[]);if(_del)_dead.unshift({k:(_del.name||'')+'\n'+(_del.text||''),ts:Date.now()});lsSet('adm_custom_skills_deleted',_dead.slice(0,200));postJson(BASE+'custom-skills',{items:list,deleted:_dead}).catch(function(){});render()}});
+ body().querySelectorAll('[data-skcdel]').forEach(function(b){b.onclick=async function(){if(!await window.zmConfirm('删除这个我的技能？'))return;var list=lsGet('adm_custom_skills',[]);var _del=list.splice(+b.dataset.skcdel,1)[0];lsSet('adm_custom_skills',list);var _dead=lsGet('adm_custom_skills_deleted',[]);if(_del)_dead.unshift({k:(_del.name||'')+'\n'+(_del.text||''),ts:Date.now()});lsSet('adm_custom_skills_deleted',_dead.slice(0,200));postJson(BASE+'custom-skills',{items:list,deleted:_dead}).catch(function(){});render()}});
  $('admSkAll').onclick=function(){copyA('更新全部视频技能到最新版：muse-video-prompt-skill、stickman-video-director、cinematic-video-master、muse-hot-dance-director、bo-anh-dien-anh-ai。更新完告诉我结果。')};
  $('admSkAdd').onclick=function(){
   var title=$('admSkTitle').value.trim(),text=$('admSkText').value.trim();
@@ -7805,8 +7805,8 @@ function renderImageAdmin(){
  body().querySelectorAll('[data-imgboard]').forEach(function(b){b.onclick=function(){
   copyA('奶盖AI工坊图片处理「'+b.dataset.imgboard+'」板块要改：'+'（写要改什么）'+' 空间、公版、软件版同步改。')}});
  $('admImgApiCopy').onclick=function(){copyA('奶盖AI工坊接口增删：（写哪个板块加/删哪个在线接口或离线模型）在线失败只报错不转离线，关于页接口计数同步更新。')};
- $('admImgPrefReset').onclick=function(){
-  if(!confirm('重置离线模型选择偏好为自动轮换？'))return;
+ $('admImgPrefReset').onclick=async function(){
+  if(!await window.zmConfirm('重置离线模型选择偏好为自动轮换？'))return;
   try{localStorage.removeItem('offlineModelSel')}catch(e){}
   try{window.__offlineModelSel='';var s=$('offlineModelSel');if(s)s.value=''}catch(e){}
   writeTombstones([idMarker('pref-reset','offlineModelSel')]).catch(function(){});
@@ -8261,7 +8261,7 @@ html,body{overscroll-behavior-y:none}
 @keyframes zmPtrRot{to{transform:rotate(360deg)}}
 </style>
 <!-- pull-refresh removed 2027-01-01 scroll fix -->
-<script id="zm-offline-extra">/* 图片十七板块各新增1种离线方法(2026-12-31与空间对齐):本地画布锐化增强,不联网 */(function(){var ids=['clear','expand','edit','paint','crop','adjust','beauty','filter','cutout','collage','textsticker','frame','mosaic','idphoto','oldphoto','compress','batch'];function add(){ids.forEach(function(id){var panel=document.getElementById('panel-'+id)||document.getElementById(id);if(!panel||panel.querySelector('.zm-off-extra'))return;var b=document.createElement('button');b.className='zm-off-extra';b.type='button';b.textContent='离线备用方法·本地锐化增强';b.style.cssText='width:100%;padding:10px;margin:8px 0;border:1px solid #818cf8;border-radius:12px;background:#171c52;color:#e0e7ff';b.onclick=function(){var img=panel.querySelector('img');if(!img||!img.src){alert('先选图再用离线备用方法');return}var im=new Image();im.crossOrigin='anonymous';im.onload=function(){var c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;var x=c.getContext('2d');x.filter='contrast(1.08) saturate(1.06) brightness(1.02)';x.drawImage(im,0,0);try{img.src=c.toDataURL('image/jpeg',0.92)}catch(e){}var m=document.getElementById('msg9-'+id)||document.getElementById('msg-'+id);if(m)m.textContent='离线备用方法本地锐化增强已应用（不联网）'};im.onerror=function(){alert('图片读不出来，换一张试试')};im.src=img.src};panel.appendChild(b)})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add);else add();setTimeout(add,1500)})();</script><style id="zm-orbit-theme">/* 深蓝黑动态轨道UI(2027-01-01用户确认效果图,三版同款):深色发光卡片+紫渐变标签+彩色编号+底部深色导航,功能不变 */
+<script id="zm-offline-extra">/* 图片十七板块各新增1种离线方法(2026-12-31与空间对齐):本地画布锐化增强,不联网 */(function(){var ids=['clear','expand','edit','paint','crop','adjust','beauty','filter','cutout','collage','textsticker','frame','mosaic','idphoto','oldphoto','compress','batch'];function add(){ids.forEach(function(id){var panel=document.getElementById('panel-'+id)||document.getElementById(id);if(!panel||panel.querySelector('.zm-off-extra'))return;var b=document.createElement('button');b.className='zm-off-extra';b.type='button';b.textContent='离线备用方法·本地锐化增强';b.style.cssText='width:100%;padding:10px;margin:8px 0;border:1px solid #818cf8;border-radius:12px;background:#171c52;color:#e0e7ff';b.onclick=function(){var img=panel.querySelector('img');if(!img||!img.src){window.zmAlert&&zmAlert('先选图再用离线备用方法');return}var im=new Image();im.crossOrigin='anonymous';im.onload=function(){var c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;var x=c.getContext('2d');x.filter='contrast(1.08) saturate(1.06) brightness(1.02)';x.drawImage(im,0,0);try{img.src=c.toDataURL('image/jpeg',0.92)}catch(e){}var m=document.getElementById('msg9-'+id)||document.getElementById('msg-'+id);if(m)m.textContent='离线备用方法本地锐化增强已应用（不联网）'};im.onerror=function(){window.zmAlert&&zmAlert('图片读不出来，换一张试试')};im.src=img.src};panel.appendChild(b)})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add);else add();setTimeout(add,1500)})();</script><style id="zm-orbit-theme">/* 深蓝黑动态轨道UI(2027-01-01用户确认效果图,三版同款):深色发光卡片+紫渐变标签+彩色编号+底部深色导航,功能不变 */
 html{background:#02041a}body{background:radial-gradient(900px 520px at 50% -80px,#1b1464 0%,#070b33 42%,#02041a 78%)!important;color:#eef2ff!important;min-height:100vh}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(1.5px 1.5px at 12% 22%,#9fd8ff 50%,transparent 51%),radial-gradient(1px 1px at 82% 14%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 68% 38%,#c4b5fd 50%,transparent 51%),radial-gradient(1px 1px at 28% 64%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 90% 72%,#7dd3fc 50%,transparent 51%),radial-gradient(1px 1px at 45% 86%,#fda4af 50%,transparent 51%);opacity:.75}
 .wrap{position:relative;z-index:1;padding-bottom:92px!important}
@@ -8598,14 +8598,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 </script>
 
-<script id="zm-pull-refresh-v2">
-/* 公版/软件版下拉刷新:只在顶部下拉一大段触发,永不preventDefault,不拦截上滑 */
-(function(){var y0=null;
-document.addEventListener('touchstart',function(e){var blocked=document.querySelector('#admPanel.open,#admLogin.open,.revhist-modal:not(.hide)')||!document.body.classList.contains('zm-home');y0=(!blocked&&window.scrollY<=0&&e.touches&&e.touches[0])?e.touches[0].clientY:null;},{passive:true});
-document.addEventListener('touchend',function(e){if(y0===null)return;var y1=e.changedTouches&&e.changedTouches[0]?e.changedTouches[0].clientY:y0;var dy=y1-y0;y0=null;
- if(dy>110&&window.scrollY<=0){try{if(window.AndroidBridge&&AndroidBridge.syncUpdate)AndroidBridge.syncUpdate();else location.reload();}catch(err){}}},{passive:true});
-})();
-</script>
+<!-- 下拉刷新 v2 已退役(2027-01-02):全板块数据刷新见文末 zm-pull-refresh-v3,不整页reload -->
 <style id="zm-img-color-unify">/* 图片处理按钮统一深色紫蓝:选中紫渐变,未选中深蓝,无白底 */
 #img button,#imgPanels button,.img9 button{background:#171c52!important;color:#e0e7ff!important;border:1px solid rgba(129,140,248,.6)!important}
 #img button.on,#imgPanels button.on,.img9 button.on,#img button[aria-pressed="true"],#imgPanels button[aria-pressed="true"]{background:linear-gradient(90deg,#6d28d9,#2563eb)!important;color:#fff!important;border-color:#a78bfa!important}
@@ -11274,10 +11267,10 @@ function pushCloud(){
   return fetch('https://mantledb.sh/v2/vp-cp01-9c227b9d/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(doc)});
  });
 }
-window.zmDeleteQuote=function(text){
+window.zmDeleteQuote=async function(text){
  if(!authed()){if(window.toast)toast('输入管理员密码后才能删除');return}
  if(!text)return;
- if(!confirm('删除这条语录？\n'+text))return;
+ if(!await window.zmConfirm('删除这条语录？\n'+text))return;
  var dead=tomb();if(dead.indexOf(text)<0)dead.unshift(text);saveTomb(dead);
  try{var pend=JSON.parse(localStorage.getItem('quotePendingOwn')||'[]');localStorage.setItem('quotePendingOwn',JSON.stringify((pend||[]).filter(function(q){return q!==text})))}catch(e){}
  try{var hist=JSON.parse(localStorage.getItem('quoteCopyHistory')||'[]');localStorage.setItem('quoteCopyHistory',JSON.stringify((hist||[]).filter(function(h){return h.text!==text})))}catch(e){}
@@ -13128,8 +13121,8 @@ body.zm-scrolling *:not(.zm-orbit):not(.zm-orbit *),body.zm-scrolling *::before,
    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(function(){if(window.toast)toast('登录注册记录已复制')});
   };
   var cl=document.getElementById('zarClear');
-  if(cl)cl.onclick=function(){
-   if(!confirm('清空全部登录注册记录？'))return;
+  if(cl)cl.onclick=async function(){
+   if(!await window.zmConfirm('清空全部登录注册记录？'))return;
    save([]);cloudWrite([]).then(function(){render();if(window.toast)toast('登录注册记录已清空')});
   };
  }
@@ -14372,6 +14365,237 @@ document.addEventListener('scroll',function(e){
 },{passive:true,capture:true});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',scan);else scan();
 setTimeout(scan,1500);
+})();
+</script>
+
+<style id="zm-20270102-dialog-ptr-homeperf">
+/* 2027-01-02 弹窗/toast深蓝紫统一+首页卡片降本+全板块下拉刷新(用户定,逻辑不变,不改首页样式布局图标宇宙环) */
+/* toast 三处统一深蓝紫(顶部同步条/管理toast/同步toast) */
+.toast,#admToast,#zmSyncToast{z-index:100004!important;background:linear-gradient(135deg,rgba(23,27,82,.97),rgba(49,24,110,.97))!important;color:#eef2ff!important;border:1px solid rgba(167,139,250,.78)!important;box-shadow:0 10px 30px rgba(2,6,32,.55),0 0 18px rgba(124,58,237,.35)!important}
+/* 统一弹窗(confirm/alert/prompt 共用) */
+#zmDlg{position:fixed;inset:0;z-index:100006;display:none;align-items:center;justify-content:center;padding:22px;box-sizing:border-box;background:rgba(2,4,26,.68)}
+#zmDlg.open{display:flex}
+#zmDlg .zm-dlg-card{width:min(420px,100%);max-height:86dvh;display:flex;flex-direction:column;box-sizing:border-box;background:linear-gradient(160deg,#171c52,#070a2a 72%);border:1px solid rgba(167,139,250,.78);border-radius:20px;box-shadow:0 22px 54px rgba(0,0,20,.6),0 0 26px rgba(124,58,237,.38);color:#eef2ff;padding:20px 18px 16px;animation:zmDlgIn .18s ease-out}
+@keyframes zmDlgIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+#zmDlg .zm-dlg-msg{font-size:15px;line-height:1.7;white-space:pre-wrap;word-break:break-word;overflow-y:auto;-webkit-overflow-scrolling:touch;color:#eef2ff}
+#zmDlg .zm-dlg-input{display:none;width:100%;box-sizing:border-box;margin-top:14px;padding:12px 14px;border-radius:13px;border:1px solid rgba(129,140,248,.7);background:#0a0f38;color:#f1f5ff;font-size:15px;outline:none}
+#zmDlg .zm-dlg-input:focus{border-color:#a78bfa;box-shadow:0 0 0 3px rgba(124,58,237,.35)}
+#zmDlg.prompt .zm-dlg-input{display:block}
+#zmDlg .zm-dlg-btns{display:flex;gap:10px;margin-top:18px}
+#zmDlg .zm-dlg-btns button{flex:1;padding:12px 10px;border-radius:99px;font-size:15px;font-weight:800;cursor:pointer}
+#zmDlg .zm-dlg-cancel{background:#171c52!important;color:#c4b5fd!important;border:1px solid rgba(167,139,250,.75)!important}
+#zmDlg .zm-dlg-ok{background:linear-gradient(90deg,#6d28d9,#2563eb)!important;color:#fff!important;border:1px solid rgba(167,139,250,.85)!important;box-shadow:0 8px 22px rgba(109,40,217,.45)!important}
+#zmDlg.alert .zm-dlg-cancel{display:none}
+@media(prefers-reduced-motion:reduce){#zmDlg .zm-dlg-card{animation:none}}
+/* 首页卡片动画降本(样式/布局/图标顶部/宇宙环不动):
+   1) .nt/.ns 流动动画无背景图、文字透明,实际看不见,纯重绘浪费,停掉;内层 .zm-gt 渐变流动保留,样子不变。
+   2) 卡片右下双虚线圈(::after 与 .zm-card-ring)同心重复旋转,::after 改静态圈保留,.zm-card-ring 继续转。
+   3) 去掉常驻 will-change 层(::after/小球/虚线圈),transform 动画自动合成。
+   4) 屏外卡片子动画全暂停(小屏/下滑时),进屏恢复。 */
+body.zm-home .zm-navcard .nt,body.zm-home .zm-navcard .ns{animation:none!important}
+body.zm-home .zm-navcard::after{animation:none!important;will-change:auto!important}
+body.zm-home .zm-navcard .zm-card-orb i,body.zm-home .zm-navcard .zm-card-ring{will-change:auto!important}
+body.zm-home .zm-navcard:not(.zm-on) *,body.zm-home .zm-navcard:not(.zm-on)::before,body.zm-home .zm-navcard:not(.zm-on)::after{animation-play-state:paused!important}
+/* 下拉刷新指示条深蓝紫 */
+#zmPtr{background:linear-gradient(135deg,rgba(23,27,82,.97),rgba(49,24,110,.97))!important;border:1px solid rgba(167,139,250,.78)!important;box-shadow:0 10px 30px rgba(2,6,32,.55),0 0 18px rgba(124,58,237,.35)!important;color:#e0e7ff!important;transition:transform .18s ease,opacity .18s ease}
+#zmPtr .zmPtrSpin{border-color:rgba(167,139,250,.35)!important;border-top-color:#a78bfa!important}
+#zmPtr.drag{transition:none}
+</style>
+<script id="zm-dialog-unified">
+/* 深蓝紫统一弹窗:替代系统灰 confirm/alert/prompt,语义不变(confirm→Promise<boolean>,prompt 取消→null,alert→Promise<void>);排队逐个弹,不叠加 */
+(function(){
+'use strict';
+if(window.zmConfirm)return;
+var queue=Promise.resolve(),root=null,msgEl=null,inputEl=null,okBtn=null,cancelBtn=null,cur=null;
+function build(){
+ if(root)return;
+ root=document.createElement('div');root.id='zmDlg';root.setAttribute('role','alertdialog');root.setAttribute('aria-modal','true');
+ root.innerHTML='<div class="zm-dlg-card"><div class="zm-dlg-msg"></div><input class="zm-dlg-input" type="text" autocomplete="off" autocapitalize="none" spellcheck="false"><div class="zm-dlg-btns"><button type="button" class="zm-dlg-cancel">取消</button><button type="button" class="zm-dlg-ok">确定</button></div></div>';
+ document.body.appendChild(root);
+ msgEl=root.querySelector('.zm-dlg-msg');inputEl=root.querySelector('.zm-dlg-input');
+ okBtn=root.querySelector('.zm-dlg-ok');cancelBtn=root.querySelector('.zm-dlg-cancel');
+ okBtn.onclick=function(){done(true)};
+ cancelBtn.onclick=function(){done(false)};
+ root.addEventListener('click',function(e){if(e.target===root)done(false)});
+ inputEl.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();done(true)}});
+ document.addEventListener('keydown',function(e){
+  if(!cur)return;
+  if(e.key==='Escape'){e.preventDefault();done(false)}
+  else if(e.key==='Enter'&&cur.kind!=='prompt'&&document.activeElement!==cancelBtn){e.preventDefault();done(true)}
+ },true);
+}
+function done(ok){
+ if(!cur)return;
+ var c=cur;cur=null;
+ root.classList.remove('open','alert','prompt');
+ if(c.kind==='confirm')c.resolve(!!ok);
+ else if(c.kind==='prompt')c.resolve(ok?inputEl.value:null);
+ else c.resolve();
+}
+function show(kind,message,defVal){
+ build();
+ return new Promise(function(resolve){
+  cur={kind:kind,resolve:resolve};
+  msgEl.textContent=String(message==null?'':message);
+  root.className='open'+(kind==='alert'?' alert':kind==='prompt'?' prompt':'');
+  if(kind==='prompt'){inputEl.value=defVal==null?'':String(defVal);setTimeout(function(){try{inputEl.focus();inputEl.select()}catch(e){}},30)}
+  else setTimeout(function(){try{okBtn.focus()}catch(e){}},30);
+ });
+}
+function enqueue(kind,message,defVal){
+ var run=function(){return show(kind,message,defVal)};
+ var p=queue.then(run,run);
+ queue=p.then(function(){},function(){});
+ return p;
+}
+window.zmConfirm=function(message){return enqueue('confirm',message)};
+window.zmAlert=function(message){return enqueue('alert',message)};
+window.zmPrompt=function(message,defVal){return enqueue('prompt',message,defVal)};
+})();
+</script>
+<script id="zm-pull-refresh-v3">
+/* 公版/软件版全板块下拉刷新(2027-01-02用户定):首页/反推/提示词库/语录/图片/技能/关于/文件传输/管理中心,
+   各板块顶部下拉刷新当前板块数据,不整页跳转、不丢输入、不拦上滑;空间版不在此模板。永不 preventDefault。 */
+(function(){
+'use strict';
+if(window.__zmPtrV3)return;window.__zmPtrV3=1;
+var TH=64,ptr=null,track=null,refreshing=false,counts={};
+function ensurePtr(){
+ if(ptr&&document.body.contains(ptr))return ptr;
+ ptr=document.getElementById('zmPtr');
+ if(!ptr){ptr=document.createElement('div');ptr.id='zmPtr';document.body.appendChild(ptr)}
+ ptr.innerHTML='<span class="zmPtrArrow">↓</span><span class="zmPtrSpin"></span><span class="zmPtrText">下拉刷新</span>';
+ return ptr;
+}
+function setPtr(dy,state,text){
+ var p=ensurePtr(),t=p.querySelector('.zmPtrText');
+ if(text)t.textContent=text;
+ p.classList.toggle('ready',state==='ready');
+ p.classList.toggle('refreshing',state==='refreshing');
+ p.classList.toggle('drag',state==='drag'||state==='ready');
+ var y=state==='refreshing'?14:Math.min(64,Math.max(-64,-64+dy*0.75));
+ p.style.transform='translate(-50%,'+y+'px)';
+ p.style.opacity=dy>6||state==='refreshing'?'1':'0';
+}
+function hidePtr(){if(ptr){ptr.classList.remove('ready','refreshing','drag');ptr.style.transform='translate(-50%,-64px)';ptr.style.opacity='0'}}
+function visible(el){return !!el&&el.getClientRects().length>0&&getComputedStyle(el).display!=='none'&&getComputedStyle(el).visibility!=='hidden'}
+function blocked(){
+ if(document.querySelector('#zmDlg.open,#admLogin.open,.pmodal:not(.hide),.revhist-modal:not(.hide),#zmDashFs.open'))return true;
+ var d=document.getElementById('disclaimerBox');if(d&&!d.classList.contains('hide')&&visible(d))return true;
+ var g=document.getElementById('zmLoginGate');if(g&&!g.classList.contains('zlg-gone')&&visible(g))return true;
+ var ae=document.activeElement;
+ if(ae&&(/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)||ae.isContentEditable))return true;
+ return false;
+}
+function sectionOf(){
+ var adm=document.getElementById('admPanel');
+ if(adm&&adm.classList.contains('open'))return 'admin';
+ var ot=document.getElementById('zmOwnTransfer');
+ if(ot&&visible(ot))return 'transfer';
+ if(document.body.classList.contains('zm-home'))return 'home';
+ if(document.body.classList.contains('zm-dash'))return 'dash';
+ var b=document.querySelector('.tabs button.on');
+ return (b&&b.dataset.t)||'home';
+}
+function mainScroller(sec,target){
+ if(sec==='admin'){
+  var body=document.getElementById('admBody'),tabs=document.getElementById('admTabs');
+  if(target&&tabs&&tabs.contains(target)&&tabs.scrollHeight>tabs.clientHeight+4)return tabs;
+  return body;
+ }
+ if(sec==='transfer')return document.getElementById('zmOwnTransfer');
+ return null; /* 其余板块走文档滚动 */
+}
+function atTop(sec,scroller){
+ if(scroller)return scroller.scrollTop<=0;
+ return (window.scrollY||document.documentElement.scrollTop||0)<=0;
+}
+function innerScrollBlock(target,scroller){
+ var el=target;
+ while(el&&el!==document.body&&el!==document.documentElement){
+  if(el===scroller)return false;
+  if(/^(TEXTAREA|SELECT)$/.test(el.tagName))return true;
+  var cs=getComputedStyle(el);
+  if(/(auto|scroll)/.test(cs.overflowY)&&el.scrollHeight>el.clientHeight+4)return true;
+  el=el.parentElement;
+ }
+ return false;
+}
+function call(fn){try{var r=typeof fn==='function'?fn():null;return Promise.resolve(r).catch(function(){})}catch(e){return Promise.resolve()}}
+function jobsFor(sec){
+ var j=[];
+ var syncAll=function(){return window.__zmSyncAllSections&&__zmSyncAllSections()};
+ var pullAll=function(){return window.__zmPullAllSections&&__zmPullAllSections()};
+ var quotes=function(){return window.syncQuotes&&syncQuotes(false)};
+ if(sec==='home'){j.push(call(syncAll),call(pullAll),call(quotes))}
+ else if(sec==='rev'){j.push(call(function(){return window.__refreshDemoPool&&__refreshDemoPool()}),call(function(){return window.__refreshImageDemoPool&&__refreshImageDemoPool()}))}
+ else if(sec==='lib'){j.push(call(function(){return window.__refreshPublicPrompts&&__refreshPublicPrompts()}))}
+ else if(sec==='quote'){j.push(call(quotes),call(function(){return window.__zmQuotePull&&__zmQuotePull()}),call(function(){return window.__zm20270102&&__zm20270102.pullQuoteMeta&&__zm20270102.pullQuoteMeta()}))}
+ else if(sec==='img'||sec==='skill'||sec==='transfer'){j.push(call(pullAll))}
+ else if(sec==='about'){j.push(call(pullAll),call(function(){return window.__zmDashUpdate&&__zmDashUpdate()}))}
+ else if(sec==='dash'){j.push(call(function(){return window.__zmDashUpdate&&__zmDashUpdate()}))}
+ else if(sec==='admin'){j.push(call(syncAll),call(pullAll),call(quotes))}
+ return j;
+}
+function snapshotInputs(){
+ var map={};
+ document.querySelectorAll('input[id],textarea[id],select[id]').forEach(function(el){
+  if(el.type==='file'||el.type==='password')return;
+  map[el.id]={v:el.value,checked:el.checked};
+ });
+ return {map:map,y:window.scrollY||0};
+}
+function restoreInputs(snap){
+ Object.keys(snap.map).forEach(function(id){
+  var el=document.getElementById(id);if(!el||el.type==='file'||el.type==='password')return;
+  if(el.value!==snap.map[id].v&&document.activeElement!==el)el.value=snap.map[id].v;
+  if(typeof snap.map[id].checked==='boolean'&&el.checked!==snap.map[id].checked)el.checked=snap.map[id].checked;
+ });
+ if(Math.abs((window.scrollY||0)-snap.y)>2&&snap.y>0)window.scrollTo(0,snap.y);
+}
+function refresh(sec){
+ if(refreshing)return Promise.resolve(false);
+ refreshing=true;counts[sec]=(counts[sec]||0)+1;
+ setPtr(TH,'refreshing','正在刷新…');
+ var snap=snapshotInputs();
+ try{document.dispatchEvent(new CustomEvent('zm-ptr-refresh',{detail:{section:sec,count:counts[sec]}}))}catch(e){}
+ var done=function(){
+  restoreInputs(snap);refreshing=false;
+  setPtr(TH,'done','已刷新');
+  setTimeout(hidePtr,450);
+  return true;
+ };
+ var timeout=new Promise(function(r){setTimeout(r,8000)});
+ return Promise.race([Promise.all(jobsFor(sec)),timeout]).then(done,done);
+}
+window.__zmPtrRefresh=refresh;
+window.__zmPtrCounts=counts;
+document.addEventListener('touchstart',function(e){
+ track=null;
+ if(refreshing||blocked()||!e.touches||e.touches.length!==1)return;
+ var sec=sectionOf(),scroller=mainScroller(sec,e.target);
+ if(!atTop(sec,scroller))return;
+ if(innerScrollBlock(e.target,scroller))return;
+ track={y0:e.touches[0].clientY,x0:e.touches[0].clientX,sec:sec,scroller:scroller,dy:0};
+},{passive:true});
+document.addEventListener('touchmove',function(e){
+ if(!track||!e.touches||e.touches.length!==1)return;
+ var dy=e.touches[0].clientY-track.y0,dx=e.touches[0].clientX-track.x0;
+ track.dy=dy;
+ if(dy<-6||Math.abs(dx)>Math.abs(dy)+24){track=null;hidePtr();return} /* 上滑/横滑立刻放行,永不拦截 */
+ if(dy>10){e.preventDefault();setPtr(dy,dy>=TH?'ready':'drag',dy>=TH?'松开刷新':'下拉刷新')} /* 只拦顶部下拉方向(页面本就滚不动),防浏览器原生下拉接管吞手势 */
+},{passive:false});
+function endTouch(e){
+ if(!track)return;
+ var t=track;track=null;
+ var y1=e.changedTouches&&e.changedTouches[0]?e.changedTouches[0].clientY:t.y0+t.dy;
+ var dy=Math.max(t.dy,y1-t.y0);
+ if(dy>=TH&&atTop(t.sec,t.scroller)&&!blocked())refresh(t.sec);
+ else hidePtr();
+}
+document.addEventListener('touchend',endTouch,{passive:true});
+document.addEventListener('touchcancel',endTouch,{passive:true}); /* 浏览器接管手势发cancel时,已拉够距离照样刷新 */
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ensurePtr);else ensurePtr();
 })();
 </script>
 </body></html>
