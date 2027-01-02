@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=overlays-content"><style id="zm-auth-boot-style">/* 冷启动登录门(2027-01-02修复):head内同步判定,未登录主内容第一帧起不可见,只露登录页;旧底部导航.tabs第一帧起隐藏,点卡靠程序点击隐藏页签照常 */html{background:#050824!important}body{background:#050824}.tabs{display:none!important}html.zm-auth-pending,html.zm-auth-pending body{overflow:hidden!important}html.zm-auth-pending body>*:not(#zmLoginGate):not(#admLogin):not(#disclaimerBox){visibility:hidden!important}html.zm-auth-pending #zmLoginGate,html.zm-auth-pending #admLogin.open{visibility:visible!important}html.zm-auth-pending::after{content:"奶盖AI工坊 · 正在打开登录页";position:fixed;inset:0;z-index:9400;display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 70% at 85% -10%,rgba(124,58,237,.55),transparent 55%),linear-gradient(180deg,#03041c,#070a2e 55%,#050824);color:#eef2ff;font:700 17px system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:1px}html.zm-auth-pending:has(#zmLoginGate)::after{display:none!important}/* 2027-01-02弹窗顺序定版:免责(软件新装/更新)第一优先,免责未同意前登录页/管理框/主内容第一帧起全部不可见,只露免责;退出登录墓碑存在时任何记住登录都不得恢复 */html.zm-disclaimer-pending,html.zm-disclaimer-pending body{overflow:hidden!important}html.zm-disclaimer-pending body>*:not(#disclaimerBox){visibility:hidden!important}html.zm-disclaimer-pending body>#disclaimerBox{visibility:visible!important;z-index:100010!important}html.zm-disclaimer-pending body.zm-home #zmHero,html.zm-disclaimer-pending #zmLoginGate,html.zm-disclaimer-pending #admLogin,html.zm-disclaimer-pending #admPanel{visibility:hidden!important;pointer-events:none!important}html.zm-disclaimer-pending::after{content:"奶盖AI工坊 · 正在打开免责声明";position:fixed;inset:0;z-index:100009;display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 70% at 85% -10%,rgba(124,58,237,.55),transparent 55%),linear-gradient(180deg,#03041c,#070a2e 55%,#050824);color:#eef2ff;font:700 17px system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:1px}html.zm-disclaimer-pending:has(#disclaimerBox:not(.hide))::after{display:none!important}body.zm-disclaimer-open #zmLoginGate,body.zm-disclaimer-open #admLogin,body.zm-disclaimer-open #admPanel{visibility:hidden!important;pointer-events:none!important}body.zm-admlogin-open #zmLoginGate{visibility:hidden!important;pointer-events:none!important}#disclaimerBox{z-index:100010!important}</style><script id="zm-auth-boot-js">/* 同步判定登录状态(与登录脚本session/adminValid同口径):普通账号记住登录或管理员7天内且版本对得上才放行,其余一律先登录页 */(function(){var ok=false;var discPending=false;try{var now=Date.now();/* 退出登录墓碑:点过退出登录后,普通记住登录与管理员7天会话一律作废并清掉,完全关闭重开也停在登录页,直到重新登录才解除 */try{if(localStorage.getItem('zmLoggedOutV1')==='1'){localStorage.removeItem('zmLoginSessionV1');localStorage.removeItem('admin_login_v2');try{sessionStorage.removeItem('zmLoginSessionV1')}catch(e2){}}}catch(e){}/* 软件端免责:新装/覆盖新版未确认本版本时第一优先(公版无AndroidBridge不强制,只可查看) */try{if(window.AndroidBridge&&AndroidBridge.getVersionName){var vn=AndroidBridge.getVersionName();var vc='';try{vc=AndroidBridge.getVersionCode?String(AndroidBridge.getVersionCode()||''):''}catch(e2){}var dv=String(vn)+(vc?'+'+vc:'');if(vn&&localStorage.getItem('disclaimer_confirmed_v1')!==dv)discPending=true}}catch(e){discPending=false}window.__zmDisclaimerPending=discPending;function rd(store,k){try{var v=store.getItem(k);return v?JSON.parse(v):null}catch(e){return null}}var s=rd(localStorage,'zmLoginSessionV1')||rd(sessionStorage,'zmLoginSessionV1');if(s&&s.account&&s.exp&&now<=s.exp)ok=true;if(!ok){var a=rd(localStorage,'admin_login_v2');if(a&&a.exp&&now<=a.exp){var ver='';try{if(window.AndroidBridge&&AndroidBridge.getVersionCode)ver='vc'+AndroidBridge.getVersionCode()}catch(e){}if(!ver){try{if(window.AndroidBridge&&AndroidBridge.getVersionName)ver='vn'+AndroidBridge.getVersionName()}catch(e){}}if(ver)ok=(a.ver===ver);else ok=(a.ver==='web1.0.3.7'||a.ver==='web');}}}catch(e){ok=false}window.__zmAuthBootOk=ok&&!discPending;document.documentElement.classList.add(ok?'zm-auth-ok':'zm-auth-pending');if(discPending)document.documentElement.classList.add('zm-disclaimer-pending');})();</script>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=overlays-content"><style id="zm-auth-boot-style">/* 冷启动登录门(2027-01-02修复):head内同步判定,未登录主内容第一帧起不可见,只露登录页;旧底部导航.tabs第一帧起隐藏,点卡靠程序点击隐藏页签照常 */html{background:#050824!important}body{background:#050824}.tabs{display:none!important}html.zm-auth-pending,html.zm-auth-pending body{overflow:hidden!important}html.zm-auth-pending body>*:not(#zmLoginGate):not(#admLogin):not(#disclaimerBox){visibility:hidden!important}html.zm-auth-pending #zmLoginGate,html.zm-auth-pending #admLogin.open{visibility:visible!important}html.zm-auth-pending::after{content:"奶盖AI工坊 · 正在打开登录页";position:fixed;inset:0;z-index:9400;display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 70% at 85% -10%,rgba(124,58,237,.55),transparent 55%),linear-gradient(180deg,#03041c,#070a2e 55%,#050824);color:#eef2ff;font:700 17px system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:1px}html.zm-auth-pending:has(#zmLoginGate)::after{display:none!important}/* 2027-01-02弹窗顺序定版:免责(软件新装/更新)第一优先,免责未同意前登录页/管理框/主内容第一帧起全部不可见,只露免责;退出登录墓碑存在时任何记住登录都不得恢复 */html.zm-disclaimer-pending,html.zm-disclaimer-pending body{overflow:hidden!important}html.zm-disclaimer-pending body>*:not(#disclaimerBox){visibility:hidden!important}html.zm-disclaimer-pending body>#disclaimerBox{visibility:visible!important;z-index:100010!important}html.zm-disclaimer-pending body.zm-home #zmHero,html.zm-disclaimer-pending #zmLoginGate,html.zm-disclaimer-pending #admLogin,html.zm-disclaimer-pending #admPanel{visibility:hidden!important;pointer-events:none!important}html.zm-disclaimer-pending::after{content:"奶盖AI工坊 · 正在打开免责声明";position:fixed;inset:0;z-index:100009;display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 70% at 85% -10%,rgba(124,58,237,.55),transparent 55%),linear-gradient(180deg,#03041c,#070a2e 55%,#050824);color:#eef2ff;font:700 17px system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:1px}html.zm-disclaimer-pending:has(#disclaimerBox:not(.hide))::after{display:none!important}body.zm-disclaimer-open #zmLoginGate,body.zm-disclaimer-open #admLogin,body.zm-disclaimer-open #admPanel{visibility:hidden!important;pointer-events:none!important}body.zm-admlogin-open #zmLoginGate{visibility:hidden!important;pointer-events:none!important}#disclaimerBox{z-index:100010!important}</style><script id="zm-auth-boot-js">/* 同步判定登录状态(与登录脚本session/adminValid同口径):普通账号记住登录或管理员7天内且版本对得上才放行,其余一律先登录页 */(function(){var ok=false;var discPending=false;try{var now=Date.now();/* 退出登录墓碑:点过退出登录后,普通记住登录与管理员7天会话一律作废并清掉,完全关闭重开也停在登录页,直到重新登录才解除 */try{if(localStorage.getItem('zmLoggedOutV1')==='1'){localStorage.removeItem('zmLoginSessionV1');localStorage.removeItem('admin_login_v2');try{sessionStorage.removeItem('zmLoginSessionV1')}catch(e2){}}}catch(e){}/* 软件端免责:新装/覆盖新版未确认本版本时第一优先(公版无AndroidBridge不强制,只可查看) */try{if(window.AndroidBridge&&AndroidBridge.getVersionName){var vn=AndroidBridge.getVersionName();var vc='';try{vc=AndroidBridge.getVersionCode?String(AndroidBridge.getVersionCode()||''):''}catch(e2){}var dv=String(vn)+(vc?'+'+vc:'');if(vn&&localStorage.getItem('disclaimer_confirmed_v1')!==dv)discPending=true}}catch(e){discPending=false}window.__zmDisclaimerPending=discPending;window.__zmModalState=function(){var d=document.getElementById('disclaimerBox');var disc=!!(window.__zmDisclaimerPending||(d&&!d.classList.contains('hide')));var ov=document.getElementById('admLogin');var g=document.getElementById('zmLoginGate');var p=document.getElementById('admPanel');var a=!!(ov&&ov.classList.contains('open')),l=!!(g&&!g.classList.contains('zlg-gone')),pn=!!(p&&p.classList.contains('open'));return{disclaimer:disc,admLogin:a,login:l,admPanel:pn,busy:!!(disc||a||l||pn||document.documentElement.classList.contains('zm-auth-pending'))}};function rd(store,k){try{var v=store.getItem(k);return v?JSON.parse(v):null}catch(e){return null}}var s=rd(localStorage,'zmLoginSessionV1')||rd(sessionStorage,'zmLoginSessionV1');if(s&&s.account&&s.exp&&now<=s.exp)ok=true;if(!ok){var a=rd(localStorage,'admin_login_v2');if(a&&a.exp&&now<=a.exp){var ver='';try{if(window.AndroidBridge&&AndroidBridge.getVersionCode)ver='vc'+AndroidBridge.getVersionCode()}catch(e){}if(!ver){try{if(window.AndroidBridge&&AndroidBridge.getVersionName)ver='vn'+AndroidBridge.getVersionName()}catch(e){}}if(ver)ok=(a.ver===ver);else ok=(a.ver==='web1.0.3.7'||a.ver==='web');}}}catch(e){ok=false}window.__zmAuthBootOk=ok&&!discPending;document.documentElement.classList.add(ok?'zm-auth-ok':'zm-auth-pending');if(discPending)document.documentElement.classList.add('zm-disclaimer-pending');})();</script>
 <title>奶盖AI工坊</title><link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22><rect x=%221.6%22 y=%221.6%22 width=%2220.8%22 height=%2220.8%22 rx=%226%22 fill=%22%23FFFDF8%22 stroke=%22%23B9975B%22 stroke-width=%222%22/><path d=%22M10 8.2v7.6L16.8 12z%22 fill=%22%23B9975B%22/></svg>"><style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#050824;color:#c4b5fd}
 .wrap{position:relative;max-width:900px;margin:0 auto;padding:12px 14px}h1{clear:both;text-align:center;font-size:24px;line-height:24px;margin:8px 6px 10px;white-space:nowrap;color:#c4b5fd}h1 small{font-size:13px;color:#c4b5fd;font-weight:400}.wrap>.zm-clock{position:absolute;left:14px;top:12px;float:none;background:transparent!important;border:none!important;padding:0;margin:0;font-size:11px;line-height:1.4;color:#c4b5fd!important;text-align:center;white-space:nowrap;pointer-events:none}.zm-clock b{font-size:12px;color:#c4b5fd;font-weight:600}
@@ -511,9 +511,9 @@ window.zmApiToggle=function(k,el){var d=document.getElementById('zmApiDetail');v
 <style>.upd-day{border:1px solid #c4b5fd;border-radius:12px;background:#12165c;margin:8px 0;overflow:hidden}.upd-head{width:100%;display:flex;align-items:center;gap:8px;padding:11px 12px;font-size:15px;font-weight:700;color:#c4b5fd;background:#171c52;border:none;border-radius:0;text-align:left;min-height:44px}.upd-head .upd-cnt{font-size:12px;font-weight:400;color:#c4b5fd;background:#171c52;border:1px solid #c4b5fd;border-radius:99px;padding:2px 9px}.upd-head .upd-arrow{margin-left:auto;color:#8b5cf6;font-size:15px}.upd-day ul{margin:0;padding:8px 14px 10px 30px}.upd-day li{font-size:14px;line-height:1.65;color:#c4b5fd;margin:6px 0}</style>
 <div class="card" id="updHistory"><div class="secttl">最近更新</div>
 <p class="muted" style="margin:4px 2px 6px">按日期分组，最新在前；点日期可折叠/展开，默认只展开最新一天。</p>
-<div class="upd-day"><button type="button" class="upd-head" aria-expanded="true" onclick="updToggle(this)">2027-01-02<span class="upd-cnt">共 19 条</span></button><ul>
+<div class="upd-day"><button type="button" class="upd-head" aria-expanded="true" onclick="updToggle(this)">2027-01-02<span class="upd-cnt">共 20 条</span></button><ul>
 
-<li>登录注册输入法深修：第一次点输入法秒出、收起后再点等好久还黑屏的问题，删掉点框拦截手动聚焦、失焦恢复全页动画扫描、聚焦锁高拉回滚动等干预，聚焦失焦走系统原生行为；登录页打开时底下页面不再后台扫描重绘，登录卡去掉毛玻璃实时模糊；点用户名密码页面原地不动，键盘只盖下半部分，不黑屏，打字不丢字；公版、软件版一样，版本号保持 1.0.3.7。</li>
+<li>退出规则定版：不管管理员还是用户名登录，只要点退出就清全部会话、直接回登录界面，里面功能完全用不了，完全关闭重新打开也在登录界面；公版、软件版完全一样。权限引导不再盖免责声明，输管理密码后不再黑屏，管理中心不再与首页重叠。</li><li>登录注册输入法深修：第一次点输入法秒出、收起后再点等好久还黑屏的问题，删掉点框拦截手动聚焦、失焦恢复全页动画扫描、聚焦锁高拉回滚动等干预，聚焦失焦走系统原生行为；登录页打开时底下页面不再后台扫描重绘，登录卡去掉毛玻璃实时模糊；点用户名密码页面原地不动，键盘只盖下半部分，不黑屏，打字不丢字；公版、软件版一样，版本号保持 1.0.3.7。</li>
 <li>注册输入法修复：注册页点用户名账号输入法立刻弹出，不再等好久，和登录页一样快；点输入框页面原地不动不往上跳，键盘只盖住下半部分，不黑屏，打字不丢字；公版、软件版一样，版本号保持 1.0.3.7。</li>
 <li>登录注册黑屏修复：点用户名、密码、再次输入密码时键盘弹出收起和切换输入框不再全屏黑屏闪烁，输入法不再反复启动，点输入框页面原地不动不往上跳；占位字聚焦时隐藏不和光标混淆，底部协议文字完整显示不截断；公版、软件版一样，版本号保持 1.0.3.7。</li>
 <li>登录页图标换新图、光影扫光全删、动态流畅优化：公版软件版登录页图标换成主页关于页同款新图标去黑边版，外发光呼吸、球沿图标内星环线跑、星环线和球在 AI 字下面，登录外圈三根环和球球保留；空间版、公版、软件版所有从左边到右边一道光影扫过去的效果全部删掉，文字渐变、边框颜色循环、外发光呼吸、星环球球保留；屏外和滑动时暂停重动画、长列表跳过屏外渲染、打字聚焦暂停重动画，动态保留不关，版本号保持 1.0.3.7。</li>
@@ -6297,7 +6297,7 @@ window.__zmZeroOnline={editCount:EDIT.length,expandCount:10};
    页面每60秒+回到前台+联网恢复查version.json(相对+公版绝对地址,cache no-store),发现新构建先保存当前状态再自动刷新到最新版,不用手动点同步更新;
    同一build只刷一次(sessionStorage记已尝试,防刷新循环),查不到不刷。软件WebView(loadDataWithBaseURL)里走AndroidBridge.syncUpdate原生拉远程最新页并更新缓存,
    不靠location.reload;公版浏览器同源刷新保本机数据,file://才跳公版绝对地址。 */
-window.__PAGE_BUILD='3772a51d3efc33e9';
+window.__PAGE_BUILD='61e3db8dbeebdbcb';
 (function(){
  var checking=false;
  function saveState(){
@@ -6589,8 +6589,8 @@ function showAdmLogin(cb){
     if(admPwDigest(v)===ADM_PW_DIGEST){
      admSaveSession();$('admLoginPw').value='';
      var f=admLoginCb;admLoginCb=null;
-     try{if(f)f()}catch(e){} /* 先把管理中心/首页渲染好,再关管理框,两层同帧交接不露黑底 */
-     ov.classList.remove('open');document.body.classList.remove('zm-admlogin-open');
+     /* 管理框保持可见盖住渲染(最后一帧不黑),渲染完下一帧才关,避免输密码后黑屏数秒 */
+     requestAnimationFrame(function(){setTimeout(function(){try{if(f)f()}catch(e){}requestAnimationFrame(function(){ov.classList.remove('open');document.body.classList.remove('zm-admlogin-open')})},30)});
     }else{$('admLoginErr').textContent='密码不对，没进入管理中心，请重新输入。';$('admLoginPw').value='';$('admLoginPw').focus()}
     go.disabled=false;go.textContent='登录进入管理中心';
    },0)});
@@ -6698,7 +6698,7 @@ function admNativePanel(open){try{if(window.AndroidBridge&&AndroidBridge.adminPa
 function closeAdminPanel(){
  panel.classList.remove('open','adm-section-mode','adm-data-mode');panel.classList.add('adm-menu-mode');
  var ov=$('admLogin');if(ov)ov.classList.remove('open');
- document.body.classList.remove('zm-admlogin-open','zm-typing');
+ document.body.classList.remove('zm-admlogin-open','zm-typing','zm-admpanel-open');
  try{var ab=$('admBody');if(ab)ab.scrollTop=0;var at=$('admTabs');if(at)at.scrollTop=0}catch(e){}
  admLoginCb=null;admNativePanel(false);
  if(admPrevTab){document.querySelectorAll('.tabs button').forEach(function(x){x.classList.toggle('on',x.dataset.t===admPrevTab)});admPrevTab=null}
@@ -6709,7 +6709,7 @@ document.addEventListener('click',function(e){
  if(b&&b.dataset.t&&b.dataset.t!=='admin'&&(panel.classList.contains('open')||($('admLogin')&&$('admLogin').classList.contains('open'))))closeAdminPanel();
 },true);
 $('admClose').onclick=closeAdminPanel;
-$('admExit').onclick=function(){admClearSession();document.body.classList.remove('zm-admin-authed');closeAdminPanel();window.__zmAdminFromHome=false;if(window.__zmGoHome)window.__zmGoHome();window.scrollTo(0,0);toastA('已退出管理，已回到首页，普通登录保留，下次进管理中心要重新输管理员密码')};/* 退出管理≠退出登录:只清管理员会话回首页卡片,不清普通账号,不跳反推 */
+$('admExit').onclick=function(){/* 2027-01-02定版:不管管理员还是用户名,只要退出就清全部会话回登录界面,里面功能完全用不了,重开也在登录界面;公版软件版一样 */admClearSession();document.body.classList.remove('zm-admin-authed');closeAdminPanel();window.__zmAdminFromHome=false;if(window.__zmFullLogout){window.__zmFullLogout('已退出登录')}else{try{localStorage.removeItem('zmLoginSessionV1');sessionStorage.removeItem('zmLoginSessionV1');localStorage.removeItem('admin_login_v2');localStorage.setItem('zmLoggedOutV1','1');localStorage.setItem('zmRememberLoginV1','0')}catch(e){}document.documentElement.classList.add('zm-auth-pending');document.documentElement.classList.remove('zm-auth-ok');if(window.__zmShowLogin)window.__zmShowLogin();toastA('已退出登录')}};/* 退出管理=退出登录:清全部会话回登录界面 */
 var TABS=[['home','总览'],['templates','反推模板'],['history','反推历史'],['prompts','公开提示词'],['library','提示词库'],['quotes','语录文案'],['examples','示范池'],['skills','技能入口'],['image','图片处理'],['about','关于内容'],['feedback','留言建议'],['visits','访问记录'],['features','加功能'],['sync','同步发布'],['datasync','数据同步'],['backup','备份与设置']];
 /* 十六区元数据:分组/图标/说明,导航与总览地图共用 */
 var ADM_META={
@@ -6739,8 +6739,9 @@ function admHeadSub(){
  if(o&&o.exp){var d=Math.ceil((o.exp-Date.now())/86400000);left=d>0?(' · 登录有效还剩 '+d+' 天'):''}
  el.textContent='全部板块内容管理 · 三方自动同步'+left;
 }
-function openPanel(){panel.classList.remove('adm-section-mode','adm-data-mode');panel.classList.add('open','adm-menu-mode');admNativePanel(true);admHeadSub();
- try{render()}catch(e){try{body().innerHTML='<div class="adm-card"><h3>管理中心打开了，数据没拉出来</h3><p class="adm-muted">'+esc(e&&e.message||e)+'。联网后点上面「全部同步」或关掉重开。</p></div>'}catch(_){}}}
+function openPanel(){panel.classList.remove('adm-section-mode','adm-data-mode');panel.classList.add('open','adm-menu-mode');document.body.classList.add('zm-admpanel-open');admNativePanel(true);admHeadSub();
+ try{body().innerHTML='<div class="adm-card"><p class="adm-muted">正在进入管理中心…</p></div>'}catch(e){}
+ requestAnimationFrame(function(){setTimeout(function(){try{render()}catch(e){try{body().innerHTML='<div class="adm-card"><h3>管理中心打开了，数据没拉出来</h3><p class="adm-muted">'+esc(e&&e.message||e)+'。联网后点上面「全部同步」或关掉重开。</p></div>'}catch(_){}}},30)});}
 window.__naigaiAdminOpen=function(){checkPin(openPanel)};
 /* 各板块管理操作栏直达对应管理区:每次都checkPin验密码,未登录/过期先输密码 */
 window.__naigaiAdminGo=function(k){checkPin(function(){cur=k;openPanel()})};
@@ -12628,26 +12629,29 @@ body.zm-scrolling *:not(.zm-orbit):not(.zm-orbit *),body.zm-scrolling *::before,
    bar.innerHTML='<span>当前账号</span><b id="zabName"></b><span class="zab-role" id="zabRole"></span><button type="button" id="zabLogout">退出登录</button>';
    var anchor=about.querySelector('.card')||about.firstChild;
    if(anchor&&anchor.parentNode===about)about.insertBefore(bar,anchor);else about.appendChild(bar);
-   $('zabLogout').onclick=function(){
-    /* 退出登录≠退出管理:普通会话+管理员会话一起清,写墓碑,记住登录取消;完全关闭重开也停在登录页 */
-    clearSession();
-    try{if(window.__naigaiAdminAuth&&window.__naigaiAdminAuth.clear)window.__naigaiAdminAuth.clear()}catch(e){}
-    try{localStorage.removeItem('admin_login_v2');localStorage.setItem('zmLoggedOutV1','1');localStorage.setItem('zmRememberLoginV1','0')}catch(e){}
-    document.body.classList.remove('zm-admin-authed','zm-admlogin-open');
-    var p=document.getElementById('admPanel');if(p)p.classList.remove('open','adm-section-mode','adm-data-mode');
-    var ov=document.getElementById('admLogin');if(ov)ov.classList.remove('open');
-    try{if(window.__naigaiAdminClose)__naigaiAdminClose()}catch(e){}
-    var rm=$('zlgRemember');if(rm)rm.checked=false;
-    var pw=$('zlgPassword');if(pw)pw.value='';
-    if(bar)bar.remove();
-    showGate();
-    if(typeof toast==='function')toast('已退出登录');
-   };
+   $('zabLogout').onclick=function(){fullLogout('已退出登录')};
   }
   var nameEl=$('zabName'),roleEl=$('zabRole');
   if(nameEl)nameEl.textContent=isAdmin?'管理员':(s.name||s.account);
   if(roleEl)roleEl.textContent=isAdmin?'管理员':'普通用户';
  }
+ function fullLogout(msg){
+   /* 定版:管理员/用户名只要退出,普通+管理员会话全清+墓碑,回登录界面,重开也在登录界面,未登录用不了里面任何功能 */
+   clearSession();
+   try{if(window.__naigaiAdminAuth&&window.__naigaiAdminAuth.clear)window.__naigaiAdminAuth.clear()}catch(e){}
+   try{localStorage.removeItem('admin_login_v2');localStorage.setItem('zmLoggedOutV1','1');localStorage.setItem('zmRememberLoginV1','0')}catch(e){}
+   document.body.classList.remove('zm-admin-authed','zm-admlogin-open');
+   var p=document.getElementById('admPanel');if(p)p.classList.remove('open','adm-section-mode','adm-data-mode');
+   var ov=document.getElementById('admLogin');if(ov)ov.classList.remove('open');
+   try{if(window.__naigaiAdminClose)__naigaiAdminClose()}catch(e){}
+   var rm=$('zlgRemember');if(rm)rm.checked=false;
+   var pw=$('zlgPassword');if(pw)pw.value='';
+   var bar=$('zmAccountBar');if(bar)bar.remove();
+   window.__zmAdminFromHome=false;
+   showGate();window.scrollTo(0,0);
+   if(typeof toast==='function')toast(msg||'已退出登录');
+ }
+ window.__zmFullLogout=fullLogout;
  function enterApp(s,quiet){
   if(window.__zmDisclaimerPending){window.__zmAfterDisclaimer=function(){enterApp(s,quiet)};gate.classList.add('zlg-gone');return}/* 免责优先:同意前不进首页 */
   document.documentElement.classList.remove('zm-auth-pending');document.documentElement.classList.add('zm-auth-ok');
@@ -13372,7 +13376,7 @@ html,body{background:#050824!important}
 #admPanel{background:radial-gradient(800px 480px at 50% -60px,#1b1464,#050824 78%)!important;animation:none!important;contain:layout paint}
 #admPanel .adm-head .adm-ttl b{animation:none!important;text-shadow:none!important}
 #admPanel .adm-head{background:transparent!important;animation:none!important}
-#zmLoginGate{transition:none!important}
+#zmLoginGate{transition:none!important} body.zm-admpanel-open #zmHero,body.zm-admpanel-open .zm-hero{visibility:hidden!important} #admPanel.open{background:#050824!important}
 html,body{background:#050824!important}
 </style>
 <script id="zm-20270102-modal-order-js">
@@ -13392,6 +13396,13 @@ html,body{background:#050824!important}
   document.body.classList.toggle('zm-disclaimer-open',discOpen());
   document.body.classList.toggle('zm-admlogin-open',admLoginOpen()&&!discOpen());
  }
+
+ /* 未登录不得进入任何板块:捕获阶段拦首页卡/页签点击,回登录页 */
+ document.addEventListener('click',function(e){
+  if(!document.documentElement.classList.contains('zm-auth-pending'))return;
+  var t=e.target&&e.target.closest?e.target.closest('.zm-navcard,.tabs button,#zmHero button'):null;
+  if(t){e.preventDefault();e.stopPropagation();if(window.__zmShowLogin)window.__zmShowLogin();}
+ },true);
  new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['class'],subtree:true});
  setInterval(sync,500);sync();
 })();
